@@ -56,36 +56,64 @@ are capture-valid but still require outcome/quality review. `K`/interrupt can
 invalidate the current episode. All attempts remain in their output root.
 `--skill-focus` is provenance about intended focus, not an automatic training
 label. Use one map per targeted invocation so a timeout does not accidentally
-concentrate attempts on only the first map. Reuse one explicit
-`--collection-session-id` across every invocation from the same physical
-sitting; change it for a later sitting so split logic keeps related clips in one
-group.
+concentrate attempts on only the first map. Reuse the same explicit
+`--collection-session-id` for every invocation from one physical sitting; use a
+new ID when the human recording session changes. This prevents split logic from
+treating per-map processes as independent sessions.
 
-Commands are syntactically checked against current CLI help, but are not live
-tested. They require a separately authorized recording session and the normal
-input-release, artifact-finalization, and main-menu cleanup procedure.
+Assignment A and all four Assignment B command templates were parsed and passed
+`validate_args()` on 2026-11-30, including the explicit session IDs. They were
+not run against Portal 2. Any capture still requires the authorized human
+recording session and the normal input-release, artifact-finalization, and
+main-menu cleanup procedure.
 
-#### Assignment A — two four-layout complete-demo sessions
+#### Assignment A — one training-candidate session and one held-out development session
 
-Run once per session with a distinct output root; each run requests one success
-on each map and allows up to twelve total attempts:
+Record two separate physical sessions, each requesting one success on each map
+and allowing at most twelve finalized attempts. Session 1 is a training
+candidate only; it still needs capture review and hash-pinned membership
+approval. Session 2 is held out for development validation and must never enter
+training or annotation tuning. It uses the same four layouts, so this is
+session-held-out validation, not unseen-configuration evaluation. Use each
+layout's ordinary map spawn and camera; do not restore a registered position or
+customize the spawn. Run each session from Portal 2's main menu.
+
+For training-candidate session 1:
 
 ```bash
 .venv/bin/python record_dataset.py \
   --map shionn_cube_layout_dev01 --map shionn_cube_layout_dev02 \
   --map shionn_cube_layout_dev03 --map shionn_cube_layout_dev04 \
   --episodes 1 --max-attempts 12 --duration 180 --ordered-camera-frames \
-  --collection-session-id human-complete-20261130-session01 \
+  --collection-session-id human-complete-devtrain-s01 \
   --episodes-root model_attempts/human_complete_campaign_v1/session01
 ```
 
-For the second session, replace `session01` with `session02` in the output path
-and use the distinct ID `human-complete-20261130-session02`. If the cap is
-reached before all four maps succeed, inspect the per-map summary and make a
-new bounded invocation only for the incomplete map(s), using a new output
-subdirectory and the same session ID if it is still the same physical sitting;
-use a new session ID if the user returns later. Required behavior is listed in
-the table above.
+For held-out development-validation session 2, use the command below in a
+different physical sitting. Keep this session entirely out of training and
+annotation-driven tuning:
+
+```bash
+.venv/bin/python record_dataset.py \
+  --map shionn_cube_layout_dev01 --map shionn_cube_layout_dev02 \
+  --map shionn_cube_layout_dev03 --map shionn_cube_layout_dev04 \
+  --episodes 1 --max-attempts 12 --duration 180 --ordered-camera-frames \
+  --collection-session-id human-complete-devval-s02 \
+  --episodes-root model_attempts/human_complete_campaign_v1/session02
+```
+
+If either cap is reached before all four maps succeed, inspect the per-map
+summary and make a new bounded invocation only for the incomplete map(s), using
+a new output subdirectory and the same session ID if it is still the same
+physical sitting. Use a new ID if the human returns later. Both sessions should
+cover approach, pickup, carry, placement/re-alignment when needed, sustained
+button activation, and exit; retain failed attempts for review. Allow about
+30–60 minutes total across both sessions. The held-out session provides a fresh
+same-layout human trajectory check for the first learned action-selection
+cycle; it is not formal acceptance evidence or unseen-layout generalization.
+Target completion is before the first bounded learned-policy gameplay
+diagnostic, planned for December 2026; this is a scheduling target, not a hard
+deadline.
 
 #### Assignment B — targeted skill clips
 
@@ -102,8 +130,9 @@ numeric target with repeats from one view.
   --episodes-root model_attempts/human_skill_campaign_v1/approach_pickup/dev01
 ```
 
-Reuse this ID across every per-map and per-skill process in that sitting; use a
-new one when returning another day. Use `approach_pickup` (60 s), `carry_place` (90 s),
+Reuse the same `--collection-session-id` across all per-map and per-skill
+commands in the same physical session. Change the ID when you return another
+day. Use `approach_pickup` (60 s), `carry_place` (90 s),
 `interaction_recovery` (120 s), or `search_reacquisition` (90 s). For each
 targeted category, cover all four development layouts before repeating a
 layout. A clip may contain more than one behavior; retain the continuous
@@ -118,9 +147,11 @@ hashes and reviewer/outcome records. This set remains sealed from fitting and
 annotation-driven tuning. Use session IDs distinct from every training session;
 keep each physical sitting's ID stable across map-specific recorder invocations.
 
-**Next human session priority:** complete Assignment A, then collect one
-diversity-balanced pass of Assignment B (about 4–6 clips per skill across
-different layouts). This is approximately 60–90 minutes of focused recording;
+**Next human session priority:** complete Assignment A session 1 and keep its
+four episodes pending review; record session 2 separately and preserve it as
+development validation. Then collect one diversity-balanced pass of Assignment
+B (about 4–6 clips per skill across different layouts). This is approximately
+60–90 minutes of focused recording;
 remaining target volume should be scheduled after reviewing actual coverage,
 not demanded as one long session. The missing named-start recording is under
 investigation and is not a prerequisite for these standard-start tasks.
