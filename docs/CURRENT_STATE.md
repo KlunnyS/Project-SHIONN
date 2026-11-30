@@ -23,6 +23,11 @@ Repository stabilization baseline: checkout branched from `df9bceff3f173f5343c18
   `parse_args()` and `validate_args()` on 2026-11-30. This is argument
   validation only; no capture/live test was run. Two focused unit tests passed
   during an earlier recorder check. Failed skill clips remain review-required.
+- Dataset preprocessing now preserves both session fields in cached metadata,
+  fingerprints source metadata/video/actions, and invalidates cached training
+  approval during a refresh or when source media changes. This closes the
+  recording-to-cache provenance path needed for session-separated dataset
+  membership; it does not itself approve any new recording.
 - The 150-frame button feasibility proposal has completed visibility triage; all
   source hashes, frame counts, and selected-frame decoding were verified. The
   user approved the exact 11-train/4-evaluation roles on 2026-11-30. Thirty-nine visible-frame centers were estimated from direct source-frame reviews
