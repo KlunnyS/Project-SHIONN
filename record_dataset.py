@@ -12,6 +12,7 @@ import argparse
 import os
 import re
 import time
+import uuid
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -48,6 +49,13 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--skill-focus",
         choices=("approach_pickup", "carry_place", "search_reacquisition", "interaction_recovery"),
         help="Record the demonstrator's intended skill focus in metadata; this is not a frame-level label.",
+    )
+    parser.add_argument(
+        "--collection-session-id",
+        help=(
+            "Stable identifier for one physical recording session. Reuse it across "
+            "separate per-map invocations performed in the same sitting."
+        ),
     )
     parser.add_argument("--fps", type=int, default=24)
     parser.add_argument("--width", type=int, default=1920)
@@ -118,6 +126,11 @@ def validate_args(args: argparse.Namespace) -> None:
         raise ValueError("--episodes must be zero or greater")
     if args.max_attempts is not None and args.max_attempts < 1:
         raise ValueError("--max-attempts must be at least one")
+    collection_session_id = getattr(args, "collection_session_id", None)
+    if collection_session_id is not None and not re.fullmatch(
+        r"[A-Za-z0-9_-]{1,80}", collection_session_id
+    ):
+        raise ValueError("--collection-session-id must use 1-80 letters, digits, underscores, or hyphens")
     if args.fps <= 0 or args.width <= 0 or args.height <= 0:
         raise ValueError("capture dimensions and FPS must be greater than zero")
     if args.proactive_turn:
@@ -343,6 +356,7 @@ def record_episodes(
 ) -> None:
     progress.successes_by_map = {name: 0 for name in args.map_names}
     map_index = 0
+    session_id = getattr(args, "collection_session_id", None) or uuid.uuid4().hex
     while True:
         map_name = args.map_names[map_index]
         load_map_and_wait_for_ready(
@@ -373,8 +387,13 @@ def record_episodes(
         if getattr(args,'oracle_source',False):
             from expert_action_replay import source_metadata,read_pose,verify_pose,wait_idle_frames
             metadata_extra=source_metadata(controller,recorder.tracker,map_name,args.oracle_map_file,args.oracle_checkpoint,recorder.camera)
+        metadata_extra = {
+            **(metadata_extra or {}),
+            "session_id": session_id,
+            "collection_session_id": session_id,
+        }
         if args.skill_focus is not None:
-            metadata_extra = {**(metadata_extra or {}), "collection_focus": args.skill_focus}
+            metadata_extra = {**metadata_extra, "collection_focus": args.skill_focus}
         recorder.start_recording(map_name=map_name, metadata_extra=metadata_extra)
         if getattr(args,'oracle_source',False):
             print('ORACLE WAIT: keep all controls released for 3 seconds.',flush=True)

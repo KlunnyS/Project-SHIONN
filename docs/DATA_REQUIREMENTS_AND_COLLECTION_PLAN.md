@@ -56,7 +56,10 @@ are capture-valid but still require outcome/quality review. `K`/interrupt can
 invalidate the current episode. All attempts remain in their output root.
 `--skill-focus` is provenance about intended focus, not an automatic training
 label. Use one map per targeted invocation so a timeout does not accidentally
-concentrate attempts on only the first map.
+concentrate attempts on only the first map. Reuse one explicit
+`--collection-session-id` across every invocation from the same physical
+sitting; change it for a later sitting so split logic keeps related clips in one
+group.
 
 Commands are syntactically checked against current CLI help, but are not live
 tested. They require a separately authorized recording session and the normal
@@ -72,13 +75,17 @@ on each map and allows up to twelve total attempts:
   --map shionn_cube_layout_dev01 --map shionn_cube_layout_dev02 \
   --map shionn_cube_layout_dev03 --map shionn_cube_layout_dev04 \
   --episodes 1 --max-attempts 12 --duration 180 --ordered-camera-frames \
+  --collection-session-id human-complete-20261130-session01 \
   --episodes-root model_attempts/human_complete_campaign_v1/session01
 ```
 
-For the second session, replace `session01` with `session02`. If the cap is
+For the second session, replace `session01` with `session02` in the output path
+and use the distinct ID `human-complete-20261130-session02`. If the cap is
 reached before all four maps succeed, inspect the per-map summary and make a
 new bounded invocation only for the incomplete map(s), using a new output
-subdirectory. Required behavior is listed in the table above.
+subdirectory and the same session ID if it is still the same physical sitting;
+use a new session ID if the user returns later. Required behavior is listed in
+the table above.
 
 #### Assignment B — targeted skill clips
 
@@ -91,10 +98,12 @@ numeric target with repeats from one view.
 .venv/bin/python record_dataset.py \
   --map shionn_cube_layout_dev01 --episodes 0 --max-attempts 8 \
   --duration 60 --ordered-camera-frames --skill-focus approach_pickup \
+  --collection-session-id human-skills-session01 \
   --episodes-root model_attempts/human_skill_campaign_v1/approach_pickup/dev01
 ```
 
-Use `approach_pickup` (60 s), `carry_place` (90 s),
+Reuse this ID across every per-map and per-skill process in that sitting; use a
+new one when returning another day. Use `approach_pickup` (60 s), `carry_place` (90 s),
 `interaction_recovery` (120 s), or `search_reacquisition` (90 s). For each
 targeted category, cover all four development layouts before repeating a
 layout. A clip may contain more than one behavior; retain the continuous
@@ -106,7 +115,8 @@ Do not record this until a valid start and the named-start capture status have
 been resolved. Assign 6–10 complete demonstrations across at least two
 independent sessions/configurations, with no training membership. Keep source
 hashes and reviewer/outcome records. This set remains sealed from fitting and
-annotation-driven tuning.
+annotation-driven tuning. Use session IDs distinct from every training session;
+keep each physical sitting's ID stable across map-specific recorder invocations.
 
 **Next human session priority:** complete Assignment A, then collect one
 diversity-balanced pass of Assignment B (about 4–6 clips per skill across
