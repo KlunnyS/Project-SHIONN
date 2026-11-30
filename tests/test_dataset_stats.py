@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 
 # Project dataset report module at the repository root.
-from dataset_stats import collect_dataset_stats, format_cache_coverage, format_report
+from scripts.analysis.dataset_stats import collect_dataset_stats, format_cache_coverage, format_report
 
 
 class DatasetStatsTest(unittest.TestCase):

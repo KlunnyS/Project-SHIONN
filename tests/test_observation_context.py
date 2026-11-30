@@ -192,7 +192,7 @@ class ObservationContextTest(unittest.TestCase):
             self.assertFalse(any(r['type']=='recovery' for r in rows))
 
     def audit_fixture(self, root):
-        from audit_observation_context import audit
+        from scripts.analysis.audit_observation_context import audit
         directory=root/'context';directory.mkdir()
         source=root/'attempt.jsonl';human=root/'human';human.mkdir()
         context.atomic_json(directory/'metadata.json',{'kind':'shionn_unlabelled_observation_context_v1',

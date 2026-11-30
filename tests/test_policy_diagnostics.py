@@ -7,8 +7,8 @@ import unittest
 from pathlib import Path
 
 # Project analysis and benchmark modules at the repository root.
-from analyze_mouse_rollout import analyze_attempt, axis_distribution
-from benchmark_jump import score_jump_rows
+from scripts.analysis.analyze_mouse_rollout import analyze_attempt, axis_distribution
+from scripts.benchmarking.benchmark_jump import score_jump_rows
 
 
 class PolicyDiagnosticsTest(unittest.TestCase):
