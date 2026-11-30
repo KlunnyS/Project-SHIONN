@@ -116,7 +116,7 @@
       }
     }
   },
-  "decision": "Research-only; do not integrate or promote. On the source-pixel development holdout, the v2 heatmap detected 7/7 visible frames, placed 3/7 centers within 16 Euclidean pixels at 640x360 input scale, had 1/15 absent false positives, and median 2D center error 24.91 px. The older v1 checkpoint, evaluated on the same source-pixel labels, also placed 3/7 within 16 px, with 0/15 absent false positives and median 23.51 px. The color baseline detected 4/7, placed all four detections within 16 px, had 0/15 false positives, and median 1.205 px among detections. The v2 fit did not improve localization. The two-group holdout is small, and the color-assisted annotation introduces possible bias; no generalization claim is supported.",
+  "decision": "Research-only; do not integrate or promote. On the source-pixel development holdout, the v2 heatmap detected 7/7 visible frames, placed 3/7 centers within 16 Euclidean pixels at 640x360 input scale, had 1/15 absent false positives, and median 2D center error 24.91 px. The older v1 checkpoint, evaluated on the same source-pixel labels, also placed 3/7 within 16 px, with 0/15 absent false positives and median 23.51 px. The color baseline detected 4/7, placed all four detections within 16 px, had 0/15 false positives, and median 1.205 px among detections. The v2 fit did not improve localization. Evaluation centers fall inside the train coordinate envelope, so adding more samples at those same screen coordinates is not by itself a justified response. The two-group holdout is small and the color-assisted annotation introduces possible bias; no generalization claim is supported.",
   "next_step": "Do not repeat fits on these evaluation groups. If button detection remains a priority, collect additional diverse sessions and obtain centers by an annotation method independent of color segmentation; keep session-separated roles and obtain membership approval for new clips.",
   "evaluation_xy_artifact": "model_attempts/button_heatmap_feasibility_v2_xy_replay/evaluation.json",
   "evaluation_xy_sha256": "e75d3af2d45211bd4a525611937a4a85f47bff56ff0f3d64e0531a5622cb810b",
@@ -284,7 +284,27 @@
   "failure_review": {
     "method": "Reviewed a frame overlay of all seven detected positive evaluation frames plus the absent false positive. Ground-truth and predicted centers were overlaid on the source screenshots after resize to the 640x360 model-input scale.",
     "observed": "Six of seven positive detections predicted x=420 or x=428 while reviewed centers ranged from x=418 to x=460.5. On three frames with centers around x=447 to x=459, this produced horizontal errors of about 24.5 to 39 px. One case predicted x=496 for a center at x=460.5. The sole absent-frame false positive peaked at y=0, the top image boundary.",
-    "interpretation": "This pattern is consistent with a screen-position prior that does not track the pad as its bearing changes, plus a possible image-boundary peak artifact. The small, repeated-geometry evaluation cannot establish either as the general failure mechanism.",
+    "interpretation": "Six of seven detections cluster at x=420 or x=428 while targets vary from x=418 to x=460.5. All evaluation centers are inside the training coordinate envelope (train x=140.3\u2013553.5, y=183\u2013226.7; evaluation x=418\u2013460.5, y=192.5\u2013206), so simple coordinate extrapolation is not a sufficient explanation. The errors are consistent with weak visual localization under the tested appearance/occlusion conditions; the single false positive at y=0 may be an image-boundary peak artifact. The small, repeated-geometry evaluation cannot establish either as a general failure mechanism.",
     "decision_effect": "Supports stopping further fitting on this holdout and collecting more varied center positions with independent pixel annotations before changing architecture or threshold."
+  },
+  "spatial_coverage": {
+    "coordinate_scale": "640x360 model input",
+    "train_positive_centers": {
+      "count": 32,
+      "x_min": 140.3,
+      "x_max": 553.5,
+      "y_min": 183.0,
+      "y_max": 226.7,
+      "session_groups": 5
+    },
+    "evaluation_positive_centers": {
+      "count": 7,
+      "x_min": 418.0,
+      "x_max": 460.5,
+      "y_min": 192.5,
+      "y_max": 206.0,
+      "session_groups": 2
+    },
+    "finding": "All evaluation center coordinates fall inside the training coordinate envelope; simple x/y extrapolation does not explain the misses. Visual backgrounds and chamber/session coverage remain limited, especially in evaluation."
   }
 }
