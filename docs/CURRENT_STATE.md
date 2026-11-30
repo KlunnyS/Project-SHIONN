@@ -1,0 +1,427 @@
+# Current state
+
+Evidence reviewed through 2026-11-30. The historical capability table below
+summarizes verified evidence through 2026-11-29; active planning and worktree
+changes are updated here separately. SHIONN's objective is to learn reusable
+visual puzzle-solving capabilities across simple cube-button environments.
+The fixed chamber `shionn_cube_button_v1` is the current teacher testbed, not
+the complete March submission objective. See the [revised delivery objective](MARCH_2027_DELIVERY.md).
+
+## Active development state — 2026-11-30
+
+Repository stabilization baseline: checkout HEAD is `df9bceff3f173f5343c1830d5dd0e96209091cad` (original branch `main`). Work continued on `codex/shionn-data-first-20261130`; no reset or stash was used. The inherited worktree was already broad and mixed: 65 modified tracked paths, 81 tracked deletions, 187 untracked status entries (652 total paths including individual untracked files at inspection), and a 146-file tracked diff before these updates. This inventory is a safety baseline, not an endorsement of every change. Nothing is staged or committed; generated artifacts remain untracked. `origin` has personal and organization push URLs, so code push is deferred until individual file ownership and commit scope are clear.
+
+- The user approved the data-first priorities and the provisional campaign:
+  8 full demonstrations; about 30 approach/pickup; 30 carry/place; 10–15
+  interaction/recovery; 15–20 search/reacquisition; and 6–10 independent
+  validation demonstrations. See the collection plan for assignments and
+  review gates. Counts will be revised from measured coverage and effort.
+- `record_dataset.py` now has `--max-attempts` (total finalized attempts) and
+  `--skill-focus` (demonstrator intent stored as `collection_focus`, not an
+  action label). Two focused offline unit tests pass. CLI help and source
+  semantics were checked; no capture or live gameplay command was run. Skill
+  clips that do not reach the goal remain review-required; an attempt cap is
+  essential because failures otherwise retry the same map.
+- The 150-frame button feasibility proposal has completed visibility triage; all
+  source hashes, frame counts, and selected-frame decoding were verified. The
+  user approved the exact 11-train/4-evaluation roles on 2026-11-30. Six visible-frame centers have been checked at full resolution; 36 visible
+  centers remain before fitting. Partial frames without a visible center will
+  be masked from localization loss. The selected frames span
+  5 train and 2 evaluation session groups, but the evaluation set has only two
+  groups and repeated room geometry. It can screen feasibility, not establish
+  generalization. `eval01` remains excluded.
+- The existing CNN/GRU remains the learned baseline. The latest evidence still
+  shows 1/2 interaction events on the one approved validation episode after
+  targeted weighting, and no learned manipulation success in gameplay. Do not
+  fit another variant on that same validation episode without fresh evidence.
+- The missing named-start human recording was not found at the expected local
+  root or external recording root during this continuation. No replacement is
+  assigned; this does not block other data preparation.
+- Repository stabilization is underway on
+  `codex/shionn-data-first-20261130`. The worktree was already heavily modified
+  (tracked edits/deletions and many untracked user/project files); those changes
+  remain preserved and unstaged. No broad staging, destructive cleanup, merge,
+  commit, or push has been performed. The configured `origin` has two push
+  URLs, so any later push must name one repository explicitly.
+- No live gameplay attempt was made. All previous bounded gameplay
+  authorization and cleanup requirements remain in force; this plan does not
+  expand them.
+
+## Verified capabilities and limits
+
+| Area | Current evidence |
+|---|---|
+| Hybrid teacher | The frozen early-floor reference manifest (`docs/local/full-puzzle-early-floor-nov23`, SHA-256 `5dd3ebf58d880b1c2d27e2038be164f9eea9bdb7aba2f525e4fd30a5f6d6ae9f`) scored 4/6 across the Nov. 24 sessions, including 3/5 in the latest five-run batch. On the same `shionn_cube_button_v1` pilot, the Nov. 28 run `rPln9X` completed in 28.11 seconds; the next run `O856yr` picked up, released at tick 433, but stopped at `placement_visual_uncertain` after 19.51 seconds without confirmed placement. Both used the same frozen configuration, checkpoint, and recorded controller source fingerprints; their execution manifests differ only in `calibrate_puzzle.py`, which contains the supervisor cleanup change. Thus they are same-controller outcomes (one success, one failure), but two trials do not estimate reliability. `O856yr` used execution fingerprint `32315da3ff39c17934cc27809b75758426a7edb8c57fbae22f2ba6f7e14564be`. The historical reference manifest remains unchanged. The current separately pinned 35-file execution manifest is `5533a836ad2486104e19259531b1c12cfeacc68d20fcd7eb239119fac8807dcf`; it verifies the runtime and registered-start adapter. The no-exit reveal-branch run `cube_placement_reveal_20261128` stopped at tick 450 / 19.02 s on `placement_reposition_budget` before release. Log review found four `mouse_dx=-24` turns (ticks 419, 422, 425, 428), seven `mouse_dy=16` corrections (ticks 413, 416, 431, 434, 439, 442, 445), then two opposite camera corrections at ticks 448–449. The candidate center varied across x=0.444–0.748 and y=0.811–0.985 during the probe; the final cue was x=0.685, y=0.908, area 191 px². Sampled video shows the cube occluding most of the pad and a red portion at lower right, but does not prove candidate identity or exact action/frame timing. It does not establish that the reposition budget alone caused failure. See the follow-up review in `docs/reviews/teacher_placement_uncertainty_20261128.json`. The active goal authorizes bounded runs on this pilot and approved named-start variants without per-attempt approval. Keep each run within that scope; multi-map batches are not authorized. |
+| Teacher failure modes | Pickup alignment/aim timeout; pad and carry cue loss during placement; exit reacquisition/view loss. In the latest Nov. 24 3/5 batch, two clean-input pickup-aim failures separated into an image-area gate miss and repeated vertical correction reversals; see `docs/reviews/pickup_aim_failure_audit_20261124.json`. The Nov. 28 `O856yr` attempt showed button activation and release while the cube was still held (events at ticks 358 and 360), then issued `use` at tick 433 with a small pad candidate (center x=0.455, y=0.971, area 147 px²) and held-cube glow of 82 px. The candidate disappeared by tick 438 and glow fell below threshold; no post-release activation or visual placement confirmation followed. At the release decision, candidate area was 147 px², below the 220 px² full-view gate; the direct-placement branch nevertheless accepted the aligned occluded-strip cue. Offline review of the final video frames shows the cube in the foreground while the pad is hidden near the lower edge; whether the cube rests on or beside the pad is unresolved. The run used the opt-in `direct_placement` path. This supports a placement/contact or post-release visibility failure, but does not establish that direct placement caused it. The evidence and next controlled comparison are in `docs/reviews/teacher_placement_uncertainty_20261128.json`. A frame-aligned center overlay of the no-direct reveal clip shows an abrupt image-region jump from tick 434 (x=0.481) to tick 436 (x=0.745) with little visible scene change. This supports unstable candidate localization; the marker cannot establish distinct physical targets because the pad remains heavily occluded. The current cue selects the largest red connected component without temporal identity association, while carry logic only resets its stability counter after a large horizontal jump; this is a plausible mechanism, not a proven cause. See `docs/reviews/teacher_placement_candidate_overlay_20261129.jpg`. A targeted Nov. 29 comparison stopped the 900 px² run at 892 px², while an opt-in 800 px² pickup-only run reached screenshot-based pickup confirmation. A carry-enabled follow-up at 800 px² stopped at `pickup_aim_lost_target` before pickup. This is one positive probe, not evidence of improved reliability; keep 800 experimental and see `docs/reviews/pickup_area_gate_live_review_20261129.json`. The opt-in 0.045 vertical aim deadband (default 0.035) remains untested live. |
+| Perception | The original extent pilot found 18/18 visible cubes and localized 16/18 within 16 px at 640×360; it had 0/4 closed-door false positives but one open-exit false positive. A new offline frame-48 screen on four human-validated development layouts visually aligned the existing checkpoint with the cube in three views; `dev04` was below threshold and pointed about 150 px away. Selected `dev04` frames rose above threshold after the demonstration moved/turned, then fell below it when the cube was yellow on the button. Rough visual boxes show held-cube peak-to-center errors of 24–33 px despite scores above threshold. This is same-cohort replay, not autonomous reacquisition, independent generalization or a passed gate. Partial-occlusion coverage remains insufficient. Results are in `docs/experiments/cube_detection/README.md` and `docs/reviews/human_layout_validation_v1_audit.json`. |
+| Learned navigation | Feedforward and GRU policies completed navigation test12 in a one-attempt screen; both timed out on test1 and test11. Puzzle learned policies advanced toward a closed exit without turning or using. No learned puzzle policy has demonstrated successful manipulation. |
+| Puzzle data and learned manipulation | The original approved cohort remains four human `dev01`–`dev04` episodes plus 20 teacher episodes in frozen split v1 (23 train / 1 validation). The two supplemental human clips are user-approved for train-only use after exact raw hashes, ordered action rows, video frame counts, and cleanup were verified; they are isolated in cache group `human_reacquisition` and split v2 (25 train / 1 validation). On v2, the matched six-epoch baseline action loss was 1.313 and progress action-only loss was 1.304; phase accuracy was 99.3% on the same 707-frame validation episode. Both models missed both `use` positives. A targeted `use=5` fit produces one contiguous five-frame alert (rows 130–134) around the approach press at row 132; event-level it is one alert two frames early, with no extra press event, while the carry/place press at row 495 remains missed. The unweighted fit produces no alert; see `docs/reviews/puzzle_use_event_replay_20261129.json`. A separate frozen-state next-onset readout trained on 25 approved episodes and replayed all 710 validation frames from frame 0 emitted broad spans beginning 7 and 48 frames before the two presses, matching 0/2 events; the causal elapsed-time baseline also matched 0/2. A prior replay reset at the first action label and is explicitly superseded. The weighted action head remains best on this one screen at 1/2 presses. See `docs/reviews/puzzle_use_onset_readout_20261129.json`. A fit using reviewed phase boundaries for the new clips still misses both `use` rows, with mixed movement changes. Global balanced weighting on v1 recovered all forward positives but produced 107 false positives. `eval01` remains excluded. No learned pickup, placement, full-solve, or gameplay success is established; all checkpoints remain research-only. See `docs/reviews/puzzle_phase_fullsplit_20261129.json`, `docs/reviews/puzzle_phase_weighting_20261129.json`, `docs/reviews/puzzle_phase_human_v2_20261129.json`, `docs/reviews/puzzle_phase_useweight_20261129.json`, `docs/reviews/puzzle_phase_reviewed_labels_v2_20261129.json`, `docs/reviews/human_reacquisition_phase_boundaries_20261129.json`, and the approved addendum `docs/proposals/puzzle_bc_human_reacquisition_addendum_20261129.json`. |
+| Learned carry steering | The readout remains offline. On six placement clips/261 frames it scored 42.9% agreement versus 84.3% for the bearing rule. The broader November 24 review-ready teacher index contains 5,927 carry action rows, including 25 negative-`mouse_dx` rows in four episodes: two in one fingerprinted placement-only episode and 23 in two legacy full solves plus one legacy placement-only episode. The legacy episodes have no configuration fingerprint; the indexed labels are development-review material and do not by themselves grant training approval or prove that each detected pad candidate is the correct visual target. The narrower fingerprinted full-solve fit subset still contains no trustworthy left corrections. This limits the old readout experiment, not meaningful learned manipulation or unrelated project work. |
+| Awareness and memory | Existing learned components include an extent heatmap cube detector and recurrent policies. `puzzle_landmarks.py` has screenshot cues for pad/exit; `puzzle_skills.py` has a hand-designed interaction state machine. `visual_memory.py` tracks screenshot-derived object evidence, uncertainty, stale yaw and look-back direction. The selectable `MemoryAwareCubeCarry` (`--cube-visual-memory`) logs cube bearing/visibility/uncertainty/state alongside button memory and refreshes held-cube bearing only when the existing ring-continuity check supports it. The preceding telemetry-only integration passed 59 targeted offline tests across memory, carry and detector replay; it did not change actions. A later follow-up applies the memory variant’s 0.6 button-confidence floor consistently to carry steering and reacquisition while leaving the baseline floor at 0.0. Held-ring confidence 0.8 is an uncalibrated trust weight, not a probability. The existing button cue returned no candidate on frame 48 in all four layouts despite visible buttons; a relaxed offline color/component screen found one visually matching pad candidate in each start frame and no competing candidate in those frames. Selected-timeline screening also found visually judged aiming-reticle and exit-aperture components plus ambiguous candidates near interaction. A simple 2:1 width-to-height filter removes those two observed types while retaining the four start-view candidates in this small sample, but interaction detections remain ambiguous. Review of the selected candidate frames found that red cube-top details pass the shape filter, a distant pad can split into fragments, and close pad/cube/beam regions can merge; component area, 2:1 shape and cube-relative position do not yet justify a controller selector. No detector change is implemented or approved for control. A subsequent full-frame candidate-density scan covered all 1,198 frames in the same four clips: multiple red candidates fell from 335 frames to 54 after the shape filter, while remaining unlabeled and same-cohort; see `docs/experiments/cube_detection/button_timeline_full_20261128.json`. Contact sheets of all 54 multi-candidate frames show examples on the portal-gun area and cube surfaces alongside red button-pedestal components during interaction; the shape cue still does not identify the target object. In sampled `dev04` frames the existing cue first appeared at frame 192 after pickup. Two earlier one-off 24-step attempts confirmed pickup but neither reacquired the button. A controlled target-loss attempt then exposed a stale `approach_stop` diagnostic after one memory update; that stop was corrected. In a later early-handoff matched diagnostic, baseline `CubeCarry` stopped at `button_occlusion_budget` after 239 ticks without reacquisition. `MemoryAwareCubeCarry` reacquired the visually confirmed red pad at tick 239 after seven scan updates (confidence 0.8), continued, and timed out at 1080 ticks without placement or puzzle completion. In a repeat matched target-loss pair, the baseline induced loss and stopped at button_occlusion_budget at tick 239; MemoryAwareCubeCarry induced loss at tick 226, reacquired a screenshot-confirmed red floor pad at x=0.972, y=0.487, area 161 px² at tick 232 after six stationary scan updates, and continued to the 45-second limit at 1,069 ticks without placement. This replicates target reacquisition once but does not estimate reliability or demonstrate full-puzzle completion; evidence and media hashes are in docs/reviews/button_loss_probe_repeat_20261128.json. The one-time cube recovery-budget resume was not exercised in that live run. Details and hashes are in `docs/reviews/button_loss_probe_live_20261128.json` and `docs/reviews/button_loss_probe_early_memory_20261128.json`. `puzzle_progress.py` provides experimental recurrent phase conditioning. Generalized objective selection remains unverified. The active goal authorizes bounded runs on this pilot and approved named-start variants without per-attempt approval. Keep each run within that scope; multi-map batches are not authorized. |
+| Chamber diversity | Four hash-pinned development layouts each have one standard-spawn human full solve; `eval01` remains held out. On 2026-11-29, setup diagnostics v9 showed the v4 Z 100.61068 request settling at floor Z 64.03125. V10/v11 exposed slow replies (~0.9 s each); the prior 2 s total pose window was too short. `registered_starts.py` now saves setup query transcripts and uses an 8 s bounded pose-stabilization window with each query capped at 2 s. Floor position [320, 697.778564, 64.03125] with yaw 270 passed two-sample restore and pre-recording verification on two separate map loads (v15/v16), with the current BSP hash matched. Focused ordered frames show both the red pressure plate and cube from this view, with open floor between them; the cube is partly behind the portal gun. The pose/view are ready for one human validation-candidate demonstration, but collision clearance and interaction reachability remain unverified until attempted. Yaw90 showed the exit; yaw0 was not visually assessed because that capture showed the terminal rather than the game. V11 cleanup acknowledgement timed out but a focused screenshot verified the menu; v12–v16 cleanup was Source-acknowledged. |
+| Instrumentation | Synchronized video/actions, event logging, calibration, scoring, teacher indexing and input/focus telemetry are available. `CubeCarry` now records all accepted red floor-button components and the selected largest-area index in per-tick diagnostics; source inspection shows this does not alter action selection. This telemetry has not been live-verified. Engine events support reset, annotation and independent scoring; they are not policy inputs. |
+| Run shutdown | Shared cleanup stops policy actions, releases inputs, detaches attempt-owned virtual devices, finalizes gameplay artifacts before menu return, and records cleanup separately. V11's Source acknowledgement timed out after input release/device-close; a focused screenshot verified the main menu and is saved at `model_attempts/registered_start_query_diag_v11/cleanup-recovery.json`. V12–v16 cleanup records are Source-acknowledged and verified. V13/v14 clips were capture-valid by timing but recorded the desktop terminal because Portal 2 was not explicitly focused; exclude them from visual or training evidence. V15/v16 were explicitly focused before capture. V17 reached `pickup_alignment_candidate` from `cube_floor_y697_yaw270_v7` after 59 policy ticks; no pickup was attempted. Cleanup sidecar and a main-menu screenshot verify return. See `docs/reviews/named_start_approach_v17_20261129.json`. The shared cleanup and named-start adapter focused suite passed 89 tests; issue #37 is Done. The latest batch fallback now attempts the menu return even when input release raises, and 32 focused cleanup/calibration tests pass. |
+
+### Phase-conditioned imitation pilot — 2026-11-29
+
+A matched offline run used 12 approved full-solve training episodes and one
+existing held-out teacher episode. The phase-conditioned GRU reached 99.4%
+phase accuracy on that single clip, but its action-only validation loss was
+1.619 versus 1.611 for the matched GRU baseline. Carry/place dx-bin agreement
+was 0.683 versus 0.660; dy agreement fell from 0.889 to 0.861. During the
+exit phase it predicted 77 forward frames versus 32 labels, lowering raw
+forward accuracy despite higher balanced accuracy. The held-out clip had only
+two `use` labels and neither model predicted them. This is initial offline
+evidence for phase recognition, not learned pickup/place competence or
+generalization. The 11 approved placement-only teacher episodes were excluded
+because the current auxiliary-label interface requires a full-solve phase
+pair. Keep both checkpoints research-only. Full configuration, per-phase
+counts, visual-label limits and hashes are in
+`docs/reviews/puzzle_phase_pilot_20261129.json`.
+
+An offline replay of `observe_floor_button` across all 1,198 frames in the four
+human development clips returned candidates in 231 frames (19.3%). Both fixed
+crop variants returned exactly the same detections; first detections occurred
+at frames 179, 123, 229 and 106 for `dev01`–`dev04`, although the button was
+visible in each start view. This follows human-controlled trajectories and has
+no per-frame visibility labels, so it measures neither accuracy nor autonomous
+discovery. Visual inspection found each first returned center on the red pad
+assembly, but three detections were clipped or heavily occluded; this does not
+establish pad-center accuracy. At the last detected frame, two candidates
+overlap clipped pad rims and two are ambiguous in cube/pad overlap. These
+selected frames still do not label intervening detections. The per-frame
+results are in
+`docs/experiments/cube_detection/button_cue_full_timeline_20261128.json`.
+Approximate frame-48 assembly/red-top boxes with video hashes are preserved as
+development-only labels in
+`docs/experiments/cube_detection/button_start_frame_visual_labels_20261128.json`;
+they are not training-approved or a detector benchmark. Four sampled cue-gap
+frames show the pad partly visible but occluded in `dev01`/`dev03`, and out of
+view in `dev02`/`dev04`; these selected frames motivate both improved pad
+perception and memory, but do not label whole gaps or prove autonomous
+reacquisition.
+
+A component-level review of 11 selected interaction frames further separates
+button fragments from cube-top and foreground distractors. A visible distant
+pad produced two separate red fragments in `dev01` frame 101; close-up boxes
+were usually clipped, occluded, or mixed with the cube, beam, or foreground,
+and none supplied a clean button-center bearing. The source-hash-pinned labels
+and numbered contact sheet are in
+`docs/experiments/cube_detection/button_candidate_visual_review_20261128.json`
+and `.jpg`. This selected same-cohort review supports candidate-identity and
+occlusion as current cue limitations; it does not measure precision/recall or
+justify a control change.
+
+The existing extent-cube checkpoint was also replayed over all 1,198 frames.
+It exceeded its uncalibrated 0.5 threshold on 700 frames; `dev04` was above
+threshold on 139/304 frames and first crossed it at frame 91. The final
+above-threshold frame in each clip was a cube-absent exit view with an
+edge-position prediction (about 0.55 confidence). These four selected visual
+negatives reinforce the known open-exit false-trigger risk but do not measure a
+general false-positive rate. Approximate frame-48 horizontal cube labels put
+the prediction within 16 pixels in `dev01`–`dev03` and about 150 pixels away in
+`dev04`; the error estimate is only horizontal and same-cohort. Full outputs
+and selected labels are in
+`docs/experiments/cube_detection/cube_extent_full_timeline_20261128.json` and
+`docs/experiments/cube_detection/cube_extent_visual_review_20261128.json`.
+Ten event-selected pickup/activation screenshots also show the cube, but
+pickup-receipt frames still appear pre-lift and activation-receipt frames retain
+a visible carry beam; exact event-to-render alignment and stable release are
+not established. The intentional `dev03` corrective pickup remains visible in
+the review data with its held-versus-resting state marked uncertain.
+The timing audit found frame receipt inside adjacent input-snapshot bounds on
+1,191/1,198 rows; median receipt-to-snapshot-start ranged from 9.7 ms in
+`dev01` to 28.7–29.4 ms in the other clips. Snapshot bounds do not expose
+individual event times, and frame receipt is not camera exposure. This
+quantifies residual label timing uncertainty without supporting a fixed action
+shift; see `docs/reviews/human_layout_validation_v1_timing_20261128.json`.
+
+The latest offline-only instrumentation change adds raw floor-button candidate
+geometry, component area, and confidence to `MemoryAwareCubeCarry` diagnostics
+before the 0.6 trust gate. It does not change control actions. The settled
+memory attempt logged raw candidate diagnostics but did not activate
+reacquisition. A subsequent early-handoff run did: at tick 238 its edge
+candidate had confidence 0.507 and remained below the gate; at tick 239 a
+candidate at x=0.976, y=0.452 had confidence 0.8 and became trusted. The saved
+video at approximately 10 seconds shows the red floor-button pedestal at that
+right-edge location, visually confirming target identity. The scan needed
+seven active updates. The controller continued after reacquisition but timed
+out at 1080 ticks without confirmed placement or puzzle completion. The matched
+baseline stopped at `button_occlusion_budget` without reacquiring. This is one
+matched diagnostic pair, not a reliability estimate or evidence of full-puzzle
+benefit; details and hashes are in
+`docs/reviews/button_loss_probe_early_memory_20261128.json`. An offline code review also found that the
+reacquirer consulted a look-back direction that `advance()` reverses after each
+mouse update, which can make a remembered-target scan alternate directions.
+The current code latches its starting direction and uses a bounded four-phase
+stationary sweep. This correction was present in the early-handoff run that
+reacquired the button once; the single result cannot isolate the contribution
+of direction latching from the other controller changes. The selected runner
+passes through `MemoryAwareCubeCarry`, and per-tick JSONL retains both
+actions and policy diagnostics; the latched scan-origin direction is now logged
+for the next approved evaluation.
+
+The selectable memory variant now also overrides the base approach recovery
+after a previously stable cube detection is lost: it performs a bounded,
+stationary screenshot search for up to 48 updates and returns to the base
+approach behavior when a candidate reappears. Initial search remains unchanged.
+An offline code-path review found that the inherited button-missing budget
+stopped the carry controller before its advertised 48-update button scan could
+finish. The memory variant now resumes only from that specific
+`button_occlusion_budget` stop and continues its own bounded scan; other stop
+reasons and near-placement handling remain unchanged. The early-handoff button
+reacquisition path has now been exercised once and visually confirmed as
+described above. Cube reacquisition and broad reliability remain unverified.
+The variant is isolated from the frozen teacher. New cube-policy attempt logs also record the memory flag,
+checkpoint SHA-256, and runner/controller source hashes; existing logs are not
+retroactively fingerprinted. `scripts/analysis/analyze_visual_reacquisition.py`
+is now available to summarize logged scan intervals and cue-return events. A
+replay of the four historical baseline/memory logs recovered both old
+24-update button searches as 24 mouse-only stationary ticks, taking about one
+second each and ending without a cue return. In the v2 memory run, the first
+trusted button cue appeared at tick 51 (2.12 s). Those logs predate cube-memory
+diagnostics, so they cannot evaluate the new cube search.
+
+### Current-source controlled memory comparison — 2026-11-29
+
+A fresh standard-spawn pair used the same pilot checkpoint
+(`e6f34e08025e4b06fd4f5a565bd030cb30c15e68e8ae895a1394e45cc3540b46`),
+installed BSP (`d60fee0165612e5d38d10e06430e591aaa4fcbfe13c014a5ca72da5e724f7360`),
+1920×1080/24 FPS capture, pickup/carry flags, confidence threshold, mouse
+preflight and controlled button-loss probe. Both runs had zero focus losses and
+injection failures and verified their main-menu cleanup.
+
+The `CubeCarry` baseline received the external `cube_picked_up` event at tick
+146; its screenshot pickup detector first logged `lift_seen` at tick 150. It
+tracked the button, lost it at tick 207 after the bounded probe, and stopped at
+`button_occlusion_budget` on tick 221 without memory reacquisition.
+`MemoryAwareCubeCarry` received the external pickup event at tick 150 and
+visually confirmed lift at tick 155. Its cube-memory search was suppressed
+during the local pickup window on ticks 146–160; no `pickup_visual_uncertain`
+stop occurred. After button loss was confirmed at tick 235, memory searched for
+seven updates (ticks 235–241). At tick 242 it trusted a candidate at
+`(0.979, 0.496)`, area 105, confidence 0.70. The saved video shows the red
+button/pedestal at that far-right location. The controller continued to the
+45-second limit (1,071 ticks); the game logged transient button activation and
+release at ticks 422 and 428 while the cube was still held, but no stable
+placement or full solve. This verifies the current button reacquisition and
+pickup-window deferral once; it does not verify cube-search recovery, reliability
+across layouts, or a full manipulation benefit. Keep issue #36 In Review and do
+not promote. Full hashes and logs are in
+`docs/reviews/memory_aware_current_livepair_20261129.json`; the reacquisition
+frames are in
+`docs/reviews/memory_aware_reacquisition_current_livepair_20261129.jpg`.
+
+### Cube-loss probe false-positive audit — 2026-11-29
+
+The first controlled cube-loss pair logged `cube_target_reacquired_after_loss`
+for both `CubeCarry` and `MemoryAwareCubeCarry`, but visual review found the
+blue-centered cube left the image around 2.4–2.5 seconds and never returned in
+either video. Both detections were a bottom-edge heatmap candidate near
+x=0.819, y=0.967 with confidence about 0.50 and no blue-component pixels. The
+probe had treated this as a cube. Reacquisition now requires confidence ≥0.55,
+blue-component area ≥12 px², three consecutive observations, and a controller
+search state. The focused offline suite passed 80 tests. In the follow-up
+memory run the candidate was rejected and no visible cube return occurred;
+the matched baseline stopped before the induced loss, so the pair does not
+compare recovery. No cube reacquisition is verified. The probe results,
+visual findings, fingerprints, and cleanup records are in
+`docs/reviews/cube_loss_probe_live_review_20261129.json`. Keep issue #36 In
+Review and do not promote.
+
+An earlier attempt was interrupted during the user's simultaneous human
+recording. It released inputs and detached its virtual devices, but the runner
+and fallback both lacked a Source disconnect acknowledgement. The run's cleanup
+sidecar records failure. Subsequent user recorder sessions and the later
+controlled pair each obtained a Source menu acknowledgement; this does not
+retroactively convert the interrupted attempt into a verified cleanup. The
+event and exact failure are tracked in issue #37.
+
+## Architecture status
+
+The current cube-button teacher combines the learned cube extent detector with
+hand-written screenshot-based approach, pickup, carry, placement, exit and
+recovery rules. `scripts/diagnostics/run_registered_start_teacher.py` routes
+the runner's existing named-start hook and verifies both the preserved historical
+reference and the complete current execution manifest. It
+now adds the selected start/configuration fingerprints and, when `--map-bsp` is
+supplied, the installed BSP path/hash to attempt metadata. The
+runner now has opt-in pickup-area and vertical aim-deadband parameters (defaults
+900 px² and 0.035); the current execution manifest also pins an explicit,
+BSP-checked adapter opt-in for bounded autonomous pickup from registered
+development starts on `shionn_cube_button_v1` only. The adapter requires a
+matching BSP pin, close-in pickup flags, and a 45-second maximum; placement
+remains disabled in this mode. Thirteen
+focused tests pass, but the new start mode has not been live-verified. The
+default original-spawn restriction and historical teacher reference remain
+unchanged. On 2026-11-29, named-start run v17 reached `pickup_alignment_candidate`
+after 59 policy ticks (16 forward updates), with no pickup. Video shows the cube
+near the player and the button visible; this supports approach access but does not
+verify collision clearance, pickup, or full reachability. Cleanup was verified.
+The general imitation stack has CNN and optional GRU policies,
+multi-action heads, visual-goal conditioning and recurrent memory. Those
+components are implemented, but their integration and live success vary by
+task; the puzzle hybrid remains the only configuration with repeated
+end-to-end puzzle completion. No reinforcement-learning environment/trainer
+is currently verified: reset, observation, action, reward and termination
+interfaces need an explicit throughput and correctness audit before RL.
+
+The human `record_dataset.py` path can restore a registered start and write
+map/config fingerprints, session identity, and training-pending metadata;
+`record_recovery.py` can also record the installed BSP fingerprint for named
+starts. Both reject a BSP mismatch when the start record includes
+`map_bsp_sha256`. The paired-collection `register` command now requires the
+installed BSP and stamps this pin into newly generated records. The dataset
+diagnostic setup check remains ordered-frame and stays outside training roots.
+All six start entries in the three active registered-start manifests are still
+development-pending and unpinned.
+The failed live Z verification shows that registration alone does not establish
+a collision-safe start. The older Nov. 24 restore log lacks an installed-BSP
+hash, so it cannot resolve the Z mismatch or establish that the same BSP was
+used on both dates.
+
+Keep the deployed decision contract visual-only: pixels, screenshot-derived
+features, prior actions and internal memory. Privileged events/coordinates may
+be used only by the external harness for setup, supervision, reset, reward and
+evaluation.
+
+## Immediate direction
+
+Advance complementary workstreams: (1) preserve the teacher and address a
+specific gameplay failure only when a proposed change can be compared; (2)
+integrate and measure object awareness, memory and reacquisition; (3) establish
+map-bound named starts and collect spatially diverse demonstrations; and (4)
+train meaningful learned manipulation. The first hash-approved recurrent
+imitation baseline is now measured offline, but sparse action positives and one
+validation session leave its behavior unproven. The four
+development layouts each now have one valid human full solve with ordered
+capture and matching BSP fingerprints. This validates their mechanics from the
+standard spawn, while reset repeatability and varied starts remain unverified.
+The attempted registered pose failed the live Z gate and was not recorded.
+Keep the fifth map held out. Missing left-turn labels do not block unrelated
+work.
+Prioritize small reversible changes and verify live behavior before claiming
+capability.
+
+Evidence: [cube-button operating history](guides/CUBE_BUTTON_PUZZLE.md),
+[teacher/data index and analysis](DATA_REQUIREMENTS_AND_COLLECTION_PLAN.md),
+[cube detection pilot](experiments/cube_detection/README.md),
+[program architecture](architecture/PROGRAM_GUIDE.md),
+[recurrent policy contract](architecture/RECURRENT_IMITATION.md),
+[visual-goal implementation](architecture/VISUAL_GOAL_IMPLEMENTATION_2026_11_15.md),
+[teacher session summaries](local/calibration-sessions/20261124T100504.041300Z/summary.json),
+[latest five-run summary](local/calibration-sessions/20261124T100613.097909Z/summary.json),
+[fingerprinted steering comparison](local/learned-puzzle-development/steering-provenance-group-screen-nov24.json).
+
+### Memory-aware carry live comparison — 2026-11-28
+
+One exploratory matched pair used the same map (`shionn_cube_button_v1`),
+checkpoint (`e6f34e08025e4b06fd4f5a565bd030cb30c15e68e8ae895a1394e45cc3540b46`),
+and standard spawn. Both attempts stopped at `pickup_visual_uncertain` after
+about 8.2 seconds, with no completed puzzle progress. The memory run logged 198
+ticks; cube reacquisition ran for 32 stationary mouse updates from tick 166 to
+198, then the inherited local pickup uncertainty stop ended the attempt. No
+button reacquisition occurred. In the baseline, the external puzzle event
+reported `cube_picked_up` at tick 167, but the screenshot policy did not confirm
+the lift before stopping. These single attempts are exploratory, not a
+reliability estimate or proof of a memory benefit.
+
+Review of the paired logs found the memory scan starting while the local pickup
+controller was in its confirmation window (`near_frames > 0` / `pickup_wait`),
+overriding its local action. `MemoryAwareCubeCarry` now defers cube scanning
+through that window; focused offline tests cover local confirmation and the
+post-use visual receipt window. The corrected
+`scripts/analysis/analyze_visual_reacquisition.py` reads cube scan fields from
+the parent memory record and reports when a base policy stop interrupts a
+scan. Reanalysis reports 32 active scan ticks ending in
+`interrupted_by_policy_stop` (`pickup_visual_uncertain`); baseline had no
+memory scan. Sixty-two focused tests pass. This code correction has not been
+live-compared. Portal 2 was returned to the main menu after the baseline; no
+further chamber was entered.
+
+A later settled matched pair on the same `shionn_cube_button_v1` pilot used the
+same checkpoint, BSP, 24 Hz capture profile, and 3-second countdown and
+post-preflight settle. Baseline confirmed pickup at tick 149 and stopped at
+`placement_pose_candidate` after 436 ticks; `MemoryAwareCubeCarry` confirmed
+pickup at tick 251 and stopped at the same stage after 603 ticks. The memory
+run logged 389 trusted button-cue ticks and 454 raw candidate ticks, but its
+button-memory reacquisition state never activated. Neither run completed
+placement or the puzzle, so this comparison does not demonstrate a memory
+benefit. Both runner exits verified the main-menu cleanup. Full hashes and
+attempt paths are in `settled_matched_pair_20261128` in the review JSON.
+
+Raw attempt logs and videos are under
+`model_attempts/live_verification_memory_20261128/{memory,baseline}/`;
+the offline summary is `docs/reviews/memory_aware_carry_live_20261128.json`.
+
+### Pickup-area gate live check — 2026-11-29
+
+The frozen-reference attempt stopped at `pickup_close_view_lost` on tick 133
+when the local cube cue measured 892 px² against its 900 px² gate; the final
+video frame still shows the cube. A current-source, pickup-only attempt with
+the opt-in 800 px² gate reached `pickup_visual_confirmation`: after one `use`,
+the held-cube glow was 52 px, the lift cue persisted for five frames, and the
+independent VScript event log recorded `cube_picked_up` at tick 146. A
+carry-enabled attempt at 800 px² then stopped at `pickup_aim_lost_target` on
+tick 99 before pickup. A later 800 px² carry attempt recorded pickup at tick
+132, two brief button activation/release cycles, then stopped at
+`button_occluded_near_placement` with the cube held. The opt-in local-aim flag
+was enabled but had zero active ticks, so it did not cause that progress. All
+four attempts verified input release, recording finalization, device detach
+and main-menu return. Keep the frozen 900 px² configuration unchanged. This
+does not estimate reliability or establish stable placement. The comparison's
+fingerprints, hashes and exact limits are in
+[`pickup_area_gate_live_review_20261129.json`](reviews/pickup_area_gate_live_review_20261129.json).
+
+### Held-cube edge-contact release guard — 2026-11-29
+
+Two immediately preceding memory-aware attempts further distinguish near-pad
+activation from placement. The carry-only attempt picked up the cube at tick
+145, then the independent event trace logged three brief button
+activation/release cycles (ticks 348–350, 395–396, and 419–420); it stopped at
+`placement_pose_candidate` with placement disabled. The release-enabled attempt
+also picked up at tick 145 and logged transient button activation/release
+between ticks 361 and 403, then stopped at `placement_reposition_budget`.
+Both attempts issued only the pickup `use` at tick 144, so neither issued a
+placement release or verified stable placement. Both returned to the main menu
+with cleanup verified. These sequential diagnostic runs are not a matched
+comparison; the events do not establish pad centering or a memory benefit. See
+[`memory_aware_placement_followup_20261129.json`](reviews/memory_aware_placement_followup_20261129.json).
+
+A release-enabled memory-aware trial showed why transient yellow pixels are not
+enough to authorize placement: the detector counted the held cube's yellow
+ring (818 pixels, center x=0.499) as activation while its selected red cue was
+at x=0.624. The video shows the cube released off-center and falling to the
+floor beside the actual pad. A proximity veto previously required a large red
+component and missed this fragmented cue. Non-staged `--cube-place` runs now
+enable the veto by default; if the pad and activation centers differ by more
+than 0.12, held contact cannot trigger release, regardless of component size.
+The attempt metadata records the effective setting. The focused carry and
+memory suites passed 59 tests after follow-up changes. A guarded live attempt made no placement release
+and stopped with the cube held at `placement_reposition_budget`; its contact
+counter stayed at zero, so it confirms the effective configuration but does
+not demonstrate the veto firing or placement success. The temporary continuity selector
+was discarded after live evidence showed it could preserve an off-center red
+component. Centering the cube over the pad and reliable pad identity under
+occlusion remain unresolved. See
+[`carry_edge_contact_guard_live_review_20261129.json`](reviews/carry_edge_contact_guard_live_review_20261129.json).
+
+### Early carry correction and memory stop handoff — 2026-11-29
+
+The existing bounded one-turn/one-lateral-pulse correction is now exposed as
+opt-in `--cube-early-carry-correction`, and attempt metadata records the
+setting. After the right strafe, the controller now keeps the baseline 0.14
+carry offset instead of narrowing it to 0.07 and continuing yaw from the
+fragmented cue. A first live run at tick 295 turned +28 and issued one right
+strafe at tick 298, but ended at `carry_correction_repeated_occlusion` while
+memory search had just started. The memory controller now clears that specific
+base stop. In a retry it continued to the 45-second limit with 174 scan updates
+across 44 reacquisition intervals. Visual review found the recurring red cue
+consistent with the pressure-button fragment; its center remained obscured.
+The cube stayed held and was not placed. A run with the post-strafe baseline
+offset reached a visually close pose, with the cube overlapping the pad's left
+edge while tethered, then stopped at `placement_reposition_budget` without
+release; physical contact was not confirmed. This shows the memory handoff and the opt-in correction run,
+not an aligned cube, reliable reacquisition across starts, or a placement
+benefit. See
+[`early_carry_correction_memory_resume_20261129.json`](reviews/early_carry_correction_memory_resume_20261129.json).

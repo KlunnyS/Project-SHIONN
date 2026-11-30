@@ -1,0 +1,53 @@
+# Next actions
+
+Updated 2026-11-30 under the approved data-first development plan. This is the
+single active queue; older investigation notes remain evidence, not competing
+priorities. No gameplay attempt was made during this update. Existing gameplay
+authorization remains bounded to its previously approved scope.
+
+## Current workstreams
+
+| Priority | Workstream | State | Next deliverable | Dependency / gate |
+|---:|---|---|---|---|
+| 1 | Human data campaign | Recorder supports a total-attempt cap and a `collection_focus` intent tag. Commands are prepared; the tag is metadata only and timeouts remain review-required. | User can start Assignment A (one full solve per dev01–dev04, with a 12-attempt cap); then do a small diverse pass of each targeted skill category. Preserve failed clips. | Human recording session and live desktop availability. Per-map commands are required for targeted clips because unsuccessful attempts retry the same map. |
+| 2 | Button detector feasibility | The existing proposal pins 150 frames across 11 train-role and 4 evaluation-role clips (5 and 2 session groups). Visibility triage and all 39 usable visible centers are complete; 62 partial and 7 uncertain cases remain documented but masked from localization loss. Membership roles were approved and one 180-step feasibility fit is complete. | Use the completed comparison to choose a better-labeled/more diverse follow-up only when there is a specific mislocalization hypothesis; do not integrate this checkpoint. | Completed once; the 7-positive/15-absent holdout is development-only and insufficient for generalization. |
+| 3 | Learned manipulation | Existing CNN/GRU remains the baseline. On the approved split v2 screen, the interaction head matched 1/2 `use` events after weighting; the carry/place event remained missed. No learned manipulation is demonstrated in gameplay. | Define a bounded pickup-to-placement action-selection experiment using existing approved demonstrations, then collect missing temporal/event coverage before a fresh fit. | Fresh independent evaluation data and explicit training membership; no further repeated fits on the same sole validation episode. |
+| 4 | Environmental awareness | Memory-aware button reacquisition has one replicated fixed-start success; cube reacquisition and placement remain unverified. | Finish the supervised heatmap feasibility comparison, then decide whether screenshot-derived localization can support both learned policy and teacher. | The comparison found recall improvement but worse localization than color. No integration; future work requires a specific mislocalization hypothesis and new data. |
+| 5 | Chamber and start diversity | Four development layouts have one Nov. 28 full human solve each. `eval01` remains reserved. A reported named-start capture is absent from the current checkout. | Search supplied artifacts for the already reported named-start recording; do not request a replacement yet. Establish valid starts for future varied demonstrations. | User's recording location if it is outside the checkout; collision and repeatability checks before named-start collection. |
+| 6 | Reference teacher | Frozen reference remains independently preserved. Historical 4/6 overall and 3/5 latest five-run batch; no current evidence makes teacher reliability a prerequisite. | Limit teacher work to a specific failure with a justified short comparison. | Existing bounded gameplay authorization only. |
+
+## Collection batch prepared for the next human session
+
+The assignments and tested recorder semantics are in
+[`DATA_REQUIREMENTS_AND_COLLECTION_PLAN.md`](DATA_REQUIREMENTS_AND_COLLECTION_PLAN.md).
+Provisional targets are 8 additional full solves; about 30 approach/pickup,
+30 carry/place, 10–15 interaction/recovery, and 15–20 search/reacquisition skill
+clips; and 6–10 independent validation demonstrations. These are adjustable
+targets, not permission to reuse evaluation data for training. Assignment A and
+the first diversity-balanced skill mini-batch are ready; human recording can
+proceed independently of the button center annotations.
+
+## Experiment limits and reporting
+
+Start each investigation with a capability question, baseline, hypothesis,
+data requirement, and decision rule. Target 30–90 minutes; extend only when a
+specific next step remains justified. Use exploratory, controlled, and formal
+gameplay evaluations distinctly. The 4/5 threshold is for formal capability
+milestones, not a precondition for a bounded learned-policy diagnostic. Any
+live run must stay within existing authorization, use meaningful neural action
+selection when testing the learned policy, and perform full input-release and
+main-menu cleanup.
+
+Report validated data coverage, event-level model results, capability stages,
+and gameplay outcomes. Software tests are implementation evidence, not proof
+of improved intelligence. Compare progress with
+[`reviews/2026-11-29_DEVELOPMENT_AUDIT.md`](reviews/2026-11-29_DEVELOPMENT_AUDIT.md).
+
+## Repository and board
+
+Stabilization is time-boxed and separate from research effort. Current checkout
+changes are extensive and mixed; do not bulk-stage or push them. Use the new
+topic branch `codex/shionn-data-first-20261130`, stage only reviewed coherent
+files, keep generated recordings/caches/checkpoints out of Git, and push only
+to an explicitly named repository URL. Update the existing SHIONN Development
+project; do not create another board or duplicate issue cards.

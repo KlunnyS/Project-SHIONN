@@ -40,6 +40,15 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         default=0,
         help="Successful episodes per map; failures retry the same map. 0 cycles until K or Ctrl+C.",
     )
+    parser.add_argument(
+        "--max-attempts", type=int,
+        help="Stop after this many finalized attempts total, regardless of goal outcome. Useful for bounded skill clips.",
+    )
+    parser.add_argument(
+        "--skill-focus",
+        choices=("approach_pickup", "carry_place", "search_reacquisition", "interaction_recovery"),
+        help="Record the demonstrator's intended skill focus in metadata; this is not a frame-level label.",
+    )
     parser.add_argument("--fps", type=int, default=24)
     parser.add_argument("--width", type=int, default=1920)
     parser.add_argument("--height", type=int, default=1080)
@@ -107,6 +116,8 @@ def validate_args(args: argparse.Namespace) -> None:
         raise ValueError("--ready-timeout must be greater than zero")
     if args.episodes < 0:
         raise ValueError("--episodes must be zero or greater")
+    if args.max_attempts is not None and args.max_attempts < 1:
+        raise ValueError("--max-attempts must be at least one")
     if args.fps <= 0 or args.width <= 0 or args.height <= 0:
         raise ValueError("capture dimensions and FPS must be greater than zero")
     if args.proactive_turn:
@@ -362,6 +373,8 @@ def record_episodes(
         if getattr(args,'oracle_source',False):
             from expert_action_replay import source_metadata,read_pose,verify_pose,wait_idle_frames
             metadata_extra=source_metadata(controller,recorder.tracker,map_name,args.oracle_map_file,args.oracle_checkpoint,recorder.camera)
+        if args.skill_focus is not None:
+            metadata_extra = {**(metadata_extra or {}), "collection_focus": args.skill_focus}
         recorder.start_recording(map_name=map_name, metadata_extra=metadata_extra)
         if getattr(args,'oracle_source',False):
             print('ORACLE WAIT: keep all controls released for 3 seconds.',flush=True)
@@ -414,6 +427,13 @@ def record_episodes(
             print("Success target reached. Returning Portal 2 to the main menu.")
             controller.send_command("disconnect")
             time.sleep(0.5)
+            return
+
+        if args.max_attempts is not None and progress.attempts >= args.max_attempts:
+            print(
+                f"Attempt cap reached ({progress.attempts}/{args.max_attempts}). "
+                "Returning Portal 2 to the main menu."
+            )
             return
 
         delay_unit = "second" if args.restart_delay == 1 else "seconds"
