@@ -17,12 +17,20 @@ Repository stabilization baseline: checkout branched from `df9bceff3f173f5343c18
   validation demonstrations. See the collection plan for assignments and
   review gates. Counts will be revised from measured coverage and effort.
 - `record_dataset.py` supports `--max-attempts`, the non-label `--skill-focus`
-  intent tag, and `--collection-session-id`. A supplied ID is written to both
-  `session_id` (used by frozen split validation) and `collection_session_id`;
-  otherwise the recorder creates a UUID. Assignment A and B commands passed
-  `parse_args()` and `validate_args()` on 2026-11-30. This is argument
-  validation only; no capture/live test was run. Two focused unit tests passed
-  during an earlier recorder check. Failed skill clips remain review-required.
+  intent tag, and `--collection-session-id`. With a skill focus, `K` now ends
+  and finalizes only the current bounded segment as `skill_segment_complete`;
+  metadata limits `capture_valid` to recording integrity, and the runner
+  continues until its attempt cap. This fixes the earlier behavior that marked
+  a manually ended partial skill clip invalid. The focused command passed
+  argument validation and an offline stop-event smoke check on 2026-11-30;
+  actual media finalization and live capture remain unverified. Semantic skill
+  success and training membership still need review and approval. A supplied
+  ID is written to both `session_id` (used by frozen split validation) and
+  `collection_session_id`; otherwise the recorder creates a UUID. Assignment A
+  and earlier B templates also passed `parse_args()` and `validate_args()` on
+  2026-11-30. Two focused unit tests passed during an earlier recorder check,
+  before the focused-segment stop behavior was added. No campaign capture has
+  tested the new stop behavior.
 - Dataset preprocessing now preserves both session fields in cached metadata,
   fingerprints source metadata/video/actions, and invalidates cached training
   approval during a refresh or when source media changes. This closes the

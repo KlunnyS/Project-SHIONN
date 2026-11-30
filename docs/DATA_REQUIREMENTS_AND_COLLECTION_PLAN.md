@@ -52,20 +52,31 @@ the commands below were not run against Portal 2. `--episodes N` means N
 goal-reached episodes **per map**. The recorder advances to the next map only
 after `goal_reached`; failures retry that same map. `--max-attempts N` caps the
 total number of finalized attempts and returns to the menu. Time-limit episodes
-are capture-valid but still require outcome/quality review. `K`/interrupt can
-invalidate the current episode. All attempts remain in their output root.
-`--skill-focus` is provenance about intended focus, not an automatic training
-label. Use one map per targeted invocation so a timeout does not accidentally
-concentrate attempts on only the first map. Reuse the same explicit
+are capture-valid but still require outcome/quality review. With
+`--skill-focus`, pressing `K` finalizes the current clip as
+`skill_segment_complete`, records
+`capture_validity_scope=focused_segment_integrity_only`, and continues to the
+next bounded attempt. This indicates intact capture, not successful skill
+execution; review the actual behavior and boundaries before proposing training
+membership. `Ctrl+C` and `K` without a skill focus still invalidate the active
+episode. All attempts remain in their output root. `--skill-focus` is
+provenance about intended focus, not an automatic training label. Include 5–10
+seconds of observation/action context before the target event, then press `K`
+after the attempted skill or corrective behavior. Use one map per targeted
+invocation so a timeout does not accidentally concentrate attempts on only the
+first map. Reuse the same explicit
 `--collection-session-id` for every invocation from one physical sitting; use a
 new ID when the human recording session changes. This prevents split logic from
 treating per-map processes as independent sessions.
 
-Assignment A and all four Assignment B command templates were parsed and passed
-`validate_args()` on 2026-11-30, including the explicit session IDs. They were
-not run against Portal 2. Any capture still requires the authorized human
-recording session and the normal input-release, artifact-finalization, and
-main-menu cleanup procedure.
+Assignment A and the earlier Assignment B command templates were parsed and
+passed `validate_args()` on 2026-11-30, including explicit session IDs. The
+revised Assignment B command also passes argument validation, and an offline
+stop-event smoke check distinguishes focused `K` completion from ordinary
+interruption. Actual media finalization and live capture have not been
+exercised. Any capture still requires the authorized human recording session
+and the normal input-release, artifact-finalization, and main-menu cleanup
+procedure.
 
 #### Assignment A — one training-candidate session and one held-out development session
 
@@ -118,13 +129,16 @@ deadline.
 #### Assignment B — targeted skill clips
 
 Use the template below once per selected map. Replace `dev01` through `dev04`,
-the skill name, duration, and output directory. Each command records at most
-eight attempts for that one map. Prioritize diversity rather than filling the
-numeric target with repeats from one view.
+the skill name, duration, and output directory. For the first diversity pass,
+set `--max-attempts 2` so each map contributes at most two segments before
+review. Prioritize diversity rather than filling the numeric target with
+repeats from one view. Press `K` after each targeted event to save the current
+segment and continue; stop the invocation after the desired attempts or let the
+cap return the game to the menu.
 
 ```bash
 .venv/bin/python record_dataset.py \
-  --map shionn_cube_layout_dev01 --episodes 0 --max-attempts 8 \
+  --map shionn_cube_layout_dev01 --episodes 0 --max-attempts 2 \
   --duration 60 --ordered-camera-frames --skill-focus approach_pickup \
   --collection-session-id human-skills-session01 \
   --episodes-root model_attempts/human_skill_campaign_v1/approach_pickup/dev01

@@ -39,7 +39,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--episodes", "--episode",
         type=int,
         default=0,
-        help="Successful episodes per map; failures retry the same map. 0 cycles until K or Ctrl+C.",
+        help="Successful episodes per map; failures retry the same map. 0 cycles until stopped or capped.",
     )
     parser.add_argument(
         "--max-attempts", type=int,
@@ -48,7 +48,10 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--skill-focus",
         choices=("approach_pickup", "carry_place", "search_reacquisition", "interaction_recovery"),
-        help="Record the demonstrator's intended skill focus in metadata; this is not a frame-level label.",
+        help=(
+            "Record the intended skill focus in metadata. In this mode, K finalizes "
+            "the current integrity-checked segment; it is not a frame-level label."
+        ),
     )
     parser.add_argument(
         "--collection-session-id",
@@ -240,6 +243,7 @@ def wait_for_terminal_event(
     require_focus: bool = False,
     requested_waypoint: str | None = None,
     waypoint_events: list | None = None,
+    allow_skill_segment_stop: bool = False,
 ) -> str:
     if requested_waypoint is not None and requested_waypoint not in ("A", "B"):
         raise ValueError("requested_waypoint must be A or B")
@@ -265,6 +269,9 @@ def wait_for_terminal_event(
         if recorder is not None:
             for control in recorder.tracker.pop_control_events():
                 if control == "stop":
+                    if allow_skill_segment_stop:
+                        print("K pressed; finalizing this focused skill segment.")
+                        return "skill_segment_complete"
                     print("K pressed; ending recording session.")
                     return "interrupted"
                 if control == "restart":
@@ -393,7 +400,11 @@ def record_episodes(
             "collection_session_id": session_id,
         }
         if args.skill_focus is not None:
-            metadata_extra = {**metadata_extra, "collection_focus": args.skill_focus}
+            metadata_extra = {
+                **metadata_extra,
+                "collection_focus": args.skill_focus,
+                "capture_validity_scope": "focused_segment_integrity_only",
+            }
         recorder.start_recording(map_name=map_name, metadata_extra=metadata_extra)
         if getattr(args,'oracle_source',False):
             print('ORACLE WAIT: keep all controls released for 3 seconds.',flush=True)
@@ -407,6 +418,7 @@ def record_episodes(
             event_stream,
             args.duration,
             recorder=recorder,
+            allow_skill_segment_stop=args.skill_focus is not None,
             **oracle_options,
         )
         terminal_outcome = outcome
@@ -510,7 +522,12 @@ def main() -> None:
             f"Capture ready: {args.width}x{args.height} at {args.fps} FPS, audio disabled."
         )
         print(f"Capture output: {recorder.camera.output_name or 'wf-recorder default'}")
-        print("During recording: Esc pauses/resumes; K ends and saves the partial episode. Ctrl+C also stops.")
+        print(
+            "During recording: Esc pauses/resumes; K ends the current capture. "
+            "With --skill-focus it saves an integrity-checked skill segment and "
+            "continues within the attempt cap; otherwise K marks it interrupted. "
+            "Ctrl+C stops the session."
+        )
         if args.proactive_turn:
             print("Proactive-turn mode: position before the turn, then press physical P to begin capture.")
         print(
