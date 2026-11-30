@@ -22,10 +22,11 @@ Repository stabilization baseline: checkout branched from `df9bceff3f173f5343c18
   metadata limits `capture_valid` to recording integrity, and the runner
   continues until its attempt cap. This fixes the earlier behavior that marked
   a manually ended partial skill clip invalid. The focused command passed
-  argument validation and an offline stop-event smoke check on 2026-11-30;
-  actual media finalization and live capture remain unverified. Semantic skill
-  success and training membership still need review and approval. A supplied
-  ID is written to both `session_id` (used by frozen split validation) and
+  argument validation plus offline stop-event and two-attempt runner-loop
+  smoke checks on 2026-11-30; the loop reached its cap after two focused
+  segments. Actual media finalization and live capture remain unverified.
+  Semantic skill success and training membership still need review and approval.
+  A supplied ID is written to both `session_id` (used by frozen split validation) and
   `collection_session_id`; otherwise the recorder creates a UUID. Assignment A
   and earlier B templates also passed `parse_args()` and `validate_args()` on
   2026-11-30. Two focused unit tests passed during an earlier recorder check,

@@ -71,12 +71,12 @@ treating per-map processes as independent sessions.
 
 Assignment A and the earlier Assignment B command templates were parsed and
 passed `validate_args()` on 2026-11-30, including explicit session IDs. The
-revised Assignment B command also passes argument validation, and an offline
-stop-event smoke check distinguishes focused `K` completion from ordinary
-interruption. Actual media finalization and live capture have not been
-exercised. Any capture still requires the authorized human recording session
-and the normal input-release, artifact-finalization, and main-menu cleanup
-procedure.
+revised Assignment B command passes argument validation and offline smoke
+checks verify that focused `K` differs from ordinary interruption and that two
+focused clips reach the attempt cap. Actual media finalization and live capture
+have not been exercised. Any capture still requires the authorized human
+recording session and the normal input-release, artifact-finalization, and
+main-menu cleanup procedure.
 
 #### Assignment A — one training-candidate session and one held-out development session
 
