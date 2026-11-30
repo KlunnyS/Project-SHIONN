@@ -9,40 +9,54 @@ the complete March submission objective. See the [revised delivery objective](MA
 
 ## Active development state — 2026-11-30
 
-Repository stabilization baseline: checkout HEAD is `df9bceff3f173f5343c1830d5dd0e96209091cad` (original branch `main`). Work continued on `codex/shionn-data-first-20261130`; no reset or stash was used. The inherited worktree was already broad and mixed: 65 modified tracked paths, 81 tracked deletions, 187 untracked status entries (652 total paths including individual untracked files at inspection), and a 146-file tracked diff before these updates. This inventory is a safety baseline, not an endorsement of every change. Three scoped commits preserve the active plan and button feasibility record: `7c20671`, `c7262a5`, and `168d3b7`. They were pushed only to the explicit organization topic branch `codex/shionn-data-first-20261130`; no merge or PR was created. The rest of the inherited worktree remains unstaged and uncommitted; the generated checkpoint/results under `model_attempts/` remain outside Git.
+Repository stabilization baseline: checkout branched from `df9bceff3f173f5343c1830d5dd0e96209091cad` (original branch `main`) to `codex/shionn-data-first-20261130`; no reset or stash was used. The inherited worktree was already broad and mixed: 65 modified tracked paths, 81 tracked deletions, 187 untracked status entries (652 total paths including individual untracked files at inspection), and a 146-file tracked diff before these updates. This inventory is a safety baseline, not an endorsement of every change. Six scoped commits are pushed to the explicit organization topic branch: `7c20671`, `c7262a5`, `168d3b7`, `0f64e7f`, `acb462d`, and `3ea3881`. They preserve the approved plan, detector feasibility record, recorder session identity, and separated collection assignment. No merge or PR was created. The remaining inherited worktree stays unstaged and uncommitted; generated checkpoints/results under `model_attempts/` remain outside Git.
 
 - The user approved the data-first priorities and the provisional campaign:
   8 full demonstrations; about 30 approach/pickup; 30 carry/place; 10–15
   interaction/recovery; 15–20 search/reacquisition; and 6–10 independent
   validation demonstrations. See the collection plan for assignments and
   review gates. Counts will be revised from measured coverage and effort.
-- `record_dataset.py` now has `--max-attempts` (total finalized attempts) and
-  `--skill-focus` (demonstrator intent stored as `collection_focus`, not an
-  action label). Two focused offline unit tests passed in the earlier recorder check. CLI help
-  and source semantics were checked; no capture or live gameplay command was run. Skill
-  clips that do not reach the goal remain review-required; an attempt cap is
-  essential because failures otherwise retry the same map.
+- `record_dataset.py` supports `--max-attempts`, the non-label `--skill-focus`
+  intent tag, and `--collection-session-id`. A supplied ID is written to both
+  `session_id` (used by frozen split validation) and `collection_session_id`;
+  otherwise the recorder creates a UUID. Assignment A and B commands passed
+  `parse_args()` and `validate_args()` on 2026-11-30. This is argument
+  validation only; no capture/live test was run. Two focused unit tests passed
+  during an earlier recorder check. Failed skill clips remain review-required.
 - The 150-frame button feasibility proposal has completed visibility triage; all
   source hashes, frame counts, and selected-frame decoding were verified. The
   user approved the exact 11-train/4-evaluation roles on 2026-11-30. Thirty-nine visible-frame centers were estimated from direct source-frame reviews
   (about ±0.01 normalized; distant/dark views may be ±0.015). Partial frames
   without a defensible full center and uncertain cases were excluded from the fit. The selected frames span
   5 train and 2 evaluation session groups, but the evaluation set has only two
-  groups and repeated room geometry. It can screen feasibility, not establish
-  generalization. `eval01` remains excluded.
+  groups and repeated room geometry. The 180-step fit detected 7/7 positive
+  frames and 0/15 absent frames, but only 3/7 localizations were within 16
+  output pixels (median error 24.16 px). The color baseline detected 4/7
+  positives, with 0/15 absent false positives and 0.945 px median error among
+  detections. Decision: research-only; do not integrate. This screens
+  feasibility, not generalization. `eval01` remains excluded.
 - The existing CNN/GRU remains the learned baseline. The latest evidence still
   shows 1/2 interaction events on the one approved validation episode after
-  targeted weighting, and no learned manipulation success in gameplay. Do not
-  fit another variant on that same validation episode without fresh evidence.
+  targeted weighting, and no learned manipulation success in gameplay. The
+  approved v2 train role has 25 episodes and 12,647 non-idle action rows,
+  including 76 `use` positives (0.60%); the single validation episode has two
+  `use` labels. Do not fit another variant against it. Assignment A separates
+  four-layout demonstrations into a training-candidate session (membership
+  pending hash review/approval) and a session-held-out development-validation
+  group excluded from fitting. This evaluates new human trajectories on known
+  layouts, not unseen-layout generalization. Both command templates passed
+  recorder argument validation; no campaign recordings exist yet.
 - The missing named-start human recording was not found at the expected local
   root or external recording root during this continuation. No replacement is
   assigned; this does not block other data preparation.
-- Repository stabilization is underway on
-  `codex/shionn-data-first-20261130`. The worktree was already heavily modified
-  (tracked edits/deletions and many untracked user/project files); those changes
-  remain preserved and unstaged. No broad staging, destructive cleanup, merge,
-  commit, or push has been performed. The configured `origin` has two push
-  URLs, so any later push must name one repository explicitly.
+- Repository stabilization remains time-boxed on
+  `codex/shionn-data-first-20261130`. The inherited worktree is heavily
+  modified (tracked edits/deletions and many untracked user/project files);
+  those changes remain preserved and unstaged. Only the six named coherent
+  commits above were committed and pushed, using the explicit repository URL;
+  no broad staging, destructive cleanup, merge, or PR was performed. The
+  configured `origin` has two push URLs, so continue to name the repository
+  explicitly for pushes.
 - No live gameplay attempt was made. All previous bounded gameplay
   authorization and cleanup requirements remain in force; this plan does not
   expand them.
