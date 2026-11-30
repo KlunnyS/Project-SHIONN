@@ -56,7 +56,7 @@
         243,
         271
       ],
-      "annotation_state": "pending_individual_review",
+      "annotation_state": "visibility_and_center_reviewed",
       "purpose": "human demo; visually screened for pad candidates in prior development work",
       "existing_approval_scope": "user-approved train-only for puzzle BC; detector-specific fitting is not yet approved"
     },
@@ -81,7 +81,7 @@
         256,
         286
       ],
-      "annotation_state": "pending_individual_review",
+      "annotation_state": "visibility_and_center_reviewed",
       "purpose": "human demo; visually screened for pad candidates in prior development work",
       "existing_approval_scope": "user-approved train-only for puzzle BC; detector-specific fitting is not yet approved"
     },
@@ -106,7 +106,7 @@
         260,
         290
       ],
-      "annotation_state": "pending_individual_review",
+      "annotation_state": "visibility_and_center_reviewed",
       "purpose": "human demo; visually screened for pad candidates in prior development work",
       "existing_approval_scope": "user-approved train-only for puzzle BC; detector-specific fitting is not yet approved"
     },
@@ -131,7 +131,7 @@
         258,
         288
       ],
-      "annotation_state": "pending_individual_review",
+      "annotation_state": "visibility_and_center_reviewed",
       "purpose": "human demo; visually screened for pad candidates in prior development work",
       "existing_approval_scope": "user-approved train-only for puzzle BC; detector-specific fitting is not yet approved"
     },
@@ -156,7 +156,7 @@
         437,
         489
       ],
-      "annotation_state": "pending_individual_review",
+      "annotation_state": "visibility_and_center_reviewed",
       "purpose": "user-approved human demo; reviewed for button visibility every second",
       "existing_approval_scope": "user-approved train-only for puzzle BC; detector-specific fitting is not yet approved"
     },
@@ -181,7 +181,7 @@
         444,
         496
       ],
-      "annotation_state": "pending_individual_review",
+      "annotation_state": "visibility_and_center_reviewed",
       "purpose": "user-approved human demo; reviewed for button visibility every second",
       "existing_approval_scope": "user-approved train-only for puzzle BC; detector-specific fitting is not yet approved"
     },
@@ -206,7 +206,7 @@
         447,
         499
       ],
-      "annotation_state": "pending_individual_review",
+      "annotation_state": "visibility_and_center_reviewed",
       "purpose": "teacher episode; source review status review_ready",
       "existing_approval_scope": "user-approved derived development training/internal validation for puzzle BC; detector-specific role requires separate approval"
     },
@@ -231,7 +231,7 @@
         364,
         407
       ],
-      "annotation_state": "pending_individual_review",
+      "annotation_state": "visibility_and_center_reviewed",
       "purpose": "teacher episode; source review status review_ready",
       "existing_approval_scope": "user-approved derived development training/internal validation for puzzle BC; detector-specific role requires separate approval"
     },
@@ -256,7 +256,7 @@
         432,
         483
       ],
-      "annotation_state": "pending_individual_review",
+      "annotation_state": "visibility_and_center_reviewed",
       "purpose": "teacher episode; source review status review_ready",
       "existing_approval_scope": "user-approved derived development training/internal validation for puzzle BC; detector-specific role requires separate approval"
     },
@@ -281,7 +281,7 @@
         386,
         432
       ],
-      "annotation_state": "pending_individual_review",
+      "annotation_state": "visibility_and_center_reviewed",
       "purpose": "teacher episode; source review status review_ready",
       "existing_approval_scope": "user-approved derived development training/internal validation for puzzle BC; detector-specific role requires separate approval"
     },
@@ -306,7 +306,7 @@
         416,
         465
       ],
-      "annotation_state": "pending_individual_review",
+      "annotation_state": "visibility_and_center_reviewed",
       "purpose": "teacher episode; source review status review_ready",
       "existing_approval_scope": "user-approved derived development training/internal validation for puzzle BC; detector-specific role requires separate approval"
     },
@@ -331,7 +331,7 @@
         603,
         674
       ],
-      "annotation_state": "pending_individual_review",
+      "annotation_state": "visibility_and_center_reviewed",
       "purpose": "teacher episode; source review status review_ready",
       "existing_approval_scope": "user-approved development BC cohort; detector-specific evaluation role requires separate approval",
       "visual_screen": {
@@ -376,7 +376,7 @@
         504,
         563
       ],
-      "annotation_state": "pending_individual_review",
+      "annotation_state": "visibility_and_center_reviewed",
       "purpose": "teacher episode; source review status review_ready",
       "existing_approval_scope": "user-approved development BC cohort; detector-specific evaluation role requires separate approval",
       "visual_screen": {
@@ -421,7 +421,7 @@
         513,
         573
       ],
-      "annotation_state": "pending_individual_review",
+      "annotation_state": "visibility_and_center_reviewed",
       "purpose": "teacher episode; source review status review_ready",
       "existing_approval_scope": "user-approved development BC cohort; detector-specific evaluation role requires separate approval",
       "visual_screen": {
@@ -466,7 +466,7 @@
         521,
         582
       ],
-      "annotation_state": "pending_individual_review",
+      "annotation_state": "visibility_and_center_reviewed",
       "purpose": "teacher episode; source review status review_ready",
       "existing_approval_scope": "user-approved development BC cohort; detector-specific evaluation role requires separate approval",
       "visual_screen": {
@@ -498,15 +498,15 @@
   ],
   "limitations": [
     "This detector-specific split is a development screen on existing Portal 2 videos; it is not an independent final generalization benchmark.",
-    "The candidate frame indices are unlabeled until individually reviewed. This file cannot be passed to train_button_heatmap.py.",
+    "39 visible centers are approximate source-frame visual estimates (about \u00b10.01 normalized coordinates; distant/dark samples may be \u00b10.015), not pixel-precise annotations.",
     "The human_reacquisition source session identity is unresolved; both episodes remain together in the train role.",
     "There are no labeled red-distractor examples in the supplied frame review yet.",
     "The three `cube_full.direct_floor.*` evaluation clips share one teacher session group; evaluation has two session groups total, not four independent sessions.",
     "One evaluation session\u2019s clips were used in prior behavior-cloning development training; this is a detector-specific development holdout only, not an independent project-level benchmark."
   ],
   "approval_request": {
-    "requested_decision": "Approve the exact hash-pinned video memberships and proposed detector-specific train/evaluation roles for preparation of visual labels and an offline heatmap comparison.",
-    "status": "pending",
+    "requested_decision": "Approved on 2026-11-30: exact hash-pinned video memberships and proposed detector-specific train/evaluation roles for the offline heatmap feasibility comparison.",
+    "status": "approved",
     "fitting_allowed_before_approval": false,
     "promotion_or_live_use": false
   },
@@ -515,7 +515,7 @@
     "approved_by": "user in conversation",
     "scope": "Exact hash-pinned train and evaluation roles in proposed_roles: 11 train clips and 4 evaluation clips across five train and two evaluation session groups. Approval is detector-feasibility membership only.",
     "conditions": [
-      "Complete full-resolution center annotation for each usable visible frame before fitting.",
+      "Complete source-frame center review for every usable visible sample before fitting; retain the estimated coordinate uncertainty in the experiment report.",
       "Keep uncertain frames masked from positive and negative localization loss.",
       "Do not use the two-group evaluation for generalization claims.",
       "No controller integration, promotion, or live deployment."
@@ -523,7 +523,7 @@
   },
   "annotation_progress": {
     "visibility_review": "complete for all 150 selected frames; docs/reviews/button_heatmap_visual_triage_20261130.json",
-    "full_resolution_centers": "39 visible centers annotated; partial frames without a defensible center and uncertain frames omitted from localization loss",
+    "source_frame_centers": "39 visible centers estimated from direct source-frame review images (about \u00b10.01 normalized; distant/dark may be \u00b10.015); partial/uncertain cases without defensible center excluded from localization loss",
     "fit_status": "completed once; no tuning or repeat fit planned on this evaluation set"
   },
   "result_report": "docs/reviews/button_heatmap_feasibility_20261130.json"

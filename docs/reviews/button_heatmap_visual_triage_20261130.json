@@ -4,9 +4,9 @@
   "status": "visibility_and_visible_centers_ready_for_feasibility_manifest",
   "source_proposal": "docs/proposals/button_heatmap_data_proposal_20261129.json",
   "purpose": "Frame-level visibility review only. This is not a trainer manifest and is not authorization to fit.",
-  "review_method": "All 150 candidate frames reviewed from five contact sheets, then selected train clips spot-checked at full resolution. Center coordinates are deliberately omitted pending full-resolution annotation of each positive.",
+  "review_method": "All 150 candidate visibility labels were reviewed using five contact sheets, with direct source-video spot checks. All 39 visible centers were visually estimated from source-frame review images rendered at 640x360 (about \u00b10.01 normalized coordinate; distant/dark views may be \u00b10.015). Selected uncertain/clipped cases were checked against larger source-frame views. These are not pixel-precise annotations.",
   "label_policy": {
-    "visible": "Pad identifiable; normalized center still needs direct full-resolution annotation.",
+    "visible": "Pad identifiable; approximate normalized center estimated from a direct source-frame view.",
     "partial": "Only a fragment/clipped pad is visible; omit center unless the complete center is directly supported.",
     "absent": "Pad is not visible in the screenshot; this is not a claim that it is absent from the chamber.",
     "uncertain": "Visibility cannot be determined reliably; exclude from positive and negative localization loss."
@@ -27,14 +27,14 @@
           "index": 14,
           "visibility": "uncertain",
           "center": null,
-          "center_status": "not_applicable",
+          "center_status": "uncertain_excluded",
           "notes": "uncertain_exclude_from_positive_and_negative_loss"
         },
         {
           "index": 42,
           "visibility": "uncertain",
           "center": null,
-          "center_status": "not_applicable",
+          "center_status": "uncertain_excluded",
           "notes": "uncertain_exclude_from_positive_and_negative_loss"
         },
         {
@@ -44,56 +44,56 @@
             0.59,
             0.555
           ],
-          "center_status": "full_resolution_visual_estimate",
-          "notes": "Red pressure surface center estimated from direct source-frame review; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015); verify before fine localization claims."
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
         },
         {
           "index": 100,
           "visibility": "partial",
           "center": null,
-          "center_status": "not_applicable",
-          "notes": "Full-resolution/source-frame review: gun or image-edge clipping prevents trustworthy complete center."
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "Source-frame review: gun or image-edge clipping prevents trustworthy complete center."
         },
         {
           "index": 128,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 157,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 185,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 214,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 243,
           "visibility": "absent",
           "center": null,
-          "center_status": "not_applicable",
+          "center_status": "not_visible_in_screenshot",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 271,
           "visibility": "absent",
           "center": null,
-          "center_status": "not_applicable",
+          "center_status": "not_visible_in_screenshot",
           "notes": "contact_sheet_visibility_only"
         }
       ]
@@ -109,7 +109,7 @@
           "index": 15,
           "visibility": "uncertain",
           "center": null,
-          "center_status": "not_applicable",
+          "center_status": "uncertain_excluded",
           "notes": "uncertain_exclude_from_positive_and_negative_loss"
         },
         {
@@ -119,8 +119,8 @@
             0.41,
             0.555
           ],
-          "center_status": "full_resolution_visual_estimate",
-          "notes": "Red pressure surface center estimated from direct source-frame review; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015); verify before fine localization claims."
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
         },
         {
           "index": 75,
@@ -129,8 +129,8 @@
             0.41,
             0.555
           ],
-          "center_status": "full_resolution_visual_estimate",
-          "notes": "Red pressure surface center estimated from direct source-frame review; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015); verify before fine localization claims."
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
         },
         {
           "index": 105,
@@ -139,49 +139,49 @@
             0.27,
             0.535
           ],
-          "center_status": "full_resolution_visual_estimate",
-          "notes": "Red pressure surface center estimated from direct source-frame review; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015); verify before fine localization claims."
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
         },
         {
           "index": 135,
           "visibility": "absent",
           "center": null,
-          "center_status": "not_applicable",
+          "center_status": "not_visible_in_screenshot",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 166,
           "visibility": "absent",
           "center": null,
-          "center_status": "not_applicable",
+          "center_status": "not_visible_in_screenshot",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 196,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 226,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 256,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 286,
           "visibility": "absent",
           "center": null,
-          "center_status": "not_applicable",
+          "center_status": "not_visible_in_screenshot",
           "notes": "contact_sheet_visibility_only"
         }
       ]
@@ -197,7 +197,7 @@
           "index": 15,
           "visibility": "uncertain",
           "center": null,
-          "center_status": "not_applicable",
+          "center_status": "uncertain_excluded",
           "notes": "uncertain_exclude_from_positive_and_negative_loss"
         },
         {
@@ -207,8 +207,8 @@
             0.57,
             0.55
           ],
-          "center_status": "full_resolution_visual_estimate",
-          "notes": "Red pressure surface center estimated from direct source-frame review; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015); verify before fine localization claims."
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
         },
         {
           "index": 76,
@@ -217,14 +217,14 @@
             0.58,
             0.555
           ],
-          "center_status": "full_resolution_visual_estimate",
-          "notes": "Red pressure surface center estimated from direct source-frame review; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015); verify before fine localization claims."
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
         },
         {
           "index": 107,
           "visibility": "absent",
           "center": null,
-          "center_status": "not_applicable",
+          "center_status": "not_visible_in_screenshot",
           "notes": "contact_sheet_visibility_only"
         },
         {
@@ -234,42 +234,42 @@
             0.785,
             0.525
           ],
-          "center_status": "full_resolution_visual_estimate",
-          "notes": "Red pressure surface center estimated from direct source-frame review; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015); verify before fine localization claims."
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
         },
         {
           "index": 168,
           "visibility": "absent",
           "center": null,
-          "center_status": "not_applicable",
+          "center_status": "not_visible_in_screenshot",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 198,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 229,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 260,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 290,
           "visibility": "absent",
           "center": null,
-          "center_status": "not_applicable",
+          "center_status": "not_visible_in_screenshot",
           "notes": "contact_sheet_visibility_only"
         }
       ]
@@ -285,7 +285,7 @@
           "index": 15,
           "visibility": "uncertain",
           "center": null,
-          "center_status": "not_applicable",
+          "center_status": "uncertain_excluded",
           "notes": "uncertain_exclude_from_positive_and_negative_loss"
         },
         {
@@ -295,8 +295,8 @@
             0.38,
             0.565
           ],
-          "center_status": "full_resolution_visual_estimate",
-          "notes": "Red pressure surface center estimated from direct source-frame review; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015); verify before fine localization claims."
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
         },
         {
           "index": 76,
@@ -305,56 +305,56 @@
             0.38,
             0.565
           ],
-          "center_status": "full_resolution_visual_estimate",
-          "notes": "Red pressure surface center estimated from direct source-frame review; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015); verify before fine localization claims."
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
         },
         {
           "index": 106,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 136,
           "visibility": "absent",
           "center": null,
-          "center_status": "not_applicable",
+          "center_status": "not_visible_in_screenshot",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 167,
           "visibility": "absent",
           "center": null,
-          "center_status": "not_applicable",
+          "center_status": "not_visible_in_screenshot",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 197,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 228,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 258,
           "visibility": "absent",
           "center": null,
-          "center_status": "not_applicable",
+          "center_status": "not_visible_in_screenshot",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 288,
           "visibility": "absent",
           "center": null,
-          "center_status": "not_applicable",
+          "center_status": "not_visible_in_screenshot",
           "notes": "contact_sheet_visibility_only"
         }
       ]
@@ -370,7 +370,7 @@
           "index": 25,
           "visibility": "uncertain",
           "center": null,
-          "center_status": "not_applicable",
+          "center_status": "uncertain_excluded",
           "notes": "uncertain_exclude_from_positive_and_negative_loss"
         },
         {
@@ -380,8 +380,8 @@
             0.6,
             0.565
           ],
-          "center_status": "full_resolution_visual_estimate",
-          "notes": "Red pressure surface center estimated from direct source-frame review; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015); verify before fine localization claims."
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
         },
         {
           "index": 128,
@@ -390,8 +390,8 @@
             0.221,
             0.606
           ],
-          "center_status": "full_resolution_visual_estimate",
-          "notes": "Red pressure surface center estimated from direct source-frame review; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015); verify before fine localization claims."
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
         },
         {
           "index": 180,
@@ -400,8 +400,8 @@
             0.22,
             0.605
           ],
-          "center_status": "full_resolution_visual_estimate",
-          "notes": "Red pressure surface center estimated from direct source-frame review; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015); verify before fine localization claims."
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
         },
         {
           "index": 231,
@@ -410,8 +410,8 @@
             0.22,
             0.605
           ],
-          "center_status": "full_resolution_visual_estimate",
-          "notes": "Red pressure surface center estimated from direct source-frame review; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015); verify before fine localization claims."
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
         },
         {
           "index": 283,
@@ -420,14 +420,14 @@
             0.78,
             0.51
           ],
-          "center_status": "full_resolution_visual_estimate",
-          "notes": "Red pressure surface center estimated from direct source-frame review; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015); verify before fine localization claims."
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
         },
         {
           "index": 334,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         },
         {
@@ -437,21 +437,21 @@
             0.64,
             0.505
           ],
-          "center_status": "full_resolution_visual_estimate",
-          "notes": "Red pressure surface center estimated from direct source-frame review; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015); verify before fine localization claims."
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
         },
         {
           "index": 437,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 489,
           "visibility": "absent",
           "center": null,
-          "center_status": "not_applicable",
+          "center_status": "not_visible_in_screenshot",
           "notes": "contact_sheet_visibility_only"
         }
       ]
@@ -467,7 +467,7 @@
           "index": 26,
           "visibility": "uncertain",
           "center": null,
-          "center_status": "not_applicable",
+          "center_status": "uncertain_excluded",
           "notes": "uncertain_exclude_from_positive_and_negative_loss"
         },
         {
@@ -477,8 +477,8 @@
             0.38,
             0.575
           ],
-          "center_status": "full_resolution_visual_estimate",
-          "notes": "Red pressure surface center estimated from direct source-frame review; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015); verify before fine localization claims."
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
         },
         {
           "index": 130,
@@ -487,8 +487,8 @@
             0.608,
             0.625
           ],
-          "center_status": "full_resolution_visual_estimate",
-          "notes": "Red pressure surface center estimated from direct source-frame review; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015); verify before fine localization claims."
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
         },
         {
           "index": 183,
@@ -497,8 +497,8 @@
             0.61,
             0.625
           ],
-          "center_status": "full_resolution_visual_estimate",
-          "notes": "Red pressure surface center estimated from direct source-frame review; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015); verify before fine localization claims."
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
         },
         {
           "index": 235,
@@ -507,42 +507,42 @@
             0.61,
             0.625
           ],
-          "center_status": "full_resolution_visual_estimate",
-          "notes": "Red pressure surface center estimated from direct source-frame review; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015); verify before fine localization claims."
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
         },
         {
           "index": 287,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 339,
           "visibility": "absent",
           "center": null,
-          "center_status": "not_applicable",
+          "center_status": "not_visible_in_screenshot",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 392,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 444,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 496,
           "visibility": "absent",
           "center": null,
-          "center_status": "not_applicable",
+          "center_status": "not_visible_in_screenshot",
           "notes": "contact_sheet_visibility_only"
         }
       ]
@@ -561,35 +561,35 @@
             0.655,
             0.56
           ],
-          "center_status": "full_resolution_visual_estimate",
-          "notes": "Red pressure surface center estimated from direct source-frame review; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015); verify before fine localization claims."
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
         },
         {
           "index": 78,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 131,
           "visibility": "absent",
           "center": null,
-          "center_status": "not_applicable",
+          "center_status": "not_visible_in_screenshot",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 184,
           "visibility": "absent",
           "center": null,
-          "center_status": "not_applicable",
+          "center_status": "not_visible_in_screenshot",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 236,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         },
         {
@@ -599,35 +599,35 @@
             0.71,
             0.565
           ],
-          "center_status": "full_resolution_visual_estimate",
-          "notes": "Red pressure surface center estimated from direct source-frame review; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015); verify before fine localization claims."
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
         },
         {
           "index": 341,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 394,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 447,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 499,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         }
       ]
@@ -646,8 +646,8 @@
             0.645,
             0.555
           ],
-          "center_status": "full_resolution_visual_estimate",
-          "notes": "Red pressure surface center estimated from direct source-frame review; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015); verify before fine localization claims."
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
         },
         {
           "index": 64,
@@ -656,28 +656,28 @@
             0.87,
             0.62
           ],
-          "center_status": "full_resolution_visual_estimate",
-          "notes": "Red pressure surface center estimated from direct source-frame review; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015); verify before fine localization claims."
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
         },
         {
           "index": 107,
           "visibility": "absent",
           "center": null,
-          "center_status": "not_applicable",
+          "center_status": "not_visible_in_screenshot",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 150,
           "visibility": "absent",
           "center": null,
-          "center_status": "not_applicable",
+          "center_status": "not_visible_in_screenshot",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 193,
           "visibility": "absent",
           "center": null,
-          "center_status": "not_applicable",
+          "center_status": "not_visible_in_screenshot",
           "notes": "contact_sheet_visibility_only"
         },
         {
@@ -687,8 +687,8 @@
             0.852,
             0.518
           ],
-          "center_status": "full_resolution_visual_estimate",
-          "notes": "Red pressure surface center estimated from direct source-frame review; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015); verify before fine localization claims."
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
         },
         {
           "index": 278,
@@ -697,28 +697,28 @@
             0.715,
             0.555
           ],
-          "center_status": "full_resolution_visual_estimate",
-          "notes": "Red pressure surface center estimated from direct source-frame review; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015); verify before fine localization claims."
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
         },
         {
           "index": 321,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 364,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 407,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         }
       ]
@@ -737,42 +737,42 @@
             0.65,
             0.56
           ],
-          "center_status": "full_resolution_visual_estimate",
-          "notes": "Red pressure surface center estimated from direct source-frame review; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015); verify before fine localization claims."
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
         },
         {
           "index": 76,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 127,
           "visibility": "absent",
           "center": null,
-          "center_status": "not_applicable",
+          "center_status": "not_visible_in_screenshot",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 178,
           "visibility": "absent",
           "center": null,
-          "center_status": "not_applicable",
+          "center_status": "not_visible_in_screenshot",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 229,
           "visibility": "absent",
           "center": null,
-          "center_status": "not_applicable",
+          "center_status": "not_visible_in_screenshot",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 279,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         },
         {
@@ -782,28 +782,28 @@
             0.7,
             0.54
           ],
-          "center_status": "full_resolution_visual_estimate",
-          "notes": "Red pressure surface center estimated from direct source-frame review; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015); verify before fine localization claims."
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
         },
         {
           "index": 381,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 432,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 483,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         }
       ]
@@ -822,35 +822,35 @@
             0.65,
             0.56
           ],
-          "center_status": "full_resolution_visual_estimate",
-          "notes": "Red pressure surface center estimated from direct source-frame review; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015); verify before fine localization claims."
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
         },
         {
           "index": 68,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 113,
           "visibility": "absent",
           "center": null,
-          "center_status": "not_applicable",
+          "center_status": "not_visible_in_screenshot",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 159,
           "visibility": "absent",
           "center": null,
-          "center_status": "not_applicable",
+          "center_status": "not_visible_in_screenshot",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 204,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         },
         {
@@ -860,8 +860,8 @@
             0.79,
             0.535
           ],
-          "center_status": "full_resolution_visual_estimate",
-          "notes": "Red pressure surface center estimated from direct source-frame review; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015); verify before fine localization claims."
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
         },
         {
           "index": 295,
@@ -870,28 +870,28 @@
             0.71,
             0.57
           ],
-          "center_status": "full_resolution_visual_estimate",
-          "notes": "Red pressure surface center estimated from direct source-frame review; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015); verify before fine localization claims."
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
         },
         {
           "index": 341,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 386,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 432,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         }
       ]
@@ -910,35 +910,35 @@
             0.64,
             0.56
           ],
-          "center_status": "full_resolution_visual_estimate",
-          "notes": "Red pressure surface center estimated from direct source-frame review; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015); verify before fine localization claims."
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
         },
         {
           "index": 73,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 122,
           "visibility": "absent",
           "center": null,
-          "center_status": "not_applicable",
+          "center_status": "not_visible_in_screenshot",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 171,
           "visibility": "absent",
           "center": null,
-          "center_status": "not_applicable",
+          "center_status": "not_visible_in_screenshot",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 220,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         },
         {
@@ -948,35 +948,35 @@
             0.69,
             0.53
           ],
-          "center_status": "full_resolution_visual_estimate",
-          "notes": "Red pressure surface center estimated from direct source-frame review; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015); verify before fine localization claims."
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
         },
         {
           "index": 318,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 367,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 416,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 465,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         }
       ]
@@ -992,21 +992,21 @@
           "index": 35,
           "visibility": "partial",
           "center": null,
-          "center_status": "not_applicable",
-          "notes": "Full-resolution/source-frame review: gun or image-edge clipping prevents trustworthy complete center."
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "Source-frame review: gun or image-edge clipping prevents trustworthy complete center."
         },
         {
           "index": 106,
           "visibility": "absent",
           "center": null,
-          "center_status": "not_applicable",
+          "center_status": "not_visible_in_screenshot",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 177,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         },
         {
@@ -1016,49 +1016,49 @@
             0.698,
             0.531
           ],
-          "center_status": "full_resolution_visual_estimate",
-          "notes": "Red pressure surface center estimated from direct source-frame review; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015); verify before fine localization claims."
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
         },
         {
           "index": 319,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 390,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 461,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 532,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 603,
           "visibility": "absent",
           "center": null,
-          "center_status": "not_applicable",
+          "center_status": "not_visible_in_screenshot",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 674,
           "visibility": "absent",
           "center": null,
-          "center_status": "not_applicable",
+          "center_status": "not_visible_in_screenshot",
           "notes": "contact_sheet_visibility_only"
         }
       ]
@@ -1077,29 +1077,29 @@
             0.65,
             0.56
           ],
-          "center_status": "full_resolution_visual_estimate",
-          "notes": "Red pressure surface center estimated from direct source-frame review; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015); verify before fine localization claims."
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
         },
         {
           "index": 88,
           "visibility": "absent",
           "center": null,
-          "center_status": "not_applicable",
+          "center_status": "not_visible_in_screenshot",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 148,
           "visibility": "absent",
           "center": null,
-          "center_status": "not_applicable",
+          "center_status": "not_visible_in_screenshot",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 207,
           "visibility": "partial",
           "center": null,
-          "center_status": "not_applicable",
-          "notes": "Full-resolution/source-frame review: gun or image-edge clipping prevents trustworthy complete center."
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "Source-frame review: gun or image-edge clipping prevents trustworthy complete center."
         },
         {
           "index": 266,
@@ -1108,42 +1108,42 @@
             0.715,
             0.56
           ],
-          "center_status": "full_resolution_visual_estimate",
-          "notes": "Red pressure surface center estimated from direct source-frame review; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015); verify before fine localization claims."
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
         },
         {
           "index": 326,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 385,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 444,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 504,
           "visibility": "absent",
           "center": null,
-          "center_status": "not_applicable",
+          "center_status": "not_visible_in_screenshot",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 563,
           "visibility": "absent",
           "center": null,
-          "center_status": "not_applicable",
+          "center_status": "not_visible_in_screenshot",
           "notes": "contact_sheet_visibility_only"
         }
       ]
@@ -1162,28 +1162,28 @@
             0.66,
             0.56
           ],
-          "center_status": "full_resolution_visual_estimate",
-          "notes": "Red pressure surface center estimated from direct source-frame review; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015); verify before fine localization claims."
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
         },
         {
           "index": 90,
           "visibility": "absent",
           "center": null,
-          "center_status": "not_applicable",
+          "center_status": "not_visible_in_screenshot",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 151,
           "visibility": "absent",
           "center": null,
-          "center_status": "not_applicable",
+          "center_status": "not_visible_in_screenshot",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 211,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         },
         {
@@ -1193,42 +1193,42 @@
             0.706,
             0.528
           ],
-          "center_status": "full_resolution_visual_estimate",
-          "notes": "Red pressure surface center estimated from direct source-frame review; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015); verify before fine localization claims."
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
         },
         {
           "index": 332,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 392,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 453,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 513,
           "visibility": "absent",
           "center": null,
-          "center_status": "not_applicable",
+          "center_status": "not_visible_in_screenshot",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 573,
           "visibility": "absent",
           "center": null,
-          "center_status": "not_applicable",
+          "center_status": "not_visible_in_screenshot",
           "notes": "contact_sheet_visibility_only"
         }
       ]
@@ -1247,29 +1247,29 @@
             0.65,
             0.56
           ],
-          "center_status": "full_resolution_visual_estimate",
-          "notes": "Red pressure surface center estimated from direct source-frame review; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015); verify before fine localization claims."
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
         },
         {
           "index": 91,
           "visibility": "absent",
           "center": null,
-          "center_status": "not_applicable",
+          "center_status": "not_visible_in_screenshot",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 153,
           "visibility": "absent",
           "center": null,
-          "center_status": "not_applicable",
+          "center_status": "not_visible_in_screenshot",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 214,
           "visibility": "partial",
           "center": null,
-          "center_status": "not_applicable",
-          "notes": "Full-resolution frame review: pad surface clipped by right image edge; full center is outside the screenshot."
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "Source-frame review: pad surface clipped by right image edge; full center is outside the screenshot."
         },
         {
           "index": 275,
@@ -1278,42 +1278,42 @@
             0.714,
             0.569
           ],
-          "center_status": "full_resolution_visual_estimate",
-          "notes": "Red pressure surface center estimated from direct source-frame review; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015); verify before fine localization claims."
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
         },
         {
           "index": 337,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 398,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 459,
           "visibility": "partial",
           "center": null,
-          "center_status": "pending_full_resolution_annotation",
+          "center_status": "masked_partial_no_defensible_center",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 521,
           "visibility": "absent",
           "center": null,
-          "center_status": "not_applicable",
+          "center_status": "not_visible_in_screenshot",
           "notes": "contact_sheet_visibility_only"
         },
         {
           "index": 582,
           "visibility": "absent",
           "center": null,
-          "center_status": "not_applicable",
+          "center_status": "not_visible_in_screenshot",
           "notes": "contact_sheet_visibility_only"
         }
       ]
@@ -1335,7 +1335,8 @@
       "evaluation": 2
     },
     "evaluation_limit": "Two evaluation session groups and repeated room geometry permit feasibility screening only; not generalization claims.",
-    "full_resolution_centers_annotated": 39,
-    "visible_centers_pending": []
+    "visible_centers_pending": [],
+    "source_frame_centers_annotated": 39,
+    "center_estimation_uncertainty": "Approx \u00b10.01 normalized coordinate; distant/dark samples may be \u00b10.015."
   }
 }

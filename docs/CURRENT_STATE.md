@@ -9,7 +9,7 @@ the complete March submission objective. See the [revised delivery objective](MA
 
 ## Active development state — 2026-11-30
 
-Repository stabilization baseline: checkout HEAD is `df9bceff3f173f5343c1830d5dd0e96209091cad` (original branch `main`). Work continued on `codex/shionn-data-first-20261130`; no reset or stash was used. The inherited worktree was already broad and mixed: 65 modified tracked paths, 81 tracked deletions, 187 untracked status entries (652 total paths including individual untracked files at inspection), and a 146-file tracked diff before these updates. This inventory is a safety baseline, not an endorsement of every change. Nothing is staged or committed; generated artifacts remain untracked. `origin` has personal and organization push URLs, so code push is deferred until individual file ownership and commit scope are clear.
+Repository stabilization baseline: checkout HEAD is `df9bceff3f173f5343c1830d5dd0e96209091cad` (original branch `main`). Work continued on `codex/shionn-data-first-20261130`; no reset or stash was used. The inherited worktree was already broad and mixed: 65 modified tracked paths, 81 tracked deletions, 187 untracked status entries (652 total paths including individual untracked files at inspection), and a 146-file tracked diff before these updates. This inventory is a safety baseline, not an endorsement of every change. Two scoped commits now preserve the active plan and button feasibility record. Commits `7c20671` and `c7262a5` were pushed only to the explicit organization topic branch `codex/shionn-data-first-20261130`; no merge or PR was created. The rest of the inherited worktree remains unstaged and uncommitted; the generated checkpoint/results under `model_attempts/` remain outside Git.
 
 - The user approved the data-first priorities and the provisional campaign:
   8 full demonstrations; about 30 approach/pickup; 30 carry/place; 10–15
@@ -18,15 +18,15 @@ Repository stabilization baseline: checkout HEAD is `df9bceff3f173f5343c1830d5dd
   review gates. Counts will be revised from measured coverage and effort.
 - `record_dataset.py` now has `--max-attempts` (total finalized attempts) and
   `--skill-focus` (demonstrator intent stored as `collection_focus`, not an
-  action label). Two focused offline unit tests pass. CLI help and source
-  semantics were checked; no capture or live gameplay command was run. Skill
+  action label). Two focused offline unit tests passed in the earlier recorder check. CLI help
+  and source semantics were checked; no capture or live gameplay command was run. Skill
   clips that do not reach the goal remain review-required; an attempt cap is
   essential because failures otherwise retry the same map.
 - The 150-frame button feasibility proposal has completed visibility triage; all
   source hashes, frame counts, and selected-frame decoding were verified. The
-  user approved the exact 11-train/4-evaluation roles on 2026-11-30. Six visible-frame centers have been checked at full resolution; 36 visible
-  centers remain before fitting. Partial frames without a visible center will
-  be masked from localization loss. The selected frames span
+  user approved the exact 11-train/4-evaluation roles on 2026-11-30. Thirty-nine visible-frame centers were estimated from direct source-frame reviews
+  (about ±0.01 normalized; distant/dark views may be ±0.015). Partial frames
+  without a defensible full center and uncertain cases were excluded from the fit. The selected frames span
   5 train and 2 evaluation session groups, but the evaluation set has only two
   groups and repeated room geometry. It can screen feasibility, not establish
   generalization. `eval01` remains excluded.
