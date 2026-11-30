@@ -28,18 +28,28 @@ Repository stabilization baseline: checkout branched from `df9bceff3f173f5343c18
   approval during a refresh or when source media changes. This closes the
   recording-to-cache provenance path needed for session-separated dataset
   membership; it does not itself approve any new recording.
-- The 150-frame button feasibility proposal has completed visibility triage; all
-  source hashes, frame counts, and selected-frame decoding were verified. The
-  user approved the exact 11-train/4-evaluation roles on 2026-11-30. Thirty-nine visible-frame centers were estimated from direct source-frame reviews
-  (about ±0.01 normalized; distant/dark views may be ±0.015). Partial frames
-  without a defensible full center and uncertain cases were excluded from the fit. The selected frames span
-  5 train and 2 evaluation session groups, but the evaluation set has only two
-  groups and repeated room geometry. The 180-step fit detected 7/7 positive
-  frames and 0/15 absent frames, but only 3/7 localizations were within 16
-  output pixels (median error 24.16 px). The color baseline detected 4/7
-  positives, with 0/15 absent false positives and 0.945 px median error among
-  detections. Decision: research-only; do not integrate. This screens
-  feasibility, not generalization. `eval01` remains excluded.
+- The 150-frame button feasibility proposal has completed visibility triage;
+  all source hashes, frame counts, and selected-frame decoding were verified.
+  The user approved the exact 11-train/4-evaluation video roles. A source-pixel
+  annotation version reviews the 39 visible centers in enlarged crops decoded
+  at native 1920×1080 or 1280×720. A permissive red-component centroid aided
+  placement, with visual checks; median adjustment from the earlier coarse
+  points was 5.1 source px (maximum 13.6). Typical estimated uncertainty is
+  about 8 source px and up to 15 for difficult views. This aids point placement
+  but may favor the color baseline. The fit keeps the 5 train and 2 evaluation
+  session groups unchanged; the two-group holdout and repeated room geometry
+  remain development-only. The 180-step source-pixel-label fit detected 7/7
+  positives, localized 3/7 within 16 pixels at the 640×360 model-input scale,
+  had 1/15 absent false positives, and median 2D center error 24.91 input px.
+  The coarse-label v1 checkpoint scored 3/7 within 16 px and 0/15 false
+  positives on the same source-pixel labels (median 23.51 px). The color
+  baseline detected 4/7 positives, localized all four detections within 16 px,
+  had 0/15 false positives, and median 2D error 1.205 px. The x/y replay is in
+  `model_attempts/button_heatmap_feasibility_v2_xy_replay/evaluation.json` and
+  `model_attempts/button_heatmap_feasibility_v1_on_v2_labels/evaluation.json`. Decision:
+  research-only; do not integrate or repeat on this holdout. See
+  [`button_heatmap_feasibility_20261130_v2.json`](reviews/button_heatmap_feasibility_20261130_v2.json).
+  `eval01` remains excluded.
 - The existing CNN/GRU remains the learned baseline. The latest evidence still
   shows 1/2 interaction events on the one approved validation episode after
   targeted weighting, and no learned manipulation success in gameplay. The

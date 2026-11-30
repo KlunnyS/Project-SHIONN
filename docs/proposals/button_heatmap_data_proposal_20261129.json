@@ -523,8 +523,10 @@
   },
   "annotation_progress": {
     "visibility_review": "complete for all 150 selected frames; docs/reviews/button_heatmap_visual_triage_20261130.json",
-    "source_frame_centers": "39 visible centers estimated from direct source-frame review images (about \u00b10.01 normalized; distant/dark may be \u00b10.015); partial/uncertain cases without defensible center excluded from localization loss",
-    "fit_status": "completed once; no tuning or repeat fit planned on this evaluation set"
+    "source_frame_centers": "39 visible centers now have source-pixel coordinates in docs/experiments/cube_detection/button_heatmap_feasibility_v2.json, reviewed at each source video resolution (1920x1080 or 1280x720); estimated uncertainty is typically 8 source px and up to 15 px. A red-component centroid aided placement and points were visually checked.",
+    "fit_status": "The preliminary v1 fit used coarse 640x360-review centers. The single v2 source-pixel fit and same-role evaluation are complete; no repeated fit or tuning on these two evaluation session groups is planned."
   },
-  "result_report": "docs/reviews/button_heatmap_feasibility_20261130.json"
+  "result_report": "docs/reviews/button_heatmap_feasibility_20261130.json",
+  "follow_up_result": "docs/reviews/button_heatmap_feasibility_20261130_v2.json",
+  "follow_up_manifest": "docs/experiments/cube_detection/button_heatmap_feasibility_v2.json"
 }

@@ -1,0 +1,1027 @@
+{
+  "schema": "shionn_button_bearing_review_v1",
+  "proposal_id": "button-heatmap-dev-2026-11-29-v1",
+  "annotation_source": "docs/reviews/button_heatmap_visual_triage_20261130.json",
+  "membership_approval_date": "2026-11-30",
+  "purpose": "Same approved videos and role assignments as v1, with source-resolution pixel centers reviewed from original video frames. Development-only feasibility fit; not a generalization dataset.",
+  "center_uncertainty": "Centers are source-pixel points visually reviewed from enlarged crops decoded directly from original frames. Typical estimated uncertainty is about 8 source pixels; dark, small, or partly occluded views may be up to about 15 pixels. A red-component centroid aided point placement and each point was visually checked; this may bias comparison toward color-based localization.",
+  "sessions": [
+    {
+      "id": "human_layout_validation_v1_user_confirmed_session_2026-11-28",
+      "role": "train",
+      "clips": [
+        {
+          "id": "episode_20261128_122854_606432",
+          "video": "/home/user/Documents/GitHub/Project-SHIONN/model_attempts/human_layout_validation_v1/goal_reached/episode_20261128_122854_606432/video.mp4",
+          "sha256": "014c1193843a137c2a0df3fb375571121f3c45d47ba2f516622cfea97a10b176",
+          "frames": [
+            {
+              "index": 71,
+              "state": "visible",
+              "center": [
+                0.5890625,
+                0.5527777777777778
+              ],
+              "center_px": [
+                1131,
+                597
+              ],
+              "center_method": "full_resolution_visual_review_red_assisted",
+              "center_uncertainty_px": 8
+            },
+            {
+              "index": 243,
+              "state": "absent",
+              "center": null,
+              "center_px": null
+            },
+            {
+              "index": 271,
+              "state": "absent",
+              "center": null,
+              "center_px": null
+            }
+          ],
+          "source_resolution_px": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "id": "episode_20261128_122912_334924",
+          "video": "/home/user/Documents/GitHub/Project-SHIONN/model_attempts/human_layout_validation_v1/goal_reached/episode_20261128_122912_334924/video.mp4",
+          "sha256": "1c1dc8bcd90975dafd8a2728285f4d4d42521343169bdccebcc0b7ea148dea23",
+          "frames": [
+            {
+              "index": 45,
+              "state": "visible",
+              "center": [
+                0.4109375,
+                0.5527777777777778
+              ],
+              "center_px": [
+                789,
+                597
+              ],
+              "center_method": "full_resolution_visual_review_red_assisted",
+              "center_uncertainty_px": 8
+            },
+            {
+              "index": 75,
+              "state": "visible",
+              "center": [
+                0.4109375,
+                0.5527777777777778
+              ],
+              "center_px": [
+                789,
+                597
+              ],
+              "center_method": "full_resolution_visual_review_red_assisted",
+              "center_uncertainty_px": 8
+            },
+            {
+              "index": 105,
+              "state": "visible",
+              "center": [
+                0.26927083333333335,
+                0.5370370370370371
+              ],
+              "center_px": [
+                517,
+                580
+              ],
+              "center_method": "full_resolution_visual_review_red_assisted",
+              "center_uncertainty_px": 8
+            },
+            {
+              "index": 135,
+              "state": "absent",
+              "center": null,
+              "center_px": null
+            },
+            {
+              "index": 166,
+              "state": "absent",
+              "center": null,
+              "center_px": null
+            },
+            {
+              "index": 286,
+              "state": "absent",
+              "center": null,
+              "center_px": null
+            }
+          ],
+          "source_resolution_px": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "id": "episode_20261128_122930_668387",
+          "video": "/home/user/Documents/GitHub/Project-SHIONN/model_attempts/human_layout_validation_v1/goal_reached/episode_20261128_122930_668387/video.mp4",
+          "sha256": "0275430613a5a7bf349174ac0b197792892d078420e1bc812260048d0f7a455e",
+          "frames": [
+            {
+              "index": 45,
+              "state": "visible",
+              "center": [
+                0.571875,
+                0.5425925925925926
+              ],
+              "center_px": [
+                1098,
+                586
+              ],
+              "center_method": "full_resolution_visual_review_red_assisted",
+              "center_uncertainty_px": 8
+            },
+            {
+              "index": 76,
+              "state": "visible",
+              "center": [
+                0.58125,
+                0.5481481481481482
+              ],
+              "center_px": [
+                1116,
+                592
+              ],
+              "center_method": "full_resolution_visual_review_red_assisted",
+              "center_uncertainty_px": 8
+            },
+            {
+              "index": 107,
+              "state": "absent",
+              "center": null,
+              "center_px": null
+            },
+            {
+              "index": 137,
+              "state": "visible",
+              "center": [
+                0.7848958333333333,
+                0.524074074074074
+              ],
+              "center_px": [
+                1507,
+                566
+              ],
+              "center_method": "full_resolution_visual_review_red_assisted",
+              "center_uncertainty_px": 8
+            },
+            {
+              "index": 168,
+              "state": "absent",
+              "center": null,
+              "center_px": null
+            },
+            {
+              "index": 290,
+              "state": "absent",
+              "center": null,
+              "center_px": null
+            }
+          ],
+          "source_resolution_px": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "id": "episode_20261128_122949_081027",
+          "video": "/home/user/Documents/GitHub/Project-SHIONN/model_attempts/human_layout_validation_v1/goal_reached/episode_20261128_122949_081027/video.mp4",
+          "sha256": "8fda862a73f8950d9c3f52f7fd653ae03dd1fc6944b5083a397bfd4095733ddd",
+          "frames": [
+            {
+              "index": 45,
+              "state": "visible",
+              "center": [
+                0.38333333333333336,
+                0.5685185185185185
+              ],
+              "center_px": [
+                736,
+                614
+              ],
+              "center_method": "full_resolution_visual_review_red_assisted",
+              "center_uncertainty_px": 8
+            },
+            {
+              "index": 76,
+              "state": "visible",
+              "center": [
+                0.38333333333333336,
+                0.5685185185185185
+              ],
+              "center_px": [
+                736,
+                614
+              ],
+              "center_method": "full_resolution_visual_review_red_assisted",
+              "center_uncertainty_px": 8
+            },
+            {
+              "index": 136,
+              "state": "absent",
+              "center": null,
+              "center_px": null
+            },
+            {
+              "index": 167,
+              "state": "absent",
+              "center": null,
+              "center_px": null
+            },
+            {
+              "index": 258,
+              "state": "absent",
+              "center": null,
+              "center_px": null
+            },
+            {
+              "index": 288,
+              "state": "absent",
+              "center": null,
+              "center_px": null
+            }
+          ],
+          "source_resolution_px": [
+            1920,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "id": "human_reacquisition_2026-11-29_train_group",
+      "role": "train",
+      "clips": [
+        {
+          "id": "episode_20261129_132700_449245",
+          "video": "/home/user/Documents/GitHub/Project-SHIONN/model_attempts/human_stationary_turn_reacquisition_v1/dev01/goal_reached/episode_20261129_132700_449245/video.mp4",
+          "sha256": "84dcd2eb73326b2fd021b9cac2b763279f571b66b1fd5cc363d05623f769f224",
+          "frames": [
+            {
+              "index": 77,
+              "state": "visible",
+              "center": [
+                0.5994791666666667,
+                0.5592592592592592
+              ],
+              "center_px": [
+                1151,
+                604
+              ],
+              "center_method": "full_resolution_visual_review_red_assisted",
+              "center_uncertainty_px": 8
+            },
+            {
+              "index": 128,
+              "state": "visible",
+              "center": [
+                0.21927083333333333,
+                0.6046296296296296
+              ],
+              "center_px": [
+                421,
+                653
+              ],
+              "center_method": "full_resolution_visual_review_red_assisted",
+              "center_uncertainty_px": 8
+            },
+            {
+              "index": 180,
+              "state": "visible",
+              "center": [
+                0.21927083333333333,
+                0.6046296296296296
+              ],
+              "center_px": [
+                421,
+                653
+              ],
+              "center_method": "full_resolution_visual_review_red_assisted",
+              "center_uncertainty_px": 8
+            },
+            {
+              "index": 231,
+              "state": "visible",
+              "center": [
+                0.21927083333333333,
+                0.6046296296296296
+              ],
+              "center_px": [
+                421,
+                653
+              ],
+              "center_method": "full_resolution_visual_review_red_assisted",
+              "center_uncertainty_px": 8
+            },
+            {
+              "index": 283,
+              "state": "visible",
+              "center": [
+                0.7828125,
+                0.5111111111111111
+              ],
+              "center_px": [
+                1503,
+                552
+              ],
+              "center_method": "full_resolution_visual_review_red_assisted",
+              "center_uncertainty_px": 8
+            },
+            {
+              "index": 386,
+              "state": "visible",
+              "center": [
+                0.6333333333333333,
+                0.5083333333333333
+              ],
+              "center_px": [
+                1216,
+                549
+              ],
+              "center_method": "full_resolution_visual_review_red_assisted",
+              "center_uncertainty_px": 15
+            },
+            {
+              "index": 489,
+              "state": "absent",
+              "center": null,
+              "center_px": null
+            }
+          ],
+          "source_resolution_px": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "id": "episode_20261129_132748_541829",
+          "video": "/home/user/Documents/GitHub/Project-SHIONN/model_attempts/human_stationary_turn_reacquisition_v1/dev02/goal_reached/episode_20261129_132748_541829/video.mp4",
+          "sha256": "aabb271c51c0b55f0d40d7cf63c39d28eb7a7d2de7f4ead3330abed5cb6f1d3d",
+          "frames": [
+            {
+              "index": 78,
+              "state": "visible",
+              "center": [
+                0.38125,
+                0.5722222222222222
+              ],
+              "center_px": [
+                732,
+                618
+              ],
+              "center_method": "full_resolution_visual_review_red_assisted",
+              "center_uncertainty_px": 8
+            },
+            {
+              "index": 130,
+              "state": "visible",
+              "center": [
+                0.6088541666666667,
+                0.6296296296296297
+              ],
+              "center_px": [
+                1169,
+                680
+              ],
+              "center_method": "full_resolution_visual_review_red_assisted",
+              "center_uncertainty_px": 8
+            },
+            {
+              "index": 183,
+              "state": "visible",
+              "center": [
+                0.6088541666666667,
+                0.6296296296296297
+              ],
+              "center_px": [
+                1169,
+                680
+              ],
+              "center_method": "full_resolution_visual_review_red_assisted",
+              "center_uncertainty_px": 8
+            },
+            {
+              "index": 235,
+              "state": "visible",
+              "center": [
+                0.6088541666666667,
+                0.6296296296296297
+              ],
+              "center_px": [
+                1169,
+                680
+              ],
+              "center_method": "full_resolution_visual_review_red_assisted",
+              "center_uncertainty_px": 8
+            },
+            {
+              "index": 339,
+              "state": "absent",
+              "center": null,
+              "center_px": null
+            },
+            {
+              "index": 496,
+              "state": "absent",
+              "center": null,
+              "center_px": null
+            }
+          ],
+          "source_resolution_px": [
+            1920,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fingerprinted-date-config-group-2026-11-22-fac0ad58763a",
+      "role": "train",
+      "clips": [
+        {
+          "id": "cube_placement.coordinated_relative.mXo8rZ",
+          "video": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/cube_placement.coordinated_relative.mXo8rZ/attempt_20261122_132428_496065.mp4",
+          "sha256": "35ee579fb7748f6a90b3aae68aeb749e6a07da3c68c33cd95eb0f95c4d0cac45",
+          "frames": [
+            {
+              "index": 26,
+              "state": "visible",
+              "center": [
+                0.65546875,
+                0.5597222222222222
+              ],
+              "center_px": [
+                839,
+                403
+              ],
+              "center_method": "full_resolution_visual_review_red_assisted",
+              "center_uncertainty_px": 8
+            },
+            {
+              "index": 131,
+              "state": "absent",
+              "center": null,
+              "center_px": null
+            },
+            {
+              "index": 184,
+              "state": "absent",
+              "center": null,
+              "center_px": null
+            },
+            {
+              "index": 289,
+              "state": "visible",
+              "center": [
+                0.715625,
+                0.5763888888888888
+              ],
+              "center_px": [
+                916,
+                415
+              ],
+              "center_method": "full_resolution_visual_review_red_assisted",
+              "center_uncertainty_px": 15
+            }
+          ],
+          "source_resolution_px": [
+            1280,
+            720
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fingerprinted-date-config-group-2026-11-22-890d05705ee5",
+      "role": "train",
+      "clips": [
+        {
+          "id": "cube_placement.direct.tWCbir",
+          "video": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/cube_placement.direct.tWCbir/attempt_20261122_140803_242526.mp4",
+          "sha256": "941d0cf507c0b60cb31e7b1e7707c34b9ddffb3e2d07e6bc857a560415216cab",
+          "frames": [
+            {
+              "index": 21,
+              "state": "visible",
+              "center": [
+                0.6453125,
+                0.5555555555555556
+              ],
+              "center_px": [
+                826,
+                400
+              ],
+              "center_method": "full_resolution_visual_review_red_assisted",
+              "center_uncertainty_px": 8
+            },
+            {
+              "index": 64,
+              "state": "visible",
+              "center": [
+                0.86484375,
+                0.6277777777777778
+              ],
+              "center_px": [
+                1107,
+                452
+              ],
+              "center_method": "full_resolution_visual_review_red_assisted",
+              "center_uncertainty_px": 8
+            },
+            {
+              "index": 107,
+              "state": "absent",
+              "center": null,
+              "center_px": null
+            },
+            {
+              "index": 150,
+              "state": "absent",
+              "center": null,
+              "center_px": null
+            },
+            {
+              "index": 193,
+              "state": "absent",
+              "center": null,
+              "center_px": null
+            },
+            {
+              "index": 235,
+              "state": "visible",
+              "center": [
+                0.85390625,
+                0.5277777777777778
+              ],
+              "center_px": [
+                1093,
+                380
+              ],
+              "center_method": "full_resolution_visual_review_red_assisted",
+              "center_uncertainty_px": 8
+            },
+            {
+              "index": 278,
+              "state": "visible",
+              "center": [
+                0.71796875,
+                0.5611111111111111
+              ],
+              "center_px": [
+                919,
+                404
+              ],
+              "center_method": "full_resolution_visual_review_red_assisted",
+              "center_uncertainty_px": 8
+            }
+          ],
+          "source_resolution_px": [
+            1280,
+            720
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fingerprinted-date-config-group-2026-11-23-1b06f8498c3c",
+      "role": "train",
+      "clips": [
+        {
+          "id": "cube_placement.direct_floor.Bo9mbU",
+          "video": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/cube_placement.direct_floor.Bo9mbU/attempt_20261123_193629_928101.mp4",
+          "sha256": "7eff77bb2de921b0fe31f02459edff15538d2e9172bbeb9b896c1758e8ba29a9",
+          "frames": [
+            {
+              "index": 25,
+              "state": "visible",
+              "center": [
+                0.65234375,
+                0.5597222222222222
+              ],
+              "center_px": [
+                835,
+                403
+              ],
+              "center_method": "full_resolution_visual_review_red_assisted",
+              "center_uncertainty_px": 8
+            },
+            {
+              "index": 127,
+              "state": "absent",
+              "center": null,
+              "center_px": null
+            },
+            {
+              "index": 178,
+              "state": "absent",
+              "center": null,
+              "center_px": null
+            },
+            {
+              "index": 229,
+              "state": "absent",
+              "center": null,
+              "center_px": null
+            },
+            {
+              "index": 330,
+              "state": "visible",
+              "center": [
+                0.7046875,
+                0.5458333333333333
+              ],
+              "center_px": [
+                902,
+                393
+              ],
+              "center_method": "full_resolution_visual_review_red_assisted",
+              "center_uncertainty_px": 8
+            }
+          ],
+          "source_resolution_px": [
+            1280,
+            720
+          ]
+        },
+        {
+          "id": "cube_placement.direct_floor.gR4XVa",
+          "video": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/cube_placement.direct_floor.gR4XVa/attempt_20261123_193340_338820.mp4",
+          "sha256": "94b5a33ec16af1048ffca547ffdc690f873bc079662e778b90213dd63d093dd1",
+          "frames": [
+            {
+              "index": 22,
+              "state": "visible",
+              "center": [
+                0.64609375,
+                0.5555555555555556
+              ],
+              "center_px": [
+                827,
+                400
+              ],
+              "center_method": "full_resolution_visual_review_red_assisted",
+              "center_uncertainty_px": 8
+            },
+            {
+              "index": 113,
+              "state": "absent",
+              "center": null,
+              "center_px": null
+            },
+            {
+              "index": 159,
+              "state": "absent",
+              "center": null,
+              "center_px": null
+            },
+            {
+              "index": 250,
+              "state": "visible",
+              "center": [
+                0.79140625,
+                0.5375
+              ],
+              "center_px": [
+                1013,
+                387
+              ],
+              "center_method": "full_resolution_visual_review_red_assisted",
+              "center_uncertainty_px": 8
+            },
+            {
+              "index": 295,
+              "state": "visible",
+              "center": [
+                0.7171875,
+                0.5763888888888888
+              ],
+              "center_px": [
+                918,
+                415
+              ],
+              "center_method": "full_resolution_visual_review_red_assisted",
+              "center_uncertainty_px": 15
+            }
+          ],
+          "source_resolution_px": [
+            1280,
+            720
+          ]
+        },
+        {
+          "id": "cube_placement.direct_floor.u3yRWN",
+          "video": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/cube_placement.direct_floor.u3yRWN/attempt_20261123_193517_140374.mp4",
+          "sha256": "8503a07c98cfad96697c95cec63fe98d93863d4e53754d029d00f7b0053e76f3",
+          "frames": [
+            {
+              "index": 24,
+              "state": "visible",
+              "center": [
+                0.64140625,
+                0.5555555555555556
+              ],
+              "center_px": [
+                821,
+                400
+              ],
+              "center_method": "full_resolution_visual_review_red_assisted",
+              "center_uncertainty_px": 8
+            },
+            {
+              "index": 122,
+              "state": "absent",
+              "center": null,
+              "center_px": null
+            },
+            {
+              "index": 171,
+              "state": "absent",
+              "center": null,
+              "center_px": null
+            },
+            {
+              "index": 269,
+              "state": "visible",
+              "center": [
+                0.6921875,
+                0.5319444444444444
+              ],
+              "center_px": [
+                886,
+                383
+              ],
+              "center_method": "full_resolution_visual_review_red_assisted",
+              "center_uncertainty_px": 8
+            }
+          ],
+          "source_resolution_px": [
+            1280,
+            720
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fingerprinted-teacher-Nov24-Js4HWF",
+      "role": "evaluation",
+      "clips": [
+        {
+          "id": "cube_full.early_floor.Js4HWF",
+          "video": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/cube_full.early_floor.Js4HWF/attempt_20261124_084700_830532.mp4",
+          "sha256": "c7f1a40fbe31759993a5f84c2f803586c4140af0005a999dc09657b13081a926",
+          "frames": [
+            {
+              "index": 106,
+              "state": "absent",
+              "center": null,
+              "center_px": null
+            },
+            {
+              "index": 248,
+              "state": "visible",
+              "center": [
+                0.6984375,
+                0.5347222222222222
+              ],
+              "center_px": [
+                894,
+                385
+              ],
+              "center_method": "full_resolution_visual_review_red_assisted",
+              "center_uncertainty_px": 8
+            },
+            {
+              "index": 603,
+              "state": "absent",
+              "center": null,
+              "center_px": null
+            },
+            {
+              "index": 674,
+              "state": "absent",
+              "center": null,
+              "center_px": null
+            }
+          ],
+          "source_resolution_px": [
+            1280,
+            720
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fingerprinted-date-config-group-2026-11-23-f2490761fd71",
+      "role": "evaluation",
+      "clips": [
+        {
+          "id": "cube_full.direct_floor.6yhhf7",
+          "video": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/cube_full.direct_floor.6yhhf7/attempt_20261123_194521_223453.mp4",
+          "sha256": "8987b37c2fa4f513e3a77827394583e7fabf848c9048184173581e79484e50de",
+          "frames": [
+            {
+              "index": 29,
+              "state": "visible",
+              "center": [
+                0.653125,
+                0.5625
+              ],
+              "center_px": [
+                836,
+                405
+              ],
+              "center_method": "full_resolution_visual_review_red_assisted",
+              "center_uncertainty_px": 8
+            },
+            {
+              "index": 88,
+              "state": "absent",
+              "center": null,
+              "center_px": null
+            },
+            {
+              "index": 148,
+              "state": "absent",
+              "center": null,
+              "center_px": null
+            },
+            {
+              "index": 266,
+              "state": "visible",
+              "center": [
+                0.71953125,
+                0.5680555555555555
+              ],
+              "center_px": [
+                921,
+                409
+              ],
+              "center_method": "full_resolution_visual_review_red_assisted",
+              "center_uncertainty_px": 8
+            },
+            {
+              "index": 504,
+              "state": "absent",
+              "center": null,
+              "center_px": null
+            },
+            {
+              "index": 563,
+              "state": "absent",
+              "center": null,
+              "center_px": null
+            }
+          ],
+          "source_resolution_px": [
+            1280,
+            720
+          ]
+        },
+        {
+          "id": "cube_full.direct_floor.Lt8B2J",
+          "video": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/cube_full.direct_floor.Lt8B2J/attempt_20261123_194607_344647.mp4",
+          "sha256": "857d80acaa1cf57d1812c50f8478db45ab90b98396233060813c31f08988ac0e",
+          "frames": [
+            {
+              "index": 30,
+              "state": "visible",
+              "center": [
+                0.66015625,
+                0.5625
+              ],
+              "center_px": [
+                845,
+                405
+              ],
+              "center_method": "full_resolution_visual_review_red_assisted",
+              "center_uncertainty_px": 8
+            },
+            {
+              "index": 90,
+              "state": "absent",
+              "center": null,
+              "center_px": null
+            },
+            {
+              "index": 151,
+              "state": "absent",
+              "center": null,
+              "center_px": null
+            },
+            {
+              "index": 271,
+              "state": "visible",
+              "center": [
+                0.70703125,
+                0.5347222222222222
+              ],
+              "center_px": [
+                905,
+                385
+              ],
+              "center_method": "full_resolution_visual_review_red_assisted",
+              "center_uncertainty_px": 8
+            },
+            {
+              "index": 513,
+              "state": "absent",
+              "center": null,
+              "center_px": null
+            },
+            {
+              "index": 573,
+              "state": "absent",
+              "center": null,
+              "center_px": null
+            }
+          ],
+          "source_resolution_px": [
+            1280,
+            720
+          ]
+        },
+        {
+          "id": "cube_full.direct_floor.XkX9HS",
+          "video": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/cube_full.direct_floor.XkX9HS/attempt_20261123_193946_361475.mp4",
+          "sha256": "6e104a9f1a7dba8237a3e6c8bf13d5b13be5a63e9a3e559b7bef4cadc3699653",
+          "frames": [
+            {
+              "index": 30,
+              "state": "visible",
+              "center": [
+                0.65859375,
+                0.5638888888888889
+              ],
+              "center_px": [
+                843,
+                406
+              ],
+              "center_method": "full_resolution_visual_review_red_assisted",
+              "center_uncertainty_px": 15
+            },
+            {
+              "index": 91,
+              "state": "absent",
+              "center": null,
+              "center_px": null
+            },
+            {
+              "index": 153,
+              "state": "absent",
+              "center": null,
+              "center_px": null
+            },
+            {
+              "index": 275,
+              "state": "visible",
+              "center": [
+                0.7171875,
+                0.5722222222222222
+              ],
+              "center_px": [
+                918,
+                412
+              ],
+              "center_method": "full_resolution_visual_review_red_assisted",
+              "center_uncertainty_px": 8
+            },
+            {
+              "index": 521,
+              "state": "absent",
+              "center": null,
+              "center_px": null
+            },
+            {
+              "index": 582,
+              "state": "absent",
+              "center": null,
+              "center_px": null
+            }
+          ],
+          "source_resolution_px": [
+            1280,
+            720
+          ]
+        }
+      ]
+    }
+  ],
+  "dataset_version": "button_heatmap_feasibility_v2",
+  "derived_from_manifest": "docs/experiments/cube_detection/button_heatmap_feasibility_v1.json",
+  "derived_from_sha256": "6c47f0e993cda79b204243b3836caa7dde3535e7cb7d268bdddb644cb22a84cb",
+  "center_annotation": {
+    "target_definition": "Visual center of the red pressure-pad surface, not pedestal base or cube.",
+    "method": "Reviewed visible samples in enlarged crops decoded at each video\u2019s original resolution. A permissive high-resolution red-component centroid served as a placement aid; the target was visually checked in each crop. Pixel centers are rounded integer source pixels.",
+    "uncertainty_px": {
+      "typical": 8,
+      "difficult_upper_estimate": 15
+    },
+    "limitations": "The annotation aid uses color, so comparison with the existing color detector is not fully independent. These labels support a bounded feasibility screen only."
+  }
+}
