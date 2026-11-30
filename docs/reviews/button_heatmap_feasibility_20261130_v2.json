@@ -280,5 +280,11 @@
   "evaluation_reproduction_commands": [
     ".venv/bin/python -m scripts.diagnostics.train_button_heatmap docs/experiments/cube_detection/button_heatmap_feasibility_v2.json model_attempts/button_heatmap_feasibility_v2_xy_replay --checkpoint model_attempts/button_heatmap_feasibility_v2/pilot.pt",
     ".venv/bin/python -m scripts.diagnostics.train_button_heatmap docs/experiments/cube_detection/button_heatmap_feasibility_v2.json model_attempts/button_heatmap_feasibility_v1_on_v2_labels --checkpoint model_attempts/button_heatmap_feasibility_v1/pilot.pt"
-  ]
+  ],
+  "failure_review": {
+    "method": "Reviewed a frame overlay of all seven detected positive evaluation frames plus the absent false positive. Ground-truth and predicted centers were overlaid on the source screenshots after resize to the 640x360 model-input scale.",
+    "observed": "Six of seven positive detections predicted x=420 or x=428 while reviewed centers ranged from x=418 to x=460.5. On three frames with centers around x=447 to x=459, this produced horizontal errors of about 24.5 to 39 px. One case predicted x=496 for a center at x=460.5. The sole absent-frame false positive peaked at y=0, the top image boundary.",
+    "interpretation": "This pattern is consistent with a screen-position prior that does not track the pad as its bearing changes, plus a possible image-boundary peak artifact. The small, repeated-geometry evaluation cannot establish either as the general failure mechanism.",
+    "decision_effect": "Supports stopping further fitting on this holdout and collecting more varied center positions with independent pixel annotations before changing architecture or threshold."
+  }
 }

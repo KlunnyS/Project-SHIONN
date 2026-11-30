@@ -46,8 +46,11 @@ Repository stabilization baseline: checkout branched from `df9bceff3f173f5343c18
   baseline detected 4/7 positives, localized all four detections within 16 px,
   had 0/15 false positives, and median 2D error 1.205 px. The x/y replay is in
   `model_attempts/button_heatmap_feasibility_v2_xy_replay/evaluation.json` and
-  `model_attempts/button_heatmap_feasibility_v1_on_v2_labels/evaluation.json`. Decision:
-  research-only; do not integrate or repeat on this holdout. See
+  `model_attempts/button_heatmap_feasibility_v1_on_v2_labels/evaluation.json`. A
+  frame overlay shows six of seven learned predictions clustered at x=420–428
+  despite labeled centers spanning x=418–460; the only absent false positive
+  peaked at the top boundary. This suggests a screen-position prior but is not
+  conclusive with seven positives. Decision: research-only; do not integrate or repeat on this holdout. See
   [`button_heatmap_feasibility_20261130_v2.json`](reviews/button_heatmap_feasibility_20261130_v2.json).
   `eval01` remains excluded.
 - The existing CNN/GRU remains the learned baseline. The latest evidence still
