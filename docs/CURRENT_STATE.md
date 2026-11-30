@@ -9,7 +9,7 @@ the complete March submission objective. See the [revised delivery objective](MA
 
 ## Active development state — 2026-11-30
 
-Repository stabilization baseline: checkout branched from `df9bceff3f173f5343c1830d5dd0e96209091cad` (original branch `main`) to `codex/shionn-data-first-20261130`; no reset or stash was used. The inherited worktree was already broad and mixed: 65 modified tracked paths, 81 tracked deletions, 187 untracked status entries (652 total paths including individual untracked files at inspection), and a 146-file tracked diff before these updates. This inventory is a safety baseline, not an endorsement of every change. Six scoped commits are pushed to the explicit organization topic branch: `7c20671`, `c7262a5`, `168d3b7`, `0f64e7f`, `acb462d`, and `3ea3881`. They preserve the approved plan, detector feasibility record, recorder session identity, and separated collection assignment. No merge or PR was created. The remaining inherited worktree stays unstaged and uncommitted; generated checkpoints/results under `model_attempts/` remain outside Git.
+Repository stabilization baseline: checkout branched from `df9bceff3f173f5343c1830d5dd0e96209091cad` (original branch `main`) to `codex/shionn-data-first-20261130`; no reset or stash was used. The inherited worktree was already broad and mixed: 65 modified tracked paths, 81 tracked deletions, 187 untracked status entries (652 total paths including individual untracked files at inspection), and a 146-file tracked diff before these updates. This inventory is a safety baseline, not an endorsement of every change. Scoped commits have pushed the approved plan, detector feasibility result, recorder session identity, role-separated collection assignments, and current-state reconciliation to the explicit organization topic branch `codex/shionn-data-first-20261130`. No merge or PR was created. The remaining inherited worktree stays unstaged and uncommitted; generated checkpoints/results under `model_attempts/` remain outside Git.
 
 - The user approved the data-first priorities and the provisional campaign:
   8 full demonstrations; about 30 approach/pickup; 30 carry/place; 10–15
@@ -52,9 +52,9 @@ Repository stabilization baseline: checkout branched from `df9bceff3f173f5343c18
 - Repository stabilization remains time-boxed on
   `codex/shionn-data-first-20261130`. The inherited worktree is heavily
   modified (tracked edits/deletions and many untracked user/project files);
-  those changes remain preserved and unstaged. Only the six named coherent
-  commits above were committed and pushed, using the explicit repository URL;
-  no broad staging, destructive cleanup, merge, or PR was performed. The
+  those changes remain preserved and unstaged. Only reviewed coherent files
+  were committed and pushed using the explicit repository URL; no broad
+  staging, destructive cleanup, merge, or PR was performed. The
   configured `origin` has two push URLs, so continue to name the repository
   explicitly for pushes.
 - No live gameplay attempt was made. All previous bounded gameplay
