@@ -1,7 +1,7 @@
 {
   "schema": "shionn_learned_puzzle_live_diagnostic_plan_v1",
   "date": "2026-11-30",
-  "status": "prepared_pending_user_gameplay_approval",
+  "status": "completed_one_attempt",
   "question": "Does the current learned policy make useful movement, camera, and pickup/placement interaction decisions from the ordinary start of the cube-button chamber when allowed to act closed-loop for one bounded attempt?",
   "scope": "One exploratory live diagnostic only. Not a controlled comparison, success-rate estimate, promotion test, or generalization claim.",
   "baseline": {
@@ -39,5 +39,6 @@
   ],
   "decision_rule": "Use the single run to identify the highest completed capability and a failure mechanism. Do not claim reliability or tune/promote from this result. If capture, focus, or cleanup is invalid, report it separately and do not interpret policy performance.",
   "cleanup": "Runner must release held inputs, finalize video/action logs, return Portal 2 to its main menu, record cleanup separately, and leave the Portal 2 process running.",
-  "authorization": "Do not execute until the user approves this exact run."
+  "authorization": "The user approved this exact single attempt on 2026-11-30. This does not authorize another live run.",
+  "result": "docs/reviews/learned_puzzle_bc_v2_live_diagnostic_20261130.json"
 }

@@ -78,11 +78,22 @@ Repository stabilization baseline: checkout branched from `df9bceff3f173f5343c18
   group excluded from fitting. This evaluates new human trajectories on known
   layouts, not unseen-layout generalization. Both command templates passed
   recorder argument validation; no campaign recordings exist yet.
-- A one-attempt, 60-second learned-policy gameplay diagnostic is prepared in
-  `docs/experiments/closed_loop_20261118/learned_puzzle_bc_v2_diagnostic_plan_20261130.json`.
-  It pins checkpoint `0b3cfe0c…f1ab9b`, the v2 training split and an explicit
-  no-teacher-substitution policy. Its command parses, but awaits the user's
-  permission to start/run Portal 2; no attempt has been made.
+- The pre-registered one-attempt learned-policy diagnostic ran on 2026-11-30
+  after user approval. It used the ordinary spawn, the v2 checkpoint and split,
+  and no teacher substitution. The mouse preflight passed and the policy issued
+  47 forward ticks and 51 nonzero mouse ticks in its first 6.2 seconds, then
+  emitted idle decisions. It never predicted `use`; no pickup, button activation
+  or goal event occurred. A `policy_freeze` diagnostic appeared at 7.25 seconds,
+  but the runner kept idling until Hyprland focus moved to Code - OSS at 50.03
+  seconds, when the guard stopped the attempt. Input release, device detach,
+  focus restoration and Source-confirmed menu cleanup all succeeded; Portal 2
+  stayed running. See
+  `docs/reviews/learned_puzzle_bc_v2_live_diagnostic_20261130.json` and the
+  hash-pinned media under `model_attempts/learned_puzzle_bc_v2_live_diagnostic_20261130/`.
+  In response, `run_imitation.py` now has a conservative 10-second continuous-
+  idle cutoff that records `policy_freeze` as the stop reason and enters the
+  normal release/menu cleanup path. This code change has not yet been tested or
+  live-verified; no further gameplay run is authorized by the prior approval.
 - The missing named-start human recording was not found at the expected local
   root or external recording root during this continuation. No replacement is
   assigned; this does not block other data preparation.
@@ -94,9 +105,10 @@ Repository stabilization baseline: checkout branched from `df9bceff3f173f5343c18
   staging, destructive cleanup, merge, or PR was performed. The
   configured `origin` has two push URLs, so continue to name the repository
   explicitly for pushes.
-- No live gameplay attempt was made. All previous bounded gameplay
-  authorization and cleanup requirements remain in force; this plan does not
-  expand them.
+- The one approved live attempt is complete. Any further live run needs its own
+  authorization; the previous approval was limited to this diagnostic. The
+  result establishes an idle-policy failure signature, not learned
+  manipulation.
 
 ## Verified capabilities and limits
 
