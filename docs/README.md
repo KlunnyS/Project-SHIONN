@@ -1,29 +1,41 @@
-# Documentation index
+# SHIONN documentation
+
+SHIONN is developing reusable visual puzzle-solving capabilities for simple,
+spatially varied Portal 2 cube-button chambers. The March 2027 minimum is a
+meaningful learned cube-manipulation demonstration; the existing hybrid
+teacher remains an independent expert and fallback. See [delivery objectives](MARCH_2027_DELIVERY.md).
 
 ## Start here
 
-- [Navigation status](NAVIGATION.md): current milestone, evidence, limits and next action.
-- [Paired-goal collection](PAIRED_VISUAL_GOAL_COLLECTION_2026_11_15.md): first-pair commands and release gates.
-- [Data requirements](DATA_REQUIREMENTS_AND_COLLECTION_PLAN.md): preparation schedule and quantities.
-- [Visual-goal implementation](VISUAL_GOAL_IMPLEMENTATION_2026_11_15.md): model, loader, provenance and evaluation APIs.
+1. [Current state](CURRENT_STATE.md)
+2. [March 2027 delivery](MARCH_2027_DELIVERY.md)
+3. [Next actions](NEXT_ACTIONS.md)
+4. [Data requirements and human collection plan](DATA_REQUIREMENTS_AND_COLLECTION_PLAN.md)
 
-## Operational guides
+Use these pages to orient a fresh session, then inspect the relevant code and
+guides. The [documentation policy](DOCUMENTATION_POLICY.md) governs updates.
 
-- [Program guide](PROGRAM_GUIDE.md), [CLI reference](CLI_REFERENCE.md).
-- [Registered starts](REGISTERED_STARTS.md).
-- [Chamber authoring](CHAMBER_AUTHORING.md), [goal-choice specification](GOAL_CHOICE_CHAMBER_SPEC.md).
-- [Benchmarking](BENCHMARKING.md), [recurrent imitation](RECURRENT_IMITATION.md).
-- [Training runbook](TRAINING_RUNBOOK.md): existing pipeline and dated run records.
-- [Frozen splits](DATA_SPLIT.md), [March delivery plan](MARCH_2027_PLAN.md).
-- [Arch/Niri setup](NIRI_ARCH_SETUP.md).
+## Operational and technical references
 
-## Research and history
+- [Cube-button chamber and puzzle runs](guides/CUBE_BUTTON_PUZZLE.md)
+- [CLI](guides/CLI_REFERENCE.md), [training runbook](TRAINING_RUNBOOK.md),
+  [frozen data splits](guides/DATA_SPLIT.md), and [benchmarking](guides/BENCHMARKING.md)
+- [Chamber authoring](guides/CHAMBER_AUTHORING.md), [registered starts](guides/REGISTERED_STARTS.md),
+  and [Niri/Arch setup](guides/NIRI_ARCH_SETUP.md)
+- [Program and data flow](architecture/PROGRAM_GUIDE.md), [recurrent policy](architecture/RECURRENT_IMITATION.md),
+  [visual-goal contracts](architecture/VISUAL_GOAL_IMPLEMENTATION_2026_11_15.md), and
+  [decision-rate contract](architecture/MODEL_DECISION_RATE.md)
+- [Active cube perception pilot](experiments/cube_detection/README.md)
+- [Button heatmap feasibility result](reviews/button_heatmap_feasibility_20261130.json)
+- [Offline analysis utilities](../scripts/analysis/README.md)
+- [SHIONN Sandbox fallback](sandbox/README.md)
 
-Dated audits, reviews and experiment protocols record contemporaneous evidence.
-A newer maintained guide may supersede their proposed commands or next steps.
-Keep hashes, exclusions and negative results; do not treat historical proposals
-as completed experiments. Older broad experiments remain in the [model roadmap](MODEL_ROADMAP.md).
+## Historical evidence
 
-The [research roadmap](SHIONN_Goal_Directed_Navigation_Roadmap_v2.md) is a proposal,
-not proof of implementation or gameplay outcomes. Superseded chamber/protocol
-content is preserved under [archive/navigation](archive/navigation/README.md).
+Consult the [archive and relocation inventory](archive/README.md) for specific
+findings, reproductions, decisions, or constraints. Archived plans record past
+proposals. The delivery and next-actions pages govern current work.
+
+## Repository layout
+
+- [Script organization](../scripts/README.md)
