@@ -152,6 +152,23 @@ targeted category, cover all four development layouts before repeating a
 layout. A clip may contain more than one behavior; retain the continuous
 context and later annotate the actual event. Do not use `eval01`.
 
+#### Targeted-clip path into training
+
+Keep these captures in their original outcome folders. Review video, ordered
+action rows, the intended event, and the preceding context; media integrity and
+`--skill-focus` do not establish that the intended skill occurred. Preprocess
+reviewed candidates into a dedicated skill cache. Preserve one stable session
+ID across that sitting's map-specific invocations. To fit any candidate, obtain
+hash-pinned training-membership approval, then create a new version of the
+puzzle split that retains the old entries and registers the skill cache under
+its own non-`base` `cache_group`, with each capture assigned `train` and its
+actual session ID. Keep the current v2 split immutable and keep development or
+independent-validation sessions out of this extra training group. The training
+CLI accepts an extra cache only when its episode IDs and group are registered
+in the selected frozen split; pass that cache through
+`--train-extra-cache-dir`. This preserves provenance and prevents a focused
+clip from entering the learned cohort merely because it has clean media.
+
 #### Assignment C — independent validation
 
 Do not record this until a valid start and the named-start capture status have
