@@ -47,7 +47,7 @@ def score_jump_rows(rows: list[dict], thresholds: tuple[float, ...]) -> list[dic
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action_comparison", type=Path,
-                        help="action_comparison.csv from benchmark_expert.py")
+                        help="action_comparison.csv from scripts.benchmarking.benchmark_expert.py")
     parser.add_argument("--threshold", type=float, action="append", dest="thresholds",
                         help="Repeat to replace the default 0.1–0.9 sweep")
     parser.add_argument("--output", type=Path, help="Defaults beside the input CSV")
