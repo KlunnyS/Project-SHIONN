@@ -1,0 +1,43 @@
+{
+  "schema": "shionn_learned_puzzle_live_diagnostic_plan_v1",
+  "date": "2026-11-30",
+  "status": "prepared_pending_user_gameplay_approval",
+  "question": "Does the current learned policy make useful movement, camera, and pickup/placement interaction decisions from the ordinary start of the cube-button chamber when allowed to act closed-loop for one bounded attempt?",
+  "scope": "One exploratory live diagnostic only. Not a controlled comparison, success-rate estimate, promotion test, or generalization claim.",
+  "baseline": {
+    "checkpoint": "model_attempts/puzzle_phase_useweight_20261129/progress/checkpoints/best.pt",
+    "checkpoint_sha256": "0b3cfe0ca9eb35e16994a59553919aa62479ea5dae12a2bfc8fba60422f1ab9b",
+    "architecture": "shionn_imitation_v5_gru_puzzle_progress_binned",
+    "dataset_split": "data/splits/puzzle-bc-dev-2026-11-v2.json",
+    "dataset_split_sha256": "2ee0817df57c7dc4f97e7f13d7c848689fe6e39e2851e463c7c8481098a23753",
+    "known_limit": "Offline teacher-forced replay recovered one of two use labels with four false-positive frames, while missing the carry/place use label; those frames formed one alert span."
+  },
+  "run": {
+    "map": "shionn_cube_button_v1",
+    "start": "ordinary map spawn; no registered pose or teacher setup",
+    "attempt_limit": 1,
+    "duration_seconds": 60,
+    "device": "auto (use CUDA when available)",
+    "inference": "checkpoint selects all policy actions from screenshot-derived observations and recurrent state; no teacher action substitution",
+    "supervision": "focus guard and duration limit only; no scripted movement or interaction",
+    "capture": {
+      "fps": 24,
+      "resolution": [1920, 1080],
+      "output": "DP-1",
+      "video": true,
+      "actions_and_events": true
+    },
+    "command": ".venv/bin/python run_imitation.py --checkpoint model_attempts/puzzle_phase_useweight_20261129/progress/checkpoints/best.pt --device auto --map shionn_cube_button_v1 --max-seconds 60 --countdown 5 --keep-focused --hyprland-focus-guard --mouse-preflight --hyprland-confine-pointer --virtual-policy-input --record-video --recording-dir model_attempts/learned_puzzle_bc_v2_live_diagnostic_20261130 --log-actions --log-file model_attempts/learned_puzzle_bc_v2_live_diagnostic_20261130/attempt.jsonl --output DP-1"
+  },
+  "measurements": [
+    "completion stage and terminal outcome",
+    "pickup event and visual carrying evidence",
+    "placement attempt, button activation, and post-release verification",
+    "predicted use spans and false presses, scored at event level rather than per-frame accuracy alone",
+    "camera/movement action distribution, stalls, focus loss, and stop reason",
+    "input release, artifact finalization, and verified main-menu return"
+  ],
+  "decision_rule": "Use the single run to identify the highest completed capability and a failure mechanism. Do not claim reliability or tune/promote from this result. If capture, focus, or cleanup is invalid, report it separately and do not interpret policy performance.",
+  "cleanup": "Runner must release held inputs, finalize video/action logs, return Portal 2 to its main menu, record cleanup separately, and leave the Portal 2 process running.",
+  "authorization": "Do not execute until the user approves this exact run."
+}

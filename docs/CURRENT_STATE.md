@@ -54,6 +54,11 @@ Repository stabilization baseline: checkout branched from `df9bceff3f173f5343c18
   group excluded from fitting. This evaluates new human trajectories on known
   layouts, not unseen-layout generalization. Both command templates passed
   recorder argument validation; no campaign recordings exist yet.
+- A one-attempt, 60-second learned-policy gameplay diagnostic is prepared in
+  `docs/experiments/closed_loop_20261118/learned_puzzle_bc_v2_diagnostic_plan_20261130.json`.
+  It pins checkpoint `0b3cfe0c…f1ab9b`, the v2 training split and an explicit
+  no-teacher-substitution policy. Its command parses, but awaits the user's
+  permission to start/run Portal 2; no attempt has been made.
 - The missing named-start human recording was not found at the expected local
   root or external recording root during this continuation. No replacement is
   assigned; this does not block other data preparation.
