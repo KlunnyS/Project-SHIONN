@@ -39,8 +39,11 @@ Repository stabilization baseline: checkout branched from `df9bceff3f173f5343c18
   shows 1/2 interaction events on the one approved validation episode after
   targeted weighting, and no learned manipulation success in gameplay. The
   approved v2 train role has 25 episodes and 12,647 non-idle action rows,
-  including 76 `use` positives (0.60%); the single validation episode has two
-  `use` labels. Do not fit another variant against it. Assignment A separates
+  including 76 `use` positives (0.60%). These form 52 contiguous encoded action
+  spans: 38 one-tick spans in 19 teacher episodes and 14 spans lasting 2–4
+  ticks across six human episodes. Spans are not independently verified
+  interaction outcomes. The single validation episode has two `use` labels.
+  Do not fit another variant against it. Assignment A separates
   four-layout demonstrations into a training-candidate session (membership
   pending hash review/approval) and a session-held-out development-validation
   group excluded from fitting. This evaluates new human trajectories on known
