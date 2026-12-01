@@ -21,14 +21,24 @@ venv
 .agents
 plugins/
 AGENTS.md
+!/AGENTS.md
 handoff.md
-
+docs/Maturita
 # Recorded demonstrations and generated training data
 episodes*
 data/datasets/*cached_frames
+# Versioned cache arrays and metadata are regenerated from source episodes;
+# keep them local instead of committing multi-gigabyte training caches.
+data/datasets/
 models/imitation/checkpoints*
 models/imitation/backups
 model_attempts
+
+# Generated visual review products stay alongside local source recordings.
+docs/experiments/**/*.jpg
+docs/experiments/**/*.png
+docs/reviews/*.jpg
+docs/reviews/*.png
 
 run_tests
 
