@@ -132,6 +132,16 @@ Repository stabilization baseline: checkout branched from `df9bceff3f173f5343c18
   `docs/proposals/puzzle_bc_human_skill_batch_session01_train_proposal_20261201.json`
   and the `human_skill_batch_session01` section of
   `docs/reviews/puzzle_bc_dataset_statistics_20261201.json`.
+  The existing v2 CNN/GRU checkpoint was then replayed once on the four untouched
+  session02 validation clips using action labels only, with no phase annotations
+  or threshold tuning. On 776 usable frames it predicted zero positive `use`
+  ticks against 19 labels and hit 0/8 encoded positive-use spans; semantic event
+  recall remains unknown. Forward recall was 89.1%, left strafe 15.0%, and right
+  strafe 21.4%; mouse-bin agreement was 36.5% dx and 29.0% dy. This is
+  teacher-forced offline agreement, not gameplay or placement success. The fresh
+  result supports collecting the missing corrective interactions before a
+  bounded fit. Full artifact:
+  `docs/reviews/puzzle_bc_v2_on_human_session02_20261201.json`.
 - The 150-frame button feasibility proposal has completed visibility triage;
   all source hashes, frame counts, and selected-frame decoding were verified.
   The user approved the exact 11-train/4-evaluation video roles. A source-pixel

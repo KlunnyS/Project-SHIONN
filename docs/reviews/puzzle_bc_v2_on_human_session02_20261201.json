@@ -1,0 +1,583 @@
+{
+  "schema": "shionn_puzzle_bc_action_only_validation_replay_v1",
+  "experiment_id": "puzzle-bc-v2-on-human-session02-action-only-replay",
+  "objective": "Score the frozen v2 checkpoint once on the newly assigned held-out session02 human validation cohort, without phase annotations or threshold tuning.",
+  "checkpoint": "model_attempts/puzzle_phase_useweight_20261129/progress/checkpoints/best.pt",
+  "checkpoint_sha256": "0b3cfe0ca9eb35e16994a59553919aa62479ea5dae12a2bfc8fba60422f1ab9b",
+  "checkpoint_split_id": "puzzle-bc-dev-2026-11-v2",
+  "evaluation_split": "data/splits/puzzle-bc-dev-2026-12-v4.json",
+  "evaluation_split_id": "puzzle-bc-dev-2026-12-v4",
+  "evaluation_split_sha256": "3615ed3cbd098efb9e7cb285a75093797207b42b6ce1994c6b75ae01c6e053ef",
+  "cache_dir": "/mnt/extra/Project-SHIONN/puzzle_bc_dev_20261201_v4/base",
+  "evaluation_data": "Four human-complete-devval-s02 episodes, assigned validation in v4; all four kept training_approved=false. No session02 phase boundaries were read or created.",
+  "method": "Sequential teacher-forced screenshot replay with episode-local GRU reset, existing checkpoint decoding/thresholds, no engine state input, no phase labels, no training or threshold tuning. This is action agreement, not autonomous gameplay, placement verification, or independent configuration generalization.",
+  "aggregate_binary_actions": {
+    "move_w": {
+      "tn": 199,
+      "fp": 34,
+      "fn": 59,
+      "tp": 484,
+      "positive_labels": 543,
+      "predicted_positive": 518,
+      "recall": 0.8913443830570903,
+      "precision": 0.9343629343629344,
+      "balanced_accuracy": 0.8727108181379872
+    },
+    "move_a": {
+      "tn": 693,
+      "fp": 3,
+      "fn": 68,
+      "tp": 12,
+      "positive_labels": 80,
+      "predicted_positive": 15,
+      "recall": 0.15,
+      "precision": 0.8,
+      "balanced_accuracy": 0.5728448275862069
+    },
+    "move_s": {
+      "tn": 776,
+      "fp": 0,
+      "fn": 0,
+      "tp": 0,
+      "positive_labels": 0,
+      "predicted_positive": 0,
+      "recall": null,
+      "precision": null,
+      "balanced_accuracy": null
+    },
+    "move_d": {
+      "tn": 718,
+      "fp": 2,
+      "fn": 44,
+      "tp": 12,
+      "positive_labels": 56,
+      "predicted_positive": 14,
+      "recall": 0.21428571428571427,
+      "precision": 0.8571428571428571,
+      "balanced_accuracy": 0.6057539682539682
+    },
+    "jump": {
+      "tn": 776,
+      "fp": 0,
+      "fn": 0,
+      "tp": 0,
+      "positive_labels": 0,
+      "predicted_positive": 0,
+      "recall": null,
+      "precision": null,
+      "balanced_accuracy": null
+    },
+    "use": {
+      "tn": 757,
+      "fp": 0,
+      "fn": 19,
+      "tp": 0,
+      "positive_labels": 19,
+      "predicted_positive": 0,
+      "recall": 0.0,
+      "precision": null,
+      "balanced_accuracy": 0.5
+    },
+    "fire_left": {
+      "tn": 776,
+      "fp": 0,
+      "fn": 0,
+      "tp": 0,
+      "positive_labels": 0,
+      "predicted_positive": 0,
+      "recall": null,
+      "precision": null,
+      "balanced_accuracy": null
+    },
+    "fire_right": {
+      "tn": 776,
+      "fp": 0,
+      "fn": 0,
+      "tp": 0,
+      "positive_labels": 0,
+      "predicted_positive": 0,
+      "recall": null,
+      "precision": null,
+      "balanced_accuracy": null
+    }
+  },
+  "aggregate_mouse": {
+    "dx": {
+      "samples": 776,
+      "bin_agreement": 0.3646907216494845,
+      "sign_agreement": 0.5502577319587629,
+      "mae": 37.07860824742268
+    },
+    "dy": {
+      "samples": 776,
+      "bin_agreement": 0.28994845360824745,
+      "sign_agreement": 0.5528350515463918,
+      "mae": 16.13015463917526
+    }
+  },
+  "aggregate_encoded_use_spans": {
+    "label_spans": 8,
+    "spans_with_any_predicted_use_tick": 0,
+    "span_hit_rate": 0.0,
+    "semantic_use_event_recall": null,
+    "note": "Span matches are based on recorded positive use action ticks, not semantic interaction events."
+  },
+  "episodes": {
+    "episode_20261201_200952_034825": {
+      "map": "shionn_cube_layout_dev01",
+      "source_session": "human-complete-devval-s02",
+      "raw_frames": 282,
+      "usable_frames": 205,
+      "binary_actions": {
+        "move_w": {
+          "tn": 74,
+          "fp": 4,
+          "fn": 16,
+          "tp": 111,
+          "positive_labels": 127,
+          "predicted_positive": 115,
+          "recall": 0.8740157480314961,
+          "precision": 0.9652173913043478,
+          "balanced_accuracy": 0.9113668483747224
+        },
+        "move_a": {
+          "tn": 188,
+          "fp": 0,
+          "fn": 17,
+          "tp": 0,
+          "positive_labels": 17,
+          "predicted_positive": 0,
+          "recall": 0.0,
+          "precision": null,
+          "balanced_accuracy": 0.5
+        },
+        "move_s": {
+          "tn": 205,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0,
+          "positive_labels": 0,
+          "predicted_positive": 0,
+          "recall": null,
+          "precision": null,
+          "balanced_accuracy": null
+        },
+        "move_d": {
+          "tn": 201,
+          "fp": 0,
+          "fn": 4,
+          "tp": 0,
+          "positive_labels": 4,
+          "predicted_positive": 0,
+          "recall": 0.0,
+          "precision": null,
+          "balanced_accuracy": 0.5
+        },
+        "jump": {
+          "tn": 205,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0,
+          "positive_labels": 0,
+          "predicted_positive": 0,
+          "recall": null,
+          "precision": null,
+          "balanced_accuracy": null
+        },
+        "use": {
+          "tn": 201,
+          "fp": 0,
+          "fn": 4,
+          "tp": 0,
+          "positive_labels": 4,
+          "predicted_positive": 0,
+          "recall": 0.0,
+          "precision": null,
+          "balanced_accuracy": 0.5
+        },
+        "fire_left": {
+          "tn": 205,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0,
+          "positive_labels": 0,
+          "predicted_positive": 0,
+          "recall": null,
+          "precision": null,
+          "balanced_accuracy": null
+        },
+        "fire_right": {
+          "tn": 205,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0,
+          "positive_labels": 0,
+          "predicted_positive": 0,
+          "recall": null,
+          "precision": null,
+          "balanced_accuracy": null
+        }
+      },
+      "mouse": {
+        "dx": {
+          "samples": 205,
+          "bin_agreement": 0.34146341463414637,
+          "sign_agreement": 0.5317073170731708,
+          "mae": 36.170731707317074
+        },
+        "dy": {
+          "samples": 205,
+          "bin_agreement": 0.2634146341463415,
+          "sign_agreement": 0.5365853658536586,
+          "mae": 16.26829268292683
+        }
+      },
+      "encoded_use_label_spans": 2,
+      "encoded_use_spans_with_any_predicted_use_tick": 0,
+      "predicted_use_spans": 0,
+      "engine_event_receipts": []
+    },
+    "episode_20261201_201009_187074": {
+      "map": "shionn_cube_layout_dev02",
+      "source_session": "human-complete-devval-s02",
+      "raw_frames": 235,
+      "usable_frames": 183,
+      "binary_actions": {
+        "move_w": {
+          "tn": 51,
+          "fp": 5,
+          "fn": 14,
+          "tp": 113,
+          "positive_labels": 127,
+          "predicted_positive": 118,
+          "recall": 0.889763779527559,
+          "precision": 0.9576271186440678,
+          "balanced_accuracy": 0.9002390326209224
+        },
+        "move_a": {
+          "tn": 178,
+          "fp": 3,
+          "fn": 2,
+          "tp": 0,
+          "positive_labels": 2,
+          "predicted_positive": 3,
+          "recall": 0.0,
+          "precision": 0.0,
+          "balanced_accuracy": 0.49171270718232046
+        },
+        "move_s": {
+          "tn": 183,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0,
+          "positive_labels": 0,
+          "predicted_positive": 0,
+          "recall": null,
+          "precision": null,
+          "balanced_accuracy": null
+        },
+        "move_d": {
+          "tn": 159,
+          "fp": 0,
+          "fn": 23,
+          "tp": 1,
+          "positive_labels": 24,
+          "predicted_positive": 1,
+          "recall": 0.041666666666666664,
+          "precision": 1.0,
+          "balanced_accuracy": 0.5208333333333334
+        },
+        "jump": {
+          "tn": 183,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0,
+          "positive_labels": 0,
+          "predicted_positive": 0,
+          "recall": null,
+          "precision": null,
+          "balanced_accuracy": null
+        },
+        "use": {
+          "tn": 178,
+          "fp": 0,
+          "fn": 5,
+          "tp": 0,
+          "positive_labels": 5,
+          "predicted_positive": 0,
+          "recall": 0.0,
+          "precision": null,
+          "balanced_accuracy": 0.5
+        },
+        "fire_left": {
+          "tn": 183,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0,
+          "positive_labels": 0,
+          "predicted_positive": 0,
+          "recall": null,
+          "precision": null,
+          "balanced_accuracy": null
+        },
+        "fire_right": {
+          "tn": 183,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0,
+          "positive_labels": 0,
+          "predicted_positive": 0,
+          "recall": null,
+          "precision": null,
+          "balanced_accuracy": null
+        }
+      },
+      "mouse": {
+        "dx": {
+          "samples": 183,
+          "bin_agreement": 0.3989071038251366,
+          "sign_agreement": 0.5355191256830601,
+          "mae": 34.19672131147541
+        },
+        "dy": {
+          "samples": 183,
+          "bin_agreement": 0.2786885245901639,
+          "sign_agreement": 0.4371584699453552,
+          "mae": 17.502732240437158
+        }
+      },
+      "encoded_use_label_spans": 2,
+      "encoded_use_spans_with_any_predicted_use_tick": 0,
+      "predicted_use_spans": 0,
+      "engine_event_receipts": []
+    },
+    "episode_20261201_201024_368801": {
+      "map": "shionn_cube_layout_dev03",
+      "source_session": "human-complete-devval-s02",
+      "raw_frames": 221,
+      "usable_frames": 167,
+      "binary_actions": {
+        "move_w": {
+          "tn": 37,
+          "fp": 4,
+          "fn": 15,
+          "tp": 111,
+          "positive_labels": 126,
+          "predicted_positive": 115,
+          "recall": 0.8809523809523809,
+          "precision": 0.9652173913043478,
+          "balanced_accuracy": 0.8916957026713124
+        },
+        "move_a": {
+          "tn": 142,
+          "fp": 0,
+          "fn": 25,
+          "tp": 0,
+          "positive_labels": 25,
+          "predicted_positive": 0,
+          "recall": 0.0,
+          "precision": null,
+          "balanced_accuracy": 0.5
+        },
+        "move_s": {
+          "tn": 167,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0,
+          "positive_labels": 0,
+          "predicted_positive": 0,
+          "recall": null,
+          "precision": null,
+          "balanced_accuracy": null
+        },
+        "move_d": {
+          "tn": 167,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0,
+          "positive_labels": 0,
+          "predicted_positive": 0,
+          "recall": null,
+          "precision": null,
+          "balanced_accuracy": null
+        },
+        "jump": {
+          "tn": 167,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0,
+          "positive_labels": 0,
+          "predicted_positive": 0,
+          "recall": null,
+          "precision": null,
+          "balanced_accuracy": null
+        },
+        "use": {
+          "tn": 162,
+          "fp": 0,
+          "fn": 5,
+          "tp": 0,
+          "positive_labels": 5,
+          "predicted_positive": 0,
+          "recall": 0.0,
+          "precision": null,
+          "balanced_accuracy": 0.5
+        },
+        "fire_left": {
+          "tn": 167,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0,
+          "positive_labels": 0,
+          "predicted_positive": 0,
+          "recall": null,
+          "precision": null,
+          "balanced_accuracy": null
+        },
+        "fire_right": {
+          "tn": 167,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0,
+          "positive_labels": 0,
+          "predicted_positive": 0,
+          "recall": null,
+          "precision": null,
+          "balanced_accuracy": null
+        }
+      },
+      "mouse": {
+        "dx": {
+          "samples": 167,
+          "bin_agreement": 0.2754491017964072,
+          "sign_agreement": 0.46107784431137727,
+          "mae": 49.868263473053894
+        },
+        "dy": {
+          "samples": 167,
+          "bin_agreement": 0.20359281437125748,
+          "sign_agreement": 0.5508982035928144,
+          "mae": 20.7125748502994
+        }
+      },
+      "encoded_use_label_spans": 2,
+      "encoded_use_spans_with_any_predicted_use_tick": 0,
+      "predicted_use_spans": 0,
+      "engine_event_receipts": []
+    },
+    "episode_20261201_201038_876663": {
+      "map": "shionn_cube_layout_dev04",
+      "source_session": "human-complete-devval-s02",
+      "raw_frames": 267,
+      "usable_frames": 221,
+      "binary_actions": {
+        "move_w": {
+          "tn": 37,
+          "fp": 21,
+          "fn": 14,
+          "tp": 149,
+          "positive_labels": 163,
+          "predicted_positive": 170,
+          "recall": 0.9141104294478528,
+          "precision": 0.8764705882352941,
+          "balanced_accuracy": 0.7760207319653057
+        },
+        "move_a": {
+          "tn": 185,
+          "fp": 0,
+          "fn": 24,
+          "tp": 12,
+          "positive_labels": 36,
+          "predicted_positive": 12,
+          "recall": 0.3333333333333333,
+          "precision": 1.0,
+          "balanced_accuracy": 0.6666666666666666
+        },
+        "move_s": {
+          "tn": 221,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0,
+          "positive_labels": 0,
+          "predicted_positive": 0,
+          "recall": null,
+          "precision": null,
+          "balanced_accuracy": null
+        },
+        "move_d": {
+          "tn": 191,
+          "fp": 2,
+          "fn": 17,
+          "tp": 11,
+          "positive_labels": 28,
+          "predicted_positive": 13,
+          "recall": 0.39285714285714285,
+          "precision": 0.8461538461538461,
+          "balanced_accuracy": 0.6912472242783123
+        },
+        "jump": {
+          "tn": 221,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0,
+          "positive_labels": 0,
+          "predicted_positive": 0,
+          "recall": null,
+          "precision": null,
+          "balanced_accuracy": null
+        },
+        "use": {
+          "tn": 216,
+          "fp": 0,
+          "fn": 5,
+          "tp": 0,
+          "positive_labels": 5,
+          "predicted_positive": 0,
+          "recall": 0.0,
+          "precision": null,
+          "balanced_accuracy": 0.5
+        },
+        "fire_left": {
+          "tn": 221,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0,
+          "positive_labels": 0,
+          "predicted_positive": 0,
+          "recall": null,
+          "precision": null,
+          "balanced_accuracy": null
+        },
+        "fire_right": {
+          "tn": 221,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0,
+          "positive_labels": 0,
+          "predicted_positive": 0,
+          "recall": null,
+          "precision": null,
+          "balanced_accuracy": null
+        }
+      },
+      "mouse": {
+        "dx": {
+          "samples": 221,
+          "bin_agreement": 0.4253393665158371,
+          "sign_agreement": 0.6470588235294118,
+          "mae": 30.642533936651585
+        },
+        "dy": {
+          "samples": 221,
+          "bin_agreement": 0.3891402714932127,
+          "sign_agreement": 0.665158371040724,
+          "mae": 11.402714932126697
+        }
+      },
+      "encoded_use_label_spans": 2,
+      "encoded_use_spans_with_any_predicted_use_tick": 0,
+      "predicted_use_spans": 0,
+      "engine_event_receipts": []
+    }
+  }
+}

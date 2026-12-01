@@ -1776,5 +1776,29 @@
       "coordinate_annotations": 0,
       "conclusion": "Four known layouts have one ordinary-start clip for each focus category. This adds layout-level visual variety but does not measure within-layout start, heading, or object-coordinate diversity."
     }
+  },
+  "session02_v2_action_replay": {
+    "experiment_id": "puzzle-bc-v2-on-human-session02-action-only-replay",
+    "artifact": "docs/reviews/puzzle_bc_v2_on_human_session02_20261201.json",
+    "artifact_sha256": "3d60dee4a08fa10c0674f34eda6dc402419b52609f4e2a1cf087029689857b5f",
+    "checkpoint": "model_attempts/puzzle_phase_useweight_20261129/progress/checkpoints/best.pt",
+    "checkpoint_sha256": "0b3cfe0ca9eb35e16994a59553919aa62479ea5dae12a2bfc8fba60422f1ab9b",
+    "checkpoint_split_id": "puzzle-bc-dev-2026-11-v2",
+    "evaluation_split": "puzzle-bc-dev-2026-12-v4",
+    "evaluation_split_sha256": "3615ed3cbd098efb9e7cb285a75093797207b42b6ce1994c6b75ae01c6e053ef",
+    "episodes": 4,
+    "usable_frames": 776,
+    "use_positive_action_ticks": 19,
+    "use_true_positive_ticks": 0,
+    "use_predicted_positive_ticks": 0,
+    "encoded_use_spans": 8,
+    "encoded_use_spans_hit": 0,
+    "semantic_use_event_recall": null,
+    "move_w_recall": 0.8913443830570903,
+    "move_a_recall": 0.15,
+    "move_d_recall": 0.21428571428571427,
+    "mouse_dx_bin_agreement": 0.3646907216494845,
+    "mouse_dy_bin_agreement": 0.28994845360824745,
+    "decision": "Baseline only; no threshold tuning, phase annotations, training, or gameplay. Collect and review the bounded interaction-recovery batch before the next fit."
   }
 }

@@ -414,8 +414,10 @@ First resolve train-only membership for the eight reviewed Assignment B
 approach/pickup and carry/place clips, and collect the four prepared
 interaction-recovery corrections in one new sitting. These targeted clips add
 the missing error-correction decisions without waiting for the full provisional
-quotas. Then run one bounded offline comparison against v4 validation. After
-selecting and freezing a checkpoint, action decoding, scoring code, and
+quotas. A fixed v2 checkpoint action-only replay on v4 session02 is complete and saved
+as the baseline. After the recovery batch and any approved training cohort are
+prepared, make one bounded trained-candidate comparison against that baseline.
+After selecting and freezing a checkpoint, action decoding, scoring code, and
 thresholds, collect Assignment C across two separate physical sessions. The
 missing named-start recording remains worth locating for configuration-level
 coverage but does not gate this known-layout, session-independent evaluation.
