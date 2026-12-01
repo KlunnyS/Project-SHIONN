@@ -218,15 +218,16 @@ hashes and reviewer/outcome records. This set remains sealed from fitting and
 annotation-driven tuning. Use session IDs distinct from every training session;
 keep each physical sitting's ID stable across map-specific recorder invocations.
 
-**Next human session priority:** first verify or restore Portal 2 to its main
-menu because post-capture cleanup did not receive a Source acknowledgement.
-Then record Assignment A session 2 in a separate sitting for held-out
-development validation, followed by the 12-clip first pass in Assignment B
-(4 approach/pickup, 4 carry/place, 4 interaction/recovery; one per map and
-category). The expected effort is about 45–75 minutes for the skill batch,
-plus about 30–60 minutes for session02. Review actual coverage before adding
-more volume. The missing named-start recording remains under investigation and
-is not a prerequisite for these standard-start tasks.
+**Next human recording sessions:** first verify or restore Portal 2 to its
+main menu because post-capture cleanup did not receive a Source acknowledgement.
+Use one physical sitting for Assignment A session 2 (about 30–60 minutes); it
+is held-out development validation with session ID
+`human-complete-devval-s02`. In a later physical sitting, use a new session ID
+for the train-candidate Assignment B first pass (12 clips: 4 approach/pickup,
+4 carry/place, 4 interaction/recovery; one per map and category; about 45–75
+minutes). Do not combine these roles under one session identity. Review actual
+coverage before adding more volume. The missing named-start recording remains
+under investigation and is not a prerequisite for these standard-start tasks.
 
 ## Capability coverage plan
 
