@@ -86,10 +86,28 @@ Repository stabilization baseline: checkout branched from `df9bceff3f173f5343c18
   metadata timestamps (16:01:30Z–16:02:21Z), so that sidecar is not evidence
   for this batch. The post-capture retry at 16:04:44Z submitted input release,
   but Source gave no disconnect acknowledgement; a status query at 16:09:36Z
-  returned no output. Portal 2 remained running and menu return is unverified.
-  Session 2 remains unrecorded and reserved for session-held-out development
-  validation. The dataset count and action-span report is
+  returned no output. That session01 menu return remains unverified. A separate
+  session02 recorder run later verified input release and Source-acknowledged
+  menu return; Portal 2 remained running. The dataset count and action-span report is
   `docs/reviews/puzzle_bc_dataset_statistics_20261201.json`.
+  Assignment A session02 produced four valid `goal_reached` episodes, one per
+  `dev01`–`dev04`, from the separate `human-complete-devval-s02` sitting. The
+  four 1920×1080 videos have 1,005 total aligned action rows, contiguous frame
+  and source IDs, increasing timestamps, zero reused frames, and zero input
+  discards. A sparse visual sample confirms broad cube/button-to-exit
+  progression. Four pickup, five button-activation, and one button-release
+  records were logged; the corresponding action labels contain 19 positive
+  `use` ticks in eight spans. Event receipts are only candidate frame brackets,
+  not exact causal labels or stable-placement outcomes. The session is kept
+  completely out of training and phase-boundary annotation.
+  The exact-hash validation addendum is
+  `docs/proposals/puzzle_bc_human_complete_session02_validation_addendum_20261201.json`.
+  It is cached with the preserved 24-entry base in
+  `/mnt/extra/Project-SHIONN/puzzle_bc_dev_20261201_v4/base` and assigned
+  `base`/`validation` in immutable split
+  `data/splits/puzzle-bc-dev-2026-12-v4.json`. The v4 role-aware loader check
+  confirms 29 train, five validation, and zero evaluation episodes; its
+  phase-map entries for all four session02 clips are null. No model was trained.
 - The 150-frame button feasibility proposal has completed visibility triage;
   all source hashes, frame counts, and selected-frame decoding were verified.
   The user approved the exact 11-train/4-evaluation video roles. A source-pixel
@@ -117,23 +135,27 @@ Repository stabilization baseline: checkout branched from `df9bceff3f173f5343c18
   groups do not establish a general failure mechanism. Decision: research-only; do not integrate or repeat on this holdout. See
   [`button_heatmap_feasibility_20261130_v2.json`](reviews/button_heatmap_feasibility_20261130_v2.json).
   `eval01` remains excluded.
-- The existing CNN/GRU remains the learned baseline. The latest evidence still
-  shows 1/2 encoded interaction events on the one approved validation episode
-  after targeted weighting, and no learned manipulation success in gameplay.
+- The existing CNN/GRU remains the learned baseline. Historical v2-checkpoint
+  evidence on the former one-episode validation set remains 1/2 encoded
+  interaction events after targeted weighting. No model has yet been trained
+  or selected using the new v4 validation cohort, and no learned manipulation
+  success in gameplay is established.
   Split v2 has 25 train episodes and 12,647 usable action rows, with 76 `use`
-  positive ticks (0.60%) across 52 spans. Current split v3 has 29 train
+  positive ticks (0.60%) across 52 spans. Current split v4 has 29 train
   episodes and 13,572 usable rows, with 98 `use` positive ticks (0.72%) across
   60 contiguous action spans: 38 one-tick, 8 two-tick, 12 three-tick, and 2
   four-tick spans. These are button-action bursts, not independently verified
-  interaction outcomes. All four new episodes have `goal_reached` metadata.
+  interaction outcomes. All four session01 episodes have `goal_reached` metadata.
   The user reports that the dev03 recording includes a failed placement,
   corrective pickup/realignment, and later completion; exact event timing/counts
-  are not event-logged. The single validation episode has two `use` labels;
-  there are no evaluation episodes. Do not fit another variant yet. First
-  collect the targeted mini-batch and separate session02 held-out data, then
-  assess alignment and coverage for a bounded CNN/GRU cycle. Assignment A
-  session01 is now approved, cached, and train-only in v3; session02 remains
-  unrecorded and excluded from fitting. The four session01 clips add one
+  are not event-logged. Validation now consists of the reused teacher episode
+  and four session02 human episodes; v4 has no evaluation episodes. Do not fit
+  another variant yet. Session02 adds held-out scoring data but no training
+  examples. Review the targeted mini-batch for actual pickup, carry/place, and
+  recovery coverage, then decide whether a bounded CNN/GRU cycle is justified.
+  Assignment A session01 remains approved, cached, and train-only; session02 is
+  validation-only and excluded from training and annotation tuning. The four
+  session01 clips add one
   ordinary-start solve on each known development layout, not within-layout or
   unseen-configuration diversity. A pre-fit sequential replay of the v2
   checkpoint on these four new episodes (925 usable frames; no checkpoint

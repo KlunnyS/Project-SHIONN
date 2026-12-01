@@ -160,6 +160,50 @@ proposed for that lead-in.
 The exact SHA-256-pinned membership request is
 [`puzzle_bc_human_complete_session01_addendum_20261201.json`](proposals/puzzle_bc_human_complete_session01_addendum_20261201.json); the user approved these four clips for train-only use. They are cached under `model_attempts/puzzle_bc_human_complete_session01_20261201/cache` and registered in the new split `data/splits/puzzle-bc-dev-2026-12-v3.json`, preserving v1/v2. No model has been fitted with them. Capture-time BSP hashes were not recorded. The `cleanup.json` sidecar is timestamped 15:51:17Z, before all four clips (16:01:30Z–16:02:21Z), and is not cleanup evidence for this batch. The post-capture retry at 16:04:44Z submitted input release but got no Source disconnect acknowledgement; the status query at 16:09:36Z returned no output. Portal 2 remained running; main-menu return is unverified. The retry record is `cleanup_recovery.json`. The user must verify/restore the menu before the next capture.
 
+#### Assignment A session 2 capture review — 2026-12-01
+
+The separate `human-complete-devval-s02` sitting produced one valid
+`goal_reached` episode on each known layout. All four 1920×1080/24 FPS videos
+match their action-row counts (282, 235, 221, and 267; 1,005 total). Frame and
+source IDs are contiguous, sample timestamps increase, and there are zero
+reused frames or input discards. Eight evenly spaced screenshots per clip show
+ordinary-start progression through the cube/button interaction and exit/goal
+corridor. This is a completeness check, not phase-boundary annotation.
+
+The server log contains four `cube_picked_up`, five `button_activated`, and one
+`button_released` milestone records. The action files contain 19 positive `use`
+ticks in eight contiguous spans (five two-tick and three three-tick spans).
+These are separate measurements: button activation is not a stable-placement
+label, and event receipt times only bracket candidate frames. In dev03,
+activation, release, and activation records arrive within about 50 ms; do not
+interpret that sequence as three stable puzzle outcomes. The session remains
+unlabeled for recurrent phase boundaries to avoid annotation-driven tuning.
+Per-episode event-frame candidates, action distributions and SHA-256 values are
+in [`puzzle_bc_dataset_statistics_20261201.json`](reviews/puzzle_bc_dataset_statistics_20261201.json).
+
+The four layouts each have one ordinary-start episode. Capture metadata records
+no start IDs, configuration fingerprints, or BSP hashes, so this adds session
+diversity but no configuration diversity. The recorder cleanup sidecar verifies
+input release and a Source-acknowledged menu return; Portal 2 was left running.
+The hash-pinned validation-role addendum is
+[`puzzle_bc_human_complete_session02_validation_addendum_20261201.json`](proposals/puzzle_bc_human_complete_session02_validation_addendum_20261201.json).
+The clips are cached in `/mnt/extra/Project-SHIONN/puzzle_bc_dev_20261201_v4/base`
+and registered as `base`/`validation` in
+`data/splits/puzzle-bc-dev-2026-12-v4.json`. The v4 split preserves v3, keeps
+all four session02 clips out of training and annotation tuning, and has 29
+training episodes, five validation episodes, and no evaluation episodes.
+`training_approved=false` is retained in cache metadata; the trainer now applies
+that gate to the training partition while permitting an explicitly assigned
+validation role. The v4 phase map carries prior reviewed train labels and keeps
+all four held-out session02 labels null.
+
+Session02 improves the validation evidence but adds no training examples; v4
+training remains at 13,572 usable action rows and 98 positive `use` ticks over
+60 spans. Review Assignment B’s targeted pickup, carry/place, and
+interaction/recovery clips next. Do not wait to fill the provisional 30-clip
+quotas, and do not fit until the first targeted batch has been reviewed for
+actual behavior, temporal context, and failure coverage.
+
 If either cap is reached before all four maps succeed, inspect the per-map
 summary and make a new bounded invocation only for the incomplete map(s), using
 a new output subdirectory and the same session ID if it is still the same
@@ -246,9 +290,11 @@ statistics. The data adds one complete solve on each development layout but no w
 start variation. Five maps have train data, but only 8/29 episodes carry a
 configuration fingerprint (four distinct fingerprints, all on the pilot map);
 0/29 cache metadata records a start ID or map hash. The four new captures also
-lack capture-time BSP hashes. The only validation episode remains the reused
-teacher clip; there are zero independent evaluation episodes. Full mouse and
-spatial coverage summaries are in the linked JSON review.
+lack capture-time BSP hashes. Split v3 had one reused teacher validation
+episode and no evaluation episodes. Split v4 adds four human validation clips
+from a separate session on the same known layouts; it is not independent
+configuration evaluation. Full mouse and spatial coverage summaries for both
+human sessions are in the linked JSON review.
 
 #### Targeted-clip path into training
 
@@ -258,9 +304,9 @@ action rows, the intended event, and the preceding context; media integrity and
 reviewed candidates into a dedicated skill cache. Preserve one stable session
 ID across that sitting's map-specific invocations. To fit any candidate, obtain
 hash-pinned training-membership approval, then create a new version of the
-puzzle split that retains the old entries and registers the skill cache under
+puzzle split that retains v1–v4 entries and registers the skill cache under
 its own non-`base` `cache_group`, with each capture assigned `train` and its
-actual session ID. Keep the current v3 split immutable and keep development-validation or
+actual session ID. Keep all existing split versions immutable and keep development-validation or
 independent-evaluation sessions out of this extra training group. The training
 CLI accepts an extra cache only when its episode IDs and group are registered
 in the selected frozen split; pass that cache through
@@ -317,10 +363,11 @@ session, including failures and missing success targets. The later autonomous
 gameplay evaluation still requires its own live authorization and must use the
 frozen learned policy to make meaningful actions.
 
-**Human recording order:** verify/restore Portal 2 to its main menu; complete
-Assignment A session02 as development validation; in a later sitting collect
-the 12-clip Assignment B train-candidate skill batch; after the first training
-cycle and before inspecting Assignment C labels, freeze the selected checkpoint
+**Human recording order:** Assignment A session02 is complete and its runner
+verified main-menu return. In a separate later sitting collect the 12-clip
+Assignment B train-candidate skill batch. After that batch is reviewed, decide
+whether the first bounded training cycle has adequate coverage. After the first
+training cycle and before inspecting Assignment C labels, freeze the selected checkpoint
 and scoring procedure, then collect Assignment C across its two sittings. The
 missing named-start recording remains worth locating for configuration-level
 coverage but no longer gates this known-layout independent-session evaluation.

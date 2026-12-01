@@ -119,7 +119,16 @@ unchanged. Training can pass both correction caches with repeated
 
 ## Same-chamber puzzle split
 
-Cube-button behavior cloning uses separate versioned split manifests; the unrelated frozen v1–v3 manifests above cover `dataset_test1`–`dataset_test12`. Puzzle split revisions are `data/splits/puzzle-bc-dev-2026-11-v1.json`, `...-v2.json`, and current `data/splits/puzzle-bc-dev-2026-12-v3.json`. The current manifest has 29 train episodes, one validation episode, and zero evaluation episodes. Its cache groups are `base` (24), `human_reacquisition` (2), and `human_complete_session01` (4), all train except the single validation item in base. The four Dec. 1 human clips have exact hash-bound train-only approval in the cited proposal; no model has yet been fitted with them. The 2026-11 v1 and v2 puzzle manifests remain immutable.
+Cube-button behavior cloning uses separate versioned split manifests; the unrelated frozen v1–v3 manifests above cover `dataset_test1`–`dataset_test12`. Puzzle split revisions are `data/splits/puzzle-bc-dev-2026-11-v1.json`, `...-v2.json`, and `data/splits/puzzle-bc-dev-2026-12-v3.json` through `...-v4.json`. Current v4 has 29 train episodes, five validation episodes, and zero evaluation episodes. Its base cache contains 23 train and five validation episodes; the `human_reacquisition` (2) and `human_complete_session01` (4) extra groups are train-only. The four session01 episodes have exact hash-bound train approval. The four session02 episodes are hash-pinned and assigned validation-only; their cached `training_approved=false` flag is retained. The 2026-11 v1, v2, and Dec. 1 v3 manifests remain immutable.
+
+`training_approved=false` means an episode must not enter the training partition.
+It does not by itself prohibit a separately authorized held-out validation
+role. `FrozenSplit.verify_cache()` checks that flag against each episode's
+frozen role, and `train_bc.py` rejects false-approved members after it builds
+the training partition. Keep validation role explicit in the frozen split and
+never remove or flip the source training-approval flag to make the loader accept
+the data. Extra cache groups remain training-only and cannot contain validation
+episodes.
 
 For puzzle caches, use a separate version 2 manifest with its own
 `split_id`. Current v3 preserves the prior 24 base and 2 reacquisition train entries and adds the four approved session01 episodes as a separate group; v1/v2 are retained. The `episodes` entries contain `id`, `map`, `role`,

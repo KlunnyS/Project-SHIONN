@@ -685,11 +685,23 @@ def main() -> None:
             stratify=args.sampling == "chamber-balanced",
             holdout_maps=args.holdout_maps,
         )
+    pending = [item.name for item in train_manifests if item.training_approved is False]
+    if pending:
+        raise ValueError(
+            "Pending-review episodes cannot enter the training partition: "
+            + ", ".join(sorted(pending)[:5])
+        )
     known_episodes = {item.name for item in all_manifests}
     correction_episode_names: set[str] = set()
     correction_episode_groups: dict[str, str] = {}
     for extra_dir in args.train_extra_cache_dirs:
         additions = discover_cached_episodes(extra_dir)
+        pending = [item.name for item in additions if item.training_approved is False]
+        if pending:
+            raise ValueError(
+                f"Pending-review episodes cannot be trained from {extra_dir}: "
+                + ", ".join(sorted(pending)[:5])
+            )
         if any(item.map_name in evaluation_maps for item in additions):
             raise ValueError(f"Evaluation chambers cannot enter training from {extra_dir}")
         group = correction_cache_group(additions, extra_dir, frozen_split)

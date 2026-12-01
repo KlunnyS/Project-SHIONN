@@ -37,11 +37,12 @@ class FrozenSplit:
                 f"missing {sorted(missing)[:3]}, unregistered {sorted(added)[:3]}"
             )
         pending = sorted(
-            item.name for item in manifests if item.training_approved is False
+            item.name for item in manifests
+            if item.training_approved is False and expected[item.name]["role"] == "train"
         )
         if pending:
             raise ValueError(
-                f"{group} cache contains pending-review episodes: {pending[:5]}"
+                f"{group} training partition contains pending-review episodes: {pending[:5]}"
             )
         for name, item in actual.items():
             if item.map_name != expected[name]["map"]:
