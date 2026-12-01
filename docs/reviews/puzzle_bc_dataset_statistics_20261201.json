@@ -694,6 +694,18 @@
         ],
         "interpretation": "Visual state-change bracket only. The lack of a simultaneous use row does not establish cause, exact physics contact time, or whether the reported failed-seat and realignment sequence occurred earlier."
       }
+    },
+    "dev03_reported_realign_window_review": {
+      "episode_id": "episode_20261201_170151_030679",
+      "source_video_sha256": "60eea01fbb4c2b557bf08333d72c44bb6de4ad0be0115ca5078bde535df5cea3",
+      "frames_reviewed_zero_based": [
+        219,
+        235
+      ],
+    "method": "Frame-by-frame review of decoded source video displayed at 960×540 from native 1920×1080; cached action rows and video use matching frame indices.",
+      "observation": "The cube remains visibly seated on the activated-looking button throughout this window. The use-action span at frames 226–228 does not show an unambiguous cube lift or a clear grounded-to-held visual transition.",
+      "conclusion": "This window does not verify the user-reported failed seat followed by corrective pickup/realignment. Keep that event detail user-reported and unresolved; do not convert the use span into a semantic pickup or placement label.",
+      "data_collection_implication": "Prioritize a targeted failed-placement and recovery clip where the cube lift, corrective movement, and final placement state are visually distinguishable."
     }
   },
   "spatial_summary": {
