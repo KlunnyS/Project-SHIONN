@@ -664,5 +664,17 @@
     "validation_episodes": 1,
     "evaluation_episodes_in_training_partition": 0,
     "result": "Existing frozen split and train partition accept the current cache paths and resolve the expected 29 train / 1 validation split. No training epoch was run."
+  },
+  "source_cache_integrity_check": {
+    "verified_at": "2026-12-01",
+    "episodes_verified": 4,
+    "checks": [
+      "proposal SHA-256 values match raw metadata.json, actions.csv, and video.mp4 for each approved episode",
+      "cache source hash fields match all three current raw-file hashes",
+      "cache review_approval is explicitly train-only and hash-bound to the same metadata/actions/video",
+      "frozen split verifier accepts base, human_reacquisition, and human_complete_session01 cache groups"
+    ],
+    "outcome": "pass",
+    "scope_note": "This proves source-to-cache and split membership integrity; it does not establish exact frame-to-interaction causality or successful pickup/placement event labels."
   }
 }
