@@ -76,7 +76,8 @@ Repository stabilization baseline: checkout branched from `df9bceff3f173f5343c18
   only and do not resolve exact interaction timing or the reported dev03
   realignment. Review evidence is in
   `docs/reviews/puzzle_phase_session01_boundaries_20261201.json`; the annotations
-  are offline-validated against the cache frame counts and trainer contract.
+  for the four added clips were offline-validated against cache frame counts
+  and the trainer contract.
   Commit `cbd5ee0` is pushed to the explicit organization topic branch.
   No training was run; the held-out session02 and targeted skill batch remain
   the next evidence needed to determine whether a new fit is worthwhile.
