@@ -1,0 +1,1828 @@
+{
+  "schema": "shionn_puzzle_bc_dataset_statistics_v1",
+  "generated_at": "2026-12-01T19:24:06Z",
+  "method": "Counts use existing cached action arrays and the same leading-idle trim as BehaviorCloningDataset. use spans are contiguous positive action ticks, not confirmed in-game interactions.",
+  "v2": {
+    "split_id": "puzzle-bc-dev-2026-11-v2",
+    "split_sha256": "2ee0817df57c7dc4f97e7f13d7c848689fe6e39e2851e463c7c8481098a23753",
+    "train_episodes": 25,
+    "validation_episodes": 1,
+    "evaluation_episodes": 0,
+    "train_raw_rows": 13117,
+    "train_usable_rows": 12647,
+    "leading_idle_rows_trimmed": 470,
+    "train_action_positive_ticks": {
+      "move_w": 2383,
+      "move_a": 87,
+      "move_s": 2,
+      "move_d": 68,
+      "jump": 0,
+      "use": 76,
+      "fire_left": 0,
+      "fire_right": 0
+    },
+    "use_positive_fraction": 0.006009330275954772,
+    "use_positive_ticks": 76,
+    "use_contiguous_spans": 52,
+    "use_span_length_histogram": {
+      "1": 38,
+      "2": 6,
+      "3": 6,
+      "4": 2
+    },
+    "maps_train_episode_counts": {
+      "shionn_cube_layout_dev01": 2,
+      "shionn_cube_layout_dev02": 2,
+      "shionn_cube_layout_dev03": 1,
+      "shionn_cube_layout_dev04": 1,
+      "shionn_cube_button_v1": 19
+    },
+    "collection_sessions": 8,
+    "mouse_action_distribution": {
+      "mouse_dx": {
+        "total_ticks": 12647,
+        "zero_ticks": 5660,
+        "nonzero_ticks": 6987,
+        "positive_ticks": 3862,
+        "negative_ticks": 3125,
+        "unique_nonzero_values": 275,
+        "min_nonzero": -517,
+        "max_nonzero": 385,
+        "median_absolute_nonzero": 18.0,
+        "p95_absolute_nonzero": 42.0,
+        "most_common_nonzero_values": [
+          {
+            "value": -42,
+            "ticks": 738
+          },
+          {
+            "value": 32,
+            "ticks": 584
+          },
+          {
+            "value": 38,
+            "ticks": 452
+          },
+          {
+            "value": -14,
+            "ticks": 448
+          },
+          {
+            "value": 10,
+            "ticks": 320
+          },
+          {
+            "value": 11,
+            "ticks": 267
+          },
+          {
+            "value": 35,
+            "ticks": 239
+          },
+          {
+            "value": 12,
+            "ticks": 237
+          },
+          {
+            "value": 13,
+            "ticks": 201
+          },
+          {
+            "value": 24,
+            "ticks": 191
+          }
+        ]
+      },
+      "mouse_dy": {
+        "total_ticks": 12647,
+        "zero_ticks": 9874,
+        "nonzero_ticks": 2773,
+        "positive_ticks": 1237,
+        "negative_ticks": 1536,
+        "unique_nonzero_values": 155,
+        "min_nonzero": -136,
+        "max_nonzero": 108,
+        "median_absolute_nonzero": 11.0,
+        "p95_absolute_nonzero": 40.0,
+        "most_common_nonzero_values": [
+          {
+            "value": -10,
+            "ticks": 308
+          },
+          {
+            "value": -18,
+            "ticks": 132
+          },
+          {
+            "value": 40,
+            "ticks": 123
+          },
+          {
+            "value": -6,
+            "ticks": 115
+          },
+          {
+            "value": -5,
+            "ticks": 106
+          },
+          {
+            "value": 16,
+            "ticks": 95
+          },
+          {
+            "value": -11,
+            "ticks": 90
+          },
+          {
+            "value": 2,
+            "ticks": 80
+          },
+          {
+            "value": 13,
+            "ticks": 76
+          },
+          {
+            "value": 11,
+            "ticks": 75
+          }
+        ]
+      }
+    },
+    "spatial_coverage": {
+      "train_episodes_by_map": {
+        "shionn_cube_button_v1": {
+          "train_episodes": 19,
+          "with_configuration_fingerprint": 8,
+          "unique_configuration_fingerprints": 4,
+          "with_start_id": 0,
+          "with_map_hash": 0
+        },
+        "shionn_cube_layout_dev01": {
+          "train_episodes": 2,
+          "with_configuration_fingerprint": 0,
+          "unique_configuration_fingerprints": 0,
+          "with_start_id": 0,
+          "with_map_hash": 0
+        },
+        "shionn_cube_layout_dev02": {
+          "train_episodes": 2,
+          "with_configuration_fingerprint": 0,
+          "unique_configuration_fingerprints": 0,
+          "with_start_id": 0,
+          "with_map_hash": 0
+        },
+        "shionn_cube_layout_dev03": {
+          "train_episodes": 1,
+          "with_configuration_fingerprint": 0,
+          "unique_configuration_fingerprints": 0,
+          "with_start_id": 0,
+          "with_map_hash": 0
+        },
+        "shionn_cube_layout_dev04": {
+          "train_episodes": 1,
+          "with_configuration_fingerprint": 0,
+          "unique_configuration_fingerprints": 0,
+          "with_start_id": 0,
+          "with_map_hash": 0
+        }
+      },
+      "train_episodes_with_configuration_fingerprint": 8,
+      "train_episodes_without_configuration_fingerprint": 17,
+      "unique_non_null_configuration_fingerprints": 4,
+      "train_episodes_with_start_id": 0,
+      "train_episodes_with_map_hash": 0,
+      "provenance_caution": "Map labels are present for all episodes, but cache metadata does not record start_id or map_sha256 for this cohort. Four fingerprinted configurations occur only in shionn_cube_button_v1; the 10 dev-layout episodes have no configuration fingerprint."
+    }
+  },
+  "v3": {
+    "split_id": "puzzle-bc-dev-2026-12-v3",
+    "split_sha256": "afe43746c9a718664b770c67dbd70f5a2cb0f271528f4c302d30be679c5f939d",
+    "train_episodes": 29,
+    "validation_episodes": 1,
+    "evaluation_episodes": 0,
+    "train_raw_rows": 14263,
+    "train_usable_rows": 13572,
+    "leading_idle_rows_trimmed": 691,
+    "train_action_positive_ticks": {
+      "move_w": 2955,
+      "move_a": 164,
+      "move_s": 5,
+      "move_d": 156,
+      "jump": 0,
+      "use": 98,
+      "fire_left": 0,
+      "fire_right": 0
+    },
+    "use_positive_fraction": 0.007220748600058945,
+    "use_positive_ticks": 98,
+    "use_contiguous_spans": 60,
+    "use_span_length_histogram": {
+      "1": 38,
+      "2": 8,
+      "3": 12,
+      "4": 2
+    },
+    "maps_train_episode_counts": {
+      "shionn_cube_layout_dev01": 3,
+      "shionn_cube_layout_dev02": 3,
+      "shionn_cube_layout_dev03": 2,
+      "shionn_cube_layout_dev04": 2,
+      "shionn_cube_button_v1": 19
+    },
+    "collection_sessions": 9,
+    "mouse_action_distribution": {
+      "mouse_dx": {
+        "total_ticks": 13572,
+        "zero_ticks": 5970,
+        "nonzero_ticks": 7602,
+        "positive_ticks": 4163,
+        "negative_ticks": 3439,
+        "unique_nonzero_values": 329,
+        "min_nonzero": -517,
+        "max_nonzero": 385,
+        "median_absolute_nonzero": 18.0,
+        "p95_absolute_nonzero": 50.0,
+        "most_common_nonzero_values": [
+          {
+            "value": -42,
+            "ticks": 739
+          },
+          {
+            "value": 32,
+            "ticks": 588
+          },
+          {
+            "value": -14,
+            "ticks": 453
+          },
+          {
+            "value": 38,
+            "ticks": 452
+          },
+          {
+            "value": 10,
+            "ticks": 323
+          },
+          {
+            "value": 11,
+            "ticks": 273
+          },
+          {
+            "value": 12,
+            "ticks": 245
+          },
+          {
+            "value": 35,
+            "ticks": 243
+          },
+          {
+            "value": 13,
+            "ticks": 205
+          },
+          {
+            "value": 24,
+            "ticks": 195
+          }
+        ]
+      },
+      "mouse_dy": {
+        "total_ticks": 13572,
+        "zero_ticks": 10183,
+        "nonzero_ticks": 3389,
+        "positive_ticks": 1609,
+        "negative_ticks": 1780,
+        "unique_nonzero_values": 209,
+        "min_nonzero": -214,
+        "max_nonzero": 139,
+        "median_absolute_nonzero": 12.0,
+        "p95_absolute_nonzero": 58.59999999999991,
+        "most_common_nonzero_values": [
+          {
+            "value": -10,
+            "ticks": 310
+          },
+          {
+            "value": -18,
+            "ticks": 136
+          },
+          {
+            "value": -6,
+            "ticks": 125
+          },
+          {
+            "value": 40,
+            "ticks": 124
+          },
+          {
+            "value": -5,
+            "ticks": 121
+          },
+          {
+            "value": 16,
+            "ticks": 103
+          },
+          {
+            "value": 2,
+            "ticks": 95
+          },
+          {
+            "value": -11,
+            "ticks": 94
+          },
+          {
+            "value": 13,
+            "ticks": 87
+          },
+          {
+            "value": 4,
+            "ticks": 85
+          }
+        ]
+      }
+    },
+    "spatial_coverage": {
+      "train_episodes_by_map": {
+        "shionn_cube_button_v1": {
+          "train_episodes": 19,
+          "with_configuration_fingerprint": 8,
+          "unique_configuration_fingerprints": 4,
+          "with_start_id": 0,
+          "with_map_hash": 0
+        },
+        "shionn_cube_layout_dev01": {
+          "train_episodes": 3,
+          "with_configuration_fingerprint": 0,
+          "unique_configuration_fingerprints": 0,
+          "with_start_id": 0,
+          "with_map_hash": 0
+        },
+        "shionn_cube_layout_dev02": {
+          "train_episodes": 3,
+          "with_configuration_fingerprint": 0,
+          "unique_configuration_fingerprints": 0,
+          "with_start_id": 0,
+          "with_map_hash": 0
+        },
+        "shionn_cube_layout_dev03": {
+          "train_episodes": 2,
+          "with_configuration_fingerprint": 0,
+          "unique_configuration_fingerprints": 0,
+          "with_start_id": 0,
+          "with_map_hash": 0
+        },
+        "shionn_cube_layout_dev04": {
+          "train_episodes": 2,
+          "with_configuration_fingerprint": 0,
+          "unique_configuration_fingerprints": 0,
+          "with_start_id": 0,
+          "with_map_hash": 0
+        }
+      },
+      "train_episodes_with_configuration_fingerprint": 8,
+      "train_episodes_without_configuration_fingerprint": 21,
+      "unique_non_null_configuration_fingerprints": 4,
+      "train_episodes_with_start_id": 0,
+      "train_episodes_with_map_hash": 0,
+      "provenance_caution": "Map labels are present for all episodes, but cache metadata does not record start_id or map_sha256 for this cohort. Four fingerprinted configurations occur only in shionn_cube_button_v1; the 10 dev-layout episodes have no configuration fingerprint."
+    }
+  },
+  "new_session01": {
+    "episodes": 4,
+    "raw_rows": 1146,
+    "trimmed_leading_idle_rows": 221,
+    "usable_rows": 925,
+    "action_positive_ticks": {
+      "move_w": 572,
+      "move_a": 77,
+      "move_s": 3,
+      "move_d": 88,
+      "jump": 0,
+      "use": 22,
+      "fire_left": 0,
+      "fire_right": 0
+    },
+    "use_positive_ticks": 22,
+    "use_spans_by_episode": {
+      "episode_20261201_170116_393995": {
+        "spans": 2,
+        "lengths": [
+          2,
+          3
+        ]
+      },
+      "episode_20261201_170134_777535": {
+        "spans": 2,
+        "lengths": [
+          2,
+          3
+        ]
+      },
+      "episode_20261201_170151_030679": {
+        "spans": 2,
+        "lengths": [
+          3,
+          3
+        ]
+      },
+      "episode_20261201_170208_226532": {
+        "spans": 2,
+        "lengths": [
+          3,
+          3
+        ]
+      }
+    },
+    "session_id": "human-complete-devtrain-s01",
+    "roles": "train only; no validation or evaluation episode added",
+    "mouse_action_distribution": {
+      "mouse_dx": {
+        "total_ticks": 925,
+        "zero_ticks": 310,
+        "nonzero_ticks": 615,
+        "positive_ticks": 301,
+        "negative_ticks": 314,
+        "unique_nonzero_values": 192,
+        "min_nonzero": -361,
+        "max_nonzero": 350,
+        "median_absolute_nonzero": 19.0,
+        "p95_absolute_nonzero": 197.09999999999968,
+        "most_common_nonzero_values": [
+          {
+            "value": 1,
+            "ticks": 23
+          },
+          {
+            "value": -4,
+            "ticks": 20
+          },
+          {
+            "value": 2,
+            "ticks": 14
+          },
+          {
+            "value": -1,
+            "ticks": 14
+          },
+          {
+            "value": -5,
+            "ticks": 13
+          },
+          {
+            "value": 4,
+            "ticks": 11
+          },
+          {
+            "value": 7,
+            "ticks": 11
+          },
+          {
+            "value": -3,
+            "ticks": 11
+          },
+          {
+            "value": -8,
+            "ticks": 11
+          },
+          {
+            "value": -2,
+            "ticks": 11
+          }
+        ]
+      },
+      "mouse_dy": {
+        "total_ticks": 925,
+        "zero_ticks": 309,
+        "nonzero_ticks": 616,
+        "positive_ticks": 372,
+        "negative_ticks": 244,
+        "unique_nonzero_values": 173,
+        "min_nonzero": -214,
+        "max_nonzero": 139,
+        "median_absolute_nonzero": 16.0,
+        "p95_absolute_nonzero": 98.5,
+        "most_common_nonzero_values": [
+          {
+            "value": 3,
+            "ticks": 20
+          },
+          {
+            "value": 6,
+            "ticks": 20
+          },
+          {
+            "value": 10,
+            "ticks": 16
+          },
+          {
+            "value": -1,
+            "ticks": 16
+          },
+          {
+            "value": 5,
+            "ticks": 15
+          },
+          {
+            "value": 1,
+            "ticks": 15
+          },
+          {
+            "value": 2,
+            "ticks": 15
+          },
+          {
+            "value": -5,
+            "ticks": 15
+          },
+          {
+            "value": 4,
+            "ticks": 13
+          },
+          {
+            "value": 7,
+            "ticks": 13
+          }
+        ]
+      }
+    },
+    "spatial_coverage": {
+      "map_count": 4,
+      "episodes_by_map": {
+        "shionn_cube_layout_dev01": 1,
+        "shionn_cube_layout_dev02": 1,
+        "shionn_cube_layout_dev03": 1,
+        "shionn_cube_layout_dev04": 1
+      },
+      "ordinary_start": "one ordinary map spawn per layout, as documented by Assignment A; no custom start IDs or capture-time BSP hashes recorded",
+      "configuration_fingerprint_present": 0,
+      "start_id_present": 0,
+      "within_layout_start_variation": false
+    }
+  },
+  "decision": "Do not fit immediately. First collect and review the bounded 12-clip targeted mini-batch (4 approach/pickup, 4 carry/place, 4 interaction/recovery) and the separate Assignment A session02 held-out validation set. Do not wait to fill the full provisional 30-clip-per-skill campaign targets: after these first batches, verify action/event alignment and spatial coverage, then decide whether a bounded CNN/GRU fit is informative. The present single reused teacher validation episode cannot support reliable model selection.",
+  "limitations": [
+    "Action bursts do not identify successful pickup or placement events.",
+    "No independent evaluation episodes are present in v3.",
+    "New clips use one ordinary start per each of four related layouts; no within-layout start variation.",
+    "Sampled visual review was not frame-level event annotation."
+  ],
+  "interaction_event_semantics": {
+    "episode_outcomes": {
+      "goal_reached_episodes": 4,
+      "episode_ids": [
+        "episode_20261201_170116_393995",
+        "episode_20261201_170134_777535",
+        "episode_20261201_170151_030679",
+        "episode_20261201_170208_226532"
+      ],
+      "source": "capture metadata; all four are marked goal_reached"
+    },
+    "human_reported_event_detail": {
+      "episode_id": "episode_20261201_170151_030679",
+      "map": "shionn_cube_layout_dev03",
+      "report": "The demonstrator placed the cube, saw that it did not activate/seat, picked it up to realign it, then completed the puzzle.",
+      "provenance": "User report in conversation; not independently event-logged or frame-bound."
+    },
+    "v2_positive_use_ticks": 76,
+    "v2_contiguous_positive_use_spans": 52,
+    "v3_positive_use_ticks": 98,
+    "v3_contiguous_positive_use_spans": 60,
+    "new_session01_positive_use_ticks": 22,
+    "new_session01_contiguous_positive_use_spans": 8,
+    "exact_pickup_event_count": null,
+    "exact_failed_placement_event_count": null,
+    "exact_successful_placement_event_count": null,
+    "video_review": "A contiguous frame-by-frame pass over dev03 frames 175\u2013235 shows the cube on the inactive-looking button through frame 190 and an amber/active appearance beginning at frame 191; the cube remains on the button afterward. The action row at 191 is neutral, and the later use span is frames 226\u2013228. This brackets the visible state transition but does not identify its cause or verify the reported failed placement and pickup/realignment. Across all four episodes, the event-centered windows show an apparent grounded-to-held pickup and later a cube on the amber/active button. These are visual observations, not engine events or proof that adjacent use spans caused the transitions.",
+    "explanation": "A positive action tick is one recorded frame with use active; adjacent positive ticks are grouped into a contiguous press span. One span may not equal one semantic pickup or placement event. Visual review supports at least one apparent pickup and one final active-button state in each episode. In dev03, the visible inactive-to-active transition is bracketed at frames 190\u2013191, but no engine event was logged and the frame-191 action row is neutral. Episode-level goal_reached metadata establishes completed puzzles; the precise cause and semantic count/timing of interactions remain unknown.",
+    "visual_episode_level_evidence": {
+      "method": "Decoded source videos at their native resolution; action-indexed windows were assembled into contact sheets (320x180 tiles), with a 960x540 detail review for dev03 placement frames. Action/video frame counts are 1:1, but this is visual review rather than engine event logging or exact action-to-render causality.",
+      "visually_apparent_cube_pickup_episodes": 4,
+      "visually_apparent_cube_on_active_button_episodes": 4,
+      "per_episode": [
+        {
+          "episode_id": "episode_20261201_170116_393995",
+          "map": "shionn_cube_layout_dev01",
+          "pickup_window_frames": [
+            135,
+            151
+          ],
+          "corresponding_use_span": [
+            229,
+            231
+          ],
+          "active_button_window_frames": [
+            221,
+            238
+          ]
+        },
+        {
+          "episode_id": "episode_20261201_170134_777535",
+          "map": "shionn_cube_layout_dev02",
+          "pickup_window_frames": [
+            109,
+            126
+          ],
+          "corresponding_use_span": [
+            188,
+            189
+          ],
+          "active_button_window_frames": [
+            180,
+            196
+          ]
+        },
+        {
+          "episode_id": "episode_20261201_170151_030679",
+          "map": "shionn_cube_layout_dev03",
+          "pickup_window_frames": [
+            98,
+            115
+          ],
+          "corresponding_use_span": [
+            226,
+            228
+          ],
+          "active_button_window_frames": [
+            191,
+            236
+          ]
+        },
+        {
+          "episode_id": "episode_20261201_170208_226532",
+          "map": "shionn_cube_layout_dev04",
+          "pickup_window_frames": [
+            128,
+            145
+          ],
+          "corresponding_use_span": [
+            216,
+            218
+          ],
+          "active_button_window_frames": [
+            208,
+            225
+          ]
+        }
+      ],
+      "semantic_limits": [
+        "A press span adjacent to the visual transition is not proof that the press caused the transition.",
+        "The user-reported dev03 initial missed placement and corrective pickup remain user-reported only; a separate failed placement is not visually/frame-event verified by this review.",
+        "Exact pickup, failed-placement, and successful-placement event counts remain unknown."
+      ],
+      "dev03_button_activation_transition": {
+        "episode_id": "episode_20261201_170151_030679",
+        "map": "shionn_cube_layout_dev03",
+        "visual_transition": "The cube/button assembly appears inactive blue through decoded video frame 190 and amber/active beginning at frame 191.",
+        "frame_bracket": [
+          190,
+          191
+        ],
+        "action_row_at_frame_191": {
+          "use": 0,
+          "fire_left": 0,
+          "fire_right": 0,
+          "move_w": 0,
+          "move_a": 0,
+          "move_s": 0,
+          "move_d": 0,
+          "mouse_dx": 0,
+          "mouse_dy": 0
+        },
+        "preceding_nonzero_controls": "move_s and mouse motion at frames 186\u2013187; frames 188\u2013191 have zero recorded movement/use/fire/mouse input.",
+        "later_positive_use_span": [
+          226,
+          228
+        ],
+        "interpretation": "Visual state-change bracket only. The lack of a simultaneous use row does not establish cause, exact physics contact time, or whether the reported failed-seat and realignment sequence occurred earlier."
+      }
+    },
+    "dev03_reported_realign_window_review": {
+      "episode_id": "episode_20261201_170151_030679",
+      "source_video_sha256": "60eea01fbb4c2b557bf08333d72c44bb6de4ad0be0115ca5078bde535df5cea3",
+      "frames_reviewed_zero_based": [
+        219,
+        235
+      ],
+      "method": "Frame-by-frame review of decoded source video displayed at 960\u00d7540 from native 1920\u00d71080; cached action rows and video use matching frame indices.",
+      "observation": "The cube remains visibly seated on the activated-looking button throughout this window. The use-action span at frames 226\u2013228 does not show an unambiguous cube lift or a clear grounded-to-held visual transition.",
+      "conclusion": "This window does not verify the user-reported failed seat followed by corrective pickup/realignment. Keep that event detail user-reported and unresolved; do not convert the use span into a semantic pickup or placement label.",
+      "data_collection_implication": "Prioritize a targeted failed-placement and recovery clip where the cube lift, corrective movement, and final placement state are visually distinguishable."
+    }
+  },
+  "spatial_summary": {
+    "maps_with_train_data": [
+      "shionn_cube_button_v1",
+      "shionn_cube_layout_dev01",
+      "shionn_cube_layout_dev02",
+      "shionn_cube_layout_dev03",
+      "shionn_cube_layout_dev04"
+    ],
+    "train_episodes_by_map": {
+      "shionn_cube_button_v1": {
+        "train_episodes": 19,
+        "with_configuration_fingerprint": 8,
+        "unique_configuration_fingerprints": 4,
+        "with_start_id": 0,
+        "with_map_hash": 0
+      },
+      "shionn_cube_layout_dev01": {
+        "train_episodes": 3,
+        "with_configuration_fingerprint": 0,
+        "unique_configuration_fingerprints": 0,
+        "with_start_id": 0,
+        "with_map_hash": 0
+      },
+      "shionn_cube_layout_dev02": {
+        "train_episodes": 3,
+        "with_configuration_fingerprint": 0,
+        "unique_configuration_fingerprints": 0,
+        "with_start_id": 0,
+        "with_map_hash": 0
+      },
+      "shionn_cube_layout_dev03": {
+        "train_episodes": 2,
+        "with_configuration_fingerprint": 0,
+        "unique_configuration_fingerprints": 0,
+        "with_start_id": 0,
+        "with_map_hash": 0
+      },
+      "shionn_cube_layout_dev04": {
+        "train_episodes": 2,
+        "with_configuration_fingerprint": 0,
+        "unique_configuration_fingerprints": 0,
+        "with_start_id": 0,
+        "with_map_hash": 0
+      }
+    },
+    "configuration_metadata": "8/29 v3 train episodes have a configuration fingerprint, representing four distinct fingerprints, all on shionn_cube_button_v1. The other 21 have none.",
+    "start_and_map_hash_metadata": "0/29 train episodes have a start_id or map_sha256 in cached metadata.",
+    "new_session01": "One ordinary map start on each of dev01\u2013dev04; no within-layout start variation or capture-time BSP hashes.",
+    "independent_evaluation": 0
+  },
+  "action_distribution_semantics": "Binary action counts are positive ticks after leading-idle trimming. Mouse summaries report per-axis nonzero ticks, signed direction, observed label range, quantiles and frequent values; these are action labels, not semantic events.",
+  "data_readiness_rationale": {
+    "why_four_complete_demos_alone_are_not_enough": "They add full-task order and four map labels but only 22 positive use ticks across eight spans, with no frame-level pickup/place success labels, no within-layout start variation, and no new validation data.",
+    "minimum_next_evidence_before_a_fit_decision": "Session02 now adds four held-out human validation trajectories and server event cues on the four known layouts, but it does not add training examples. The train set remains at 98 positive use ticks across 60 action spans and has no annotated failed-placement recovery. Review the first targeted 12-clip skill batch next; do not wait for all provisional skill quotas, then decide whether one bounded CNN/GRU comparison has sufficient train/validation coverage.",
+    "numeric_targets": "The provisional 30 approach/pickup and 30 carry/place clips are planning targets, not a prerequisite to the next bounded experiment. Reassess after the first mini-batch; do not collect near-identical repetitions just to fill the quotas."
+  },
+  "recording_command_validation": {
+    "date": "2026-12-01",
+    "method": "record_dataset.parse_args() and validate_args() offline; no Portal 2 process launched or contacted",
+    "validated_commands": 14,
+    "breakdown": {
+      "session02_four_map_invocation": 1,
+      "targeted_skill_one_map_invocations": 12,
+      "previously_assigned_named_start_candidate": 1
+    },
+    "note": "Validation proves CLI argument compatibility only, not media finalization, runtime readiness, or game cleanup."
+  },
+  "training_contract_validation": {
+    "split_id": "puzzle-bc-dev-2026-12-v3",
+    "base_cache_entries": 24,
+    "base_train": 23,
+    "base_validation": 1,
+    "extra_cache_groups": {
+      "human_reacquisition": {
+        "episodes": 2,
+        "role": "train",
+        "approval_resolved": true
+      },
+      "human_complete_session01": {
+        "episodes": 4,
+        "role": "train",
+        "approval_resolved": true
+      }
+    },
+    "partitioned_training_episodes": 29,
+    "validation_episodes": 1,
+    "evaluation_episodes_in_training_partition": 0,
+    "result": "Existing frozen split and train partition accept the current cache paths and resolve the expected 29 train / 1 validation split. No training epoch was run."
+  },
+  "source_cache_integrity_check": {
+    "verified_at": "2026-12-01",
+    "episodes_verified": 4,
+    "checks": [
+      "proposal SHA-256 values match raw metadata.json, actions.csv, and video.mp4 for each approved episode",
+      "cache source hash fields match all three current raw-file hashes",
+      "cache review_approval is explicitly train-only and hash-bound to the same metadata/actions/video",
+      "frozen split verifier accepts base, human_reacquisition, and human_complete_session01 cache groups"
+    ],
+    "outcome": "pass",
+    "scope_note": "This proves source-to-cache and split membership integrity; it does not establish exact frame-to-interaction causality or successful pickup/placement event labels."
+  },
+  "pre_fit_checkpoint_replay": {
+    "artifact": "docs/reviews/puzzle_bc_v2_on_human_session01_20261201.json",
+    "checkpoint": "model_attempts/puzzle_phase_useweight_20261129/progress/checkpoints/best.pt",
+    "checkpoint_split": "puzzle-bc-dev-2026-11-v2",
+    "checkpoint_sha256": "0b3cfe0ca9eb35e16994a59553919aa62479ea5dae12a2bfc8fba60422f1ab9b",
+    "new_session_episodes": 4,
+    "rows": 925,
+    "training_episode_overlap": 0,
+    "use_action": {
+      "positive_ticks": 22,
+      "predicted_positive_ticks": 2,
+      "true_positives": 0,
+      "false_negatives": 22,
+      "false_positives": 2,
+      "recall": 0.0
+    },
+    "movement_action_recall": {
+      "move_w": 0.8514,
+      "move_a": 0.0779,
+      "move_s": 0.0,
+      "move_d": 0.1705
+    },
+    "mouse": {
+      "dx_sign_agreement": 0.5276,
+      "dx_bin_agreement": 0.3881,
+      "dy_sign_agreement": 0.5524,
+      "dy_bin_agreement": 0.3524
+    },
+    "interpretation": "Fresh pre-fit sequential action agreement on episodes reserved for the future train cohort. It confirms the old checkpoint misses all recorded use positives and most strafe positives here, but it is not held-out validation or closed-loop behavior and does not identify the cause."
+  },
+  "session02_validation": {
+    "proposal": "docs/proposals/puzzle_bc_human_complete_session02_validation_addendum_20261201.json",
+    "proposal_sha256": "3af25a8b254fb10461883e457c5ac7276a0fb502ba3dd1ce1d56a1eeeebeaf18",
+    "split": "data/splits/puzzle-bc-dev-2026-12-v4.json",
+    "split_sha256": "3615ed3cbd098efb9e7cb285a75093797207b42b6ce1994c6b75ae01c6e053ef",
+    "phase_labels": "data/annotations/puzzle_phase_boundaries_fullsplit_v4_split_aligned_20261201.json",
+    "phase_labels_sha256": "f041f6b8f9c1c0a3bc8dd1c1f1f446f873340b0e45ad810bc7d793071c67e454",
+    "cache_dir": "/mnt/extra/Project-SHIONN/puzzle_bc_dev_20261201_v4/base",
+    "role": "held-out development validation only; not training, annotation tuning, independent evaluation, eval01/sealed data, promotion, or deployment",
+    "session_id": "human-complete-devval-s02",
+    "episodes": 4,
+    "goal_reached_episodes": 4,
+    "maps": {
+      "shionn_cube_layout_dev01": 1,
+      "shionn_cube_layout_dev02": 1,
+      "shionn_cube_layout_dev03": 1,
+      "shionn_cube_layout_dev04": 1
+    },
+    "raw_rows": 1005,
+    "video_frames": 1005,
+    "usable_rows_after_standard_leading_idle_trim": 776,
+    "leading_idle_rows_trimmed": 229,
+    "recording": {
+      "resolution": [
+        1920,
+        1080
+      ],
+      "fps": 24,
+      "camera_sampling": "ordered",
+      "frame_idx_contiguous": true,
+      "frame_id_contiguous_per_episode": true,
+      "strictly_increasing_sample_times": true,
+      "reused_frames": 0,
+      "input_discard_count": 0,
+      "visual_review": "Eight evenly spaced frames per episode confirm ordinary-start progression through cube/button interaction and exit/goal corridor. This is a completeness review, not frame-boundary labeling."
+    },
+    "logged_puzzle_event_records": {
+      "cube_picked_up": 4,
+      "button_activated": 5,
+      "button_released": 1
+    },
+    "event_semantics": "These are literal server-side milestone records. Button activation and release records are not stable-placement labels, and received timestamps are candidate frame brackets rather than exact action-to-render causality.",
+    "event_candidate_frames": {
+      "episode_20261201_200952_034825": [
+        {
+          "milestone": "cube_picked_up",
+          "last_frame_before_receipt": 144,
+          "first_frame_at_or_after_receipt": 145
+        },
+        {
+          "milestone": "button_activated",
+          "last_frame_before_receipt": 202,
+          "first_frame_at_or_after_receipt": 203
+        }
+      ],
+      "episode_20261201_201009_187074": [
+        {
+          "milestone": "cube_picked_up",
+          "last_frame_before_receipt": 119,
+          "first_frame_at_or_after_receipt": 120
+        },
+        {
+          "milestone": "button_activated",
+          "last_frame_before_receipt": 170,
+          "first_frame_at_or_after_receipt": 171
+        }
+      ],
+      "episode_20261201_201024_368801": [
+        {
+          "milestone": "cube_picked_up",
+          "last_frame_before_receipt": 105,
+          "first_frame_at_or_after_receipt": 106
+        },
+        {
+          "milestone": "button_activated",
+          "last_frame_before_receipt": 170,
+          "first_frame_at_or_after_receipt": 171
+        },
+        {
+          "milestone": "button_released",
+          "last_frame_before_receipt": 170,
+          "first_frame_at_or_after_receipt": 171
+        },
+        {
+          "milestone": "button_activated",
+          "last_frame_before_receipt": 171,
+          "first_frame_at_or_after_receipt": 172
+        }
+      ],
+      "episode_20261201_201038_876663": [
+        {
+          "milestone": "cube_picked_up",
+          "last_frame_before_receipt": 130,
+          "first_frame_at_or_after_receipt": 131
+        },
+        {
+          "milestone": "button_activated",
+          "last_frame_before_receipt": 182,
+          "first_frame_at_or_after_receipt": 183
+        }
+      ]
+    },
+    "action_positive_ticks": {
+      "move_w": 543,
+      "move_a": 80,
+      "move_s": 0,
+      "move_d": 56,
+      "jump": 0,
+      "crouch": 0,
+      "use": 19,
+      "fire_left": 0,
+      "fire_right": 0
+    },
+    "use_positive_ticks": 19,
+    "use_contiguous_action_spans": 8,
+    "use_span_length_histogram": {
+      "2": 5,
+      "3": 3
+    },
+    "mouse_action_distribution": {
+      "mouse_dx": {
+        "total_ticks": 1005,
+        "zero_ticks": 467,
+        "nonzero_ticks": 538,
+        "negative_ticks": 261,
+        "positive_ticks": 277,
+        "unique_nonzero_values": 198,
+        "min_nonzero": -618,
+        "max_nonzero": 344,
+        "median_absolute_nonzero": 21.0,
+        "p95_absolute_nonzero": 220.49999999999977
+      },
+      "mouse_dy": {
+        "total_ticks": 1005,
+        "zero_ticks": 458,
+        "nonzero_ticks": 547,
+        "negative_ticks": 248,
+        "positive_ticks": 299,
+        "unique_nonzero_values": 149,
+        "min_nonzero": -133,
+        "max_nonzero": 123,
+        "median_absolute_nonzero": 16.0,
+        "p95_absolute_nonzero": 69.39999999999986
+      }
+    },
+    "spatial_coverage": {
+      "known_map_labels": [
+        "shionn_cube_layout_dev01",
+        "shionn_cube_layout_dev02",
+        "shionn_cube_layout_dev03",
+        "shionn_cube_layout_dev04"
+      ],
+      "ordinary_start": "one standard start per known development layout",
+      "configuration_fingerprint_present": 0,
+      "start_id_present": 0,
+      "capture_time_bsp_hash_present": 0,
+      "independent_configuration_variation": false
+    },
+    "episode_details": [
+      {
+        "id": "episode_20261201_200952_034825",
+        "map": "shionn_cube_layout_dev01",
+        "frames": 282,
+        "action_positive_ticks": {
+          "move_w": 127,
+          "move_a": 17,
+          "move_s": 0,
+          "move_d": 4,
+          "jump": 0,
+          "use": 4,
+          "fire_left": 0,
+          "fire_right": 0
+        },
+        "use_ticks": 4,
+        "use_spans": [
+          [
+            145,
+            146
+          ],
+          [
+            210,
+            211
+          ]
+        ],
+        "puzzle_event_records": [
+          {
+            "milestone": "cube_picked_up",
+            "received_monotonic": 14700.218452894
+          },
+          {
+            "milestone": "button_activated",
+            "received_monotonic": 14702.633551487
+          }
+        ],
+        "candidate_event_frames": [
+          {
+            "milestone": "cube_picked_up",
+            "last_frame_before_receipt": 144,
+            "first_frame_at_or_after_receipt": 145
+          },
+          {
+            "milestone": "button_activated",
+            "last_frame_before_receipt": 202,
+            "first_frame_at_or_after_receipt": 203
+          }
+        ],
+        "video_sha256": "0362d4598a2f5fdb24401748f22102d9cead1e5e5cd537e17cd392192a530278",
+        "actions_sha256": "5a4886a798d3d24363fb11b8bf4cebbd1946118e7e1cbb2470d0a17790114c95",
+        "metadata_sha256": "25552467dbe98dad6ec835bf41f7fdd1877b36d0203dfad26759c53a7eb1017a"
+      },
+      {
+        "id": "episode_20261201_201009_187074",
+        "map": "shionn_cube_layout_dev02",
+        "frames": 235,
+        "action_positive_ticks": {
+          "move_w": 127,
+          "move_a": 2,
+          "move_s": 0,
+          "move_d": 24,
+          "jump": 0,
+          "use": 5,
+          "fire_left": 0,
+          "fire_right": 0
+        },
+        "use_ticks": 5,
+        "use_spans": [
+          [
+            119,
+            120
+          ],
+          [
+            175,
+            177
+          ]
+        ],
+        "puzzle_event_records": [
+          {
+            "milestone": "cube_picked_up",
+            "received_monotonic": 14716.32302726
+          },
+          {
+            "milestone": "button_activated",
+            "received_monotonic": 14718.439179618
+          }
+        ],
+        "candidate_event_frames": [
+          {
+            "milestone": "cube_picked_up",
+            "last_frame_before_receipt": 119,
+            "first_frame_at_or_after_receipt": 120
+          },
+          {
+            "milestone": "button_activated",
+            "last_frame_before_receipt": 170,
+            "first_frame_at_or_after_receipt": 171
+          }
+        ],
+        "video_sha256": "434d1505ad888b1a7a01f3aceee4370382a10c1fe625d412403ed774b2243d30",
+        "actions_sha256": "2c82a8655f6274742591bbae9f9c6201d397747fa5da3ec7fc2e005c1fcaf907",
+        "metadata_sha256": "3f6586269636844b61ab1ce26d6272457fc1b99f3b5583d0fbcf05561bfcd34d"
+      },
+      {
+        "id": "episode_20261201_201024_368801",
+        "map": "shionn_cube_layout_dev03",
+        "frames": 221,
+        "action_positive_ticks": {
+          "move_w": 126,
+          "move_a": 25,
+          "move_s": 0,
+          "move_d": 0,
+          "jump": 0,
+          "use": 5,
+          "fire_left": 0,
+          "fire_right": 0
+        },
+        "use_ticks": 5,
+        "use_spans": [
+          [
+            104,
+            106
+          ],
+          [
+            179,
+            180
+          ]
+        ],
+        "puzzle_event_records": [
+          {
+            "milestone": "cube_picked_up",
+            "received_monotonic": 14730.884065887
+          },
+          {
+            "milestone": "button_activated",
+            "received_monotonic": 14733.602042303
+          },
+          {
+            "milestone": "button_released",
+            "received_monotonic": 14733.602045213
+          },
+          {
+            "milestone": "button_activated",
+            "received_monotonic": 14733.652383289
+          }
+        ],
+        "candidate_event_frames": [
+          {
+            "milestone": "cube_picked_up",
+            "last_frame_before_receipt": 105,
+            "first_frame_at_or_after_receipt": 106
+          },
+          {
+            "milestone": "button_activated",
+            "last_frame_before_receipt": 170,
+            "first_frame_at_or_after_receipt": 171
+          },
+          {
+            "milestone": "button_released",
+            "last_frame_before_receipt": 170,
+            "first_frame_at_or_after_receipt": 171
+          },
+          {
+            "milestone": "button_activated",
+            "last_frame_before_receipt": 171,
+            "first_frame_at_or_after_receipt": 172
+          }
+        ],
+        "video_sha256": "fc185927719529737bf45b493a64cd8b532ca56edaa37caf2edf657218a0d641",
+        "actions_sha256": "6f6b700b8f11eeb71773d3d429307b4c01b307e7dec3398071aee6c5a68bb74d",
+        "metadata_sha256": "347a55c1c6187525eac441661aac7396d2751e7cda2b48d582d6f594d9de1d85"
+      },
+      {
+        "id": "episode_20261201_201038_876663",
+        "map": "shionn_cube_layout_dev04",
+        "frames": 267,
+        "action_positive_ticks": {
+          "move_w": 163,
+          "move_a": 36,
+          "move_s": 0,
+          "move_d": 28,
+          "jump": 0,
+          "use": 5,
+          "fire_left": 0,
+          "fire_right": 0
+        },
+        "use_ticks": 5,
+        "use_spans": [
+          [
+            129,
+            131
+          ],
+          [
+            193,
+            194
+          ]
+        ],
+        "puzzle_event_records": [
+          {
+            "milestone": "cube_picked_up",
+            "received_monotonic": 14746.449981218
+          },
+          {
+            "milestone": "button_activated",
+            "received_monotonic": 14748.614352381
+          }
+        ],
+        "candidate_event_frames": [
+          {
+            "milestone": "cube_picked_up",
+            "last_frame_before_receipt": 130,
+            "first_frame_at_or_after_receipt": 131
+          },
+          {
+            "milestone": "button_activated",
+            "last_frame_before_receipt": 182,
+            "first_frame_at_or_after_receipt": 183
+          }
+        ],
+        "video_sha256": "a6c42a0a11f2cbb480ca0d22f87b92f4049b7e81b3fde75e605a6eb0c54a5d83",
+        "actions_sha256": "3227db176b138af9bbeebc3ad86effa838769752a854959d437c3edcdf352e80",
+        "metadata_sha256": "a89964e9bb96072f181342d0f7a4bcad6c7b75dae154b4fc2405abf5553a4e69"
+      }
+    ],
+    "cleanup": {
+      "sidecar": "model_attempts/human_complete_campaign_v1/session02/cleanup.json",
+      "status": "verified",
+      "input_release": true,
+      "Source_disconnect_acknowledgement": true,
+      "menu_return_verified": true,
+      "portal_process_terminated": false
+    },
+    "interpretation": "Session02 creates a fresh four-episode, four-map validation cohort from a distinct physical session. It improves held-out comparison, but contributes zero training rows. No model was trained."
+  },
+  "v4": {
+    "split_id": "puzzle-bc-dev-2026-12-v4",
+    "split_sha256": "3615ed3cbd098efb9e7cb285a75093797207b42b6ce1994c6b75ae01c6e053ef",
+    "base_cache_entries": 28,
+    "base_train": 23,
+    "base_validation": 5,
+    "extra_train_cache_groups": {
+      "human_reacquisition": 2,
+      "human_complete_session01": 4
+    },
+    "total_train_episodes": 29,
+    "total_validation_episodes": 5,
+    "evaluation_episodes": 0,
+    "training_usable_rows": 13572,
+    "validation_usable_rows": 1483,
+    "train_use_ticks": 98,
+    "train_use_contiguous_spans": 60,
+    "session02_phase_labels": "null for all four validation episodes; no phase boundary annotation or annotation-driven tuning was performed on the held-out session",
+    "eval01": "excluded",
+    "sealed_data": "excluded",
+    "parent_split": {
+      "split_id": "puzzle-bc-dev-2026-12-v3",
+      "path": "data/splits/puzzle-bc-dev-2026-12-v3.json",
+      "sha256": "afe43746c9a718664b770c67dbd70f5a2cb0f271528f4c302d30be679c5f939d"
+    }
+  },
+  "training_contract_validation_v4": {
+    "split_id": "puzzle-bc-dev-2026-12-v4",
+    "cache_dir": "/mnt/extra/Project-SHIONN/puzzle_bc_dev_20261201_v4/base",
+    "base_cache_entries": 28,
+    "base_train": 23,
+    "base_validation": 5,
+    "extra_cache_groups": {
+      "human_reacquisition": {
+        "episodes": 2,
+        "role": "train"
+      },
+      "human_complete_session01": {
+        "episodes": 4,
+        "role": "train"
+      }
+    },
+    "partitioned_train_episodes": 29,
+    "validation_episodes": 5,
+    "evaluation_episodes": 0,
+    "pending_training_approval_on_validation": "retained as false in source/cache metadata; role-aware split validation permits only because each is explicitly assigned validation. Training partition contains no false-approved episodes.",
+    "phase_label_keys_match_all_active_episodes": true,
+    "session02_phase_labels_all_null": true,
+    "result": "Offline cache discovery, split verification, role partitioning, approved train membership, validation-only pending membership, and phase-label frame/key validation passed. No training epoch was run."
+  },
+  "session02_source_cache_integrity_check": {
+    "episodes_verified": 4,
+    "checks": [
+      "cache frame/action arrays match all four raw recordings",
+      "raw metadata/actions/video SHA-256 values match cached source hashes and validation addendum",
+      "all four cache entries retain training_approved=false and carry hash-bound validation-only scope",
+      "v4 frozen split assigns the whole human-complete-devval-s02 session to base/validation",
+      "session02 entries are absent from training and phase boundaries are null"
+    ],
+    "outcome": "pass",
+    "scope_note": "This proves data identity, capture integrity, and split role. It does not establish exact event-to-action causality or stable-placement labels."
+  },
+  "human_skill_batch_session01": {
+    "session_id": "human-skills-2026-12-session01",
+    "episodes": 12,
+    "capture_valid": 12,
+    "goal_reached": 12,
+    "action_rows": 3061,
+    "video_frames": 3061,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "fps": 24,
+    "frame_indices_contiguous": true,
+    "frame_ids_contiguous": true,
+    "frame_sample_times_strictly_increasing": true,
+    "reused_frames": 0,
+    "input_discards": 0,
+    "positive_use_ticks": 59,
+    "use_spans": 24,
+    "by_focus": {
+      "approach_pickup": {
+        "episodes": 4,
+        "action_rows": 1076,
+        "keyboard_action_positive_ticks": {
+          "move_w": 562,
+          "move_a": 85,
+          "move_s": 2,
+          "move_d": 67,
+          "jump": 0,
+          "crouch": 0,
+          "use": 19,
+          "fire_left": 0,
+          "fire_right": 0
+        },
+        "mouse_dx": {
+          "rows": 1076,
+          "zero": 503,
+          "nonzero": 573,
+          "negative": 272,
+          "positive": 301,
+          "min": -416,
+          "max": 343,
+          "unique_nonzero_values": 201,
+          "abs_nonzero_median": 18,
+          "abs_nonzero_p95": 207
+        },
+        "mouse_dy": {
+          "rows": 1076,
+          "zero": 500,
+          "nonzero": 576,
+          "negative": 230,
+          "positive": 346,
+          "min": -209,
+          "max": 118,
+          "unique_nonzero_values": 155,
+          "abs_nonzero_median": 16.0,
+          "abs_nonzero_p95": 79
+        },
+        "event_receipt_counts": {
+          "cube_picked_up": 4,
+          "button_activated": 5,
+          "button_released": 1
+        },
+        "positive_use_ticks": 19,
+        "use_contiguous_spans": 8,
+        "spatial_coverage": {
+          "layouts": [
+            "shionn_cube_layout_dev01",
+            "shionn_cube_layout_dev02",
+            "shionn_cube_layout_dev03",
+            "shionn_cube_layout_dev04"
+          ],
+          "episodes_per_layout": 1,
+          "start_id_available": false,
+          "configuration_fingerprint_available": false,
+          "capture_bsp_hash_available": false,
+          "landmark_coordinates_annotated": false,
+          "scope": "layout-level and qualitative sampled frame review only"
+        },
+        "by_map": {
+          "shionn_cube_layout_dev01": {
+            "episodes": 1,
+            "event_receipts": {
+              "cube_picked_up": 1,
+              "button_activated": 2,
+              "button_released": 1
+            },
+            "action_counts": {
+              "move_w": 145,
+              "move_a": 10,
+              "move_s": 0,
+              "move_d": 22,
+              "jump": 0,
+              "crouch": 0,
+              "use": 3,
+              "fire_left": 0,
+              "fire_right": 0
+            },
+            "rows": 275
+          },
+          "shionn_cube_layout_dev02": {
+            "episodes": 1,
+            "event_receipts": {
+              "cube_picked_up": 1,
+              "button_activated": 1
+            },
+            "action_counts": {
+              "move_w": 142,
+              "move_a": 24,
+              "move_s": 0,
+              "move_d": 22,
+              "jump": 0,
+              "crouch": 0,
+              "use": 5,
+              "fire_left": 0,
+              "fire_right": 0
+            },
+            "rows": 263
+          },
+          "shionn_cube_layout_dev03": {
+            "episodes": 1,
+            "event_receipts": {
+              "cube_picked_up": 1,
+              "button_activated": 1
+            },
+            "action_counts": {
+              "move_w": 124,
+              "move_a": 18,
+              "move_s": 2,
+              "move_d": 2,
+              "jump": 0,
+              "crouch": 0,
+              "use": 5,
+              "fire_left": 0,
+              "fire_right": 0
+            },
+            "rows": 264
+          },
+          "shionn_cube_layout_dev04": {
+            "episodes": 1,
+            "event_receipts": {
+              "cube_picked_up": 1,
+              "button_activated": 1
+            },
+            "action_counts": {
+              "move_w": 151,
+              "move_a": 33,
+              "move_s": 0,
+              "move_d": 21,
+              "jump": 0,
+              "crouch": 0,
+              "use": 6,
+              "fire_left": 0,
+              "fire_right": 0
+            },
+            "rows": 274
+          }
+        }
+      },
+      "carry_place": {
+        "episodes": 4,
+        "action_rows": 1020,
+        "keyboard_action_positive_ticks": {
+          "move_w": 532,
+          "move_a": 80,
+          "move_s": 2,
+          "move_d": 48,
+          "jump": 0,
+          "crouch": 0,
+          "use": 20,
+          "fire_left": 0,
+          "fire_right": 0
+        },
+        "mouse_dx": {
+          "rows": 1020,
+          "zero": 518,
+          "nonzero": 502,
+          "negative": 245,
+          "positive": 257,
+          "min": -431,
+          "max": 302,
+          "unique_nonzero_values": 209,
+          "abs_nonzero_median": 23.0,
+          "abs_nonzero_p95": 208
+        },
+        "mouse_dy": {
+          "rows": 1020,
+          "zero": 508,
+          "nonzero": 512,
+          "negative": 229,
+          "positive": 283,
+          "min": -134,
+          "max": 109,
+          "unique_nonzero_values": 145,
+          "abs_nonzero_median": 19.0,
+          "abs_nonzero_p95": 71
+        },
+        "event_receipt_counts": {
+          "cube_picked_up": 4,
+          "button_activated": 4
+        },
+        "positive_use_ticks": 20,
+        "use_contiguous_spans": 8,
+        "spatial_coverage": {
+          "layouts": [
+            "shionn_cube_layout_dev01",
+            "shionn_cube_layout_dev02",
+            "shionn_cube_layout_dev03",
+            "shionn_cube_layout_dev04"
+          ],
+          "episodes_per_layout": 1,
+          "start_id_available": false,
+          "configuration_fingerprint_available": false,
+          "capture_bsp_hash_available": false,
+          "landmark_coordinates_annotated": false,
+          "scope": "layout-level and qualitative sampled frame review only"
+        },
+        "by_map": {
+          "shionn_cube_layout_dev01": {
+            "episodes": 1,
+            "event_receipts": {
+              "cube_picked_up": 1,
+              "button_activated": 1
+            },
+            "action_counts": {
+              "move_w": 138,
+              "move_a": 18,
+              "move_s": 2,
+              "move_d": 7,
+              "jump": 0,
+              "crouch": 0,
+              "use": 5,
+              "fire_left": 0,
+              "fire_right": 0
+            },
+            "rows": 265
+          },
+          "shionn_cube_layout_dev02": {
+            "episodes": 1,
+            "event_receipts": {
+              "cube_picked_up": 1,
+              "button_activated": 1
+            },
+            "action_counts": {
+              "move_w": 120,
+              "move_a": 22,
+              "move_s": 0,
+              "move_d": 15,
+              "jump": 0,
+              "crouch": 0,
+              "use": 4,
+              "fire_left": 0,
+              "fire_right": 0
+            },
+            "rows": 239
+          },
+          "shionn_cube_layout_dev03": {
+            "episodes": 1,
+            "event_receipts": {
+              "cube_picked_up": 1,
+              "button_activated": 1
+            },
+            "action_counts": {
+              "move_w": 112,
+              "move_a": 16,
+              "move_s": 0,
+              "move_d": 11,
+              "jump": 0,
+              "crouch": 0,
+              "use": 6,
+              "fire_left": 0,
+              "fire_right": 0
+            },
+            "rows": 226
+          },
+          "shionn_cube_layout_dev04": {
+            "episodes": 1,
+            "event_receipts": {
+              "cube_picked_up": 1,
+              "button_activated": 1
+            },
+            "action_counts": {
+              "move_w": 162,
+              "move_a": 24,
+              "move_s": 0,
+              "move_d": 15,
+              "jump": 0,
+              "crouch": 0,
+              "use": 5,
+              "fire_left": 0,
+              "fire_right": 0
+            },
+            "rows": 290
+          }
+        }
+      },
+      "interaction_recovery": {
+        "episodes": 4,
+        "action_rows": 965,
+        "keyboard_action_positive_ticks": {
+          "move_w": 564,
+          "move_a": 152,
+          "move_s": 0,
+          "move_d": 63,
+          "jump": 0,
+          "crouch": 0,
+          "use": 20,
+          "fire_left": 0,
+          "fire_right": 0
+        },
+        "mouse_dx": {
+          "rows": 965,
+          "zero": 515,
+          "nonzero": 450,
+          "negative": 194,
+          "positive": 256,
+          "min": -452,
+          "max": 308,
+          "unique_nonzero_values": 198,
+          "abs_nonzero_median": 28.0,
+          "abs_nonzero_p95": 235
+        },
+        "mouse_dy": {
+          "rows": 965,
+          "zero": 520,
+          "nonzero": 445,
+          "negative": 194,
+          "positive": 251,
+          "min": -202,
+          "max": 79,
+          "unique_nonzero_values": 149,
+          "abs_nonzero_median": 27,
+          "abs_nonzero_p95": 76
+        },
+        "event_receipt_counts": {
+          "cube_picked_up": 4,
+          "button_activated": 4
+        },
+        "positive_use_ticks": 20,
+        "use_contiguous_spans": 8,
+        "spatial_coverage": {
+          "layouts": [
+            "shionn_cube_layout_dev01",
+            "shionn_cube_layout_dev02",
+            "shionn_cube_layout_dev03",
+            "shionn_cube_layout_dev04"
+          ],
+          "episodes_per_layout": 1,
+          "start_id_available": false,
+          "configuration_fingerprint_available": false,
+          "capture_bsp_hash_available": false,
+          "landmark_coordinates_annotated": false,
+          "scope": "layout-level and qualitative sampled frame review only"
+        },
+        "by_map": {
+          "shionn_cube_layout_dev01": {
+            "episodes": 1,
+            "event_receipts": {
+              "cube_picked_up": 1,
+              "button_activated": 1
+            },
+            "action_counts": {
+              "move_w": 128,
+              "move_a": 31,
+              "move_s": 0,
+              "move_d": 4,
+              "jump": 0,
+              "crouch": 0,
+              "use": 5,
+              "fire_left": 0,
+              "fire_right": 0
+            },
+            "rows": 240
+          },
+          "shionn_cube_layout_dev02": {
+            "episodes": 1,
+            "event_receipts": {
+              "cube_picked_up": 1,
+              "button_activated": 1
+            },
+            "action_counts": {
+              "move_w": 146,
+              "move_a": 28,
+              "move_s": 0,
+              "move_d": 12,
+              "jump": 0,
+              "crouch": 0,
+              "use": 5,
+              "fire_left": 0,
+              "fire_right": 0
+            },
+            "rows": 247
+          },
+          "shionn_cube_layout_dev03": {
+            "episodes": 1,
+            "event_receipts": {
+              "cube_picked_up": 1,
+              "button_activated": 1
+            },
+            "action_counts": {
+              "move_w": 128,
+              "move_a": 62,
+              "move_s": 0,
+              "move_d": 10,
+              "jump": 0,
+              "crouch": 0,
+              "use": 5,
+              "fire_left": 0,
+              "fire_right": 0
+            },
+            "rows": 201
+          },
+          "shionn_cube_layout_dev04": {
+            "episodes": 1,
+            "event_receipts": {
+              "cube_picked_up": 1,
+              "button_activated": 1
+            },
+            "action_counts": {
+              "move_w": 162,
+              "move_a": 31,
+              "move_s": 0,
+              "move_d": 37,
+              "jump": 0,
+              "crouch": 0,
+              "use": 5,
+              "fire_left": 0,
+              "fire_right": 0
+            },
+            "rows": 277
+          }
+        }
+      }
+    },
+    "cleanup": {
+      "input_release_and_device_detach": "12/12",
+      "menu_return_verified": "10/12",
+      "first_two_source_ack_timeouts": true,
+      "final_attempt_menu_return_verified": true
+    },
+    "proposed_training": {
+      "episodes": 8,
+      "focuses": [
+        "approach_pickup",
+        "carry_place"
+      ],
+      "action_rows": 2096,
+      "use_ticks": 39,
+      "use_spans": 16,
+      "status": "awaiting exact membership approval",
+      "proposal": "docs/proposals/puzzle_bc_human_skill_batch_session01_train_proposal_20261201.json"
+    },
+    "excluded_from_current_proposal": {
+      "episodes": 4,
+      "focus": "interaction_recovery",
+      "reason": "No clear failed interaction followed by correction in reviewed evidence; these are successful full puzzle runs."
+    },
+    "limitations": [
+      "one physical sitting",
+      "ordinary starts on four known layouts",
+      "not independent evaluation",
+      "event receipts are candidate frame brackets, not causal labels"
+    ],
+    "interaction_semantics": {
+      "puzzle_event_receipts_total": 26,
+      "cube_picked_up_receipts": 12,
+      "button_activated_receipts": 13,
+      "button_released_receipts": 1,
+      "positive_use_action_ticks": 59,
+      "contiguous_positive_use_spans": 24,
+      "meaning": "Receipts are engine-log milestones; use ticks and spans are human action labels. No exact action-to-render causality or stable-placement labels are asserted."
+    },
+    "spatial_coverage": {
+      "physical_sessions": 1,
+      "session_id": "human-skills-2026-12-session01",
+      "development_layouts": 4,
+      "episodes_per_layout_per_focus": 1,
+      "start_id_or_named_start": null,
+      "configuration_fingerprints": null,
+      "capture_bsp_hashes": null,
+      "coordinate_annotations": 0,
+      "conclusion": "Four known layouts have one ordinary-start clip for each focus category. This adds layout-level visual variety but does not measure within-layout start, heading, or object-coordinate diversity."
+    }
+  },
+  "session02_v2_action_replay": {
+    "experiment_id": "puzzle-bc-v2-on-human-session02-action-only-replay",
+    "artifact": "docs/reviews/puzzle_bc_v2_on_human_session02_20261201.json",
+    "artifact_sha256": "0838b43019e9b02831499baaf1d7fcc4ec04012321b8012a0205e90957255ee5",
+    "checkpoint": "model_attempts/puzzle_phase_useweight_20261129/progress/checkpoints/best.pt",
+    "checkpoint_sha256": "0b3cfe0ca9eb35e16994a59553919aa62479ea5dae12a2bfc8fba60422f1ab9b",
+    "checkpoint_split_id": "puzzle-bc-dev-2026-11-v2",
+    "evaluation_split": "puzzle-bc-dev-2026-12-v4",
+    "evaluation_split_sha256": "3615ed3cbd098efb9e7cb285a75093797207b42b6ce1994c6b75ae01c6e053ef",
+    "episodes": 4,
+    "usable_frames": 776,
+    "use_positive_action_ticks": 19,
+    "use_true_positive_ticks": 0,
+    "use_predicted_positive_ticks": 0,
+    "encoded_use_spans": 8,
+    "encoded_use_spans_hit": 0,
+    "semantic_use_event_recall": null,
+    "move_w_recall": 0.8913443830570903,
+    "move_a_recall": 0.15,
+    "move_d_recall": 0.21428571428571427,
+    "mouse_dx_bin_agreement": 0.3646907216494845,
+    "mouse_dy_bin_agreement": 0.28994845360824745,
+    "decision": "Baseline only: the use score contains ranking information but does not cross the existing action threshold on any positive tick. Do not tune threshold on these four development-validation clips. Continue gathering approved interaction and genuine recovery examples before a bounded training comparison; no training or gameplay was performed.",
+    "use_score_ranking": {
+      "frames": 776,
+      "positive_action_ticks": 19,
+      "negative_action_ticks": 757,
+      "positive_prevalence": 0.024484536082474227,
+      "roc_auc": 0.8926510463741918,
+      "average_precision": 0.12018703314028768,
+      "average_precision_over_prevalence": 4.908691458782276,
+      "default_threshold": 0.5,
+      "predicted_positive_at_default_threshold": 0,
+      "positive_score": {
+        "median": 0.20822057127952576,
+        "min": 0.08023816347122192,
+        "max": 0.3436207175254822,
+        "mean": 0.2102242676835311
+      },
+      "negative_score": {
+        "median": 0.06354458630084991,
+        "p95": 0.2528549551963806,
+        "max": 0.44036662578582764,
+        "mean": 0.08377000552453248
+      },
+      "interpretation": "Ranking signal is present for action ticks in this small development-validation set, but the unchanged 0.5 threshold predicts none and score distributions overlap. Not semantic interaction-event recall; no threshold tuning was performed."
+    }
+  }
+}

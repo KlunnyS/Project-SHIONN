@@ -1,0 +1,310 @@
+{
+  "schema": "shionn_button_heatmap_feasibility_report_v2",
+  "date": "2026-11-30",
+  "experiment_id": "button_heatmap_feasibility_v2",
+  "question": "Does the existing CNN heatmap baseline localize the floor button on the approved development split after source-resolution center review, compared with the existing classical color detector?",
+  "approval": "User approved the exact 11-train/4-evaluation video membership and roles. This fit uses the same hash-pinned clips and group roles; no membership changed.",
+  "annotation": {
+    "manifest": "docs/experiments/cube_detection/button_heatmap_feasibility_v2.json",
+    "sha256": "c2ac0137db1cb248c6d5ea00d43af9ca1da79d66dd0644460ce6222513c61d5c",
+    "source_resolution": "Each source clip was decoded at its native 1920x1080 or 1280x720 resolution. All 39 visible centers were reviewed from enlarged source-frame crops; a high-resolution red-component centroid aided point placement and was visually checked. Coordinates are source pixels and normalized for the existing loader.",
+    "typical_uncertainty_px": 8,
+    "difficult_case_upper_estimate_px": 15,
+    "median_shift_from_previous_640x360_estimate_px": 5.1,
+    "max_shift_px": 13.6,
+    "count_within_10px_of_previous_estimate": 35,
+    "triage_counts": {
+      "visible": 39,
+      "partial": 62,
+      "absent": 42,
+      "uncertain": 7
+    },
+    "fit_usable_counts": {
+      "train_visible": 32,
+      "train_absent": 27,
+      "evaluation_visible": 7,
+      "evaluation_absent": 15
+    },
+    "bias_note": "The red-component aid and the color baseline both use red appearance, so the comparison is not fully independent. The two-group evaluation is development-only and repeated room geometry; do not claim generalization."
+  },
+  "training": {
+    "entrypoint": "python -m scripts.diagnostics.train_button_heatmap",
+    "command": ".venv/bin/python -m scripts.diagnostics.train_button_heatmap docs/experiments/cube_detection/button_heatmap_feasibility_v2.json model_attempts/button_heatmap_feasibility_v2 --steps 180",
+    "architecture": "Existing CubeHeatmap CNN",
+    "objective": "Existing focal-style positive/negative heatmap objective with random horizontal flips",
+    "steps": 180,
+    "seed": 0,
+    "torch_threads": 2,
+    "threshold": 0.5,
+    "no_architecture_or_loss_changes": true
+  },
+  "artifacts": {
+    "checkpoint": "model_attempts/button_heatmap_feasibility_v2/pilot.pt",
+    "checkpoint_sha256": "e2cf2b05afe496e60b88d3d43fa94e5984b9640f4439beb9c48ce8eca7f960eb",
+    "evaluation": "model_attempts/button_heatmap_feasibility_v2/evaluation.json",
+    "evaluation_sha256": "1e4ed05e433870bcf804c8d014ad44a5efde6c9efb127dde30eeb48f4276674e",
+    "previous_version": "docs/reviews/button_heatmap_feasibility_20261130.json",
+    "xy_evaluation": "model_attempts/button_heatmap_feasibility_v2_xy_replay/evaluation.json",
+    "xy_evaluation_sha256": "e75d3af2d45211bd4a525611937a4a85f47bff56ff0f3d64e0531a5622cb810b",
+    "v1_checkpoint_replay_on_v2_labels": "model_attempts/button_heatmap_feasibility_v1_on_v2_labels/evaluation.json",
+    "v1_checkpoint_replay_sha256": "362cee4b9616a9caeee3d38f464c13c4d18e62847023a942fcc131f49f07f104"
+  },
+  "results_v1_coarse_centers": {
+    "learned": {
+      "visible_detected": 7,
+      "visible_total": 7,
+      "within_16px": 3,
+      "median_localization_error_px": 24.16,
+      "absent_false_positives": 0,
+      "absent_total": 15,
+      "median_latency_ms": 6.23,
+      "p95_latency_ms": 6.76,
+      "session_summaries": {
+        "fingerprinted-teacher-Nov24-Js4HWF": {
+          "visible": 1,
+          "detected_visible": 1,
+          "correct_bearing_16px": 0,
+          "absent": 3,
+          "false_positives": 0,
+          "median_bearing_error_px": 25.28,
+          "median_latency_ms": 7.105,
+          "p95_latency_ms": 12.58
+        },
+        "fingerprinted-date-config-group-2026-11-23-f2490761fd71": {
+          "visible": 6,
+          "detected_visible": 6,
+          "correct_bearing_16px": 3,
+          "absent": 12,
+          "false_positives": 0,
+          "median_bearing_error_px": 16.08,
+          "median_latency_ms": 6.195,
+          "p95_latency_ms": 6.725999999999999
+        }
+      },
+      "false_positive_frames": []
+    },
+    "color": {
+      "visible_detected": 4,
+      "visible_total": 7,
+      "within_16px": 4,
+      "median_localization_error_px": 0.945,
+      "absent_false_positives": 0,
+      "absent_total": 15,
+      "median_latency_ms": 1.185,
+      "p95_latency_ms": 1.24,
+      "session_summaries": {
+        "fingerprinted-teacher-Nov24-Js4HWF": {
+          "visible": 1,
+          "detected_visible": 1,
+          "correct_bearing_16px": 1,
+          "absent": 3,
+          "false_positives": 0,
+          "median_bearing_error_px": 0.5,
+          "median_latency_ms": 1.17,
+          "p95_latency_ms": 1.238
+        },
+        "fingerprinted-date-config-group-2026-11-23-f2490761fd71": {
+          "visible": 6,
+          "detected_visible": 3,
+          "correct_bearing_16px": 3,
+          "absent": 12,
+          "false_positives": 0,
+          "median_bearing_error_px": 1.39,
+          "median_latency_ms": 1.19,
+          "p95_latency_ms": 1.2414999999999998
+        }
+      }
+    }
+  },
+  "decision": "Research-only; do not integrate or promote. On the source-pixel development holdout, the v2 heatmap detected 7/7 visible frames, placed 3/7 centers within 16 Euclidean pixels at 640x360 input scale, had 1/15 absent false positives, and median 2D center error 24.91 px. The older v1 checkpoint, evaluated on the same source-pixel labels, also placed 3/7 within 16 px, with 0/15 absent false positives and median 23.51 px. The color baseline detected 4/7, placed all four detections within 16 px, had 0/15 false positives, and median 1.205 px among detections. The v2 fit did not improve localization. Evaluation centers fall inside the train coordinate envelope, so adding more samples at those same screen coordinates is not by itself a justified response. The two-group holdout is small and the color-assisted annotation introduces possible bias; no generalization claim is supported.",
+  "next_step": "Do not repeat fits on these evaluation groups. If button detection remains a priority, collect additional diverse sessions and obtain centers by an annotation method independent of color segmentation; keep session-separated roles and obtain membership approval for new clips.",
+  "evaluation_xy_artifact": "model_attempts/button_heatmap_feasibility_v2_xy_replay/evaluation.json",
+  "evaluation_xy_sha256": "e75d3af2d45211bd4a525611937a4a85f47bff56ff0f3d64e0531a5622cb810b",
+  "evaluation_metric_definition": "2D Euclidean center error; x and y independently scaled to the 640x360 model input. The report also retains x-bearing error. Threshold: 16 input pixels.",
+  "cross_version_xy_comparison_on_v2_labels": {
+    "learned_v1_checkpoint_trained_on_coarse_centers": {
+      "visible_detected": 7,
+      "visible_total": 7,
+      "within_16px_2d": 3,
+      "median_center_error_2d_px": 23.51,
+      "absent_false_positives": 0,
+      "absent_total": 15,
+      "median_latency_ms": 7.41,
+      "sessions": {
+        "fingerprinted-teacher-Nov24-Js4HWF": {
+          "visible": 1,
+          "detected_visible": 1,
+          "within_16px_2d": 0,
+          "median_error_2d_px": 25.0,
+          "absent": 3,
+          "false_positives": 0
+        },
+        "fingerprinted-date-config-group-2026-11-23-f2490761fd71": {
+          "visible": 6,
+          "detected_visible": 6,
+          "within_16px_2d": 3,
+          "median_error_2d_px": 14.605,
+          "absent": 12,
+          "false_positives": 0
+        }
+      }
+    },
+    "learned_v2_checkpoint_trained_on_source_pixel_centers": {
+      "visible_detected": 7,
+      "visible_total": 7,
+      "within_16px_2d": 3,
+      "median_center_error_2d_px": 24.91,
+      "absent_false_positives": 1,
+      "absent_total": 15,
+      "median_latency_ms": 7.39,
+      "sessions": {
+        "fingerprinted-teacher-Nov24-Js4HWF": {
+          "visible": 1,
+          "detected_visible": 1,
+          "within_16px_2d": 0,
+          "median_error_2d_px": 27.37,
+          "absent": 3,
+          "false_positives": 0
+        },
+        "fingerprinted-date-config-group-2026-11-23-f2490761fd71": {
+          "visible": 6,
+          "detected_visible": 6,
+          "within_16px_2d": 3,
+          "median_error_2d_px": 15.475,
+          "absent": 12,
+          "false_positives": 1
+        }
+      }
+    },
+    "color_baseline": {
+      "visible_detected": 4,
+      "visible_total": 7,
+      "within_16px_2d": 4,
+      "median_center_error_2d_px": 1.205,
+      "absent_false_positives": 0,
+      "absent_total": 15,
+      "median_latency_ms": 1.275,
+      "sessions": {
+        "fingerprinted-teacher-Nov24-Js4HWF": {
+          "visible": 1,
+          "detected_visible": 1,
+          "within_16px_2d": 1,
+          "median_error_2d_px": 1.25,
+          "absent": 3,
+          "false_positives": 0
+        },
+        "fingerprinted-date-config-group-2026-11-23-f2490761fd71": {
+          "visible": 6,
+          "detected_visible": 3,
+          "within_16px_2d": 3,
+          "median_error_2d_px": 1.16,
+          "absent": 12,
+          "false_positives": 0
+        }
+      }
+    }
+  },
+  "results_v2_horizontal_bearing_input_px": {
+    "learned": {
+      "visible_detected": 7,
+      "visible_total": 7,
+      "within_16px": 3,
+      "median_localization_error_px": 24.5,
+      "absent_false_positives": 1,
+      "absent_total": 15,
+      "median_latency_ms": 8.64,
+      "p95_latency_ms": 10.55,
+      "session_summaries": {
+        "fingerprinted-teacher-Nov24-Js4HWF": {
+          "visible": 1,
+          "detected_visible": 1,
+          "correct_bearing_16px": 0,
+          "absent": 3,
+          "false_positives": 0,
+          "median_bearing_error_px": 27.0,
+          "median_latency_ms": 8.0,
+          "p95_latency_ms": 12.898999999999997
+        },
+        "fingerprinted-date-config-group-2026-11-23-f2490761fd71": {
+          "visible": 6,
+          "detected_visible": 6,
+          "correct_bearing_16px": 3,
+          "absent": 12,
+          "false_positives": 1,
+          "median_bearing_error_px": 15.0,
+          "median_latency_ms": 8.915,
+          "p95_latency_ms": 10.598000000000003
+        }
+      },
+      "false_positive_frames": [
+        {
+          "clip": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/cube_full.direct_floor.6yhhf7/attempt_20261123_194521_223453.mp4",
+          "frame": 563,
+          "confidence": 0.5832
+        }
+      ]
+    },
+    "color": {
+      "visible_detected": 4,
+      "visible_total": 7,
+      "within_16px": 4,
+      "median_localization_error_px": 0.7150000000000001,
+      "absent_false_positives": 0,
+      "absent_total": 15,
+      "median_latency_ms": 1.47,
+      "p95_latency_ms": 1.56,
+      "session_summaries": {
+        "fingerprinted-teacher-Nov24-Js4HWF": {
+          "visible": 1,
+          "detected_visible": 1,
+          "correct_bearing_16px": 1,
+          "absent": 3,
+          "false_positives": 0,
+          "median_bearing_error_px": 0.78,
+          "median_latency_ms": 1.56,
+          "p95_latency_ms": 1.7585000000000002
+        },
+        "fingerprinted-date-config-group-2026-11-23-f2490761fd71": {
+          "visible": 6,
+          "detected_visible": 3,
+          "correct_bearing_16px": 3,
+          "absent": 12,
+          "false_positives": 0,
+          "median_bearing_error_px": 0.65,
+          "median_latency_ms": 1.46,
+          "p95_latency_ms": 1.543
+        }
+      }
+    }
+  },
+  "evaluation_reproduction_commands": [
+    ".venv/bin/python -m scripts.diagnostics.train_button_heatmap docs/experiments/cube_detection/button_heatmap_feasibility_v2.json model_attempts/button_heatmap_feasibility_v2_xy_replay --checkpoint model_attempts/button_heatmap_feasibility_v2/pilot.pt",
+    ".venv/bin/python -m scripts.diagnostics.train_button_heatmap docs/experiments/cube_detection/button_heatmap_feasibility_v2.json model_attempts/button_heatmap_feasibility_v1_on_v2_labels --checkpoint model_attempts/button_heatmap_feasibility_v1/pilot.pt"
+  ],
+  "failure_review": {
+    "method": "Reviewed a frame overlay of all seven detected positive evaluation frames plus the absent false positive. Ground-truth and predicted centers were overlaid on the source screenshots after resize to the 640x360 model-input scale.",
+    "observed": "Six of seven positive detections predicted x=420 or x=428 while reviewed centers ranged from x=418 to x=460.5. On three frames with centers around x=447 to x=459, this produced horizontal errors of about 24.5 to 39 px. One case predicted x=496 for a center at x=460.5. The sole absent-frame false positive peaked at y=0, the top image boundary.",
+    "interpretation": "Six of seven detections cluster at x=420 or x=428 while targets vary from x=418 to x=460.5. All evaluation centers are inside the training coordinate envelope (train x=140.3\u2013553.5, y=183\u2013226.7; evaluation x=418\u2013460.5, y=192.5\u2013206), so simple coordinate extrapolation is not a sufficient explanation. The errors are consistent with weak visual localization under the tested appearance/occlusion conditions; the single false positive at y=0 may be an image-boundary peak artifact. The small, repeated-geometry evaluation cannot establish either as a general failure mechanism.",
+    "decision_effect": "Supports stopping further fitting on this holdout and collecting more varied center positions with independent pixel annotations before changing architecture or threshold."
+  },
+  "spatial_coverage": {
+    "coordinate_scale": "640x360 model input",
+    "train_positive_centers": {
+      "count": 32,
+      "x_min": 140.3,
+      "x_max": 553.5,
+      "y_min": 183.0,
+      "y_max": 226.7,
+      "session_groups": 5
+    },
+    "evaluation_positive_centers": {
+      "count": 7,
+      "x_min": 418.0,
+      "x_max": 460.5,
+      "y_min": 192.5,
+      "y_max": 206.0,
+      "session_groups": 2
+    },
+    "finding": "All evaluation center coordinates fall inside the training coordinate envelope; simple x/y extrapolation does not explain the misses. Visual backgrounds and chamber/session coverage remain limited, especially in evaluation."
+  }
+}

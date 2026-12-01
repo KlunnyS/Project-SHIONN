@@ -5,6 +5,7 @@ from __future__ import annotations
 # Python standard library: episode manifests and deterministic splitting.
 import json
 import random
+import re
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from pathlib import Path
@@ -26,6 +27,48 @@ class EpisodeManifest:
     actions_path: Path
     frame_count: int
     map_name: str = "unknown"
+    training_approved: bool | None = None
+
+
+def training_approval(metadata: dict) -> bool | None:
+    """Resolve source approval or review tied to source metadata, video, and actions."""
+    if metadata.get("cache_refresh_in_progress") is True:
+        return False
+    source_decision = metadata.get("training_approved")
+    if source_decision is True:
+        return metadata.get("cache_source_hash_status") == "verified"
+    if source_decision is False:
+        review = metadata.get("review_approval")
+        if not isinstance(review, dict):
+            return False
+        source_hashes = {
+            key: metadata.get(key)
+            for key in (
+                "source_metadata_sha256", "source_video_sha256",
+                "source_actions_sha256",
+            )
+        }
+        if any(
+            not isinstance(value, str) or re.fullmatch(r"[0-9a-f]{64}", value) is None
+            for value in source_hashes.values()
+        ):
+            return False
+        if (
+            review.get("training_approved") is True
+            and metadata.get("cache_source_hash_status") == "verified"
+            and all(review.get(key) == value for key, value in source_hashes.items())
+            and isinstance(review.get("reviewer"), str)
+            and review["reviewer"].strip()
+            and isinstance(review.get("reviewed_at"), str)
+            and review["reviewed_at"].strip()
+            and isinstance(review.get("evidence"), str)
+            and review["evidence"].strip()
+        ):
+            return True
+        return False
+    if "training_approved" in metadata:
+        return False
+    return None
 
 
 def episode_map_name(metadata: dict) -> str:
@@ -51,6 +94,7 @@ def discover_cached_episodes(cache_dir: Path) -> list[EpisodeManifest]:
         manifests.append(EpisodeManifest(
             metadata["episode"], frames_path, actions_path,
             int(metadata["frame_count"]), episode_map_name(metadata),
+            training_approval(metadata),
         ))
     return manifests
 

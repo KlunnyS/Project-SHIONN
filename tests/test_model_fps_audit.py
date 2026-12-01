@@ -3,7 +3,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from audit_model_fps import summarize
+from scripts.analysis.audit_model_fps import summarize
 
 
 class RateAuditTest(unittest.TestCase):

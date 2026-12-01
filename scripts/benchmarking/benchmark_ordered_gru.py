@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-import run_ordered_gru_comparison as runner
+import scripts.experiments.run_ordered_gru_comparison as runner
 from models.imitation.mouse_bins import MouseBins
 from models.imitation.network import BinnedImitationPolicy
 

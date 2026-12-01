@@ -1,0 +1,430 @@
+{
+  "schema": "shionn_puzzle_bc_skill_train_proposal_v1",
+  "proposal_id": "puzzle-bc-human-skill-batch-session01-train-2026-12-01-v1",
+  "created_at": "2026-12-01",
+  "status": "awaiting_user_approval",
+  "purpose": "Propose the eight Assignment B clips whose visual review shows approach/pickup or carry/place behavior for train-only behavior cloning.",
+  "authorization_basis": "The user authorized the human recording assignment, but did not yet approve these exact clips for training membership.",
+  "scope": {
+    "role": "train",
+    "training": "behavior_cloning_only",
+    "annotation_tuning": false,
+    "validation": false,
+    "independent_evaluation": false,
+    "promotion": false,
+    "live_deployment": false,
+    "eval01": false,
+    "sealed_data": false,
+    "session_id": "human-skills-2026-12-session01",
+    "proposed_cache_group": "human_skill_batch_session01"
+  },
+  "review": {
+    "episodes_reviewed": 12,
+    "capture_valid": 12,
+    "goal_reached": 12,
+    "action_rows": 3061,
+    "frame_action_pairs_match": true,
+    "ordered_frame_ids_contiguous": true,
+    "ordered_frame_times_strictly_increasing": true,
+    "reused_frames": 0,
+    "input_discards": 0,
+    "visual_review": "For all clips, reviewed sparse timeline samples and the event-candidate windows around pickup and button activation. The eight proposed clips visibly show approach/pickup or carrying/placement progression. This is a behavior-presence review, not exact phase-boundary annotation or action-event causality.",
+    "candidate_event_times": "Puzzle-event receipt times were matched to candidate frame brackets only; they are not exact action-to-render labels.",
+    "cleanup": "Input release and device detach succeeded in all 12 cleanup records. Ten records, including the final attempt, verified menu return. The first two lacked Source disconnect acknowledgement before timeout; their menu return is not verified.",
+    "limitations": [
+      "All clips are from one physical session and ordinary starts on the same four known development layouts.",
+      "No capture-time BSP hashes, named start IDs, or configuration fingerprints are present.",
+      "The four interaction_recovery-intent clips show successful pickup and button activation but no clear failed interaction followed by corrective recovery; they are excluded from this train proposal.",
+      "The proposed data are not independent validation or unseen-configuration evidence."
+    ]
+  },
+  "proposed_train_episodes": [
+    {
+      "episode_id": "episode_20261201_204314_045412",
+      "map": "shionn_cube_layout_dev01",
+      "collection_focus": "approach_pickup",
+      "session_id": "human-skills-2026-12-session01",
+      "capture_valid": true,
+      "outcome": "goal_reached",
+      "action_rows": 275,
+      "video_frames": 275,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "fps": 24,
+      "use_ticks": 3,
+      "use_spans": 2,
+      "milestones": [
+        "cube_picked_up",
+        "button_activated",
+        "button_released",
+        "button_activated"
+      ],
+      "candidate_event_frames": [
+        {
+          "milestone": "cube_picked_up",
+          "last_frame_before_receipt": 122,
+          "first_frame_at_or_after_receipt": 123
+        },
+        {
+          "milestone": "button_activated",
+          "last_frame_before_receipt": 155,
+          "first_frame_at_or_after_receipt": 156
+        },
+        {
+          "milestone": "button_released",
+          "last_frame_before_receipt": 155,
+          "first_frame_at_or_after_receipt": 156
+        },
+        {
+          "milestone": "button_activated",
+          "last_frame_before_receipt": 175,
+          "first_frame_at_or_after_receipt": 176
+        }
+      ],
+      "source": "model_attempts/human_skill_campaign_v1/approach_pickup/shionn_cube_layout_dev01/goal_reached/episode_20261201_204314_045412",
+      "sha256": {
+        "video.mp4": "b0df2456c0c014c39c89d2987eab5f7c50ad753514bd3ae6b3026152e30b4a21",
+        "actions.csv": "7b9c36b42f4d1b4a1814dbbdf33b60dc8304838364bb6f30243f726694824d7c",
+        "metadata.json": "771bbb771a4790879a2765af3def76a2b79b3c9441448302c26dfaa494802645"
+      },
+      "cleanup_status": "failed",
+      "menu_return_status": "failed"
+    },
+    {
+      "episode_id": "episode_20261201_204336_352396",
+      "map": "shionn_cube_layout_dev02",
+      "collection_focus": "approach_pickup",
+      "session_id": "human-skills-2026-12-session01",
+      "capture_valid": true,
+      "outcome": "goal_reached",
+      "action_rows": 263,
+      "video_frames": 263,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "fps": 24,
+      "use_ticks": 5,
+      "use_spans": 2,
+      "milestones": [
+        "cube_picked_up",
+        "button_activated"
+      ],
+      "candidate_event_frames": [
+        {
+          "milestone": "cube_picked_up",
+          "last_frame_before_receipt": 123,
+          "first_frame_at_or_after_receipt": 124
+        },
+        {
+          "milestone": "button_activated",
+          "last_frame_before_receipt": 182,
+          "first_frame_at_or_after_receipt": 183
+        }
+      ],
+      "source": "model_attempts/human_skill_campaign_v1/approach_pickup/shionn_cube_layout_dev02/goal_reached/episode_20261201_204336_352396",
+      "sha256": {
+        "video.mp4": "7c07bbbc3c5bc69012b56c2ec3c0fc1ca174cd0701a85709ebedc4ebb2030a73",
+        "actions.csv": "5efacc805d7f1e8ef5d4fc7660e2c914fe157d10e5b32002cc982ad8b9546e04",
+        "metadata.json": "6082f17504e781d33ee9a3d0962a8f34dc05e38934be111b1de937d689829925"
+      },
+      "cleanup_status": "failed",
+      "menu_return_status": "failed"
+    },
+    {
+      "episode_id": "episode_20261201_204358_307186",
+      "map": "shionn_cube_layout_dev03",
+      "collection_focus": "approach_pickup",
+      "session_id": "human-skills-2026-12-session01",
+      "capture_valid": true,
+      "outcome": "goal_reached",
+      "action_rows": 264,
+      "video_frames": 264,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "fps": 24,
+      "use_ticks": 5,
+      "use_spans": 2,
+      "milestones": [
+        "cube_picked_up",
+        "button_activated"
+      ],
+      "candidate_event_frames": [
+        {
+          "milestone": "cube_picked_up",
+          "last_frame_before_receipt": 105,
+          "first_frame_at_or_after_receipt": 106
+        },
+        {
+          "milestone": "button_activated",
+          "last_frame_before_receipt": 192,
+          "first_frame_at_or_after_receipt": 193
+        }
+      ],
+      "source": "model_attempts/human_skill_campaign_v1/approach_pickup/shionn_cube_layout_dev03/goal_reached/episode_20261201_204358_307186",
+      "sha256": {
+        "video.mp4": "2b58665d0e77981898d08cb6653a7020b0bfcbac711cbcaf1c01c47d2196d409",
+        "actions.csv": "bbab6df355c981da121909a81562ca783071cb2984dd661b5bf1f88e2fb75421",
+        "metadata.json": "2ce3b483f6c5e362d5a2f3dea38bb1d11a00f40fb5063bde2a842e00176509e9"
+      },
+      "cleanup_status": "verified",
+      "menu_return_status": "verified"
+    },
+    {
+      "episode_id": "episode_20261201_204420_147923",
+      "map": "shionn_cube_layout_dev04",
+      "collection_focus": "approach_pickup",
+      "session_id": "human-skills-2026-12-session01",
+      "capture_valid": true,
+      "outcome": "goal_reached",
+      "action_rows": 274,
+      "video_frames": 274,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "fps": 24,
+      "use_ticks": 6,
+      "use_spans": 2,
+      "milestones": [
+        "cube_picked_up",
+        "button_activated"
+      ],
+      "candidate_event_frames": [
+        {
+          "milestone": "cube_picked_up",
+          "last_frame_before_receipt": 132,
+          "first_frame_at_or_after_receipt": 133
+        },
+        {
+          "milestone": "button_activated",
+          "last_frame_before_receipt": 189,
+          "first_frame_at_or_after_receipt": 190
+        }
+      ],
+      "source": "model_attempts/human_skill_campaign_v1/approach_pickup/shionn_cube_layout_dev04/goal_reached/episode_20261201_204420_147923",
+      "sha256": {
+        "video.mp4": "7e6df52455fa3db69e15fb8c55f87280a5ea11a2a200ea5a480cce9070f4dedc",
+        "actions.csv": "7e13a4b1aaab9fb3cef73f517a7f47e87461b6d945b294040aef29f7e71cad26",
+        "metadata.json": "f903bbdfa7b63879c91e3c99378937c25606a09aad2a21acfc7477cb37921d99"
+      },
+      "cleanup_status": "verified",
+      "menu_return_status": "verified"
+    },
+    {
+      "episode_id": "episode_20261201_204442_458673",
+      "map": "shionn_cube_layout_dev01",
+      "collection_focus": "carry_place",
+      "session_id": "human-skills-2026-12-session01",
+      "capture_valid": true,
+      "outcome": "goal_reached",
+      "action_rows": 265,
+      "video_frames": 265,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "fps": 24,
+      "use_ticks": 5,
+      "use_spans": 2,
+      "milestones": [
+        "cube_picked_up",
+        "button_activated"
+      ],
+      "candidate_event_frames": [
+        {
+          "milestone": "cube_picked_up",
+          "last_frame_before_receipt": 120,
+          "first_frame_at_or_after_receipt": 121
+        },
+        {
+          "milestone": "button_activated",
+          "last_frame_before_receipt": 176,
+          "first_frame_at_or_after_receipt": 177
+        }
+      ],
+      "source": "model_attempts/human_skill_campaign_v1/carry_place/shionn_cube_layout_dev01/goal_reached/episode_20261201_204442_458673",
+      "sha256": {
+        "video.mp4": "71411102d7afb1396fee8bbc01efb59c0b2f9e1b940ff52519326dce01e96bd6",
+        "actions.csv": "8f23b76e360e4ef390c29d9fb3d857538b867b6680dbf26501218f914f1f79ed",
+        "metadata.json": "7ff214b6a3054aa285b018198ccaf3460fe6adae705d51954a76ea84d964584c"
+      },
+      "cleanup_status": "verified",
+      "menu_return_status": "verified"
+    },
+    {
+      "episode_id": "episode_20261201_204504_479816",
+      "map": "shionn_cube_layout_dev02",
+      "collection_focus": "carry_place",
+      "session_id": "human-skills-2026-12-session01",
+      "capture_valid": true,
+      "outcome": "goal_reached",
+      "action_rows": 239,
+      "video_frames": 239,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "fps": 24,
+      "use_ticks": 4,
+      "use_spans": 2,
+      "milestones": [
+        "cube_picked_up",
+        "button_activated"
+      ],
+      "candidate_event_frames": [
+        {
+          "milestone": "cube_picked_up",
+          "last_frame_before_receipt": 125,
+          "first_frame_at_or_after_receipt": 126
+        },
+        {
+          "milestone": "button_activated",
+          "last_frame_before_receipt": 166,
+          "first_frame_at_or_after_receipt": 167
+        }
+      ],
+      "source": "model_attempts/human_skill_campaign_v1/carry_place/shionn_cube_layout_dev02/goal_reached/episode_20261201_204504_479816",
+      "sha256": {
+        "video.mp4": "601fffef3c9b90ecdc92ddf608ed3bc5599adfbc7f801f1ca9cac9b5aed32910",
+        "actions.csv": "326c1f02d97044699eb751de32674a1b2fe84d9fa76be27fe0186a17e0297631",
+        "metadata.json": "60753d8969e85d94f19a9a036416f91ba6f885d333014b29d4a6dd14cbe136f3"
+      },
+      "cleanup_status": "verified",
+      "menu_return_status": "verified"
+    },
+    {
+      "episode_id": "episode_20261201_204525_180418",
+      "map": "shionn_cube_layout_dev03",
+      "collection_focus": "carry_place",
+      "session_id": "human-skills-2026-12-session01",
+      "capture_valid": true,
+      "outcome": "goal_reached",
+      "action_rows": 226,
+      "video_frames": 226,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "fps": 24,
+      "use_ticks": 6,
+      "use_spans": 2,
+      "milestones": [
+        "cube_picked_up",
+        "button_activated"
+      ],
+      "candidate_event_frames": [
+        {
+          "milestone": "cube_picked_up",
+          "last_frame_before_receipt": 101,
+          "first_frame_at_or_after_receipt": 102
+        },
+        {
+          "milestone": "button_activated",
+          "last_frame_before_receipt": 171,
+          "first_frame_at_or_after_receipt": 172
+        }
+      ],
+      "source": "model_attempts/human_skill_campaign_v1/carry_place/shionn_cube_layout_dev03/goal_reached/episode_20261201_204525_180418",
+      "sha256": {
+        "video.mp4": "7dfaff8b1c1a868047d8be4c36be69cc6d60e5cb54c088d1827be7a71d76fd21",
+        "actions.csv": "532904ea360627e2f4b382e4238d4ed74331e616a852ac300a686eef6ebee5b4",
+        "metadata.json": "438ee07f74b8248c057b3624b5a6962932e2ce2aa92a50b86c567380f3447baf"
+      },
+      "cleanup_status": "verified",
+      "menu_return_status": "verified"
+    },
+    {
+      "episode_id": "episode_20261201_204545_487005",
+      "map": "shionn_cube_layout_dev04",
+      "collection_focus": "carry_place",
+      "session_id": "human-skills-2026-12-session01",
+      "capture_valid": true,
+      "outcome": "goal_reached",
+      "action_rows": 290,
+      "video_frames": 290,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "fps": 24,
+      "use_ticks": 5,
+      "use_spans": 2,
+      "milestones": [
+        "cube_picked_up",
+        "button_activated"
+      ],
+      "candidate_event_frames": [
+        {
+          "milestone": "cube_picked_up",
+          "last_frame_before_receipt": 149,
+          "first_frame_at_or_after_receipt": 150
+        },
+        {
+          "milestone": "button_activated",
+          "last_frame_before_receipt": 201,
+          "first_frame_at_or_after_receipt": 202
+        }
+      ],
+      "source": "model_attempts/human_skill_campaign_v1/carry_place/shionn_cube_layout_dev04/goal_reached/episode_20261201_204545_487005",
+      "sha256": {
+        "video.mp4": "4d242d28a0f88da4840a2b13a9c4c7d4b514db428ea8a2cd2f11995c087996fe",
+        "actions.csv": "56d397085cb6d7358d90402ca1b067fa8855aa104257a96ee8b1eead786a8b9b",
+        "metadata.json": "6c18909ee2cc1ea9ffb6bdea042462236219dda89f9fa9ade115945f0e3ec5a6"
+      },
+      "cleanup_status": "verified",
+      "menu_return_status": "verified"
+    }
+  ],
+  "not_proposed_for_training": [
+    {
+      "episode_id": "episode_20261201_204608_451448",
+      "map": "shionn_cube_layout_dev01",
+      "reason": "Intent was interaction_recovery, but reviewed event/frame evidence does not establish a failed interaction followed by correction. Retain pending further review or a genuine recovery recording.",
+      "sha256": {
+        "video.mp4": "31e947953029e8ceedbd7d627d2f4f1984773b6967c3fb1458865f617390033f",
+        "actions.csv": "039ca015af2524985ba89706d5a2b120979c820df6ad0e7edf0583068171d9a9",
+        "metadata.json": "d5c87503e6f5afc9b07df16f13b390a285e159cafbcc362f814f9ef3a7a73984"
+      },
+      "source": "model_attempts/human_skill_campaign_v1/interaction_recovery/shionn_cube_layout_dev01/goal_reached/episode_20261201_204608_451448"
+    },
+    {
+      "episode_id": "episode_20261201_204629_257125",
+      "map": "shionn_cube_layout_dev02",
+      "reason": "Intent was interaction_recovery, but reviewed event/frame evidence does not establish a failed interaction followed by correction. Retain pending further review or a genuine recovery recording.",
+      "sha256": {
+        "video.mp4": "3933f8c5f3caebdd25dec9d9e190e8db5da6dd2625b6ddae064f76496e388919",
+        "actions.csv": "b5b5260a1598510edee469800b6080150325af16c80d2dbfadede22423156e8c",
+        "metadata.json": "c581a6571001559b4448ca8dc60c108c2881aae47c0e824f3b196d53103157f6"
+      },
+      "source": "model_attempts/human_skill_campaign_v1/interaction_recovery/shionn_cube_layout_dev02/goal_reached/episode_20261201_204629_257125"
+    },
+    {
+      "episode_id": "episode_20261201_204650_449051",
+      "map": "shionn_cube_layout_dev03",
+      "reason": "Intent was interaction_recovery, but reviewed event/frame evidence does not establish a failed interaction followed by correction. Retain pending further review or a genuine recovery recording.",
+      "sha256": {
+        "video.mp4": "b0d776b3081919bbd4d18d40cf187a11a3b469c7749aac80b0a24b4450f0e24b",
+        "actions.csv": "d710787d9ab42d11780f06909080457bb46e215f99d061a74e72e65bcb70e1e1",
+        "metadata.json": "bf18d89cfe0b40d66d665a2a377016a25c8e6ca5df172c616f169b4ae7185596"
+      },
+      "source": "model_attempts/human_skill_campaign_v1/interaction_recovery/shionn_cube_layout_dev03/goal_reached/episode_20261201_204650_449051"
+    },
+    {
+      "episode_id": "episode_20261201_204709_590423",
+      "map": "shionn_cube_layout_dev04",
+      "reason": "Intent was interaction_recovery, but reviewed event/frame evidence does not establish a failed interaction followed by correction. Retain pending further review or a genuine recovery recording.",
+      "sha256": {
+        "video.mp4": "ca98e6073b14a2eae62d46425bbce2d148fd94f0db210cf5af1ec5ca1c2157ab",
+        "actions.csv": "4b35195b3327d19adb2e87d0a8d8ad2e2a079c7cb8799bd73ebdb77339a7de94",
+        "metadata.json": "174ae036c8f38aeb3c786e1ccd76fbf8b93421fea57c9f3da55b21ef347d9204"
+      },
+      "source": "model_attempts/human_skill_campaign_v1/interaction_recovery/shionn_cube_layout_dev04/goal_reached/episode_20261201_204709_590423"
+    }
+  ],
+  "training_requirements": "Keep training_approved=false in source metadata until approval. If approved, preprocess to a dedicated skill cache, add the exact IDs/hashes and session as a train-only non-base group in a new immutable frozen split, preserve v4, then perform a bounded offline comparison. Do not fit before approval."
+}

@@ -1,0 +1,113 @@
+{
+  "schema": "shionn_learned_puzzle_live_diagnostic_result_v1",
+  "date": "2026-11-30",
+  "experiment_id": "learned_puzzle_bc_v2_live_diagnostic_20261130",
+  "plan": "docs/experiments/closed_loop_20261118/learned_puzzle_bc_v2_diagnostic_plan_20261130.json",
+  "authorization": "User approved the exact single bounded diagnostic with 'go ahead'. This result does not authorize another run.",
+  "question": "Does the current learned policy make useful movement, camera, and pickup/placement interaction decisions from the ordinary start of the cube-button chamber?",
+  "scope": "One exploratory live attempt. Not a controlled comparison, reliability estimate, promotion test, or generalization claim.",
+  "identity": {
+    "map": "shionn_cube_button_v1",
+    "start": "ordinary map spawn after mouse preflight and map reload",
+    "architecture": "shionn_imitation_v5_gru_puzzle_progress_binned",
+    "checkpoint": "model_attempts/puzzle_phase_useweight_20261129/progress/checkpoints/best.pt",
+    "checkpoint_sha256": "0b3cfe0ca9eb35e16994a59553919aa62479ea5dae12a2bfc8fba60422f1ab9b",
+    "split": "data/splits/puzzle-bc-dev-2026-11-v2.json",
+    "split_sha256": "2ee0817df57c7dc4f97e7f13d7c848689fe6e39e2851e463c7c8481098a23753",
+    "policy_input": "screenshots and recurrent policy state; virtual uinput; no teacher substitution",
+    "device": "CUDA",
+    "model_rate_hz": 24
+  },
+  "preflight": {
+    "portal2_already_running": true,
+    "netconsole_port_8020_listening": true,
+    "uinput_writable": true,
+    "event0_readable": true,
+    "mouse_preflight": "passed",
+    "map_load": "succeeded; player spawn observed",
+    "focus_guard_and_pointer_confinement": "activated and verified on the Portal 2 Gamescope window"
+  },
+  "outcome": {
+    "requested_policy_limit_seconds": 60,
+    "policy_elapsed_seconds": 50.0284,
+    "ticks": 1162,
+    "video_duration_seconds": 48.4583,
+    "stop_reason": "focus_guard_violation",
+    "stop_detail": "At about 50.03 policy seconds, Hyprland reported Code - OSS on workspace 4 as active while Portal 2 remained on workspace 1. The guard stopped the attempt instead of refocusing.",
+    "actions": {
+      "move_forward_ticks": 47,
+      "move_left_ticks": 0,
+      "move_backward_ticks": 0,
+      "move_right_ticks": 0,
+      "jump_ticks": 0,
+      "use_ticks": 0,
+      "fire_ticks": 0,
+      "ticks_with_nonzero_mouse": 51
+    },
+    "idle_behavior": {
+      "first_sustained_idle_started_at_seconds": 6.2478,
+      "policy_freeze_diagnostic_emitted_at_seconds": 7.2528,
+      "idle_until_guard_stop_seconds": 43.7806,
+      "diagnostic_counts": {
+        "policy_freeze": 1,
+        "wall_stuck": 0,
+        "turn_loop": 0
+      },
+      "runtime_behavior": "The policy_freeze diagnostic only logged the sustained idle condition; it did not stop the policy. The runner continued sending idle decisions until focus was lost.",
+      "last_tick_phase_probabilities": {
+        "approach_pickup": 0.9856,
+        "carry_place": 0.0063,
+        "reach_exit": 0.0081
+      }
+    },
+    "independent_events": {
+      "console_events_during_policy_ticks": 0,
+      "pickup": false,
+      "button_activation": false,
+      "goal_reached": false
+    },
+    "visual_review": {
+      "sampled_seconds": [0, 5, 10, 20, 30, 40, 47],
+      "finding": "The initial view changed substantially by 5 seconds, consistent with the early camera and forward actions. Sampled views from 10 through 47 seconds were nearly unchanged and showed no visible carrying or puzzle progress. This is a sparse visual review, not a dense state annotation."
+    },
+    "input_injection_failures": 0
+  },
+  "cleanup": {
+    "status": "verified",
+    "policy_actions_stopped": true,
+    "policy_input_release_submitted": true,
+    "explicit_input_release_submitted": true,
+    "virtual_keyboard_and_mouse_detached": true,
+    "focus_guard_restored": true,
+    "video_and_log_finalized": true,
+    "main_menu": {
+      "status": "verified",
+      "source_acknowledgement": "Dropped KlunnyS from server (Server shutting down)"
+    },
+    "portal2_process_remained_running": true,
+    "netconsole_listener_remained_on_8020": true
+  },
+  "artifacts": {
+    "attempt_log": {
+      "path": "model_attempts/learned_puzzle_bc_v2_live_diagnostic_20261130/attempt.jsonl",
+      "sha256": "1106f06631cc36a19d433ea5b554855d7d929226bf1d8fca91cd0ca56e1ea72a"
+    },
+    "video": {
+      "path": "model_attempts/learned_puzzle_bc_v2_live_diagnostic_20261130/attempt_20261130_220313_943818.mp4",
+      "sha256": "007a16b723d08adaee1a7a35b5185c194a388ac4f77f35e0fa98633b3afb8a37",
+      "resolution": [1920, 1080],
+      "fps": 24
+    },
+    "cleanup_record": {
+      "path": "model_attempts/learned_puzzle_bc_v2_live_diagnostic_20261130/cleanup.json",
+      "sha256": "22f86af1d641c63107dfbe34ef7d951038cee16e6c2f07dd45254947f59bd8c7"
+    }
+  },
+  "decision": "Negative but useful exploratory evidence. The policy produced a brief approach/camera sequence, then selected idle for about 43.8 seconds and never predicted use. The checkpoint does not demonstrate learned pickup or placement and must not be promoted. Do not retrain against the reused single validation episode. Prioritize fresh, event-rich approach/pickup and carry/place demonstrations, then version a session-held-out development split before a new training comparison.",
+  "limitations": [
+    "One run cannot estimate reliability.",
+    "The run ended early due to a valid focus-guard stop, although the policy had already remained idle for over 43 seconds.",
+    "No independent placement or terminal success occurred.",
+    "The observed idle behavior identifies a failure signature but does not establish whether action imbalance, perception, temporal representation, or another factor caused it."
+  ]
+}

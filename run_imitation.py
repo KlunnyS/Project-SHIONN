@@ -32,6 +32,7 @@ GAMESCOPE_WINDOW_CLASS = "gamescope"
 DIAGNOSTIC_MIN_SECONDS = 1.0
 WALL_STUCK_VISUAL_DELTA = 0.05
 TURN_LOOP_MOUSE_MIN_ABS = 45
+POLICY_FREEZE_STOP_SECONDS = 10.0
 PLAYER_ANGLES_PATTERN = re.compile(
     r"setang\s+(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)"
 )
@@ -873,6 +874,13 @@ class RuntimeDiagnosticTracker:
             state.update(started_at=None, active=False, details={})
         self._turn_direction = 0
 
+    def idle_streak_seconds(self, elapsed_seconds: float) -> float | None:
+        """Return the current continuous idle duration, if one is active."""
+        started_at = self._states["policy_freeze"]["started_at"]
+        if started_at is None:
+            return None
+        return max(0.0, elapsed_seconds - started_at)
+
     def _advance(
         self,
         name: str,
@@ -1696,6 +1704,21 @@ def main(argv: list[str] | None = None, *, virtual_mouse=None) -> None:
                             f"diagnostic t={now - started:6.1f}s "
                             f"event={event['event']}"
                         )
+                idle_seconds = diagnostic_tracker.idle_streak_seconds(now - started)
+                if idle_seconds is not None and idle_seconds >= POLICY_FREEZE_STOP_SECONDS:
+                    stop_reason = "policy_freeze"
+                    if attempt_log is not None:
+                        attempt_log.write(
+                            "stop", tick=tick_count, reason=stop_reason,
+                            idle_seconds=idle_seconds,
+                            threshold_seconds=POLICY_FREEZE_STOP_SECONDS,
+                        )
+                    print(
+                        "Policy remained idle for "
+                        f"{idle_seconds:.1f}s; stopping and releasing inputs.",
+                        flush=True,
+                    )
+                    break
 
             if camera_telemetry is not None:
                 camera_telemetry.request(tick_count)

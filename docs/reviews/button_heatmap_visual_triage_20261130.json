@@ -1,0 +1,1342 @@
+{
+  "schema": "shionn_button_heatmap_visual_triage_v1",
+  "review_date": "2026-11-30",
+  "status": "visibility_and_visible_centers_ready_for_feasibility_manifest",
+  "source_proposal": "docs/proposals/button_heatmap_data_proposal_20261129.json",
+  "purpose": "Frame-level visibility review only. This is not a trainer manifest and is not authorization to fit.",
+  "review_method": "All 150 candidate visibility labels were reviewed using five contact sheets, with direct source-video spot checks. All 39 visible centers were visually estimated from source-frame review images rendered at 640x360 (about \u00b10.01 normalized coordinate; distant/dark views may be \u00b10.015). Selected uncertain/clipped cases were checked against larger source-frame views. These are not pixel-precise annotations.",
+  "label_policy": {
+    "visible": "Pad identifiable; approximate normalized center estimated from a direct source-frame view.",
+    "partial": "Only a fragment/clipped pad is visible; omit center unless the complete center is directly supported.",
+    "absent": "Pad is not visible in the screenshot; this is not a claim that it is absent from the chamber.",
+    "uncertain": "Visibility cannot be determined reliably; exclude from positive and negative localization loss."
+  },
+  "known_corrections": [
+    "episode_20261128_122854_606432 frame 42 changed from rough visible to uncertain: opening door occludes view.",
+    "episode_20261128_122930_668387 frame 107 changed from rough visible to absent: pad is not in view."
+  ],
+  "sessions": [
+    {
+      "episode_id": "episode_20261128_122854_606432",
+      "role": "train",
+      "session_group": "human_layout_validation_v1_user_confirmed_session_2026-11-28",
+      "video": "/home/user/Documents/GitHub/Project-SHIONN/model_attempts/human_layout_validation_v1/goal_reached/episode_20261128_122854_606432/video.mp4",
+      "video_sha256": "014c1193843a137c2a0df3fb375571121f3c45d47ba2f516622cfea97a10b176",
+      "frames": [
+        {
+          "index": 14,
+          "visibility": "uncertain",
+          "center": null,
+          "center_status": "uncertain_excluded",
+          "notes": "uncertain_exclude_from_positive_and_negative_loss"
+        },
+        {
+          "index": 42,
+          "visibility": "uncertain",
+          "center": null,
+          "center_status": "uncertain_excluded",
+          "notes": "uncertain_exclude_from_positive_and_negative_loss"
+        },
+        {
+          "index": 71,
+          "visibility": "visible",
+          "center": [
+            0.59,
+            0.555
+          ],
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
+        },
+        {
+          "index": 100,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "Source-frame review: gun or image-edge clipping prevents trustworthy complete center."
+        },
+        {
+          "index": 128,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 157,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 185,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 214,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 243,
+          "visibility": "absent",
+          "center": null,
+          "center_status": "not_visible_in_screenshot",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 271,
+          "visibility": "absent",
+          "center": null,
+          "center_status": "not_visible_in_screenshot",
+          "notes": "contact_sheet_visibility_only"
+        }
+      ]
+    },
+    {
+      "episode_id": "episode_20261128_122912_334924",
+      "role": "train",
+      "session_group": "human_layout_validation_v1_user_confirmed_session_2026-11-28",
+      "video": "/home/user/Documents/GitHub/Project-SHIONN/model_attempts/human_layout_validation_v1/goal_reached/episode_20261128_122912_334924/video.mp4",
+      "video_sha256": "1c1dc8bcd90975dafd8a2728285f4d4d42521343169bdccebcc0b7ea148dea23",
+      "frames": [
+        {
+          "index": 15,
+          "visibility": "uncertain",
+          "center": null,
+          "center_status": "uncertain_excluded",
+          "notes": "uncertain_exclude_from_positive_and_negative_loss"
+        },
+        {
+          "index": 45,
+          "visibility": "visible",
+          "center": [
+            0.41,
+            0.555
+          ],
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
+        },
+        {
+          "index": 75,
+          "visibility": "visible",
+          "center": [
+            0.41,
+            0.555
+          ],
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
+        },
+        {
+          "index": 105,
+          "visibility": "visible",
+          "center": [
+            0.27,
+            0.535
+          ],
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
+        },
+        {
+          "index": 135,
+          "visibility": "absent",
+          "center": null,
+          "center_status": "not_visible_in_screenshot",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 166,
+          "visibility": "absent",
+          "center": null,
+          "center_status": "not_visible_in_screenshot",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 196,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 226,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 256,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 286,
+          "visibility": "absent",
+          "center": null,
+          "center_status": "not_visible_in_screenshot",
+          "notes": "contact_sheet_visibility_only"
+        }
+      ]
+    },
+    {
+      "episode_id": "episode_20261128_122930_668387",
+      "role": "train",
+      "session_group": "human_layout_validation_v1_user_confirmed_session_2026-11-28",
+      "video": "/home/user/Documents/GitHub/Project-SHIONN/model_attempts/human_layout_validation_v1/goal_reached/episode_20261128_122930_668387/video.mp4",
+      "video_sha256": "0275430613a5a7bf349174ac0b197792892d078420e1bc812260048d0f7a455e",
+      "frames": [
+        {
+          "index": 15,
+          "visibility": "uncertain",
+          "center": null,
+          "center_status": "uncertain_excluded",
+          "notes": "uncertain_exclude_from_positive_and_negative_loss"
+        },
+        {
+          "index": 45,
+          "visibility": "visible",
+          "center": [
+            0.57,
+            0.55
+          ],
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
+        },
+        {
+          "index": 76,
+          "visibility": "visible",
+          "center": [
+            0.58,
+            0.555
+          ],
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
+        },
+        {
+          "index": 107,
+          "visibility": "absent",
+          "center": null,
+          "center_status": "not_visible_in_screenshot",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 137,
+          "visibility": "visible",
+          "center": [
+            0.785,
+            0.525
+          ],
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
+        },
+        {
+          "index": 168,
+          "visibility": "absent",
+          "center": null,
+          "center_status": "not_visible_in_screenshot",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 198,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 229,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 260,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 290,
+          "visibility": "absent",
+          "center": null,
+          "center_status": "not_visible_in_screenshot",
+          "notes": "contact_sheet_visibility_only"
+        }
+      ]
+    },
+    {
+      "episode_id": "episode_20261128_122949_081027",
+      "role": "train",
+      "session_group": "human_layout_validation_v1_user_confirmed_session_2026-11-28",
+      "video": "/home/user/Documents/GitHub/Project-SHIONN/model_attempts/human_layout_validation_v1/goal_reached/episode_20261128_122949_081027/video.mp4",
+      "video_sha256": "8fda862a73f8950d9c3f52f7fd653ae03dd1fc6944b5083a397bfd4095733ddd",
+      "frames": [
+        {
+          "index": 15,
+          "visibility": "uncertain",
+          "center": null,
+          "center_status": "uncertain_excluded",
+          "notes": "uncertain_exclude_from_positive_and_negative_loss"
+        },
+        {
+          "index": 45,
+          "visibility": "visible",
+          "center": [
+            0.38,
+            0.565
+          ],
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
+        },
+        {
+          "index": 76,
+          "visibility": "visible",
+          "center": [
+            0.38,
+            0.565
+          ],
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
+        },
+        {
+          "index": 106,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 136,
+          "visibility": "absent",
+          "center": null,
+          "center_status": "not_visible_in_screenshot",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 167,
+          "visibility": "absent",
+          "center": null,
+          "center_status": "not_visible_in_screenshot",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 197,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 228,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 258,
+          "visibility": "absent",
+          "center": null,
+          "center_status": "not_visible_in_screenshot",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 288,
+          "visibility": "absent",
+          "center": null,
+          "center_status": "not_visible_in_screenshot",
+          "notes": "contact_sheet_visibility_only"
+        }
+      ]
+    },
+    {
+      "episode_id": "episode_20261129_132700_449245",
+      "role": "train",
+      "session_group": "human_reacquisition_2026-11-29_train_group",
+      "video": "/home/user/Documents/GitHub/Project-SHIONN/model_attempts/human_stationary_turn_reacquisition_v1/dev01/goal_reached/episode_20261129_132700_449245/video.mp4",
+      "video_sha256": "84dcd2eb73326b2fd021b9cac2b763279f571b66b1fd5cc363d05623f769f224",
+      "frames": [
+        {
+          "index": 25,
+          "visibility": "uncertain",
+          "center": null,
+          "center_status": "uncertain_excluded",
+          "notes": "uncertain_exclude_from_positive_and_negative_loss"
+        },
+        {
+          "index": 77,
+          "visibility": "visible",
+          "center": [
+            0.6,
+            0.565
+          ],
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
+        },
+        {
+          "index": 128,
+          "visibility": "visible",
+          "center": [
+            0.221,
+            0.606
+          ],
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
+        },
+        {
+          "index": 180,
+          "visibility": "visible",
+          "center": [
+            0.22,
+            0.605
+          ],
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
+        },
+        {
+          "index": 231,
+          "visibility": "visible",
+          "center": [
+            0.22,
+            0.605
+          ],
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
+        },
+        {
+          "index": 283,
+          "visibility": "visible",
+          "center": [
+            0.78,
+            0.51
+          ],
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
+        },
+        {
+          "index": 334,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 386,
+          "visibility": "visible",
+          "center": [
+            0.64,
+            0.505
+          ],
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
+        },
+        {
+          "index": 437,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 489,
+          "visibility": "absent",
+          "center": null,
+          "center_status": "not_visible_in_screenshot",
+          "notes": "contact_sheet_visibility_only"
+        }
+      ]
+    },
+    {
+      "episode_id": "episode_20261129_132748_541829",
+      "role": "train",
+      "session_group": "human_reacquisition_2026-11-29_train_group",
+      "video": "/home/user/Documents/GitHub/Project-SHIONN/model_attempts/human_stationary_turn_reacquisition_v1/dev02/goal_reached/episode_20261129_132748_541829/video.mp4",
+      "video_sha256": "aabb271c51c0b55f0d40d7cf63c39d28eb7a7d2de7f4ead3330abed5cb6f1d3d",
+      "frames": [
+        {
+          "index": 26,
+          "visibility": "uncertain",
+          "center": null,
+          "center_status": "uncertain_excluded",
+          "notes": "uncertain_exclude_from_positive_and_negative_loss"
+        },
+        {
+          "index": 78,
+          "visibility": "visible",
+          "center": [
+            0.38,
+            0.575
+          ],
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
+        },
+        {
+          "index": 130,
+          "visibility": "visible",
+          "center": [
+            0.608,
+            0.625
+          ],
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
+        },
+        {
+          "index": 183,
+          "visibility": "visible",
+          "center": [
+            0.61,
+            0.625
+          ],
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
+        },
+        {
+          "index": 235,
+          "visibility": "visible",
+          "center": [
+            0.61,
+            0.625
+          ],
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
+        },
+        {
+          "index": 287,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 339,
+          "visibility": "absent",
+          "center": null,
+          "center_status": "not_visible_in_screenshot",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 392,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 444,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 496,
+          "visibility": "absent",
+          "center": null,
+          "center_status": "not_visible_in_screenshot",
+          "notes": "contact_sheet_visibility_only"
+        }
+      ]
+    },
+    {
+      "episode_id": "cube_placement.coordinated_relative.mXo8rZ",
+      "role": "train",
+      "session_group": "fingerprinted-date-config-group-2026-11-22-fac0ad58763a",
+      "video": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/cube_placement.coordinated_relative.mXo8rZ/attempt_20261122_132428_496065.mp4",
+      "video_sha256": "35ee579fb7748f6a90b3aae68aeb749e6a07da3c68c33cd95eb0f95c4d0cac45",
+      "frames": [
+        {
+          "index": 26,
+          "visibility": "visible",
+          "center": [
+            0.655,
+            0.56
+          ],
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
+        },
+        {
+          "index": 78,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 131,
+          "visibility": "absent",
+          "center": null,
+          "center_status": "not_visible_in_screenshot",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 184,
+          "visibility": "absent",
+          "center": null,
+          "center_status": "not_visible_in_screenshot",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 236,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 289,
+          "visibility": "visible",
+          "center": [
+            0.71,
+            0.565
+          ],
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
+        },
+        {
+          "index": 341,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 394,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 447,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 499,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        }
+      ]
+    },
+    {
+      "episode_id": "cube_placement.direct.tWCbir",
+      "role": "train",
+      "session_group": "fingerprinted-date-config-group-2026-11-22-890d05705ee5",
+      "video": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/cube_placement.direct.tWCbir/attempt_20261122_140803_242526.mp4",
+      "video_sha256": "941d0cf507c0b60cb31e7b1e7707c34b9ddffb3e2d07e6bc857a560415216cab",
+      "frames": [
+        {
+          "index": 21,
+          "visibility": "visible",
+          "center": [
+            0.645,
+            0.555
+          ],
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
+        },
+        {
+          "index": 64,
+          "visibility": "visible",
+          "center": [
+            0.87,
+            0.62
+          ],
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
+        },
+        {
+          "index": 107,
+          "visibility": "absent",
+          "center": null,
+          "center_status": "not_visible_in_screenshot",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 150,
+          "visibility": "absent",
+          "center": null,
+          "center_status": "not_visible_in_screenshot",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 193,
+          "visibility": "absent",
+          "center": null,
+          "center_status": "not_visible_in_screenshot",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 235,
+          "visibility": "visible",
+          "center": [
+            0.852,
+            0.518
+          ],
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
+        },
+        {
+          "index": 278,
+          "visibility": "visible",
+          "center": [
+            0.715,
+            0.555
+          ],
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
+        },
+        {
+          "index": 321,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 364,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 407,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        }
+      ]
+    },
+    {
+      "episode_id": "cube_placement.direct_floor.Bo9mbU",
+      "role": "train",
+      "session_group": "fingerprinted-date-config-group-2026-11-23-1b06f8498c3c",
+      "video": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/cube_placement.direct_floor.Bo9mbU/attempt_20261123_193629_928101.mp4",
+      "video_sha256": "7eff77bb2de921b0fe31f02459edff15538d2e9172bbeb9b896c1758e8ba29a9",
+      "frames": [
+        {
+          "index": 25,
+          "visibility": "visible",
+          "center": [
+            0.65,
+            0.56
+          ],
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
+        },
+        {
+          "index": 76,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 127,
+          "visibility": "absent",
+          "center": null,
+          "center_status": "not_visible_in_screenshot",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 178,
+          "visibility": "absent",
+          "center": null,
+          "center_status": "not_visible_in_screenshot",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 229,
+          "visibility": "absent",
+          "center": null,
+          "center_status": "not_visible_in_screenshot",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 279,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 330,
+          "visibility": "visible",
+          "center": [
+            0.7,
+            0.54
+          ],
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
+        },
+        {
+          "index": 381,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 432,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 483,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        }
+      ]
+    },
+    {
+      "episode_id": "cube_placement.direct_floor.gR4XVa",
+      "role": "train",
+      "session_group": "fingerprinted-date-config-group-2026-11-23-1b06f8498c3c",
+      "video": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/cube_placement.direct_floor.gR4XVa/attempt_20261123_193340_338820.mp4",
+      "video_sha256": "94b5a33ec16af1048ffca547ffdc690f873bc079662e778b90213dd63d093dd1",
+      "frames": [
+        {
+          "index": 22,
+          "visibility": "visible",
+          "center": [
+            0.65,
+            0.56
+          ],
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
+        },
+        {
+          "index": 68,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 113,
+          "visibility": "absent",
+          "center": null,
+          "center_status": "not_visible_in_screenshot",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 159,
+          "visibility": "absent",
+          "center": null,
+          "center_status": "not_visible_in_screenshot",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 204,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 250,
+          "visibility": "visible",
+          "center": [
+            0.79,
+            0.535
+          ],
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
+        },
+        {
+          "index": 295,
+          "visibility": "visible",
+          "center": [
+            0.71,
+            0.57
+          ],
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
+        },
+        {
+          "index": 341,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 386,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 432,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        }
+      ]
+    },
+    {
+      "episode_id": "cube_placement.direct_floor.u3yRWN",
+      "role": "train",
+      "session_group": "fingerprinted-date-config-group-2026-11-23-1b06f8498c3c",
+      "video": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/cube_placement.direct_floor.u3yRWN/attempt_20261123_193517_140374.mp4",
+      "video_sha256": "8503a07c98cfad96697c95cec63fe98d93863d4e53754d029d00f7b0053e76f3",
+      "frames": [
+        {
+          "index": 24,
+          "visibility": "visible",
+          "center": [
+            0.64,
+            0.56
+          ],
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
+        },
+        {
+          "index": 73,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 122,
+          "visibility": "absent",
+          "center": null,
+          "center_status": "not_visible_in_screenshot",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 171,
+          "visibility": "absent",
+          "center": null,
+          "center_status": "not_visible_in_screenshot",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 220,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 269,
+          "visibility": "visible",
+          "center": [
+            0.69,
+            0.53
+          ],
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
+        },
+        {
+          "index": 318,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 367,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 416,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 465,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        }
+      ]
+    },
+    {
+      "episode_id": "cube_full.early_floor.Js4HWF",
+      "role": "evaluation",
+      "session_group": "fingerprinted-teacher-Nov24-Js4HWF",
+      "video": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/cube_full.early_floor.Js4HWF/attempt_20261124_084700_830532.mp4",
+      "video_sha256": "c7f1a40fbe31759993a5f84c2f803586c4140af0005a999dc09657b13081a926",
+      "frames": [
+        {
+          "index": 35,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "Source-frame review: gun or image-edge clipping prevents trustworthy complete center."
+        },
+        {
+          "index": 106,
+          "visibility": "absent",
+          "center": null,
+          "center_status": "not_visible_in_screenshot",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 177,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 248,
+          "visibility": "visible",
+          "center": [
+            0.698,
+            0.531
+          ],
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
+        },
+        {
+          "index": 319,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 390,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 461,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 532,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 603,
+          "visibility": "absent",
+          "center": null,
+          "center_status": "not_visible_in_screenshot",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 674,
+          "visibility": "absent",
+          "center": null,
+          "center_status": "not_visible_in_screenshot",
+          "notes": "contact_sheet_visibility_only"
+        }
+      ]
+    },
+    {
+      "episode_id": "cube_full.direct_floor.6yhhf7",
+      "role": "evaluation",
+      "session_group": "fingerprinted-date-config-group-2026-11-23-f2490761fd71",
+      "video": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/cube_full.direct_floor.6yhhf7/attempt_20261123_194521_223453.mp4",
+      "video_sha256": "8987b37c2fa4f513e3a77827394583e7fabf848c9048184173581e79484e50de",
+      "frames": [
+        {
+          "index": 29,
+          "visibility": "visible",
+          "center": [
+            0.65,
+            0.56
+          ],
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
+        },
+        {
+          "index": 88,
+          "visibility": "absent",
+          "center": null,
+          "center_status": "not_visible_in_screenshot",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 148,
+          "visibility": "absent",
+          "center": null,
+          "center_status": "not_visible_in_screenshot",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 207,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "Source-frame review: gun or image-edge clipping prevents trustworthy complete center."
+        },
+        {
+          "index": 266,
+          "visibility": "visible",
+          "center": [
+            0.715,
+            0.56
+          ],
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
+        },
+        {
+          "index": 326,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 385,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 444,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 504,
+          "visibility": "absent",
+          "center": null,
+          "center_status": "not_visible_in_screenshot",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 563,
+          "visibility": "absent",
+          "center": null,
+          "center_status": "not_visible_in_screenshot",
+          "notes": "contact_sheet_visibility_only"
+        }
+      ]
+    },
+    {
+      "episode_id": "cube_full.direct_floor.Lt8B2J",
+      "role": "evaluation",
+      "session_group": "fingerprinted-date-config-group-2026-11-23-f2490761fd71",
+      "video": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/cube_full.direct_floor.Lt8B2J/attempt_20261123_194607_344647.mp4",
+      "video_sha256": "857d80acaa1cf57d1812c50f8478db45ab90b98396233060813c31f08988ac0e",
+      "frames": [
+        {
+          "index": 30,
+          "visibility": "visible",
+          "center": [
+            0.66,
+            0.56
+          ],
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
+        },
+        {
+          "index": 90,
+          "visibility": "absent",
+          "center": null,
+          "center_status": "not_visible_in_screenshot",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 151,
+          "visibility": "absent",
+          "center": null,
+          "center_status": "not_visible_in_screenshot",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 211,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 271,
+          "visibility": "visible",
+          "center": [
+            0.706,
+            0.528
+          ],
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
+        },
+        {
+          "index": 332,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 392,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 453,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 513,
+          "visibility": "absent",
+          "center": null,
+          "center_status": "not_visible_in_screenshot",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 573,
+          "visibility": "absent",
+          "center": null,
+          "center_status": "not_visible_in_screenshot",
+          "notes": "contact_sheet_visibility_only"
+        }
+      ]
+    },
+    {
+      "episode_id": "cube_full.direct_floor.XkX9HS",
+      "role": "evaluation",
+      "session_group": "fingerprinted-date-config-group-2026-11-23-f2490761fd71",
+      "video": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/cube_full.direct_floor.XkX9HS/attempt_20261123_193946_361475.mp4",
+      "video_sha256": "6e104a9f1a7dba8237a3e6c8bf13d5b13be5a63e9a3e559b7bef4cadc3699653",
+      "frames": [
+        {
+          "index": 30,
+          "visibility": "visible",
+          "center": [
+            0.65,
+            0.56
+          ],
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
+        },
+        {
+          "index": 91,
+          "visibility": "absent",
+          "center": null,
+          "center_status": "not_visible_in_screenshot",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 153,
+          "visibility": "absent",
+          "center": null,
+          "center_status": "not_visible_in_screenshot",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 214,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "Source-frame review: pad surface clipped by right image edge; full center is outside the screenshot."
+        },
+        {
+          "index": 275,
+          "visibility": "visible",
+          "center": [
+            0.714,
+            0.569
+          ],
+          "center_status": "source_frame_visual_estimate",
+          "notes": "Red pressure surface center visually estimated from direct source-frame view; approx \u00b10.01 normalized coordinate (distant/dark views may be \u00b10.015)."
+        },
+        {
+          "index": 337,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 398,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 459,
+          "visibility": "partial",
+          "center": null,
+          "center_status": "masked_partial_no_defensible_center",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 521,
+          "visibility": "absent",
+          "center": null,
+          "center_status": "not_visible_in_screenshot",
+          "notes": "contact_sheet_visibility_only"
+        },
+        {
+          "index": 582,
+          "visibility": "absent",
+          "center": null,
+          "center_status": "not_visible_in_screenshot",
+          "notes": "contact_sheet_visibility_only"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "candidate_frames": 150,
+    "visibility_counts": {
+      "visible": 39,
+      "partial": 62,
+      "absent": 42,
+      "uncertain": 7
+    },
+    "all_15_video_sha256_match_proposal": true,
+    "all_metadata_frame_counts_match_decoded_video": true,
+    "all_150_sampled_frames_decode": true,
+    "session_groups": {
+      "train": 5,
+      "evaluation": 2
+    },
+    "evaluation_limit": "Two evaluation session groups and repeated room geometry permit feasibility screening only; not generalization claims.",
+    "visible_centers_pending": [],
+    "source_frame_centers_annotated": 39,
+    "center_estimation_uncertainty": "Approx \u00b10.01 normalized coordinate; distant/dark samples may be \u00b10.015."
+  }
+}

@@ -1,0 +1,324 @@
+{
+  "schema": "shionn_puzzle_bc_validation_addendum_v1",
+  "proposal_id": "puzzle-bc-human-complete-session02-validation-2026-12-01-v1",
+  "created_at": "2026-12-01",
+  "status": "accepted_development_validation",
+  "purpose": "Register the user-assigned Assignment A session02 human demonstrations as held-out development validation only.",
+  "not_a_training_manifest": true,
+  "authorization_basis": "The user assigned this separate physical session as held-out development validation and confirmed completion; the recording command and role are specified in docs/DATA_REQUIREMENTS_AND_COLLECTION_PLAN.md.",
+  "scope": {
+    "role": "validation",
+    "session_id": "human-complete-devval-s02",
+    "training": false,
+    "annotation_tuning": false,
+    "independent_evaluation": false,
+    "promotion": false,
+    "live_deployment": false,
+    "eval01": false,
+    "sealed_data": false
+  },
+  "review": {
+    "episodes": 4,
+    "goal_reached_count": 4,
+    "total_frames": 1005,
+    "visual_review": "Eight evenly spaced frames per clip were visually checked for ordinary-start progression through cube/button interaction and exit/goal corridor. This is a broad completeness check, not interaction-boundary labeling or annotation-driven tuning.",
+    "integrity": "Each video frame count matches action rows; frame indices and IDs are contiguous; frame sample times strictly increase; zero reused frames and zero input discards.",
+    "cleanup": "session02 cleanup.json records successful input release, device cleanup, and Source-acknowledged menu return.",
+    "limitations": [
+      "All four clips are one session on the same four known development layouts and ordinary starts.",
+      "Capture-time BSP hashes/start IDs are not present.",
+      "Puzzle event receipts are temporal candidates, not exact action-to-render causality or stable-placement labels.",
+      "This is development validation only, not formal independent evaluation or unseen-configuration evidence."
+    ]
+  },
+  "episodes": [
+    {
+      "id": "episode_20261201_200952_034825",
+      "map": "shionn_cube_layout_dev01",
+      "session_id": "human-complete-devval-s02",
+      "role": "validation",
+      "cache_group": "base",
+      "recorded_at": "2026-12-01",
+      "source": "model_attempts/human_complete_campaign_v1/session02/goal_reached/episode_20261201_200952_034825",
+      "capture_valid": true,
+      "outcome": "goal_reached",
+      "action_rows": 282,
+      "video_frames": 282,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "fps": "24/1",
+      "action_counts": {
+        "move_w": 127,
+        "move_a": 17,
+        "move_s": 0,
+        "move_d": 4,
+        "jump": 0,
+        "use": 4,
+        "fire_left": 0,
+        "fire_right": 0
+      },
+      "use_spans": [
+        [
+          145,
+          146
+        ],
+        [
+          210,
+          211
+        ]
+      ],
+      "puzzle_events": [
+        {
+          "milestone": "cube_picked_up",
+          "received_monotonic": 14700.218452894
+        },
+        {
+          "milestone": "button_activated",
+          "received_monotonic": 14702.633551487
+        }
+      ],
+      "candidate_event_frames": [
+        {
+          "milestone": "cube_picked_up",
+          "last_frame_before_receipt": 144,
+          "first_frame_at_or_after_receipt": 145
+        },
+        {
+          "milestone": "button_activated",
+          "last_frame_before_receipt": 202,
+          "first_frame_at_or_after_receipt": 203
+        }
+      ],
+      "hashes": {
+        "metadata.json": "25552467dbe98dad6ec835bf41f7fdd1877b36d0203dfad26759c53a7eb1017a",
+        "actions.csv": "5a4886a798d3d24363fb11b8bf4cebbd1946118e7e1cbb2470d0a17790114c95",
+        "video.mp4": "0362d4598a2f5fdb24401748f22102d9cead1e5e5cd537e17cd392192a530278"
+      },
+      "capture_bsp_sha256": null
+    },
+    {
+      "id": "episode_20261201_201009_187074",
+      "map": "shionn_cube_layout_dev02",
+      "session_id": "human-complete-devval-s02",
+      "role": "validation",
+      "cache_group": "base",
+      "recorded_at": "2026-12-01",
+      "source": "model_attempts/human_complete_campaign_v1/session02/goal_reached/episode_20261201_201009_187074",
+      "capture_valid": true,
+      "outcome": "goal_reached",
+      "action_rows": 235,
+      "video_frames": 235,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "fps": "24/1",
+      "action_counts": {
+        "move_w": 127,
+        "move_a": 2,
+        "move_s": 0,
+        "move_d": 24,
+        "jump": 0,
+        "use": 5,
+        "fire_left": 0,
+        "fire_right": 0
+      },
+      "use_spans": [
+        [
+          119,
+          120
+        ],
+        [
+          175,
+          177
+        ]
+      ],
+      "puzzle_events": [
+        {
+          "milestone": "cube_picked_up",
+          "received_monotonic": 14716.32302726
+        },
+        {
+          "milestone": "button_activated",
+          "received_monotonic": 14718.439179618
+        }
+      ],
+      "candidate_event_frames": [
+        {
+          "milestone": "cube_picked_up",
+          "last_frame_before_receipt": 119,
+          "first_frame_at_or_after_receipt": 120
+        },
+        {
+          "milestone": "button_activated",
+          "last_frame_before_receipt": 170,
+          "first_frame_at_or_after_receipt": 171
+        }
+      ],
+      "hashes": {
+        "metadata.json": "3f6586269636844b61ab1ce26d6272457fc1b99f3b5583d0fbcf05561bfcd34d",
+        "actions.csv": "2c82a8655f6274742591bbae9f9c6201d397747fa5da3ec7fc2e005c1fcaf907",
+        "video.mp4": "434d1505ad888b1a7a01f3aceee4370382a10c1fe625d412403ed774b2243d30"
+      },
+      "capture_bsp_sha256": null
+    },
+    {
+      "id": "episode_20261201_201024_368801",
+      "map": "shionn_cube_layout_dev03",
+      "session_id": "human-complete-devval-s02",
+      "role": "validation",
+      "cache_group": "base",
+      "recorded_at": "2026-12-01",
+      "source": "model_attempts/human_complete_campaign_v1/session02/goal_reached/episode_20261201_201024_368801",
+      "capture_valid": true,
+      "outcome": "goal_reached",
+      "action_rows": 221,
+      "video_frames": 221,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "fps": "24/1",
+      "action_counts": {
+        "move_w": 126,
+        "move_a": 25,
+        "move_s": 0,
+        "move_d": 0,
+        "jump": 0,
+        "use": 5,
+        "fire_left": 0,
+        "fire_right": 0
+      },
+      "use_spans": [
+        [
+          104,
+          106
+        ],
+        [
+          179,
+          180
+        ]
+      ],
+      "puzzle_events": [
+        {
+          "milestone": "cube_picked_up",
+          "received_monotonic": 14730.884065887
+        },
+        {
+          "milestone": "button_activated",
+          "received_monotonic": 14733.602042303
+        },
+        {
+          "milestone": "button_released",
+          "received_monotonic": 14733.602045213
+        },
+        {
+          "milestone": "button_activated",
+          "received_monotonic": 14733.652383289
+        }
+      ],
+      "candidate_event_frames": [
+        {
+          "milestone": "cube_picked_up",
+          "last_frame_before_receipt": 105,
+          "first_frame_at_or_after_receipt": 106
+        },
+        {
+          "milestone": "button_activated",
+          "last_frame_before_receipt": 170,
+          "first_frame_at_or_after_receipt": 171
+        },
+        {
+          "milestone": "button_released",
+          "last_frame_before_receipt": 170,
+          "first_frame_at_or_after_receipt": 171
+        },
+        {
+          "milestone": "button_activated",
+          "last_frame_before_receipt": 171,
+          "first_frame_at_or_after_receipt": 172
+        }
+      ],
+      "hashes": {
+        "metadata.json": "347a55c1c6187525eac441661aac7396d2751e7cda2b48d582d6f594d9de1d85",
+        "actions.csv": "6f6b700b8f11eeb71773d3d429307b4c01b307e7dec3398071aee6c5a68bb74d",
+        "video.mp4": "fc185927719529737bf45b493a64cd8b532ca56edaa37caf2edf657218a0d641"
+      },
+      "capture_bsp_sha256": null
+    },
+    {
+      "id": "episode_20261201_201038_876663",
+      "map": "shionn_cube_layout_dev04",
+      "session_id": "human-complete-devval-s02",
+      "role": "validation",
+      "cache_group": "base",
+      "recorded_at": "2026-12-01",
+      "source": "model_attempts/human_complete_campaign_v1/session02/goal_reached/episode_20261201_201038_876663",
+      "capture_valid": true,
+      "outcome": "goal_reached",
+      "action_rows": 267,
+      "video_frames": 267,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "fps": "24/1",
+      "action_counts": {
+        "move_w": 163,
+        "move_a": 36,
+        "move_s": 0,
+        "move_d": 28,
+        "jump": 0,
+        "use": 5,
+        "fire_left": 0,
+        "fire_right": 0
+      },
+      "use_spans": [
+        [
+          129,
+          131
+        ],
+        [
+          193,
+          194
+        ]
+      ],
+      "puzzle_events": [
+        {
+          "milestone": "cube_picked_up",
+          "received_monotonic": 14746.449981218
+        },
+        {
+          "milestone": "button_activated",
+          "received_monotonic": 14748.614352381
+        }
+      ],
+      "candidate_event_frames": [
+        {
+          "milestone": "cube_picked_up",
+          "last_frame_before_receipt": 130,
+          "first_frame_at_or_after_receipt": 131
+        },
+        {
+          "milestone": "button_activated",
+          "last_frame_before_receipt": 182,
+          "first_frame_at_or_after_receipt": 183
+        }
+      ],
+      "hashes": {
+        "metadata.json": "a89964e9bb96072f181342d0f7a4bcad6c7b75dae154b4fc2405abf5553a4e69",
+        "actions.csv": "3227db176b138af9bbeebc3ad86effa838769752a854959d437c3edcdf352e80",
+        "video.mp4": "a6c42a0a11f2cbb480ca0d22f87b92f4049b7e81b3fde75e605a6eb0c54a5d83"
+      },
+      "capture_bsp_sha256": null
+    }
+  ],
+  "membership": {
+    "source_cache": "/mnt/extra/Project-SHIONN/puzzle_bc_dev_20261201_v4/base",
+    "cache_group": "base",
+    "split": "data/splits/puzzle-bc-dev-2026-12-v4.json",
+    "role": "validation"
+  }
+}

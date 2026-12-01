@@ -1,0 +1,130 @@
+{
+  "schema": "shionn_button_heatmap_feasibility_report_v1",
+  "date": "2026-11-30",
+  "experiment_id": "button_heatmap_feasibility_v1",
+  "purpose": "Offline, development-only supervised feasibility comparison against the existing screenshot color-component baseline.",
+  "membership_approval": "User approved exact hash-pinned 11-train/4-evaluation roles on 2026-11-30 before fit.",
+  "dataset": {
+    "manifest": "docs/experiments/cube_detection/button_heatmap_feasibility_v1.json",
+    "manifest_sha256": "6c47f0e993cda79b204243b3836caa7dde3535e7cb7d268bdddb644cb22a84cb",
+    "visibility_review": "docs/reviews/button_heatmap_visual_triage_20261130.json",
+    "visibility_review_sha256": "0bac3bba21b9a9d3272c985810f3f9c88392e9e38f7664e1a25b5c5aee7c7c31",
+    "train_clips": 11,
+    "evaluation_clips": 4,
+    "train_session_groups": 5,
+    "evaluation_session_groups": 2,
+    "selected_candidates": 150,
+    "usable_fit_train_frames": 59,
+    "heldout_evaluation_frames": 22,
+    "train_labels": {
+      "visible": 32,
+      "absent": 27
+    },
+    "evaluation_labels": {
+      "visible": 7,
+      "absent": 15
+    },
+    "centers_annotated": 39,
+    "partial_or_uncertain_omitted_from_localization_fit": "62 partial and 7 uncertain source frames remain documented; they were excluded because no reliable center was available."
+  },
+  "training": {
+    "entrypoint": "python -m scripts.diagnostics.train_button_heatmap",
+    "command": ".venv/bin/python -m scripts.diagnostics.train_button_heatmap docs/experiments/cube_detection/button_heatmap_feasibility_v1.json model_attempts/button_heatmap_feasibility_v1 --steps 180",
+    "architecture": "CubeHeatmap (existing CNN heatmap baseline)",
+    "steps": 180,
+    "seed": 0,
+    "torch_threads": 2,
+    "threshold": 0.5,
+    "loss": "Existing focal-style positive/negative heatmap objective with random horizontal flips; no custom class or architecture changes."
+  },
+  "artifacts": {
+    "evaluation": "model_attempts/button_heatmap_feasibility_v1/evaluation.json",
+    "evaluation_sha256": "4265c5f141da0ef0d3cc874d07244b30652e5587a778f371f431246419f537c6",
+    "checkpoint": "model_attempts/button_heatmap_feasibility_v1/pilot.pt",
+    "checkpoint_sha256": "da723aaa3f3258febc605ad48444e783b5f8c68eae888260091631061a6eb9d1"
+  },
+  "results": {
+    "learned": {
+      "per_session": {
+        "fingerprinted-teacher-Nov24-Js4HWF": {
+          "visible": 1,
+          "detected_visible": 1,
+          "correct_bearing_16px": 0,
+          "absent": 3,
+          "false_positives": 0,
+          "median_bearing_error_px": 25.28,
+          "median_latency_ms": 7.105,
+          "p95_latency_ms": 12.58
+        },
+        "fingerprinted-date-config-group-2026-11-23-f2490761fd71": {
+          "visible": 6,
+          "detected_visible": 6,
+          "correct_bearing_16px": 3,
+          "absent": 12,
+          "false_positives": 0,
+          "median_bearing_error_px": 16.08,
+          "median_latency_ms": 6.195,
+          "p95_latency_ms": 6.725999999999999
+        }
+      },
+      "aggregate": {
+        "visible": 7,
+        "visible_detected": 7,
+        "visible_recall": 1.0,
+        "within_16px": 3,
+        "within_16px_over_all_visible": 0.42857142857142855,
+        "median_localization_error_px_when_detected": 24.16,
+        "absent": 15,
+        "absent_false_positives": 0,
+        "median_latency_ms": 6.23
+      }
+    },
+    "color": {
+      "per_session": {
+        "fingerprinted-teacher-Nov24-Js4HWF": {
+          "visible": 1,
+          "detected_visible": 1,
+          "correct_bearing_16px": 1,
+          "absent": 3,
+          "false_positives": 0,
+          "median_bearing_error_px": 0.5,
+          "median_latency_ms": 1.17,
+          "p95_latency_ms": 1.238
+        },
+        "fingerprinted-date-config-group-2026-11-23-f2490761fd71": {
+          "visible": 6,
+          "detected_visible": 3,
+          "correct_bearing_16px": 3,
+          "absent": 12,
+          "false_positives": 0,
+          "median_bearing_error_px": 1.39,
+          "median_latency_ms": 1.19,
+          "p95_latency_ms": 1.2414999999999998
+        }
+      },
+      "aggregate": {
+        "visible": 7,
+        "visible_detected": 4,
+        "visible_recall": 0.5714285714285714,
+        "within_16px": 4,
+        "within_16px_over_all_visible": 0.5714285714285714,
+        "median_localization_error_px_when_detected": 0.945,
+        "absent": 15,
+        "absent_false_positives": 0,
+        "median_latency_ms": 1.185
+      }
+    }
+  },
+  "decision": {
+    "status": "retain_as_research_only_no_integration",
+    "finding": "Heatmap raised visible recall from 4/7 to 7/7 with no false positives on this 15-frame absent subset, but only 3/7 localizations were within 16 output pixels and median error was 24.16 px; color baseline localized its four detections within 16 px, had 0.945 px median error, and no false positives. Heatmap median latency was 6.23 ms versus 1.19 ms for color. Current set does not show useful localization improvement.",
+    "next": "Do not integrate into the teacher or agent. Before another fit, investigate why the heatmap detections are spatially mislocalized and whether 39 positive centers across this small sample support another representation. Prefer collecting more diverse clear centers or refining a predeclared metric/annotation protocol. Do not threshold-tune on these evaluation clips."
+  },
+  "limitations": [
+    "Only 7 evaluation positives and 15 absent frames; evaluation roles represent two groups, three direct-floor clips share one session.",
+    "Repeated room geometry limits transfer claims.",
+    "Approximate human centers have estimated \u00b10.01 normalized uncertainty, occasionally \u00b10.015 for distant/dark frames; fine pixel-level comparisons are not justified.",
+    "No live control integration or gameplay evaluation was performed.",
+    "Absent denotes not visible in the screenshot, not physically absent from the chamber."
+  ]
+}

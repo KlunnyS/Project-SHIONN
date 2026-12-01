@@ -1,0 +1,679 @@
+{
+  "schema": "shionn_button_bearing_review_v1",
+  "proposal_id": "button-heatmap-dev-2026-11-29-v1",
+  "annotation_source": "docs/reviews/button_heatmap_visual_triage_20261130.json",
+  "membership_approval_date": "2026-11-30",
+  "purpose": "Development-only supervised feasibility comparison; visible and absent samples only. Partial and uncertain candidates remain documented in source triage but are omitted from localization loss because a defensible full center is unavailable.",
+  "center_uncertainty": "Visual estimates approx \u00b10.01 normalized image coordinates; distant/dark samples may be \u00b10.015. Do not interpret small pixel differences as meaningful.",
+  "sessions": [
+    {
+      "id": "human_layout_validation_v1_user_confirmed_session_2026-11-28",
+      "role": "train",
+      "clips": [
+        {
+          "id": "episode_20261128_122854_606432",
+          "video": "/home/user/Documents/GitHub/Project-SHIONN/model_attempts/human_layout_validation_v1/goal_reached/episode_20261128_122854_606432/video.mp4",
+          "sha256": "014c1193843a137c2a0df3fb375571121f3c45d47ba2f516622cfea97a10b176",
+          "frames": [
+            {
+              "index": 71,
+              "state": "visible",
+              "center": [
+                0.59,
+                0.555
+              ]
+            },
+            {
+              "index": 243,
+              "state": "absent",
+              "center": null
+            },
+            {
+              "index": 271,
+              "state": "absent",
+              "center": null
+            }
+          ]
+        },
+        {
+          "id": "episode_20261128_122912_334924",
+          "video": "/home/user/Documents/GitHub/Project-SHIONN/model_attempts/human_layout_validation_v1/goal_reached/episode_20261128_122912_334924/video.mp4",
+          "sha256": "1c1dc8bcd90975dafd8a2728285f4d4d42521343169bdccebcc0b7ea148dea23",
+          "frames": [
+            {
+              "index": 45,
+              "state": "visible",
+              "center": [
+                0.41,
+                0.555
+              ]
+            },
+            {
+              "index": 75,
+              "state": "visible",
+              "center": [
+                0.41,
+                0.555
+              ]
+            },
+            {
+              "index": 105,
+              "state": "visible",
+              "center": [
+                0.27,
+                0.535
+              ]
+            },
+            {
+              "index": 135,
+              "state": "absent",
+              "center": null
+            },
+            {
+              "index": 166,
+              "state": "absent",
+              "center": null
+            },
+            {
+              "index": 286,
+              "state": "absent",
+              "center": null
+            }
+          ]
+        },
+        {
+          "id": "episode_20261128_122930_668387",
+          "video": "/home/user/Documents/GitHub/Project-SHIONN/model_attempts/human_layout_validation_v1/goal_reached/episode_20261128_122930_668387/video.mp4",
+          "sha256": "0275430613a5a7bf349174ac0b197792892d078420e1bc812260048d0f7a455e",
+          "frames": [
+            {
+              "index": 45,
+              "state": "visible",
+              "center": [
+                0.57,
+                0.55
+              ]
+            },
+            {
+              "index": 76,
+              "state": "visible",
+              "center": [
+                0.58,
+                0.555
+              ]
+            },
+            {
+              "index": 107,
+              "state": "absent",
+              "center": null
+            },
+            {
+              "index": 137,
+              "state": "visible",
+              "center": [
+                0.785,
+                0.525
+              ]
+            },
+            {
+              "index": 168,
+              "state": "absent",
+              "center": null
+            },
+            {
+              "index": 290,
+              "state": "absent",
+              "center": null
+            }
+          ]
+        },
+        {
+          "id": "episode_20261128_122949_081027",
+          "video": "/home/user/Documents/GitHub/Project-SHIONN/model_attempts/human_layout_validation_v1/goal_reached/episode_20261128_122949_081027/video.mp4",
+          "sha256": "8fda862a73f8950d9c3f52f7fd653ae03dd1fc6944b5083a397bfd4095733ddd",
+          "frames": [
+            {
+              "index": 45,
+              "state": "visible",
+              "center": [
+                0.38,
+                0.565
+              ]
+            },
+            {
+              "index": 76,
+              "state": "visible",
+              "center": [
+                0.38,
+                0.565
+              ]
+            },
+            {
+              "index": 136,
+              "state": "absent",
+              "center": null
+            },
+            {
+              "index": 167,
+              "state": "absent",
+              "center": null
+            },
+            {
+              "index": 258,
+              "state": "absent",
+              "center": null
+            },
+            {
+              "index": 288,
+              "state": "absent",
+              "center": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "human_reacquisition_2026-11-29_train_group",
+      "role": "train",
+      "clips": [
+        {
+          "id": "episode_20261129_132700_449245",
+          "video": "/home/user/Documents/GitHub/Project-SHIONN/model_attempts/human_stationary_turn_reacquisition_v1/dev01/goal_reached/episode_20261129_132700_449245/video.mp4",
+          "sha256": "84dcd2eb73326b2fd021b9cac2b763279f571b66b1fd5cc363d05623f769f224",
+          "frames": [
+            {
+              "index": 77,
+              "state": "visible",
+              "center": [
+                0.6,
+                0.565
+              ]
+            },
+            {
+              "index": 128,
+              "state": "visible",
+              "center": [
+                0.221,
+                0.606
+              ]
+            },
+            {
+              "index": 180,
+              "state": "visible",
+              "center": [
+                0.22,
+                0.605
+              ]
+            },
+            {
+              "index": 231,
+              "state": "visible",
+              "center": [
+                0.22,
+                0.605
+              ]
+            },
+            {
+              "index": 283,
+              "state": "visible",
+              "center": [
+                0.78,
+                0.51
+              ]
+            },
+            {
+              "index": 386,
+              "state": "visible",
+              "center": [
+                0.64,
+                0.505
+              ]
+            },
+            {
+              "index": 489,
+              "state": "absent",
+              "center": null
+            }
+          ]
+        },
+        {
+          "id": "episode_20261129_132748_541829",
+          "video": "/home/user/Documents/GitHub/Project-SHIONN/model_attempts/human_stationary_turn_reacquisition_v1/dev02/goal_reached/episode_20261129_132748_541829/video.mp4",
+          "sha256": "aabb271c51c0b55f0d40d7cf63c39d28eb7a7d2de7f4ead3330abed5cb6f1d3d",
+          "frames": [
+            {
+              "index": 78,
+              "state": "visible",
+              "center": [
+                0.38,
+                0.575
+              ]
+            },
+            {
+              "index": 130,
+              "state": "visible",
+              "center": [
+                0.608,
+                0.625
+              ]
+            },
+            {
+              "index": 183,
+              "state": "visible",
+              "center": [
+                0.61,
+                0.625
+              ]
+            },
+            {
+              "index": 235,
+              "state": "visible",
+              "center": [
+                0.61,
+                0.625
+              ]
+            },
+            {
+              "index": 339,
+              "state": "absent",
+              "center": null
+            },
+            {
+              "index": 496,
+              "state": "absent",
+              "center": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fingerprinted-date-config-group-2026-11-22-fac0ad58763a",
+      "role": "train",
+      "clips": [
+        {
+          "id": "cube_placement.coordinated_relative.mXo8rZ",
+          "video": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/cube_placement.coordinated_relative.mXo8rZ/attempt_20261122_132428_496065.mp4",
+          "sha256": "35ee579fb7748f6a90b3aae68aeb749e6a07da3c68c33cd95eb0f95c4d0cac45",
+          "frames": [
+            {
+              "index": 26,
+              "state": "visible",
+              "center": [
+                0.655,
+                0.56
+              ]
+            },
+            {
+              "index": 131,
+              "state": "absent",
+              "center": null
+            },
+            {
+              "index": 184,
+              "state": "absent",
+              "center": null
+            },
+            {
+              "index": 289,
+              "state": "visible",
+              "center": [
+                0.71,
+                0.565
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fingerprinted-date-config-group-2026-11-22-890d05705ee5",
+      "role": "train",
+      "clips": [
+        {
+          "id": "cube_placement.direct.tWCbir",
+          "video": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/cube_placement.direct.tWCbir/attempt_20261122_140803_242526.mp4",
+          "sha256": "941d0cf507c0b60cb31e7b1e7707c34b9ddffb3e2d07e6bc857a560415216cab",
+          "frames": [
+            {
+              "index": 21,
+              "state": "visible",
+              "center": [
+                0.645,
+                0.555
+              ]
+            },
+            {
+              "index": 64,
+              "state": "visible",
+              "center": [
+                0.87,
+                0.62
+              ]
+            },
+            {
+              "index": 107,
+              "state": "absent",
+              "center": null
+            },
+            {
+              "index": 150,
+              "state": "absent",
+              "center": null
+            },
+            {
+              "index": 193,
+              "state": "absent",
+              "center": null
+            },
+            {
+              "index": 235,
+              "state": "visible",
+              "center": [
+                0.852,
+                0.518
+              ]
+            },
+            {
+              "index": 278,
+              "state": "visible",
+              "center": [
+                0.715,
+                0.555
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fingerprinted-date-config-group-2026-11-23-1b06f8498c3c",
+      "role": "train",
+      "clips": [
+        {
+          "id": "cube_placement.direct_floor.Bo9mbU",
+          "video": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/cube_placement.direct_floor.Bo9mbU/attempt_20261123_193629_928101.mp4",
+          "sha256": "7eff77bb2de921b0fe31f02459edff15538d2e9172bbeb9b896c1758e8ba29a9",
+          "frames": [
+            {
+              "index": 25,
+              "state": "visible",
+              "center": [
+                0.65,
+                0.56
+              ]
+            },
+            {
+              "index": 127,
+              "state": "absent",
+              "center": null
+            },
+            {
+              "index": 178,
+              "state": "absent",
+              "center": null
+            },
+            {
+              "index": 229,
+              "state": "absent",
+              "center": null
+            },
+            {
+              "index": 330,
+              "state": "visible",
+              "center": [
+                0.7,
+                0.54
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cube_placement.direct_floor.gR4XVa",
+          "video": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/cube_placement.direct_floor.gR4XVa/attempt_20261123_193340_338820.mp4",
+          "sha256": "94b5a33ec16af1048ffca547ffdc690f873bc079662e778b90213dd63d093dd1",
+          "frames": [
+            {
+              "index": 22,
+              "state": "visible",
+              "center": [
+                0.65,
+                0.56
+              ]
+            },
+            {
+              "index": 113,
+              "state": "absent",
+              "center": null
+            },
+            {
+              "index": 159,
+              "state": "absent",
+              "center": null
+            },
+            {
+              "index": 250,
+              "state": "visible",
+              "center": [
+                0.79,
+                0.535
+              ]
+            },
+            {
+              "index": 295,
+              "state": "visible",
+              "center": [
+                0.71,
+                0.57
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cube_placement.direct_floor.u3yRWN",
+          "video": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/cube_placement.direct_floor.u3yRWN/attempt_20261123_193517_140374.mp4",
+          "sha256": "8503a07c98cfad96697c95cec63fe98d93863d4e53754d029d00f7b0053e76f3",
+          "frames": [
+            {
+              "index": 24,
+              "state": "visible",
+              "center": [
+                0.64,
+                0.56
+              ]
+            },
+            {
+              "index": 122,
+              "state": "absent",
+              "center": null
+            },
+            {
+              "index": 171,
+              "state": "absent",
+              "center": null
+            },
+            {
+              "index": 269,
+              "state": "visible",
+              "center": [
+                0.69,
+                0.53
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fingerprinted-teacher-Nov24-Js4HWF",
+      "role": "evaluation",
+      "clips": [
+        {
+          "id": "cube_full.early_floor.Js4HWF",
+          "video": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/cube_full.early_floor.Js4HWF/attempt_20261124_084700_830532.mp4",
+          "sha256": "c7f1a40fbe31759993a5f84c2f803586c4140af0005a999dc09657b13081a926",
+          "frames": [
+            {
+              "index": 106,
+              "state": "absent",
+              "center": null
+            },
+            {
+              "index": 248,
+              "state": "visible",
+              "center": [
+                0.698,
+                0.531
+              ]
+            },
+            {
+              "index": 603,
+              "state": "absent",
+              "center": null
+            },
+            {
+              "index": 674,
+              "state": "absent",
+              "center": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fingerprinted-date-config-group-2026-11-23-f2490761fd71",
+      "role": "evaluation",
+      "clips": [
+        {
+          "id": "cube_full.direct_floor.6yhhf7",
+          "video": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/cube_full.direct_floor.6yhhf7/attempt_20261123_194521_223453.mp4",
+          "sha256": "8987b37c2fa4f513e3a77827394583e7fabf848c9048184173581e79484e50de",
+          "frames": [
+            {
+              "index": 29,
+              "state": "visible",
+              "center": [
+                0.65,
+                0.56
+              ]
+            },
+            {
+              "index": 88,
+              "state": "absent",
+              "center": null
+            },
+            {
+              "index": 148,
+              "state": "absent",
+              "center": null
+            },
+            {
+              "index": 266,
+              "state": "visible",
+              "center": [
+                0.715,
+                0.56
+              ]
+            },
+            {
+              "index": 504,
+              "state": "absent",
+              "center": null
+            },
+            {
+              "index": 563,
+              "state": "absent",
+              "center": null
+            }
+          ]
+        },
+        {
+          "id": "cube_full.direct_floor.Lt8B2J",
+          "video": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/cube_full.direct_floor.Lt8B2J/attempt_20261123_194607_344647.mp4",
+          "sha256": "857d80acaa1cf57d1812c50f8478db45ab90b98396233060813c31f08988ac0e",
+          "frames": [
+            {
+              "index": 30,
+              "state": "visible",
+              "center": [
+                0.66,
+                0.56
+              ]
+            },
+            {
+              "index": 90,
+              "state": "absent",
+              "center": null
+            },
+            {
+              "index": 151,
+              "state": "absent",
+              "center": null
+            },
+            {
+              "index": 271,
+              "state": "visible",
+              "center": [
+                0.706,
+                0.528
+              ]
+            },
+            {
+              "index": 513,
+              "state": "absent",
+              "center": null
+            },
+            {
+              "index": 573,
+              "state": "absent",
+              "center": null
+            }
+          ]
+        },
+        {
+          "id": "cube_full.direct_floor.XkX9HS",
+          "video": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/cube_full.direct_floor.XkX9HS/attempt_20261123_193946_361475.mp4",
+          "sha256": "6e104a9f1a7dba8237a3e6c8bf13d5b13be5a63e9a3e559b7bef4cadc3699653",
+          "frames": [
+            {
+              "index": 30,
+              "state": "visible",
+              "center": [
+                0.65,
+                0.56
+              ]
+            },
+            {
+              "index": 91,
+              "state": "absent",
+              "center": null
+            },
+            {
+              "index": 153,
+              "state": "absent",
+              "center": null
+            },
+            {
+              "index": 275,
+              "state": "visible",
+              "center": [
+                0.714,
+                0.569
+              ]
+            },
+            {
+              "index": 521,
+              "state": "absent",
+              "center": null
+            },
+            {
+              "index": 582,
+              "state": "absent",
+              "center": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

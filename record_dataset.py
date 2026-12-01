@@ -12,6 +12,7 @@ import argparse
 import os
 import re
 import time
+import uuid
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -38,7 +39,26 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--episodes", "--episode",
         type=int,
         default=0,
-        help="Successful episodes per map; failures retry the same map. 0 cycles until K or Ctrl+C.",
+        help="Successful episodes per map; failures retry the same map. 0 cycles until stopped or capped.",
+    )
+    parser.add_argument(
+        "--max-attempts", type=int,
+        help="Stop after this many finalized attempts total, regardless of goal outcome. Useful for bounded skill clips.",
+    )
+    parser.add_argument(
+        "--skill-focus",
+        choices=("approach_pickup", "carry_place", "search_reacquisition", "interaction_recovery"),
+        help=(
+            "Record the intended skill focus in metadata. In this mode, K finalizes "
+            "the current integrity-checked segment; it is not a frame-level label."
+        ),
+    )
+    parser.add_argument(
+        "--collection-session-id",
+        help=(
+            "Stable identifier for one physical recording session. Reuse it across "
+            "separate per-map invocations performed in the same sitting."
+        ),
     )
     parser.add_argument("--fps", type=int, default=24)
     parser.add_argument("--width", type=int, default=1920)
@@ -107,6 +127,13 @@ def validate_args(args: argparse.Namespace) -> None:
         raise ValueError("--ready-timeout must be greater than zero")
     if args.episodes < 0:
         raise ValueError("--episodes must be zero or greater")
+    if args.max_attempts is not None and args.max_attempts < 1:
+        raise ValueError("--max-attempts must be at least one")
+    collection_session_id = getattr(args, "collection_session_id", None)
+    if collection_session_id is not None and not re.fullmatch(
+        r"[A-Za-z0-9_-]{1,80}", collection_session_id
+    ):
+        raise ValueError("--collection-session-id must use 1-80 letters, digits, underscores, or hyphens")
     if args.fps <= 0 or args.width <= 0 or args.height <= 0:
         raise ValueError("capture dimensions and FPS must be greater than zero")
     if args.proactive_turn:
@@ -216,6 +243,7 @@ def wait_for_terminal_event(
     require_focus: bool = False,
     requested_waypoint: str | None = None,
     waypoint_events: list | None = None,
+    allow_skill_segment_stop: bool = False,
 ) -> str:
     if requested_waypoint is not None and requested_waypoint not in ("A", "B"):
         raise ValueError("requested_waypoint must be A or B")
@@ -241,6 +269,9 @@ def wait_for_terminal_event(
         if recorder is not None:
             for control in recorder.tracker.pop_control_events():
                 if control == "stop":
+                    if allow_skill_segment_stop:
+                        print("K pressed; finalizing this focused skill segment.")
+                        return "skill_segment_complete"
                     print("K pressed; ending recording session.")
                     return "interrupted"
                 if control == "restart":
@@ -332,6 +363,7 @@ def record_episodes(
 ) -> None:
     progress.successes_by_map = {name: 0 for name in args.map_names}
     map_index = 0
+    session_id = getattr(args, "collection_session_id", None) or uuid.uuid4().hex
     while True:
         map_name = args.map_names[map_index]
         load_map_and_wait_for_ready(
@@ -362,6 +394,17 @@ def record_episodes(
         if getattr(args,'oracle_source',False):
             from expert_action_replay import source_metadata,read_pose,verify_pose,wait_idle_frames
             metadata_extra=source_metadata(controller,recorder.tracker,map_name,args.oracle_map_file,args.oracle_checkpoint,recorder.camera)
+        metadata_extra = {
+            **(metadata_extra or {}),
+            "session_id": session_id,
+            "collection_session_id": session_id,
+        }
+        if args.skill_focus is not None:
+            metadata_extra = {
+                **metadata_extra,
+                "collection_focus": args.skill_focus,
+                "capture_validity_scope": "focused_segment_integrity_only",
+            }
         recorder.start_recording(map_name=map_name, metadata_extra=metadata_extra)
         if getattr(args,'oracle_source',False):
             print('ORACLE WAIT: keep all controls released for 3 seconds.',flush=True)
@@ -375,6 +418,7 @@ def record_episodes(
             event_stream,
             args.duration,
             recorder=recorder,
+            allow_skill_segment_stop=args.skill_focus is not None,
             **oracle_options,
         )
         terminal_outcome = outcome
@@ -414,6 +458,13 @@ def record_episodes(
             print("Success target reached. Returning Portal 2 to the main menu.")
             controller.send_command("disconnect")
             time.sleep(0.5)
+            return
+
+        if args.max_attempts is not None and progress.attempts >= args.max_attempts:
+            print(
+                f"Attempt cap reached ({progress.attempts}/{args.max_attempts}). "
+                "Returning Portal 2 to the main menu."
+            )
             return
 
         delay_unit = "second" if args.restart_delay == 1 else "seconds"
@@ -471,7 +522,12 @@ def main() -> None:
             f"Capture ready: {args.width}x{args.height} at {args.fps} FPS, audio disabled."
         )
         print(f"Capture output: {recorder.camera.output_name or 'wf-recorder default'}")
-        print("During recording: Esc pauses/resumes; K ends and saves the partial episode. Ctrl+C also stops.")
+        print(
+            "During recording: Esc pauses/resumes; K ends the current capture. "
+            "With --skill-focus it saves an integrity-checked skill segment and "
+            "continues within the attempt cap; otherwise K marks it interrupted. "
+            "Ctrl+C stops the session."
+        )
         if args.proactive_turn:
             print("Proactive-turn mode: position before the turn, then press physical P to begin capture.")
         print(

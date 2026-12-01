@@ -1,0 +1,893 @@
+{
+  "schema": "shionn_pretraining_checkpoint_on_future_train_cohort_v1",
+  "date": "2026-12-01",
+  "experiment_id": "puzzle-bc-v2-pretrain-human-session01-offline-replay",
+  "objective": "Measure the existing v2 learned checkpoint action agreement on the four newly approved complete human demonstrations before they enter any future training run.",
+  "checkpoint": "model_attempts/puzzle_phase_useweight_20261129/progress/checkpoints/best.pt",
+  "checkpoint_sha256": "0b3cfe0ca9eb35e16994a59553919aa62479ea5dae12a2bfc8fba60422f1ab9b",
+  "checkpoint_architecture": "shionn_imitation_v5_gru_puzzle_progress_binned",
+  "checkpoint_split_id": "puzzle-bc-dev-2026-11-v2",
+  "checkpoint_trained_episode_overlap": [],
+  "evaluation_data": "Assignment A session01; approved development training cohort only. This is a pre-fit training-cohort replay, not validation, independent evaluation, or closed-loop behavior.",
+  "source_data": {
+    "proposal": "docs/proposals/puzzle_bc_human_complete_session01_addendum_20261201.json",
+    "split_manifest_at_checkpoint": "data/splits/puzzle-bc-dev-2026-11-v2.json",
+    "session_id": "human-complete-devtrain-s01",
+    "episodes": [
+      "episode_20261201_170116_393995",
+      "episode_20261201_170134_777535",
+      "episode_20261201_170151_030679",
+      "episode_20261201_170208_226532"
+    ],
+    "usable_rows": 925,
+    "trim_leading_idle": true
+  },
+  "inference": {
+    "mode": "sequential screenshot replay, episode-local recurrent state reset, recorded prior action is not fed back, no engine state input",
+    "device": "cuda",
+    "seconds": 5.07,
+    "binary_decision": "PolicyInference default binary thresholds",
+    "mouse_decode": "checkpoint default argmax"
+  },
+  "aggregate_binary_actions": {
+    "move_w": {
+      "ticks": 925,
+      "positive_labels": 572,
+      "predicted_positive_ticks": 555,
+      "tp": 487,
+      "fp": 68,
+      "fn": 85,
+      "tn": 285,
+      "recall": 0.8513986013986014,
+      "precision": 0.8774774774774775,
+      "balanced_accuracy": 0.8293820202460429
+    },
+    "move_a": {
+      "ticks": 925,
+      "positive_labels": 77,
+      "predicted_positive_ticks": 6,
+      "tp": 6,
+      "fp": 0,
+      "fn": 71,
+      "tn": 848,
+      "recall": 0.07792207792207792,
+      "precision": 1.0,
+      "balanced_accuracy": 0.538961038961039
+    },
+    "move_s": {
+      "ticks": 925,
+      "positive_labels": 3,
+      "predicted_positive_ticks": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 3,
+      "tn": 922,
+      "recall": 0.0,
+      "precision": null,
+      "balanced_accuracy": 0.5
+    },
+    "move_d": {
+      "ticks": 925,
+      "positive_labels": 88,
+      "predicted_positive_ticks": 15,
+      "tp": 15,
+      "fp": 0,
+      "fn": 73,
+      "tn": 837,
+      "recall": 0.17045454545454544,
+      "precision": 1.0,
+      "balanced_accuracy": 0.5852272727272727
+    },
+    "jump": {
+      "ticks": 925,
+      "positive_labels": 0,
+      "predicted_positive_ticks": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 925,
+      "recall": null,
+      "precision": null,
+      "balanced_accuracy": null
+    },
+    "use": {
+      "ticks": 925,
+      "positive_labels": 22,
+      "predicted_positive_ticks": 2,
+      "tp": 0,
+      "fp": 2,
+      "fn": 22,
+      "tn": 901,
+      "recall": 0.0,
+      "precision": 0.0,
+      "balanced_accuracy": 0.4988925802879291
+    },
+    "fire_left": {
+      "ticks": 925,
+      "positive_labels": 0,
+      "predicted_positive_ticks": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 925,
+      "recall": null,
+      "precision": null,
+      "balanced_accuracy": null
+    },
+    "fire_right": {
+      "ticks": 925,
+      "positive_labels": 0,
+      "predicted_positive_ticks": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 925,
+      "recall": null,
+      "precision": null,
+      "balanced_accuracy": null
+    }
+  },
+  "aggregate_mouse": {
+    "dx": {
+      "ticks": 925,
+      "sign_agreement": 0.5275675675675676,
+      "mean_absolute_error": 30.944864864864865,
+      "bin_agreement": 0.3881081081081081
+    },
+    "dy": {
+      "ticks": 925,
+      "sign_agreement": 0.5524324324324325,
+      "mean_absolute_error": 18.19891891891892,
+      "bin_agreement": 0.35243243243243244
+    }
+  },
+  "episodes": {
+    "episode_20261201_170116_393995": {
+      "map": "shionn_cube_layout_dev01",
+      "raw_rows": 308,
+      "usable_rows": 244,
+      "binary_actions": {
+        "move_w": {
+          "ticks": 244,
+          "positive_labels": 140,
+          "predicted_positive_ticks": 133,
+          "tp": 125,
+          "fp": 8,
+          "fn": 15,
+          "tn": 96,
+          "recall": 0.8928571428571429,
+          "precision": 0.9398496240601504,
+          "balanced_accuracy": 0.9079670329670331
+        },
+        "move_a": {
+          "ticks": 244,
+          "positive_labels": 20,
+          "predicted_positive_ticks": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 20,
+          "tn": 224,
+          "recall": 0.0,
+          "precision": null,
+          "balanced_accuracy": 0.5
+        },
+        "move_s": {
+          "ticks": 244,
+          "positive_labels": 1,
+          "predicted_positive_ticks": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "tn": 243,
+          "recall": 0.0,
+          "precision": null,
+          "balanced_accuracy": 0.5
+        },
+        "move_d": {
+          "ticks": 244,
+          "positive_labels": 1,
+          "predicted_positive_ticks": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "tn": 243,
+          "recall": 0.0,
+          "precision": null,
+          "balanced_accuracy": 0.5
+        },
+        "jump": {
+          "ticks": 244,
+          "positive_labels": 0,
+          "predicted_positive_ticks": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 244,
+          "recall": null,
+          "precision": null,
+          "balanced_accuracy": null
+        },
+        "use": {
+          "ticks": 244,
+          "positive_labels": 5,
+          "predicted_positive_ticks": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "tn": 239,
+          "recall": 0.0,
+          "precision": null,
+          "balanced_accuracy": 0.5
+        },
+        "fire_left": {
+          "ticks": 244,
+          "positive_labels": 0,
+          "predicted_positive_ticks": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 244,
+          "recall": null,
+          "precision": null,
+          "balanced_accuracy": null
+        },
+        "fire_right": {
+          "ticks": 244,
+          "positive_labels": 0,
+          "predicted_positive_ticks": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 244,
+          "recall": null,
+          "precision": null,
+          "balanced_accuracy": null
+        }
+      },
+      "predicted_use_spans": {
+        "positive_ticks": 0,
+        "contiguous_spans": 0,
+        "span_lengths": []
+      },
+      "mouse": {
+        "dx": {
+          "ticks": 244,
+          "sign_agreement": 0.6065573770491803,
+          "mean_absolute_error": 31.598360655737704,
+          "bin_agreement": 0.5245901639344263
+        },
+        "dy": {
+          "ticks": 244,
+          "sign_agreement": 0.7295081967213115,
+          "mean_absolute_error": 18.172131147540984,
+          "bin_agreement": 0.4016393442622951
+        }
+      }
+    },
+    "episode_20261201_170134_777535": {
+      "map": "shionn_cube_layout_dev02",
+      "raw_rows": 258,
+      "usable_rows": 205,
+      "binary_actions": {
+        "move_w": {
+          "ticks": 205,
+          "positive_labels": 137,
+          "predicted_positive_ticks": 104,
+          "tp": 97,
+          "fp": 7,
+          "fn": 40,
+          "tn": 61,
+          "recall": 0.708029197080292,
+          "precision": 0.9326923076923077,
+          "balanced_accuracy": 0.8025440103048519
+        },
+        "move_a": {
+          "ticks": 205,
+          "positive_labels": 4,
+          "predicted_positive_ticks": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "tn": 201,
+          "recall": 0.0,
+          "precision": null,
+          "balanced_accuracy": 0.5
+        },
+        "move_s": {
+          "ticks": 205,
+          "positive_labels": 0,
+          "predicted_positive_ticks": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 205,
+          "recall": null,
+          "precision": null,
+          "balanced_accuracy": null
+        },
+        "move_d": {
+          "ticks": 205,
+          "positive_labels": 31,
+          "predicted_positive_ticks": 3,
+          "tp": 3,
+          "fp": 0,
+          "fn": 28,
+          "tn": 174,
+          "recall": 0.0967741935483871,
+          "precision": 1.0,
+          "balanced_accuracy": 0.5483870967741935
+        },
+        "jump": {
+          "ticks": 205,
+          "positive_labels": 0,
+          "predicted_positive_ticks": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 205,
+          "recall": null,
+          "precision": null,
+          "balanced_accuracy": null
+        },
+        "use": {
+          "ticks": 205,
+          "positive_labels": 5,
+          "predicted_positive_ticks": 2,
+          "tp": 0,
+          "fp": 2,
+          "fn": 5,
+          "tn": 198,
+          "recall": 0.0,
+          "precision": 0.0,
+          "balanced_accuracy": 0.495
+        },
+        "fire_left": {
+          "ticks": 205,
+          "positive_labels": 0,
+          "predicted_positive_ticks": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 205,
+          "recall": null,
+          "precision": null,
+          "balanced_accuracy": null
+        },
+        "fire_right": {
+          "ticks": 205,
+          "positive_labels": 0,
+          "predicted_positive_ticks": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 205,
+          "recall": null,
+          "precision": null,
+          "balanced_accuracy": null
+        }
+      },
+      "predicted_use_spans": {
+        "positive_ticks": 2,
+        "contiguous_spans": 1,
+        "span_lengths": [
+          2
+        ]
+      },
+      "mouse": {
+        "dx": {
+          "ticks": 205,
+          "sign_agreement": 0.47804878048780486,
+          "mean_absolute_error": 36.61951219512195,
+          "bin_agreement": 0.2682926829268293
+        },
+        "dy": {
+          "ticks": 205,
+          "sign_agreement": 0.4878048780487805,
+          "mean_absolute_error": 18.278048780487804,
+          "bin_agreement": 0.32195121951219513
+        }
+      }
+    },
+    "episode_20261201_170151_030679": {
+      "map": "shionn_cube_layout_dev03",
+      "raw_rows": 282,
+      "usable_rows": 227,
+      "binary_actions": {
+        "move_w": {
+          "ticks": 227,
+          "positive_labels": 127,
+          "predicted_positive_ticks": 161,
+          "tp": 113,
+          "fp": 48,
+          "fn": 14,
+          "tn": 52,
+          "recall": 0.889763779527559,
+          "precision": 0.7018633540372671,
+          "balanced_accuracy": 0.7048818897637795
+        },
+        "move_a": {
+          "ticks": 227,
+          "positive_labels": 17,
+          "predicted_positive_ticks": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 17,
+          "tn": 210,
+          "recall": 0.0,
+          "precision": null,
+          "balanced_accuracy": 0.5
+        },
+        "move_s": {
+          "ticks": 227,
+          "positive_labels": 2,
+          "predicted_positive_ticks": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "tn": 225,
+          "recall": 0.0,
+          "precision": null,
+          "balanced_accuracy": 0.5
+        },
+        "move_d": {
+          "ticks": 227,
+          "positive_labels": 12,
+          "predicted_positive_ticks": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "tn": 215,
+          "recall": 0.0,
+          "precision": null,
+          "balanced_accuracy": 0.5
+        },
+        "jump": {
+          "ticks": 227,
+          "positive_labels": 0,
+          "predicted_positive_ticks": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 227,
+          "recall": null,
+          "precision": null,
+          "balanced_accuracy": null
+        },
+        "use": {
+          "ticks": 227,
+          "positive_labels": 6,
+          "predicted_positive_ticks": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 6,
+          "tn": 221,
+          "recall": 0.0,
+          "precision": null,
+          "balanced_accuracy": 0.5
+        },
+        "fire_left": {
+          "ticks": 227,
+          "positive_labels": 0,
+          "predicted_positive_ticks": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 227,
+          "recall": null,
+          "precision": null,
+          "balanced_accuracy": null
+        },
+        "fire_right": {
+          "ticks": 227,
+          "positive_labels": 0,
+          "predicted_positive_ticks": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 227,
+          "recall": null,
+          "precision": null,
+          "balanced_accuracy": null
+        }
+      },
+      "predicted_use_spans": {
+        "positive_ticks": 0,
+        "contiguous_spans": 0,
+        "span_lengths": []
+      },
+      "mouse": {
+        "dx": {
+          "ticks": 227,
+          "sign_agreement": 0.41409691629955947,
+          "mean_absolute_error": 26.22466960352423,
+          "bin_agreement": 0.3524229074889868
+        },
+        "dy": {
+          "ticks": 227,
+          "sign_agreement": 0.3744493392070485,
+          "mean_absolute_error": 20.03964757709251,
+          "bin_agreement": 0.28634361233480177
+        }
+      }
+    },
+    "episode_20261201_170208_226532": {
+      "map": "shionn_cube_layout_dev04",
+      "raw_rows": 298,
+      "usable_rows": 249,
+      "binary_actions": {
+        "move_w": {
+          "ticks": 249,
+          "positive_labels": 168,
+          "predicted_positive_ticks": 157,
+          "tp": 152,
+          "fp": 5,
+          "fn": 16,
+          "tn": 76,
+          "recall": 0.9047619047619048,
+          "precision": 0.9681528662420382,
+          "balanced_accuracy": 0.9215167548500882
+        },
+        "move_a": {
+          "ticks": 249,
+          "positive_labels": 36,
+          "predicted_positive_ticks": 6,
+          "tp": 6,
+          "fp": 0,
+          "fn": 30,
+          "tn": 213,
+          "recall": 0.16666666666666666,
+          "precision": 1.0,
+          "balanced_accuracy": 0.5833333333333334
+        },
+        "move_s": {
+          "ticks": 249,
+          "positive_labels": 0,
+          "predicted_positive_ticks": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 249,
+          "recall": null,
+          "precision": null,
+          "balanced_accuracy": null
+        },
+        "move_d": {
+          "ticks": 249,
+          "positive_labels": 44,
+          "predicted_positive_ticks": 12,
+          "tp": 12,
+          "fp": 0,
+          "fn": 32,
+          "tn": 205,
+          "recall": 0.2727272727272727,
+          "precision": 1.0,
+          "balanced_accuracy": 0.6363636363636364
+        },
+        "jump": {
+          "ticks": 249,
+          "positive_labels": 0,
+          "predicted_positive_ticks": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 249,
+          "recall": null,
+          "precision": null,
+          "balanced_accuracy": null
+        },
+        "use": {
+          "ticks": 249,
+          "positive_labels": 6,
+          "predicted_positive_ticks": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 6,
+          "tn": 243,
+          "recall": 0.0,
+          "precision": null,
+          "balanced_accuracy": 0.5
+        },
+        "fire_left": {
+          "ticks": 249,
+          "positive_labels": 0,
+          "predicted_positive_ticks": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 249,
+          "recall": null,
+          "precision": null,
+          "balanced_accuracy": null
+        },
+        "fire_right": {
+          "ticks": 249,
+          "positive_labels": 0,
+          "predicted_positive_ticks": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 249,
+          "recall": null,
+          "precision": null,
+          "balanced_accuracy": null
+        }
+      },
+      "predicted_use_spans": {
+        "positive_ticks": 0,
+        "contiguous_spans": 0,
+        "span_lengths": []
+      },
+      "mouse": {
+        "dx": {
+          "ticks": 249,
+          "sign_agreement": 0.5943775100401606,
+          "mean_absolute_error": 29.93574297188755,
+          "bin_agreement": 0.3855421686746988
+        },
+        "dy": {
+          "ticks": 249,
+          "sign_agreement": 0.5943775100401606,
+          "mean_absolute_error": 16.481927710843372,
+          "bin_agreement": 0.3895582329317269
+        }
+      }
+    }
+  },
+  "interpretation": "Pre-fit agreement on these future train members can diagnose which recorded actions the old policy does not express; it cannot estimate generalization. A later model trained on these episodes must not be evaluated on them as held-out evidence.",
+  "binary_confidence_diagnostic": {
+    "question": "Are missed positive action labels assigned probabilities close to the default argmax threshold or very low confidence?",
+    "method": "Replay same approved session01 frames sequentially with same v2 checkpoint, recording PolicyInference binary positive probabilities; no training or threshold change.",
+    "threshold_note": "Binary decisions use the shared default argmax over two classes (equivalent to positive probability >= 0.5 except exact ties).",
+    "by_action": {
+      "move_w": {
+        "positive_label_probability": {
+          "samples": 572,
+          "mean": 0.7665166964728412,
+          "median": 0.8774515390396118,
+          "p90": 0.9517730176448822,
+          "max": 0.9685301184654236,
+          "at_or_above_0_5": 487,
+          "at_or_above_0_1": 563
+        },
+        "negative_label_probability": {
+          "samples": 353,
+          "mean": 0.23023026636814853,
+          "median": 0.09458792209625244,
+          "p90": 0.7403102636337281,
+          "max": 0.9001137018203735,
+          "at_or_above_0_5": 68,
+          "at_or_above_0_1": 171
+        },
+        "roc_auc": 0.9172477663979081
+      },
+      "move_a": {
+        "positive_label_probability": {
+          "samples": 77,
+          "mean": 0.2180373896723734,
+          "median": 0.1571178436279297,
+          "p90": 0.45558460354804997,
+          "max": 0.6250542998313904,
+          "at_or_above_0_5": 6,
+          "at_or_above_0_1": 51
+        },
+        "negative_label_probability": {
+          "samples": 848,
+          "mean": 0.05039823310831913,
+          "median": 0.03650984540581703,
+          "p90": 0.09943868443369866,
+          "max": 0.42679259181022644,
+          "at_or_above_0_5": 0,
+          "at_or_above_0_1": 84
+        },
+        "roc_auc": 0.8622427101200686
+      },
+      "move_s": {
+        "positive_label_probability": {
+          "samples": 3,
+          "mean": 0.006290420889854431,
+          "median": 0.0067757912911474705,
+          "p90": 0.006871767435222864,
+          "max": 0.006895761471241713,
+          "at_or_above_0_5": 0,
+          "at_or_above_0_1": 0
+        },
+        "negative_label_probability": {
+          "samples": 922,
+          "mean": 0.006750300683186202,
+          "median": 0.0056154190097004175,
+          "p90": 0.012427715491503477,
+          "max": 0.03488190099596977,
+          "at_or_above_0_5": 0,
+          "at_or_above_0_1": 0
+        },
+        "roc_auc": 0.5676066522053507
+      },
+      "move_d": {
+        "positive_label_probability": {
+          "samples": 88,
+          "mean": 0.16679116383999248,
+          "median": 0.02566217351704836,
+          "p90": 0.5748465716838836,
+          "max": 0.6582730412483215,
+          "at_or_above_0_5": 15,
+          "at_or_above_0_1": 34
+        },
+        "negative_label_probability": {
+          "samples": 837,
+          "mean": 0.02262845354626487,
+          "median": 0.013190221972763538,
+          "p90": 0.054759358614683146,
+          "max": 0.25150835514068604,
+          "at_or_above_0_5": 0,
+          "at_or_above_0_1": 20
+        },
+        "roc_auc": 0.6592538286086673
+      },
+      "jump": {
+        "positive_label_probability": {
+          "samples": 0,
+          "mean": null,
+          "median": null,
+          "p90": null,
+          "max": null,
+          "at_or_above_0_5": 0,
+          "at_or_above_0_1": 0
+        },
+        "negative_label_probability": {
+          "samples": 925,
+          "mean": 0.014530820085390195,
+          "median": 0.013391349464654922,
+          "p90": 0.02141566574573517,
+          "max": 0.04363366216421127,
+          "at_or_above_0_5": 0,
+          "at_or_above_0_1": 0
+        },
+        "roc_auc": null
+      },
+      "use": {
+        "positive_label_probability": {
+          "samples": 22,
+          "mean": 0.26798814264210785,
+          "median": 0.2455587014555931,
+          "p90": 0.42743962705135347,
+          "max": 0.4503096342086792,
+          "at_or_above_0_5": 0,
+          "at_or_above_0_1": 22
+        },
+        "negative_label_probability": {
+          "samples": 903,
+          "mean": 0.10167929809024828,
+          "median": 0.07093743979930878,
+          "p90": 0.23197984397411348,
+          "max": 0.5233666300773621,
+          "at_or_above_0_5": 2,
+          "at_or_above_0_1": 294
+        },
+        "roc_auc": 0.8946944528339877
+      },
+      "fire_left": {
+        "positive_label_probability": {
+          "samples": 0,
+          "mean": null,
+          "median": null,
+          "p90": null,
+          "max": null,
+          "at_or_above_0_5": 0,
+          "at_or_above_0_1": 0
+        },
+        "negative_label_probability": {
+          "samples": 925,
+          "mean": 0.0059977851258087396,
+          "median": 0.004932250827550888,
+          "p90": 0.010722316429018974,
+          "max": 0.03519529476761818,
+          "at_or_above_0_5": 0,
+          "at_or_above_0_1": 0
+        },
+        "roc_auc": null
+      },
+      "fire_right": {
+        "positive_label_probability": {
+          "samples": 0,
+          "mean": null,
+          "median": null,
+          "p90": null,
+          "max": null,
+          "at_or_above_0_5": 0,
+          "at_or_above_0_1": 0
+        },
+        "negative_label_probability": {
+          "samples": 925,
+          "mean": 0.00493832006245046,
+          "median": 0.0037191954907029867,
+          "p90": 0.007605645526200533,
+          "max": 0.04394183307886124,
+          "at_or_above_0_5": 0,
+          "at_or_above_0_1": 0
+        },
+        "roc_auc": null
+      }
+    },
+    "interpretation": "Descriptive score separation only on the train-designated fresh cohort. It cannot establish that the video/action alignment is correct or support calibrating thresholds for deployment. If positive labels receive very low scores, the failure is not explained by a marginal 0.5 cutoff on these samples; targeted data and later grouped validation remain the next step.",
+    "use_threshold_curve_descriptive_only": {
+      "points": [
+        {
+          "threshold": 0.1,
+          "tp": 22,
+          "fp": 294,
+          "fn": 0,
+          "precision": 0.06962025316455696,
+          "recall": 1.0
+        },
+        {
+          "threshold": 0.15,
+          "tp": 16,
+          "fp": 196,
+          "fn": 6,
+          "precision": 0.07547169811320754,
+          "recall": 0.7272727272727273
+        },
+        {
+          "threshold": 0.2,
+          "tp": 16,
+          "fp": 131,
+          "fn": 6,
+          "precision": 0.10884353741496598,
+          "recall": 0.7272727272727273
+        },
+        {
+          "threshold": 0.25,
+          "tp": 10,
+          "fp": 73,
+          "fn": 12,
+          "precision": 0.12048192771084337,
+          "recall": 0.45454545454545453
+        },
+        {
+          "threshold": 0.3,
+          "tp": 8,
+          "fp": 46,
+          "fn": 14,
+          "precision": 0.14814814814814814,
+          "recall": 0.36363636363636365
+        },
+        {
+          "threshold": 0.35,
+          "tp": 5,
+          "fp": 34,
+          "fn": 17,
+          "precision": 0.1282051282051282,
+          "recall": 0.22727272727272727
+        },
+        {
+          "threshold": 0.4,
+          "tp": 5,
+          "fp": 17,
+          "fn": 17,
+          "precision": 0.22727272727272727,
+          "recall": 0.22727272727272727
+        },
+        {
+          "threshold": 0.45,
+          "tp": 1,
+          "fp": 5,
+          "fn": 21,
+          "precision": 0.16666666666666666,
+          "recall": 0.045454545454545456
+        },
+        {
+          "threshold": 0.5,
+          "tp": 0,
+          "fp": 2,
+          "fn": 22,
+          "precision": 0.0,
+          "recall": 0.0
+        }
+      ],
+      "selection_warning": "Computed on the future training cohort. Do not select or deploy a threshold from these data; use session02 only for development comparison and retain independent configuration evaluation for final claims."
+    },
+    "use_span_confidence": {
+      "note": "Probability summaries are at positive action ticks, not semantic events. Each of four episodes has two contiguous use spans; exact pickup/place interpretation is not established. No action threshold was changed."
+    }
+  }
+}

@@ -1,0 +1,532 @@
+{
+  "schema": "shionn_button_heatmap_membership_proposal_v1",
+  "proposal_id": "button-heatmap-dev-2026-11-29-v1",
+  "status": "feasibility_complete_research_only_no_integration",
+  "not_a_training_manifest": true,
+  "purpose": "Offline comparison of a screenshot-only pressure-button heatmap against the existing red-component color baseline. No controller integration, promotion, or live deployment.",
+  "proposed_roles": {
+    "train": [
+      "episode_20261128_122854_606432",
+      "episode_20261128_122912_334924",
+      "episode_20261128_122930_668387",
+      "episode_20261128_122949_081027",
+      "episode_20261129_132700_449245",
+      "episode_20261129_132748_541829",
+      "cube_placement.coordinated_relative.mXo8rZ",
+      "cube_placement.direct.tWCbir",
+      "cube_placement.direct_floor.Bo9mbU",
+      "cube_placement.direct_floor.gR4XVa",
+      "cube_placement.direct_floor.u3yRWN"
+    ],
+    "evaluation": [
+      "cube_full.early_floor.Js4HWF",
+      "cube_full.direct_floor.6yhhf7",
+      "cube_full.direct_floor.Lt8B2J",
+      "cube_full.direct_floor.XkX9HS"
+    ]
+  },
+  "sampling": {
+    "frames_per_video": 10,
+    "method": "10 temporal-bin center samples per video; review each image individually and relabel as visible/partial/absent/uncertain with normalized button center only when visually supportable",
+    "candidate_frame_count": 150,
+    "expected_total_range": [
+      120,
+      200
+    ]
+  },
+  "clips": [
+    {
+      "episode_id": "episode_20261128_122854_606432",
+      "map": "shionn_cube_layout_dev01",
+      "role": "train",
+      "session_group": "human_layout_validation_v1_user_confirmed_session_2026-11-28",
+      "video": "/home/user/Documents/GitHub/Project-SHIONN/model_attempts/human_layout_validation_v1/goal_reached/episode_20261128_122854_606432/video.mp4",
+      "video_sha256": "014c1193843a137c2a0df3fb375571121f3c45d47ba2f516622cfea97a10b176",
+      "frame_count": 286,
+      "fps": 24.0,
+      "candidate_frame_indices": [
+        14,
+        42,
+        71,
+        100,
+        128,
+        157,
+        185,
+        214,
+        243,
+        271
+      ],
+      "annotation_state": "visibility_and_center_reviewed",
+      "purpose": "human demo; visually screened for pad candidates in prior development work",
+      "existing_approval_scope": "user-approved train-only for puzzle BC; detector-specific fitting is not yet approved"
+    },
+    {
+      "episode_id": "episode_20261128_122912_334924",
+      "map": "shionn_cube_layout_dev02",
+      "role": "train",
+      "session_group": "human_layout_validation_v1_user_confirmed_session_2026-11-28",
+      "video": "/home/user/Documents/GitHub/Project-SHIONN/model_attempts/human_layout_validation_v1/goal_reached/episode_20261128_122912_334924/video.mp4",
+      "video_sha256": "1c1dc8bcd90975dafd8a2728285f4d4d42521343169bdccebcc0b7ea148dea23",
+      "frame_count": 302,
+      "fps": 24.0,
+      "candidate_frame_indices": [
+        15,
+        45,
+        75,
+        105,
+        135,
+        166,
+        196,
+        226,
+        256,
+        286
+      ],
+      "annotation_state": "visibility_and_center_reviewed",
+      "purpose": "human demo; visually screened for pad candidates in prior development work",
+      "existing_approval_scope": "user-approved train-only for puzzle BC; detector-specific fitting is not yet approved"
+    },
+    {
+      "episode_id": "episode_20261128_122930_668387",
+      "map": "shionn_cube_layout_dev03",
+      "role": "train",
+      "session_group": "human_layout_validation_v1_user_confirmed_session_2026-11-28",
+      "video": "/home/user/Documents/GitHub/Project-SHIONN/model_attempts/human_layout_validation_v1/goal_reached/episode_20261128_122930_668387/video.mp4",
+      "video_sha256": "0275430613a5a7bf349174ac0b197792892d078420e1bc812260048d0f7a455e",
+      "frame_count": 306,
+      "fps": 24.0,
+      "candidate_frame_indices": [
+        15,
+        45,
+        76,
+        107,
+        137,
+        168,
+        198,
+        229,
+        260,
+        290
+      ],
+      "annotation_state": "visibility_and_center_reviewed",
+      "purpose": "human demo; visually screened for pad candidates in prior development work",
+      "existing_approval_scope": "user-approved train-only for puzzle BC; detector-specific fitting is not yet approved"
+    },
+    {
+      "episode_id": "episode_20261128_122949_081027",
+      "map": "shionn_cube_layout_dev04",
+      "role": "train",
+      "session_group": "human_layout_validation_v1_user_confirmed_session_2026-11-28",
+      "video": "/home/user/Documents/GitHub/Project-SHIONN/model_attempts/human_layout_validation_v1/goal_reached/episode_20261128_122949_081027/video.mp4",
+      "video_sha256": "8fda862a73f8950d9c3f52f7fd653ae03dd1fc6944b5083a397bfd4095733ddd",
+      "frame_count": 304,
+      "fps": 24.0,
+      "candidate_frame_indices": [
+        15,
+        45,
+        76,
+        106,
+        136,
+        167,
+        197,
+        228,
+        258,
+        288
+      ],
+      "annotation_state": "visibility_and_center_reviewed",
+      "purpose": "human demo; visually screened for pad candidates in prior development work",
+      "existing_approval_scope": "user-approved train-only for puzzle BC; detector-specific fitting is not yet approved"
+    },
+    {
+      "episode_id": "episode_20261129_132700_449245",
+      "map": "shionn_cube_layout_dev01",
+      "role": "train",
+      "session_group": "human_reacquisition_2026-11-29_train_group",
+      "video": "/home/user/Documents/GitHub/Project-SHIONN/model_attempts/human_stationary_turn_reacquisition_v1/dev01/goal_reached/episode_20261129_132700_449245/video.mp4",
+      "video_sha256": "84dcd2eb73326b2fd021b9cac2b763279f571b66b1fd5cc363d05623f769f224",
+      "frame_count": 515,
+      "fps": 24,
+      "candidate_frame_indices": [
+        25,
+        77,
+        128,
+        180,
+        231,
+        283,
+        334,
+        386,
+        437,
+        489
+      ],
+      "annotation_state": "visibility_and_center_reviewed",
+      "purpose": "user-approved human demo; reviewed for button visibility every second",
+      "existing_approval_scope": "user-approved train-only for puzzle BC; detector-specific fitting is not yet approved"
+    },
+    {
+      "episode_id": "episode_20261129_132748_541829",
+      "map": "shionn_cube_layout_dev02",
+      "role": "train",
+      "session_group": "human_reacquisition_2026-11-29_train_group",
+      "video": "/home/user/Documents/GitHub/Project-SHIONN/model_attempts/human_stationary_turn_reacquisition_v1/dev02/goal_reached/episode_20261129_132748_541829/video.mp4",
+      "video_sha256": "aabb271c51c0b55f0d40d7cf63c39d28eb7a7d2de7f4ead3330abed5cb6f1d3d",
+      "frame_count": 523,
+      "fps": 24,
+      "candidate_frame_indices": [
+        26,
+        78,
+        130,
+        183,
+        235,
+        287,
+        339,
+        392,
+        444,
+        496
+      ],
+      "annotation_state": "visibility_and_center_reviewed",
+      "purpose": "user-approved human demo; reviewed for button visibility every second",
+      "existing_approval_scope": "user-approved train-only for puzzle BC; detector-specific fitting is not yet approved"
+    },
+    {
+      "episode_id": "cube_placement.coordinated_relative.mXo8rZ",
+      "map": "shionn_cube_button_v1",
+      "role": "train",
+      "session_group": "fingerprinted-date-config-group-2026-11-22-fac0ad58763a",
+      "video": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/cube_placement.coordinated_relative.mXo8rZ/attempt_20261122_132428_496065.mp4",
+      "video_sha256": "35ee579fb7748f6a90b3aae68aeb749e6a07da3c68c33cd95eb0f95c4d0cac45",
+      "frame_count": 526,
+      "fps": 24.0,
+      "candidate_frame_indices": [
+        26,
+        78,
+        131,
+        184,
+        236,
+        289,
+        341,
+        394,
+        447,
+        499
+      ],
+      "annotation_state": "visibility_and_center_reviewed",
+      "purpose": "teacher episode; source review status review_ready",
+      "existing_approval_scope": "user-approved derived development training/internal validation for puzzle BC; detector-specific role requires separate approval"
+    },
+    {
+      "episode_id": "cube_placement.direct.tWCbir",
+      "map": "shionn_cube_button_v1",
+      "role": "train",
+      "session_group": "fingerprinted-date-config-group-2026-11-22-890d05705ee5",
+      "video": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/cube_placement.direct.tWCbir/attempt_20261122_140803_242526.mp4",
+      "video_sha256": "941d0cf507c0b60cb31e7b1e7707c34b9ddffb3e2d07e6bc857a560415216cab",
+      "frame_count": 429,
+      "fps": 24.0,
+      "candidate_frame_indices": [
+        21,
+        64,
+        107,
+        150,
+        193,
+        235,
+        278,
+        321,
+        364,
+        407
+      ],
+      "annotation_state": "visibility_and_center_reviewed",
+      "purpose": "teacher episode; source review status review_ready",
+      "existing_approval_scope": "user-approved derived development training/internal validation for puzzle BC; detector-specific role requires separate approval"
+    },
+    {
+      "episode_id": "cube_placement.direct_floor.Bo9mbU",
+      "map": "shionn_cube_button_v1",
+      "role": "train",
+      "session_group": "fingerprinted-date-config-group-2026-11-23-1b06f8498c3c",
+      "video": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/cube_placement.direct_floor.Bo9mbU/attempt_20261123_193629_928101.mp4",
+      "video_sha256": "7eff77bb2de921b0fe31f02459edff15538d2e9172bbeb9b896c1758e8ba29a9",
+      "frame_count": 509,
+      "fps": 24.0,
+      "candidate_frame_indices": [
+        25,
+        76,
+        127,
+        178,
+        229,
+        279,
+        330,
+        381,
+        432,
+        483
+      ],
+      "annotation_state": "visibility_and_center_reviewed",
+      "purpose": "teacher episode; source review status review_ready",
+      "existing_approval_scope": "user-approved derived development training/internal validation for puzzle BC; detector-specific role requires separate approval"
+    },
+    {
+      "episode_id": "cube_placement.direct_floor.gR4XVa",
+      "map": "shionn_cube_button_v1",
+      "role": "train",
+      "session_group": "fingerprinted-date-config-group-2026-11-23-1b06f8498c3c",
+      "video": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/cube_placement.direct_floor.gR4XVa/attempt_20261123_193340_338820.mp4",
+      "video_sha256": "94b5a33ec16af1048ffca547ffdc690f873bc079662e778b90213dd63d093dd1",
+      "frame_count": 455,
+      "fps": 24.0,
+      "candidate_frame_indices": [
+        22,
+        68,
+        113,
+        159,
+        204,
+        250,
+        295,
+        341,
+        386,
+        432
+      ],
+      "annotation_state": "visibility_and_center_reviewed",
+      "purpose": "teacher episode; source review status review_ready",
+      "existing_approval_scope": "user-approved derived development training/internal validation for puzzle BC; detector-specific role requires separate approval"
+    },
+    {
+      "episode_id": "cube_placement.direct_floor.u3yRWN",
+      "map": "shionn_cube_button_v1",
+      "role": "train",
+      "session_group": "fingerprinted-date-config-group-2026-11-23-1b06f8498c3c",
+      "video": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/cube_placement.direct_floor.u3yRWN/attempt_20261123_193517_140374.mp4",
+      "video_sha256": "8503a07c98cfad96697c95cec63fe98d93863d4e53754d029d00f7b0053e76f3",
+      "frame_count": 490,
+      "fps": 24.0,
+      "candidate_frame_indices": [
+        24,
+        73,
+        122,
+        171,
+        220,
+        269,
+        318,
+        367,
+        416,
+        465
+      ],
+      "annotation_state": "visibility_and_center_reviewed",
+      "purpose": "teacher episode; source review status review_ready",
+      "existing_approval_scope": "user-approved derived development training/internal validation for puzzle BC; detector-specific role requires separate approval"
+    },
+    {
+      "episode_id": "cube_full.early_floor.Js4HWF",
+      "map": "shionn_cube_button_v1",
+      "role": "evaluation",
+      "session_group": "fingerprinted-teacher-Nov24-Js4HWF",
+      "video": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/cube_full.early_floor.Js4HWF/attempt_20261124_084700_830532.mp4",
+      "video_sha256": "c7f1a40fbe31759993a5f84c2f803586c4140af0005a999dc09657b13081a926",
+      "frame_count": 710,
+      "fps": 24.0,
+      "candidate_frame_indices": [
+        35,
+        106,
+        177,
+        248,
+        319,
+        390,
+        461,
+        532,
+        603,
+        674
+      ],
+      "annotation_state": "visibility_and_center_reviewed",
+      "purpose": "teacher episode; source review status review_ready",
+      "existing_approval_scope": "user-approved development BC cohort; detector-specific evaluation role requires separate approval",
+      "visual_screen": {
+        "clear_visible_frames": [
+          35,
+          248,
+          319
+        ],
+        "button_not_visible_frames": [
+          106,
+          603,
+          674
+        ],
+        "ambiguous_frames": [
+          177,
+          390,
+          461,
+          532
+        ],
+        "review": "Visual sampling shows positive and out-of-view screenshots; ambiguous/clipped frames should be labeled uncertain unless center is supportable.",
+        "basis": "one frame per temporal bin reviewed by screenshot; not continuous visibility labels or ground truth"
+      }
+    },
+    {
+      "episode_id": "cube_full.direct_floor.6yhhf7",
+      "map": "shionn_cube_button_v1",
+      "role": "evaluation",
+      "session_group": "fingerprinted-date-config-group-2026-11-23-f2490761fd71",
+      "video": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/cube_full.direct_floor.6yhhf7/attempt_20261123_194521_223453.mp4",
+      "video_sha256": "8987b37c2fa4f513e3a77827394583e7fabf848c9048184173581e79484e50de",
+      "frame_count": 593,
+      "fps": 24.0,
+      "candidate_frame_indices": [
+        29,
+        88,
+        148,
+        207,
+        266,
+        326,
+        385,
+        444,
+        504,
+        563
+      ],
+      "annotation_state": "visibility_and_center_reviewed",
+      "purpose": "teacher episode; source review status review_ready",
+      "existing_approval_scope": "user-approved development BC cohort; detector-specific evaluation role requires separate approval",
+      "visual_screen": {
+        "clear_visible_frames": [
+          29,
+          266,
+          326
+        ],
+        "button_not_visible_frames": [
+          88,
+          148,
+          504,
+          563
+        ],
+        "ambiguous_frames": [
+          207,
+          385,
+          444
+        ],
+        "review": "Visual sampling shows positive and out-of-view screenshots; ambiguous/clipped frames should be labeled uncertain unless center is supportable.",
+        "basis": "one frame per temporal bin reviewed by screenshot; not continuous visibility labels or ground truth"
+      }
+    },
+    {
+      "episode_id": "cube_full.direct_floor.Lt8B2J",
+      "map": "shionn_cube_button_v1",
+      "role": "evaluation",
+      "session_group": "fingerprinted-date-config-group-2026-11-23-f2490761fd71",
+      "video": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/cube_full.direct_floor.Lt8B2J/attempt_20261123_194607_344647.mp4",
+      "video_sha256": "857d80acaa1cf57d1812c50f8478db45ab90b98396233060813c31f08988ac0e",
+      "frame_count": 604,
+      "fps": 24.0,
+      "candidate_frame_indices": [
+        30,
+        90,
+        151,
+        211,
+        271,
+        332,
+        392,
+        453,
+        513,
+        573
+      ],
+      "annotation_state": "visibility_and_center_reviewed",
+      "purpose": "teacher episode; source review status review_ready",
+      "existing_approval_scope": "user-approved development BC cohort; detector-specific evaluation role requires separate approval",
+      "visual_screen": {
+        "clear_visible_frames": [
+          30,
+          271,
+          332
+        ],
+        "button_not_visible_frames": [
+          90,
+          151,
+          513,
+          573
+        ],
+        "ambiguous_frames": [
+          211,
+          392,
+          453
+        ],
+        "review": "Same source session as the other direct-floor clips; do not count as an independent session.",
+        "basis": "one frame per temporal bin reviewed by screenshot; not continuous visibility labels or ground truth"
+      }
+    },
+    {
+      "episode_id": "cube_full.direct_floor.XkX9HS",
+      "map": "shionn_cube_button_v1",
+      "role": "evaluation",
+      "session_group": "fingerprinted-date-config-group-2026-11-23-f2490761fd71",
+      "video": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/cube_full.direct_floor.XkX9HS/attempt_20261123_193946_361475.mp4",
+      "video_sha256": "6e104a9f1a7dba8237a3e6c8bf13d5b13be5a63e9a3e559b7bef4cadc3699653",
+      "frame_count": 613,
+      "fps": 24.0,
+      "candidate_frame_indices": [
+        30,
+        91,
+        153,
+        214,
+        275,
+        337,
+        398,
+        459,
+        521,
+        582
+      ],
+      "annotation_state": "visibility_and_center_reviewed",
+      "purpose": "teacher episode; source review status review_ready",
+      "existing_approval_scope": "user-approved development BC cohort; detector-specific evaluation role requires separate approval",
+      "visual_screen": {
+        "clear_visible_frames": [
+          30,
+          275,
+          337
+        ],
+        "button_not_visible_frames": [
+          91,
+          153,
+          521,
+          582
+        ],
+        "ambiguous_frames": [
+          214,
+          398,
+          459
+        ],
+        "review": "Same source session as the other direct-floor clips; do not count as an independent session.",
+        "basis": "one frame per temporal bin reviewed by screenshot; not continuous visibility labels or ground truth"
+      }
+    }
+  ],
+  "exclusions": [
+    "eval01",
+    "sealed assessment data",
+    "all data not listed in clips"
+  ],
+  "limitations": [
+    "This detector-specific split is a development screen on existing Portal 2 videos; it is not an independent final generalization benchmark.",
+    "39 visible centers are approximate source-frame visual estimates (about \u00b10.01 normalized coordinates; distant/dark samples may be \u00b10.015), not pixel-precise annotations.",
+    "The human_reacquisition source session identity is unresolved; both episodes remain together in the train role.",
+    "There are no labeled red-distractor examples in the supplied frame review yet.",
+    "The three `cube_full.direct_floor.*` evaluation clips share one teacher session group; evaluation has two session groups total, not four independent sessions.",
+    "One evaluation session\u2019s clips were used in prior behavior-cloning development training; this is a detector-specific development holdout only, not an independent project-level benchmark."
+  ],
+  "approval_request": {
+    "requested_decision": "Approved on 2026-11-30: exact hash-pinned video memberships and proposed detector-specific train/evaluation roles for the offline heatmap feasibility comparison.",
+    "status": "approved",
+    "fitting_allowed_before_approval": false,
+    "promotion_or_live_use": false
+  },
+  "membership_approval": {
+    "approved_date": "2026-11-30",
+    "approved_by": "user in conversation",
+    "scope": "Exact hash-pinned train and evaluation roles in proposed_roles: 11 train clips and 4 evaluation clips across five train and two evaluation session groups. Approval is detector-feasibility membership only.",
+    "conditions": [
+      "Complete source-frame center review for every usable visible sample before fitting; retain the estimated coordinate uncertainty in the experiment report.",
+      "Keep uncertain frames masked from positive and negative localization loss.",
+      "Do not use the two-group evaluation for generalization claims.",
+      "No controller integration, promotion, or live deployment."
+    ]
+  },
+  "annotation_progress": {
+    "visibility_review": "complete for all 150 selected frames; docs/reviews/button_heatmap_visual_triage_20261130.json",
+    "source_frame_centers": "39 visible centers now have source-pixel coordinates in docs/experiments/cube_detection/button_heatmap_feasibility_v2.json, reviewed at each source video resolution (1920x1080 or 1280x720); estimated uncertainty is typically 8 source px and up to 15 px. A red-component centroid aided placement and points were visually checked.",
+    "fit_status": "The preliminary v1 fit used coarse 640x360-review centers. The single v2 source-pixel fit and same-role evaluation are complete; no repeated fit or tuning on these two evaluation session groups is planned."
+  },
+  "result_report": "docs/reviews/button_heatmap_feasibility_20261130.json",
+  "follow_up_result": "docs/reviews/button_heatmap_feasibility_20261130_v2.json",
+  "follow_up_manifest": "docs/experiments/cube_detection/button_heatmap_feasibility_v2.json"
+}
