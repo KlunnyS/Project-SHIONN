@@ -43,7 +43,7 @@ annotations are still required for event-based scoring and selection.
 | Carry and placement | About 30 clips | About 7–8 per layout. Vary carry angle, pad bearing, release timing, cube occlusion, stable placement and natural realignment after a missed seat. | Keep pickup and carried context where possible; mark activation/release event boundaries from video plus independent event logs. Do not infer placement from a single red cue. | About 35–50 minutes. Trains carrying, release, and corrective action. |
 | Interaction/recovery | 10–15 clips | Across layouts; include missed pickup, failed seat, premature release/press, loss of target, and recovery. Do not deliberately create unsafe drops. | Retain failure and recovery in one continuous clip; annotate the failure onset and correction separately. | About 15–25 minutes. Corrective learning and failure-state coverage. |
 | Search/reacquisition | 15–20 clips | Across layouts. Start with object visible, deliberately look away/turn it out of view, then search and reacquire; cover both turn directions and different last-seen bearings. Truly unseen-at-spawn needs a verified new start and is a later extension. | Continuous temporal history, clear last-visible and reacquisition frames, include unsuccessful searches. | About 20–30 minutes. Environmental awareness and memory. |
-| Independent validation | 6–10 demonstrations | New session and start/configuration group, not represented in training or annotation tuning. Prefer the reported named-start capture if it can be found and passes review; otherwise first locate/verify a valid repeatable start before assigning. | Hash-pinned source, synchronized ordered frames/actions, independent outcome labels, full cleanup evidence; training role remains forbidden. | About 20–40 minutes. Frozen selection and independent capability evaluation. |
+| Independent session evaluation | 6–10 complete demonstrations | Two new physical sessions, one complete solve on each `dev01`–`dev04` per session. Keep both sessions sealed from fitting, annotation tuning, and checkpoint/threshold selection. These are independent sessions on known map configurations, not unseen-configuration generalization; the reported named-start capture can later provide a separate configuration evaluation if located and reviewed. | Hash-pinned source, synchronized ordered frames/actions, puzzle-event cues where emitted, goal/failure outcomes, and cleanup evidence. Preserve failed attempts. Register only as evaluation after capture review; never pass to training caches. | About 60–120 minutes across two sittings. Frozen offline evaluation on unseen human sessions; not a substitute for live learned-agent evaluation. |
 
 ### Recorder command semantics verified from the CLI and implementation
 
@@ -253,25 +253,63 @@ in the selected frozen split; pass that cache through
 `--train-extra-cache-dir`. This preserves provenance and prevents a focused
 clip from entering the learned cohort merely because it has clean media.
 
-#### Assignment C — independent validation
+#### Assignment C — sealed session-independent evaluation (8 demonstrations)
 
-Do not record this until a valid start and the named-start capture status have
-been resolved. Assign 6–10 complete demonstrations across at least two
-independent sessions/configurations, with no training membership. Keep source
-hashes and reviewer/outcome records. This set remains sealed from fitting and
-annotation-driven tuning. Use session IDs distinct from every training session;
-keep each physical sitting's ID stable across map-specific recorder invocations.
+This assignment is separate from Assignment A session02: session02 is the
+same-layout development-validation set and may inform model decisions. Record
+Assignment C only after the model/checkpoint, action decoding, scoring code, and
+any decision thresholds for that evaluation have been frozen. Do not inspect
+clips for annotation-driven tuning or use them for fitting. The four map
+configurations are represented in training, so this measures transfer to new
+human sessions on known layouts; it does not measure unseen-layout
+generalization. Keep `eval01` sealed and untouched.
 
-**Next human recording sessions:** first verify or restore Portal 2 to its
-main menu because post-capture cleanup did not receive a Source acknowledgement.
-Use one physical sitting for Assignment A session 2 (about 30–60 minutes); it
-is held-out development validation with session ID
-`human-complete-devval-s02`. In a later physical sitting, use a new session ID
-for the train-candidate Assignment B first pass (12 clips: 4 approach/pickup,
-4 carry/place, 4 interaction/recovery; one per map and category; about 45–75
-minutes). Do not combine these roles under one session identity. Review actual
-coverage before adding more volume. The missing named-start recording remains
-under investigation and is not a prerequisite for these standard-start tasks.
+Record one `goal_reached` episode on each of `dev01`–`dev04` in each of two
+separate physical sittings (eight successful episodes total). Use the same
+session ID across the four map-specific invocations within a sitting, and a new
+ID for the second sitting. Each map command allows at most three finalized
+attempts; failed and timed-out captures remain in the evaluation candidate
+root and must be retained for outcome accounting. If a map does not reach its
+success target within the cap, stop that sitting's command for the map and
+report the partial result rather than rerunning it under a different session
+ID. No custom starts are needed for this known-layout evaluation.
+
+Run the following loop once per physical sitting, replacing `session_id` and
+`session_root` with the values shown below. Start from the Portal 2 main menu.
+Do not combine the two sittings.
+
+```bash
+set -euo pipefail
+session_id=human-puzzle-independent-eval-s01
+session_root=model_attempts/puzzle_bc_independent_eval_v1/session01
+maps=(shionn_cube_layout_dev01 shionn_cube_layout_dev02 shionn_cube_layout_dev03 shionn_cube_layout_dev04)
+for map in "${maps[@]}"; do
+  .venv/bin/python record_dataset.py \
+    --map "$map" --episodes 1 --max-attempts 3 --duration 180 \
+    --ordered-camera-frames --log-puzzle-progress \
+    --collection-session-id "$session_id" \
+    --episodes-root "$session_root/$map"
+done
+```
+
+For the second physical sitting, set `session_id=human-puzzle-independent-eval-s02`
+and `session_root=model_attempts/puzzle_bc_independent_eval_v1/session02`.
+The commands passed offline argument validation on 2026-12-01; this did not
+launch Portal 2 or validate capture, event emission, or cleanup. After the
+checkpoint and scoring freeze, review each retained attempt for integrity and
+independent outcome labels, then create a hash-pinned evaluation-only proposal.
+Do not cache these clips into any training group. Report results by map and
+session, including failures and missing success targets. The later autonomous
+gameplay evaluation still requires its own live authorization and must use the
+frozen learned policy to make meaningful actions.
+
+**Human recording order:** verify/restore Portal 2 to its main menu; complete
+Assignment A session02 as development validation; in a later sitting collect
+the 12-clip Assignment B train-candidate skill batch; after the first training
+cycle and before inspecting Assignment C labels, freeze the selected checkpoint
+and scoring procedure, then collect Assignment C across its two sittings. The
+missing named-start recording remains worth locating for configuration-level
+coverage but no longer gates this known-layout independent-session evaluation.
 
 ## Capability coverage plan
 
