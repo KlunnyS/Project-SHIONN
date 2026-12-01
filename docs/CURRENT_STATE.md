@@ -68,8 +68,20 @@ Repository stabilization baseline: checkout branched from `df9bceff3f173f5343c18
   separation but not a usable operating point without many false positives at
   lower thresholds. This is diagnostic evidence only and must not be used to
   tune a threshold. See
-  `docs/reviews/puzzle_bc_v2_on_human_session01_20261201.json`. Their
-  capture-time BSP hashes are unavailable. The `cleanup.json` timestamp (15:51:17Z) predates the episode
+  `docs/reviews/puzzle_bc_v2_on_human_session01_20261201.json`. The four
+  recurrent phase boundaries have now been reviewed for the four session01
+  clips and added to the versioned annotation map
+  `data/annotations/puzzle_phase_boundaries_fullsplit_v3_reviewed_20261201.json`;
+  the v2 map remains preserved. The new boundaries add visual phase supervision
+  only and do not resolve exact interaction timing or the reported dev03
+  realignment. Review evidence is in
+  `docs/reviews/puzzle_phase_session01_boundaries_20261201.json`; the annotations
+  are offline-validated against the cache frame counts and trainer contract.
+  Commit `cbd5ee0` is pushed to the explicit organization topic branch.
+  No training was run; the held-out session02 and targeted skill batch remain
+  the next evidence needed to determine whether a new fit is worthwhile.
+  Capture-time BSP hashes for these four clips are unavailable. The
+  `cleanup.json` timestamp (15:51:17Z) predates the episode
   metadata timestamps (16:01:30Z–16:02:21Z), so that sidecar is not evidence
   for this batch. The post-capture retry at 16:04:44Z submitted input release,
   but Source gave no disconnect acknowledgement; a status query at 16:09:36Z
