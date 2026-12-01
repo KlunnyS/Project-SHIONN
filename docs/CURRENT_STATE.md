@@ -100,7 +100,10 @@ Repository stabilization baseline: checkout branched from `df9bceff3f173f5343c18
   episodes and 13,572 usable rows, with 98 `use` positive ticks (0.72%) across
   60 contiguous action spans: 38 one-tick, 8 two-tick, 12 three-tick, and 2
   four-tick spans. These are button-action bursts, not independently verified
-  interaction outcomes. The single validation episode has two `use` labels;
+  interaction outcomes. All four new episodes have `goal_reached` metadata.
+  The user reports that the dev03 recording includes a failed placement,
+  corrective pickup/realignment, and later completion; exact event timing/counts
+  are not event-logged. The single validation episode has two `use` labels;
   there are no evaluation episodes. Do not fit another variant yet. First
   collect the targeted mini-batch and separate session02 held-out data, then
   assess alignment and coverage for a bounded CNN/GRU cycle. Assignment A

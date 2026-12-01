@@ -200,8 +200,11 @@ For the exact action coverage and current split counts see
 [`puzzle_bc_dataset_statistics_20261201.json`](reviews/puzzle_bc_dataset_statistics_20261201.json).
 The v3 train split has 29 episodes and 13,572 usable rows (98 encoded `use`
 ticks in 60 contiguous spans); these spans represent button-press labels, not
-verified in-game interactions. The four new clips add 22 ticks in eight spans.
-The data adds one complete solve on each development layout but no within-map
+verified in-game interactions. The four new clips add 22 ticks in eight spans; these are not event counts. All
+four source metadata records say `goal_reached`. The user reports one failed
+placement followed by corrective pickup/realignment in the dev03 episode, which
+then completed. Exact event timing and total pickup/placement attempt counts
+are not logged. The data adds one complete solve on each development layout but no within-map
 start variation. Five maps have train data, but only 8/29 episodes carry a
 configuration fingerprint (four distinct fingerprints, all on the pilot map);
 0/29 cache metadata records a start ID or map hash. The four new captures also

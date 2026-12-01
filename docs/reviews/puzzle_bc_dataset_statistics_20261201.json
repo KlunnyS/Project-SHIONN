@@ -566,15 +566,33 @@
     "Sampled visual review was not frame-level event annotation."
   ],
   "interaction_event_semantics": {
+    "episode_outcomes": {
+      "goal_reached_episodes": 4,
+      "episode_ids": [
+        "episode_20261201_170116_393995",
+        "episode_20261201_170134_777535",
+        "episode_20261201_170151_030679",
+        "episode_20261201_170208_226532"
+      ],
+      "source": "capture metadata; all four are marked goal_reached"
+    },
+    "human_reported_event_detail": {
+      "episode_id": "episode_20261201_170151_030679",
+      "map": "shionn_cube_layout_dev03",
+      "report": "The demonstrator placed the cube, saw that it did not activate/seat, picked it up to realign it, then completed the puzzle.",
+      "provenance": "User report in conversation; not independently event-logged or frame-bound."
+    },
     "v2_positive_use_ticks": 76,
     "v2_contiguous_positive_use_spans": 52,
     "v3_positive_use_ticks": 98,
     "v3_contiguous_positive_use_spans": 60,
     "new_session01_positive_use_ticks": 22,
     "new_session01_contiguous_positive_use_spans": 8,
-    "verified_individual_pickup_events": null,
-    "verified_individual_placement_events": null,
-    "explanation": "Contiguous positive use ticks are encoded press spans. Available videos show broad puzzle progression, but no frame-level event alignment independently labels pickup or placement success for these clips. Do not equate tick count or span count with interaction-event count."
+    "exact_pickup_event_count": null,
+    "exact_failed_placement_event_count": null,
+    "exact_successful_placement_event_count": null,
+    "video_review": "Targeted frames around all eight session01 use spans were inspected. The excerpts show changing cube/pad views, but do not establish exact event-to-action timing or count all interactions.",
+    "explanation": "A positive action tick is one recorded frame with use active; adjacent positive ticks are grouped into a contiguous press span. One span may not equal one semantic pickup or placement event. Four goal_reached episode outcomes establish completed puzzles at episode level; exact interaction event counts remain unknown."
   },
   "spatial_summary": {
     "maps_with_train_data": [
