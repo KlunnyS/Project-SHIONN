@@ -591,8 +591,8 @@
     "exact_pickup_event_count": null,
     "exact_failed_placement_event_count": null,
     "exact_successful_placement_event_count": null,
-    "video_review": "Targeted frame windows around all eight session01 use spans were inspected. In each episode the cube visibly transitions from a grounded view into the held-cube view, and later appears seated on the pressure button with its amber active cue. These observations support at least one visually apparent pickup and one final active-button placement state per episode, but do not establish exact event-to-action timing or count all interactions. The dev03 user-reported failed seating and realignment is not independently resolved in the sampled event windows.",
-    "explanation": "A positive action tick is one recorded frame with use active; adjacent positive ticks are grouped into a contiguous press span. One span may not equal one semantic pickup or placement event. Visual review now supports at least one apparent pickup and one final active-button placement state in each episode, while episode-level goal_reached metadata establishes completed puzzles. The precise number and timing of semantic interactions remain unknown.",
+    "video_review": "A contiguous frame-by-frame pass over dev03 frames 175–235 shows the cube on the inactive-looking button through frame 190 and an amber/active appearance beginning at frame 191; the cube remains on the button afterward. The action row at 191 is neutral, and the later use span is frames 226–228. This brackets the visible state transition but does not identify its cause or verify the reported failed placement and pickup/realignment. Across all four episodes, the event-centered windows show an apparent grounded-to-held pickup and later a cube on the amber/active button. These are visual observations, not engine events or proof that adjacent use spans caused the transitions.",
+    "explanation": "A positive action tick is one recorded frame with use active; adjacent positive ticks are grouped into a contiguous press span. One span may not equal one semantic pickup or placement event. Visual review supports at least one apparent pickup and one final active-button state in each episode. In dev03, the visible inactive-to-active transition is bracketed at frames 190–191, but no engine event was logged and the frame-191 action row is neutral. Episode-level goal_reached metadata establishes completed puzzles; the precise cause and semantic count/timing of interactions remain unknown.",
     "visual_episode_level_evidence": {
       "method": "Decoded source videos at their native resolution; action-indexed windows were assembled into contact sheets (320x180 tiles), with a 960x540 detail review for dev03 placement frames. Action/video frame counts are 1:1, but this is visual review rather than engine event logging or exact action-to-render causality.",
       "visually_apparent_cube_pickup_episodes": 4,
@@ -642,7 +642,7 @@
             228
           ],
           "active_button_window_frames": [
-            218,
+            191,
             236
           ]
         },
@@ -667,7 +667,33 @@
         "A press span adjacent to the visual transition is not proof that the press caused the transition.",
         "The user-reported dev03 initial missed placement and corrective pickup remain user-reported only; a separate failed placement is not visually/frame-event verified by this review.",
         "Exact pickup, failed-placement, and successful-placement event counts remain unknown."
-      ]
+      ],
+      "dev03_button_activation_transition": {
+        "episode_id": "episode_20261201_170151_030679",
+        "map": "shionn_cube_layout_dev03",
+        "visual_transition": "The cube/button assembly appears inactive blue through decoded video frame 190 and amber/active beginning at frame 191.",
+        "frame_bracket": [
+          190,
+          191
+        ],
+        "action_row_at_frame_191": {
+          "use": 0,
+          "fire_left": 0,
+          "fire_right": 0,
+          "move_w": 0,
+          "move_a": 0,
+          "move_s": 0,
+          "move_d": 0,
+          "mouse_dx": 0,
+          "mouse_dy": 0
+        },
+        "preceding_nonzero_controls": "move_s and mouse motion at frames 186–187; frames 188–191 have zero recorded movement/use/fire/mouse input.",
+        "later_positive_use_span": [
+          226,
+          228
+        ],
+        "interpretation": "Visual state-change bracket only. The lack of a simultaneous use row does not establish cause, exact physics contact time, or whether the reported failed-seat and realignment sequence occurred earlier."
+      }
     }
   },
   "spatial_summary": {

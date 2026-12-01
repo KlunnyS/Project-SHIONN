@@ -231,9 +231,12 @@ and a later cube-on-active-button state in each episode. These are frame-based
 observations, not proof that an adjacent use span caused the transition, and do
 not provide exact semantic event counts. The user reports one failed placement
 followed by corrective pickup/realignment in the dev03 episode; that specific
-failed-seat/correction sequence is not independently resolved in the reviewed
-windows. Exact event timing and total pickup/placement attempt counts remain
-unknown. Per-episode reviewed frame windows are recorded in the linked JSON
+failed-seat/correction sequence is not independently resolved. A contiguous
+review brackets the visible inactive-to-amber button transition in dev03
+between video frames 190 and 191; action row 191 is neutral and the later
+positive `use` span is frames 226–228. This is a visual-state timestamp, not an
+engine event or causal action label. Exact semantic event timing and total
+pickup/placement attempt counts remain unknown. Per-episode reviewed frame windows are recorded in the linked JSON
 statistics. The data adds one complete solve on each development layout but no within-map
 start variation. Five maps have train data, but only 8/29 episodes carry a
 configuration fingerprint (four distinct fingerprints, all on the pilot map);
