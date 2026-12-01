@@ -1,0 +1,637 @@
+{
+  "schema": "shionn_pretraining_checkpoint_on_future_train_cohort_v1",
+  "date": "2026-12-01",
+  "experiment_id": "puzzle-bc-v2-pretrain-human-session01-offline-replay",
+  "objective": "Measure the existing v2 learned checkpoint action agreement on the four newly approved complete human demonstrations before they enter any future training run.",
+  "checkpoint": "model_attempts/puzzle_phase_useweight_20261129/progress/checkpoints/best.pt",
+  "checkpoint_sha256": "0b3cfe0ca9eb35e16994a59553919aa62479ea5dae12a2bfc8fba60422f1ab9b",
+  "checkpoint_architecture": "shionn_imitation_v5_gru_puzzle_progress_binned",
+  "checkpoint_split_id": "puzzle-bc-dev-2026-11-v2",
+  "checkpoint_trained_episode_overlap": [],
+  "evaluation_data": "Assignment A session01; approved development training cohort only. This is a pre-fit training-cohort replay, not validation, independent evaluation, or closed-loop behavior.",
+  "source_data": {
+    "proposal": "docs/proposals/puzzle_bc_human_complete_session01_addendum_20261201.json",
+    "split_manifest_at_checkpoint": "data/splits/puzzle-bc-dev-2026-11-v2.json",
+    "session_id": "human-complete-devtrain-s01",
+    "episodes": [
+      "episode_20261201_170116_393995",
+      "episode_20261201_170134_777535",
+      "episode_20261201_170151_030679",
+      "episode_20261201_170208_226532"
+    ],
+    "usable_rows": 925,
+    "trim_leading_idle": true
+  },
+  "inference": {
+    "mode": "sequential screenshot replay, episode-local recurrent state reset, recorded prior action is not fed back, no engine state input",
+    "device": "cuda",
+    "seconds": 5.07,
+    "binary_decision": "PolicyInference default binary thresholds",
+    "mouse_decode": "checkpoint default argmax"
+  },
+  "aggregate_binary_actions": {
+    "move_w": {
+      "ticks": 925,
+      "positive_labels": 572,
+      "predicted_positive_ticks": 555,
+      "tp": 487,
+      "fp": 68,
+      "fn": 85,
+      "tn": 285,
+      "recall": 0.8513986013986014,
+      "precision": 0.8774774774774775,
+      "balanced_accuracy": 0.8293820202460429
+    },
+    "move_a": {
+      "ticks": 925,
+      "positive_labels": 77,
+      "predicted_positive_ticks": 6,
+      "tp": 6,
+      "fp": 0,
+      "fn": 71,
+      "tn": 848,
+      "recall": 0.07792207792207792,
+      "precision": 1.0,
+      "balanced_accuracy": 0.538961038961039
+    },
+    "move_s": {
+      "ticks": 925,
+      "positive_labels": 3,
+      "predicted_positive_ticks": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 3,
+      "tn": 922,
+      "recall": 0.0,
+      "precision": null,
+      "balanced_accuracy": 0.5
+    },
+    "move_d": {
+      "ticks": 925,
+      "positive_labels": 88,
+      "predicted_positive_ticks": 15,
+      "tp": 15,
+      "fp": 0,
+      "fn": 73,
+      "tn": 837,
+      "recall": 0.17045454545454544,
+      "precision": 1.0,
+      "balanced_accuracy": 0.5852272727272727
+    },
+    "jump": {
+      "ticks": 925,
+      "positive_labels": 0,
+      "predicted_positive_ticks": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 925,
+      "recall": null,
+      "precision": null,
+      "balanced_accuracy": null
+    },
+    "use": {
+      "ticks": 925,
+      "positive_labels": 22,
+      "predicted_positive_ticks": 2,
+      "tp": 0,
+      "fp": 2,
+      "fn": 22,
+      "tn": 901,
+      "recall": 0.0,
+      "precision": 0.0,
+      "balanced_accuracy": 0.4988925802879291
+    },
+    "fire_left": {
+      "ticks": 925,
+      "positive_labels": 0,
+      "predicted_positive_ticks": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 925,
+      "recall": null,
+      "precision": null,
+      "balanced_accuracy": null
+    },
+    "fire_right": {
+      "ticks": 925,
+      "positive_labels": 0,
+      "predicted_positive_ticks": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 925,
+      "recall": null,
+      "precision": null,
+      "balanced_accuracy": null
+    }
+  },
+  "aggregate_mouse": {
+    "dx": {
+      "ticks": 925,
+      "sign_agreement": 0.5275675675675676,
+      "mean_absolute_error": 30.944864864864865,
+      "bin_agreement": 0.3881081081081081
+    },
+    "dy": {
+      "ticks": 925,
+      "sign_agreement": 0.5524324324324325,
+      "mean_absolute_error": 18.19891891891892,
+      "bin_agreement": 0.35243243243243244
+    }
+  },
+  "episodes": {
+    "episode_20261201_170116_393995": {
+      "map": "shionn_cube_layout_dev01",
+      "raw_rows": 308,
+      "usable_rows": 244,
+      "binary_actions": {
+        "move_w": {
+          "ticks": 244,
+          "positive_labels": 140,
+          "predicted_positive_ticks": 133,
+          "tp": 125,
+          "fp": 8,
+          "fn": 15,
+          "tn": 96,
+          "recall": 0.8928571428571429,
+          "precision": 0.9398496240601504,
+          "balanced_accuracy": 0.9079670329670331
+        },
+        "move_a": {
+          "ticks": 244,
+          "positive_labels": 20,
+          "predicted_positive_ticks": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 20,
+          "tn": 224,
+          "recall": 0.0,
+          "precision": null,
+          "balanced_accuracy": 0.5
+        },
+        "move_s": {
+          "ticks": 244,
+          "positive_labels": 1,
+          "predicted_positive_ticks": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "tn": 243,
+          "recall": 0.0,
+          "precision": null,
+          "balanced_accuracy": 0.5
+        },
+        "move_d": {
+          "ticks": 244,
+          "positive_labels": 1,
+          "predicted_positive_ticks": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "tn": 243,
+          "recall": 0.0,
+          "precision": null,
+          "balanced_accuracy": 0.5
+        },
+        "jump": {
+          "ticks": 244,
+          "positive_labels": 0,
+          "predicted_positive_ticks": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 244,
+          "recall": null,
+          "precision": null,
+          "balanced_accuracy": null
+        },
+        "use": {
+          "ticks": 244,
+          "positive_labels": 5,
+          "predicted_positive_ticks": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "tn": 239,
+          "recall": 0.0,
+          "precision": null,
+          "balanced_accuracy": 0.5
+        },
+        "fire_left": {
+          "ticks": 244,
+          "positive_labels": 0,
+          "predicted_positive_ticks": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 244,
+          "recall": null,
+          "precision": null,
+          "balanced_accuracy": null
+        },
+        "fire_right": {
+          "ticks": 244,
+          "positive_labels": 0,
+          "predicted_positive_ticks": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 244,
+          "recall": null,
+          "precision": null,
+          "balanced_accuracy": null
+        }
+      },
+      "predicted_use_spans": {
+        "positive_ticks": 0,
+        "contiguous_spans": 0,
+        "span_lengths": []
+      },
+      "mouse": {
+        "dx": {
+          "ticks": 244,
+          "sign_agreement": 0.6065573770491803,
+          "mean_absolute_error": 31.598360655737704,
+          "bin_agreement": 0.5245901639344263
+        },
+        "dy": {
+          "ticks": 244,
+          "sign_agreement": 0.7295081967213115,
+          "mean_absolute_error": 18.172131147540984,
+          "bin_agreement": 0.4016393442622951
+        }
+      }
+    },
+    "episode_20261201_170134_777535": {
+      "map": "shionn_cube_layout_dev02",
+      "raw_rows": 258,
+      "usable_rows": 205,
+      "binary_actions": {
+        "move_w": {
+          "ticks": 205,
+          "positive_labels": 137,
+          "predicted_positive_ticks": 104,
+          "tp": 97,
+          "fp": 7,
+          "fn": 40,
+          "tn": 61,
+          "recall": 0.708029197080292,
+          "precision": 0.9326923076923077,
+          "balanced_accuracy": 0.8025440103048519
+        },
+        "move_a": {
+          "ticks": 205,
+          "positive_labels": 4,
+          "predicted_positive_ticks": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "tn": 201,
+          "recall": 0.0,
+          "precision": null,
+          "balanced_accuracy": 0.5
+        },
+        "move_s": {
+          "ticks": 205,
+          "positive_labels": 0,
+          "predicted_positive_ticks": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 205,
+          "recall": null,
+          "precision": null,
+          "balanced_accuracy": null
+        },
+        "move_d": {
+          "ticks": 205,
+          "positive_labels": 31,
+          "predicted_positive_ticks": 3,
+          "tp": 3,
+          "fp": 0,
+          "fn": 28,
+          "tn": 174,
+          "recall": 0.0967741935483871,
+          "precision": 1.0,
+          "balanced_accuracy": 0.5483870967741935
+        },
+        "jump": {
+          "ticks": 205,
+          "positive_labels": 0,
+          "predicted_positive_ticks": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 205,
+          "recall": null,
+          "precision": null,
+          "balanced_accuracy": null
+        },
+        "use": {
+          "ticks": 205,
+          "positive_labels": 5,
+          "predicted_positive_ticks": 2,
+          "tp": 0,
+          "fp": 2,
+          "fn": 5,
+          "tn": 198,
+          "recall": 0.0,
+          "precision": 0.0,
+          "balanced_accuracy": 0.495
+        },
+        "fire_left": {
+          "ticks": 205,
+          "positive_labels": 0,
+          "predicted_positive_ticks": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 205,
+          "recall": null,
+          "precision": null,
+          "balanced_accuracy": null
+        },
+        "fire_right": {
+          "ticks": 205,
+          "positive_labels": 0,
+          "predicted_positive_ticks": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 205,
+          "recall": null,
+          "precision": null,
+          "balanced_accuracy": null
+        }
+      },
+      "predicted_use_spans": {
+        "positive_ticks": 2,
+        "contiguous_spans": 1,
+        "span_lengths": [
+          2
+        ]
+      },
+      "mouse": {
+        "dx": {
+          "ticks": 205,
+          "sign_agreement": 0.47804878048780486,
+          "mean_absolute_error": 36.61951219512195,
+          "bin_agreement": 0.2682926829268293
+        },
+        "dy": {
+          "ticks": 205,
+          "sign_agreement": 0.4878048780487805,
+          "mean_absolute_error": 18.278048780487804,
+          "bin_agreement": 0.32195121951219513
+        }
+      }
+    },
+    "episode_20261201_170151_030679": {
+      "map": "shionn_cube_layout_dev03",
+      "raw_rows": 282,
+      "usable_rows": 227,
+      "binary_actions": {
+        "move_w": {
+          "ticks": 227,
+          "positive_labels": 127,
+          "predicted_positive_ticks": 161,
+          "tp": 113,
+          "fp": 48,
+          "fn": 14,
+          "tn": 52,
+          "recall": 0.889763779527559,
+          "precision": 0.7018633540372671,
+          "balanced_accuracy": 0.7048818897637795
+        },
+        "move_a": {
+          "ticks": 227,
+          "positive_labels": 17,
+          "predicted_positive_ticks": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 17,
+          "tn": 210,
+          "recall": 0.0,
+          "precision": null,
+          "balanced_accuracy": 0.5
+        },
+        "move_s": {
+          "ticks": 227,
+          "positive_labels": 2,
+          "predicted_positive_ticks": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "tn": 225,
+          "recall": 0.0,
+          "precision": null,
+          "balanced_accuracy": 0.5
+        },
+        "move_d": {
+          "ticks": 227,
+          "positive_labels": 12,
+          "predicted_positive_ticks": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "tn": 215,
+          "recall": 0.0,
+          "precision": null,
+          "balanced_accuracy": 0.5
+        },
+        "jump": {
+          "ticks": 227,
+          "positive_labels": 0,
+          "predicted_positive_ticks": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 227,
+          "recall": null,
+          "precision": null,
+          "balanced_accuracy": null
+        },
+        "use": {
+          "ticks": 227,
+          "positive_labels": 6,
+          "predicted_positive_ticks": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 6,
+          "tn": 221,
+          "recall": 0.0,
+          "precision": null,
+          "balanced_accuracy": 0.5
+        },
+        "fire_left": {
+          "ticks": 227,
+          "positive_labels": 0,
+          "predicted_positive_ticks": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 227,
+          "recall": null,
+          "precision": null,
+          "balanced_accuracy": null
+        },
+        "fire_right": {
+          "ticks": 227,
+          "positive_labels": 0,
+          "predicted_positive_ticks": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 227,
+          "recall": null,
+          "precision": null,
+          "balanced_accuracy": null
+        }
+      },
+      "predicted_use_spans": {
+        "positive_ticks": 0,
+        "contiguous_spans": 0,
+        "span_lengths": []
+      },
+      "mouse": {
+        "dx": {
+          "ticks": 227,
+          "sign_agreement": 0.41409691629955947,
+          "mean_absolute_error": 26.22466960352423,
+          "bin_agreement": 0.3524229074889868
+        },
+        "dy": {
+          "ticks": 227,
+          "sign_agreement": 0.3744493392070485,
+          "mean_absolute_error": 20.03964757709251,
+          "bin_agreement": 0.28634361233480177
+        }
+      }
+    },
+    "episode_20261201_170208_226532": {
+      "map": "shionn_cube_layout_dev04",
+      "raw_rows": 298,
+      "usable_rows": 249,
+      "binary_actions": {
+        "move_w": {
+          "ticks": 249,
+          "positive_labels": 168,
+          "predicted_positive_ticks": 157,
+          "tp": 152,
+          "fp": 5,
+          "fn": 16,
+          "tn": 76,
+          "recall": 0.9047619047619048,
+          "precision": 0.9681528662420382,
+          "balanced_accuracy": 0.9215167548500882
+        },
+        "move_a": {
+          "ticks": 249,
+          "positive_labels": 36,
+          "predicted_positive_ticks": 6,
+          "tp": 6,
+          "fp": 0,
+          "fn": 30,
+          "tn": 213,
+          "recall": 0.16666666666666666,
+          "precision": 1.0,
+          "balanced_accuracy": 0.5833333333333334
+        },
+        "move_s": {
+          "ticks": 249,
+          "positive_labels": 0,
+          "predicted_positive_ticks": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 249,
+          "recall": null,
+          "precision": null,
+          "balanced_accuracy": null
+        },
+        "move_d": {
+          "ticks": 249,
+          "positive_labels": 44,
+          "predicted_positive_ticks": 12,
+          "tp": 12,
+          "fp": 0,
+          "fn": 32,
+          "tn": 205,
+          "recall": 0.2727272727272727,
+          "precision": 1.0,
+          "balanced_accuracy": 0.6363636363636364
+        },
+        "jump": {
+          "ticks": 249,
+          "positive_labels": 0,
+          "predicted_positive_ticks": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 249,
+          "recall": null,
+          "precision": null,
+          "balanced_accuracy": null
+        },
+        "use": {
+          "ticks": 249,
+          "positive_labels": 6,
+          "predicted_positive_ticks": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 6,
+          "tn": 243,
+          "recall": 0.0,
+          "precision": null,
+          "balanced_accuracy": 0.5
+        },
+        "fire_left": {
+          "ticks": 249,
+          "positive_labels": 0,
+          "predicted_positive_ticks": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 249,
+          "recall": null,
+          "precision": null,
+          "balanced_accuracy": null
+        },
+        "fire_right": {
+          "ticks": 249,
+          "positive_labels": 0,
+          "predicted_positive_ticks": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 249,
+          "recall": null,
+          "precision": null,
+          "balanced_accuracy": null
+        }
+      },
+      "predicted_use_spans": {
+        "positive_ticks": 0,
+        "contiguous_spans": 0,
+        "span_lengths": []
+      },
+      "mouse": {
+        "dx": {
+          "ticks": 249,
+          "sign_agreement": 0.5943775100401606,
+          "mean_absolute_error": 29.93574297188755,
+          "bin_agreement": 0.3855421686746988
+        },
+        "dy": {
+          "ticks": 249,
+          "sign_agreement": 0.5943775100401606,
+          "mean_absolute_error": 16.481927710843372,
+          "bin_agreement": 0.3895582329317269
+        }
+      }
+    }
+  },
+  "interpretation": "Pre-fit agreement on these future train members can diagnose which recorded actions the old policy does not express; it cannot estimate generalization. A later model trained on these episodes must not be evaluated on them as held-out evidence."
+}

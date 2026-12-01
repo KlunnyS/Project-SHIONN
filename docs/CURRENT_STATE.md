@@ -110,7 +110,16 @@ Repository stabilization baseline: checkout branched from `df9bceff3f173f5343c18
   session01 is now approved, cached, and train-only in v3; session02 remains
   unrecorded and excluded from fitting. The four session01 clips add one
   ordinary-start solve on each known development layout, not within-layout or
-  unseen-configuration diversity. Spatial metadata remain sparse: v3 has
+  unseen-configuration diversity. A pre-fit sequential replay of the v2
+  checkpoint on these four new episodes (925 usable frames; no checkpoint
+  training overlap) predicted 0/22 `use` positive ticks and only 6/77 left
+  strafe and 15/88 right strafe ticks, while forward recall was 487/572
+  (85.1%). Mouse-bin agreement was 38.8% dx and 35.2% dy. This is screenshot-
+  teacher-forced agreement on future training members, not held-out validation
+  or closed-loop behavior; it reinforces the interaction/turning data gap but
+  does not establish its cause. Full per-episode results are in
+  `docs/reviews/puzzle_bc_v2_on_human_session01_20261201.json`. Spatial metadata
+  remain sparse: v3 has
   five map labels; only 8/29 episodes have a configuration fingerprint, all on
   the pilot map (four distinct fingerprints), and 0/29 have a cached start ID
   or map hash. The four new clips have no capture-time BSP hash. Mouse action

@@ -694,5 +694,35 @@
     ],
     "outcome": "pass",
     "scope_note": "This proves source-to-cache and split membership integrity; it does not establish exact frame-to-interaction causality or successful pickup/placement event labels."
+  },
+  "pre_fit_checkpoint_replay": {
+    "artifact": "docs/reviews/puzzle_bc_v2_on_human_session01_20261201.json",
+    "checkpoint": "model_attempts/puzzle_phase_useweight_20261129/progress/checkpoints/best.pt",
+    "checkpoint_split": "puzzle-bc-dev-2026-11-v2",
+    "checkpoint_sha256": "0b3cfe0ca9eb35e16994a59553919aa62479ea5dae12a2bfc8fba60422f1ab9b",
+    "new_session_episodes": 4,
+    "rows": 925,
+    "training_episode_overlap": 0,
+    "use_action": {
+      "positive_ticks": 22,
+      "predicted_positive_ticks": 2,
+      "true_positives": 0,
+      "false_negatives": 22,
+      "false_positives": 2,
+      "recall": 0.0
+    },
+    "movement_action_recall": {
+      "move_w": 0.8514,
+      "move_a": 0.0779,
+      "move_s": 0.0,
+      "move_d": 0.1705
+    },
+    "mouse": {
+      "dx_sign_agreement": 0.5276,
+      "dx_bin_agreement": 0.3881,
+      "dy_sign_agreement": 0.5524,
+      "dy_bin_agreement": 0.3524
+    },
+    "interpretation": "Fresh pre-fit sequential action agreement on episodes reserved for the future train cohort. It confirms the old checkpoint misses all recorded use positives and most strafe positives here, but it is not held-out validation or closed-loop behavior and does not identify the cause."
   }
 }
