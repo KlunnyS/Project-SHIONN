@@ -852,8 +852,11 @@ excluded from visual review.
 
 The user reports that this assignment has been recorded. The expected output
 root `model_attempts/human_named_start_validation_v1/` and recent episode metadata
-remain absent from the current worktree; do not issue a duplicate assignment.
-A targeted worktree search found the earlier four-episode
+remain absent from the current worktree. A targeted search of the checkout and
+`/mnt/extra/Project-SHIONN/local_storage/model_attempts/` also found no matching
+human episode; that external root contains only the automated v17 approach
+recording. Do not issue a duplicate assignment. A targeted worktree search
+found the earlier four-episode
 `human_layout_validation_v1` cohort on `shionn_cube_layout_dev01` through
 `dev04`; those Nov. 28 standard-layout episodes are not this registered-start
 validation assignment. The completed v7 capture remains unlocated.
