@@ -189,8 +189,12 @@ The v3 train split has 29 episodes and 13,572 usable rows (98 encoded `use`
 ticks in 60 contiguous spans); these spans represent button-press labels, not
 verified in-game interactions. The four new clips add 22 ticks in eight spans.
 The data adds one complete solve on each development layout but no within-map
-start variation. The only validation episode remains the reused teacher clip;
-there are zero independent evaluation episodes.
+start variation. Five maps have train data, but only 8/29 episodes carry a
+configuration fingerprint (four distinct fingerprints, all on the pilot map);
+0/29 cache metadata records a start ID or map hash. The four new captures also
+lack capture-time BSP hashes. The only validation episode remains the reused
+teacher clip; there are zero independent evaluation episodes. Full mouse and
+spatial coverage summaries are in the linked JSON review.
 
 #### Targeted-clip path into training
 

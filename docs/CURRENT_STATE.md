@@ -107,7 +107,12 @@ Repository stabilization baseline: checkout branched from `df9bceff3f173f5343c18
   session01 is now approved, cached, and train-only in v3; session02 remains
   unrecorded and excluded from fitting. The four session01 clips add one
   ordinary-start solve on each known development layout, not within-layout or
-  unseen-configuration diversity.
+  unseen-configuration diversity. Spatial metadata remain sparse: v3 has
+  five map labels; only 8/29 episodes have a configuration fingerprint, all on
+  the pilot map (four distinct fingerprints), and 0/29 have a cached start ID
+  or map hash. The four new clips have no capture-time BSP hash. Mouse action
+  distribution and per-map coverage are recorded in
+  `docs/reviews/puzzle_bc_dataset_statistics_20261201.json`.
 - The pre-registered one-attempt learned-policy diagnostic ran on 2026-11-30
   after user approval. It used the ordinary spawn, the v2 checkpoint and split,
   and no teacher substitution. The mouse preflight passed and the policy issued
