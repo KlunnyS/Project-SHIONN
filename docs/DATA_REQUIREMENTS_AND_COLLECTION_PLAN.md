@@ -324,19 +324,21 @@ seconds of context before the error and press `K` after the correction/outcome.
 Allow about 20–30 minutes. The command structure and focused recorder behavior
 were already validated offline; it does not start gameplay until you run it.
 
-```bash
-set -euo pipefail
-session=human-skills-2026-12-recovery-s02
-maps=(shionn_cube_layout_dev01 shionn_cube_layout_dev02 shionn_cube_layout_dev03 shionn_cube_layout_dev04)
-for map in "${maps[@]}"; do
-  printf 'Recording interaction recovery on %s\n' "$map"
-  .venv/bin/python record_dataset.py \
-    --map "$map" --episodes 0 --max-attempts 1 \
-    --duration 120 --ordered-camera-frames --log-puzzle-progress \
-    --skill-focus interaction_recovery --collection-session-id "$session" \
-    --episodes-root "model_attempts/human_skill_campaign_v1/interaction_recovery_recovery_v1/$map"
-done
+```fish
+set session human-skills-2026-12-recovery-s02
+set maps shionn_cube_layout_dev01 shionn_cube_layout_dev02 shionn_cube_layout_dev03 shionn_cube_layout_dev04
+for map in $maps
+    printf 'Recording interaction recovery on %s\n' $map
+    .venv/bin/python record_dataset.py \
+        --map $map --episodes 0 --max-attempts 1 \
+        --duration 120 --ordered-camera-frames --log-puzzle-progress \
+        --skill-focus interaction_recovery --collection-session-id $session \
+        --episodes-root model_attempts/human_skill_campaign_v1/interaction_recovery_recovery_v1/$map
+    or break
+end
 ```
+
+This command uses Fish syntax and can be pasted directly at the Fish prompt.
 
 This is a candidate collection request, not training authorization. Preserve
 successful, failed, and incomplete captures for review; do not treat focus
