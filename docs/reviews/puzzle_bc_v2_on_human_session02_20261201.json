@@ -579,5 +579,62 @@
       "predicted_use_spans": 0,
       "engine_event_receipts": []
     }
+  },
+  "use_probability_ranking_diagnostic": {
+    "method": "Re-scored the same frozen checkpoint and same session02 validation frames using the raw sigmoid use scores. Ranking metrics are descriptive only; no threshold search, selection, training, phase labels, or gameplay.",
+    "checkpoint_sha256": "0b3cfe0ca9eb35e16994a59553919aa62479ea5dae12a2bfc8fba60422f1ab9b",
+    "evaluation_split_sha256": "3615ed3cbd098efb9e7cb285a75093797207b42b6ce1994c6b75ae01c6e053ef",
+    "frames": 776,
+    "positive_action_ticks": 19,
+    "negative_action_ticks": 757,
+    "positive_prevalence": 0.024484536082474227,
+    "roc_auc": 0.8926510463741918,
+    "average_precision": 0.12018703314028768,
+    "average_precision_over_prevalence": 4.908691458782276,
+    "unchanged_default_threshold": 0.5,
+    "predicted_positive_ticks_at_default_threshold": 0,
+    "positive_score": {
+      "median": 0.20822057127952576,
+      "min": 0.08023816347122192,
+      "max": 0.3436207175254822,
+      "mean": 0.2102242676835311
+    },
+    "negative_score": {
+      "median": 0.06354458630084991,
+      "p95": 0.2528549551963806,
+      "max": 0.44036662578582764,
+      "mean": 0.08377000552453248
+    },
+    "per_episode": {
+      "episode_20261201_200952_034825": {
+        "map": "shionn_cube_layout_dev01",
+        "positive_ticks": 4,
+        "frames": 205,
+        "positive_probability_median": 0.20843219012022018,
+        "negative_probability_max": 0.32299932837486267
+      },
+      "episode_20261201_201009_187074": {
+        "map": "shionn_cube_layout_dev02",
+        "positive_ticks": 5,
+        "frames": 183,
+        "positive_probability_median": 0.19296357035636902,
+        "negative_probability_max": 0.44036662578582764
+      },
+      "episode_20261201_201024_368801": {
+        "map": "shionn_cube_layout_dev03",
+        "positive_ticks": 5,
+        "frames": 167,
+        "positive_probability_median": 0.10245160013437271,
+        "negative_probability_max": 0.16229845583438873
+      },
+      "episode_20261201_201038_876663": {
+        "map": "shionn_cube_layout_dev04",
+        "positive_ticks": 5,
+        "frames": 221,
+        "positive_probability_median": 0.3004305064678192,
+        "negative_probability_max": 0.43032369017601013
+      }
+    },
+    "interpretation": "The score ranks positive use action ticks above negative ticks better than chance on this small development-validation cohort, but score distributions overlap and no score reaches the existing 0.5 action threshold. This does not establish semantic pickup/placement event recall, calibration, or gameplay capability. Do not select a new threshold from these same four clips."
   }
 }

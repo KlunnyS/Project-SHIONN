@@ -1780,7 +1780,7 @@
   "session02_v2_action_replay": {
     "experiment_id": "puzzle-bc-v2-on-human-session02-action-only-replay",
     "artifact": "docs/reviews/puzzle_bc_v2_on_human_session02_20261201.json",
-    "artifact_sha256": "3d60dee4a08fa10c0674f34eda6dc402419b52609f4e2a1cf087029689857b5f",
+    "artifact_sha256": "0838b43019e9b02831499baaf1d7fcc4ec04012321b8012a0205e90957255ee5",
     "checkpoint": "model_attempts/puzzle_phase_useweight_20261129/progress/checkpoints/best.pt",
     "checkpoint_sha256": "0b3cfe0ca9eb35e16994a59553919aa62479ea5dae12a2bfc8fba60422f1ab9b",
     "checkpoint_split_id": "puzzle-bc-dev-2026-11-v2",
@@ -1799,6 +1799,30 @@
     "move_d_recall": 0.21428571428571427,
     "mouse_dx_bin_agreement": 0.3646907216494845,
     "mouse_dy_bin_agreement": 0.28994845360824745,
-    "decision": "Baseline only; no threshold tuning, phase annotations, training, or gameplay. Collect and review the bounded interaction-recovery batch before the next fit."
+    "decision": "Baseline only: the use score contains ranking information but does not cross the existing action threshold on any positive tick. Do not tune threshold on these four development-validation clips. Continue gathering approved interaction and genuine recovery examples before a bounded training comparison; no training or gameplay was performed.",
+    "use_score_ranking": {
+      "frames": 776,
+      "positive_action_ticks": 19,
+      "negative_action_ticks": 757,
+      "positive_prevalence": 0.024484536082474227,
+      "roc_auc": 0.8926510463741918,
+      "average_precision": 0.12018703314028768,
+      "average_precision_over_prevalence": 4.908691458782276,
+      "default_threshold": 0.5,
+      "predicted_positive_at_default_threshold": 0,
+      "positive_score": {
+        "median": 0.20822057127952576,
+        "min": 0.08023816347122192,
+        "max": 0.3436207175254822,
+        "mean": 0.2102242676835311
+      },
+      "negative_score": {
+        "median": 0.06354458630084991,
+        "p95": 0.2528549551963806,
+        "max": 0.44036662578582764,
+        "mean": 0.08377000552453248
+      },
+      "interpretation": "Ranking signal is present for action ticks in this small development-validation set, but the unchanged 0.5 threshold predicts none and score distributions overlap. Not semantic interaction-event recall; no threshold tuning was performed."
+    }
   }
 }

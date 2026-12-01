@@ -140,8 +140,13 @@ Repository stabilization baseline: checkout branched from `df9bceff3f173f5343c18
   strafe 21.4%; mouse-bin agreement was 36.5% dx and 29.0% dy. This is
   teacher-forced offline agreement, not gameplay or placement success. The fresh
   result supports collecting the missing corrective interactions before a
-  bounded fit. Full artifact:
-  `docs/reviews/puzzle_bc_v2_on_human_session02_20261201.json`.
+  bounded fit. A follow-up raw-score ranking check on the same frames gave
+  ROC-AUC 0.893 and average precision 0.120 (4.9× the 2.45% positive-tick
+  prevalence), but positive and negative scores overlap and the unchanged 0.5
+  threshold still predicts 0/19 positive ticks. This is action-tick ranking on
+  one small development-validation session, not semantic event recall or
+  calibrated gameplay evidence; no threshold was searched or tuned. Full
+  artifact: `docs/reviews/puzzle_bc_v2_on_human_session02_20261201.json`.
 - The 150-frame button feasibility proposal has completed visibility triage;
   all source hashes, frame counts, and selected-frame decoding were verified.
   The user approved the exact 11-train/4-evaluation video roles. A source-pixel
