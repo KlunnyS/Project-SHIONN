@@ -113,6 +113,34 @@ annotation-driven tuning:
   --episodes-root model_attempts/human_complete_campaign_v1/session02
 ```
 
+#### Assignment A session 1 capture review — 2026-12-01
+
+Session 1 produced one `goal_reached` episode on each of `dev01`–`dev04`, all
+under session ID `human-complete-devtrain-s01`. Each episode is marked
+`capture_valid=true`. The four 1920×1080, 24 FPS videos contain 308, 258, 282,
+and 298 frames; the corresponding action files contain the same row counts.
+Frame indices and source frame IDs are contiguous, timestamps increase
+strictly, no frame is marked reused, and input discard counts are zero.
+Eight evenly spaced frames per recording show broad progression from the
+ordinary start through cube approach/pickup and carry, cube placement on the
+button, and the exit/goal transition. This sampled check does not supply
+frame-level interaction labels or establish exact action-to-render causality.
+Each clip begins with 15–16 near-black frames (under 2 mean pixel intensity);
+the same 15–16-frame lead-in occurs in all four Nov. 28 human candidate clips,
+consistent with the recorder startup fade. No trim or event labels are
+proposed for that lead-in.
+
+The exact SHA-256-pinned membership request is
+[`puzzle_bc_human_complete_session01_addendum_20261201.json`](proposals/puzzle_bc_human_complete_session01_addendum_20261201.json).
+The four recordings remain raw candidates: they have not been cached, assigned
+to a frozen split, or fitted. Capture-time BSP hashes were not recorded. The
+recorder released inputs and detached the mouse, but its Source `disconnect`
+acknowledgement timed out; a separate cleanup retry also did not receive a
+response. Portal 2 remained running, and menu return could not be verified.
+Cleanup records are in
+`model_attempts/human_complete_campaign_v1/session01/cleanup.json` and
+`cleanup_recovery.json`. Verify/restore the main menu before the next capture.
+
 If either cap is reached before all four maps succeed, inspect the per-map
 summary and make a new bounded invocation only for the incomplete map(s), using
 a new output subdirectory and the same session ID if it is still the same

@@ -1,0 +1,267 @@
+{
+  "schema": "shionn_puzzle_bc_data_proposal_addendum_v1",
+  "proposal_id": "puzzle-bc-human-complete-session01-2026-12-01-addendum-v1",
+  "base_proposal": "docs/proposals/puzzle_bc_data_proposal_20261129.json",
+  "status": "pending_user_approval",
+  "created_at": "2026-12-01",
+  "not_a_training_manifest": true,
+  "purpose": "Propose adding four complete human cube-button demonstrations from Assignment A session 1 to development-only training after review and approval.",
+  "scope": {
+    "proposed_role": "train",
+    "use": "development-only behavior-cloning training",
+    "evaluation": false,
+    "promotion": false,
+    "live_deployment": false,
+    "sealed_or_reserved_data": false,
+    "session_group": "human-complete-devtrain-s01",
+    "proposed_cache_group": "human_complete_session01",
+    "proposed_split_version": "puzzle-bc-dev-2026-12-v3"
+  },
+  "review_summary": {
+    "episodes": 4,
+    "maps": [
+      "shionn_cube_layout_dev01",
+      "shionn_cube_layout_dev02",
+      "shionn_cube_layout_dev03",
+      "shionn_cube_layout_dev04"
+    ],
+    "total_action_rows": 1146,
+    "total_video_frames": 1146,
+    "capture_valid_count": 4,
+    "goal_reached_count": 4,
+    "sampled_visual_review": "All four sampled progressions show the expected cube-button puzzle stages through the exit/goal transition; no obvious overlay or dropped sequence was seen.",
+    "quality": "Video frame counts equal action row counts; frame_idx and frame_id are contiguous, timestamps increase strictly, no frames are marked reused, and input_discard_count is zero throughout.",
+    "known_limitations": [
+      "All four clips are one session and ordinary map spawns on four related development layouts.",
+      "Each clip has 15\u201316 near-black startup frames, matching the same lead-in in all four Nov. 28 human candidate clips; this is consistent with the recorder startup fade. No trim or event labels are proposed for it.",
+      "The exact engine event-to-render timing and per-frame interaction outcomes were not independently annotated.",
+      "Capture metadata does not record installed BSP hashes at recording time.",
+      "The recorder cleanup did release inputs and detach the mouse, but its Source disconnect acknowledgement timed out; a separate retry and read-only status query also received no Source output, so menu return remains unverified. These cleanup frames are not part of the finalized episode videos.",
+      "Session 2 remains the separate held-out development-validation group and has not been recorded."
+    ],
+    "cleanup_sidecars": {
+      "cleanup.json_sha256": "c4f0dd5d91accd98fc79a68ca6a04fe7cb5bdb32c63b43a3c35ae1a9cb718a1d",
+      "cleanup.json_status": "failed",
+      "cleanup_recovery.json_sha256": "1d3db35f9ae6cbab81b00424b58555d8e3254ac7b3773384cc0f3876cd92fef4",
+      "cleanup_recovery_status": "failed",
+      "input_release_submitted": true,
+      "menu_return_verified": false,
+      "portal2_process_running_after_attempt": true,
+      "status_query_output": "empty; menu return remains unverified"
+    }
+  },
+  "episodes": [
+    {
+      "id": "20261201_170116_393995",
+      "map": "shionn_cube_layout_dev01",
+      "source": "model_attempts/human_complete_campaign_v1/session01/goal_reached/episode_20261201_170116_393995",
+      "session_id": "human-complete-devtrain-s01",
+      "collection_session_id": "human-complete-devtrain-s01",
+      "proposed_role": "train",
+      "cache_group": "human_complete_session01",
+      "capture_valid": true,
+      "outcome": "goal_reached",
+      "action_rows": 308,
+      "video_frames": 308,
+      "video_fps": 24.0,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "video_duration_seconds": 12.792,
+      "action_duration_seconds": 12.743,
+      "action_frame_indices_contiguous": true,
+      "source_frame_ids_contiguous": true,
+      "timestamps_strictly_increasing": true,
+      "reused_frames": 0,
+      "input_discards_max": 0,
+      "frame_age_ms_median": 8.23,
+      "frame_age_ms_max": 21.41,
+      "leading_near_black_frames_mean_below_2": 15,
+      "action_counts": {
+        "move_w": 140,
+        "move_a": 20,
+        "move_s": 1,
+        "move_d": 1,
+        "jump": 0,
+        "crouch": 0,
+        "use": 5,
+        "fire_left": 0,
+        "fire_right": 0,
+        "mouse_nonzero": 152
+      },
+      "hashes": {
+        "metadata.json": "4b570a0090071df2c54590e4755a0534eb0e4ce1cde1f5e7de3421a926f2e641",
+        "actions.csv": "28d1ab0dc54dc1681315f91b0bd8c381fe184f285ef2b611357d47a5543527d1",
+        "video.mp4": "7042b18e45e5ed39a6462d8eecdebc252c3fb2a62af1c1d2653857af188a5cf2"
+      },
+      "installed_bsp_sha256_at_capture": null,
+      "review_summary": "Eight evenly spaced frames visually reviewed: ordinary spawn view, approach/pickup and carry progression, cube at the pressure button, exit transition and goal passage are visible. This is sampled visual review, not frame-level event annotation or exact action-to-render causality verification."
+    },
+    {
+      "id": "20261201_170134_777535",
+      "map": "shionn_cube_layout_dev02",
+      "source": "model_attempts/human_complete_campaign_v1/session01/goal_reached/episode_20261201_170134_777535",
+      "session_id": "human-complete-devtrain-s01",
+      "collection_session_id": "human-complete-devtrain-s01",
+      "proposed_role": "train",
+      "cache_group": "human_complete_session01",
+      "capture_valid": true,
+      "outcome": "goal_reached",
+      "action_rows": 258,
+      "video_frames": 258,
+      "video_fps": 24.0,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "video_duration_seconds": 10.708,
+      "action_duration_seconds": 10.663,
+      "action_frame_indices_contiguous": true,
+      "source_frame_ids_contiguous": true,
+      "timestamps_strictly_increasing": true,
+      "reused_frames": 0,
+      "input_discards_max": 0,
+      "frame_age_ms_median": 10.94,
+      "frame_age_ms_max": 19.53,
+      "leading_near_black_frames_mean_below_2": 15,
+      "action_counts": {
+        "move_w": 137,
+        "move_a": 4,
+        "move_s": 0,
+        "move_d": 31,
+        "jump": 0,
+        "crouch": 0,
+        "use": 5,
+        "fire_left": 0,
+        "fire_right": 0,
+        "mouse_nonzero": 160
+      },
+      "hashes": {
+        "metadata.json": "8b7b878354b229ca979ce1171cf60400f3cc380fdce359d766a80427f3b8a53e",
+        "actions.csv": "a8768921e07a8b7750fb42e593fc35c98728e93af720c2fd7c1f9cd78af3c969",
+        "video.mp4": "9107fe2a82820c80f024b746db39dc34184bfecf0bf38828259838f5c88a6678"
+      },
+      "installed_bsp_sha256_at_capture": null,
+      "review_summary": "Eight evenly spaced frames visually reviewed: ordinary spawn view, approach/pickup and carry progression, cube at the pressure button, exit transition and goal passage are visible. This is sampled visual review, not frame-level event annotation or exact action-to-render causality verification."
+    },
+    {
+      "id": "20261201_170151_030679",
+      "map": "shionn_cube_layout_dev03",
+      "source": "model_attempts/human_complete_campaign_v1/session01/goal_reached/episode_20261201_170151_030679",
+      "session_id": "human-complete-devtrain-s01",
+      "collection_session_id": "human-complete-devtrain-s01",
+      "proposed_role": "train",
+      "cache_group": "human_complete_session01",
+      "capture_valid": true,
+      "outcome": "goal_reached",
+      "action_rows": 282,
+      "video_frames": 282,
+      "video_fps": 24.0,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "video_duration_seconds": 11.708,
+      "action_duration_seconds": 11.658,
+      "action_frame_indices_contiguous": true,
+      "source_frame_ids_contiguous": true,
+      "timestamps_strictly_increasing": true,
+      "reused_frames": 0,
+      "input_discards_max": 0,
+      "frame_age_ms_median": 12.96,
+      "frame_age_ms_max": 28.91,
+      "leading_near_black_frames_mean_below_2": 16,
+      "action_counts": {
+        "move_w": 127,
+        "move_a": 17,
+        "move_s": 2,
+        "move_d": 12,
+        "jump": 0,
+        "crouch": 0,
+        "use": 6,
+        "fire_left": 0,
+        "fire_right": 0,
+        "mouse_nonzero": 158
+      },
+      "hashes": {
+        "metadata.json": "991bf6fa292042873aff127f3c09df1720a1427cd9658a168029317e83b2a366",
+        "actions.csv": "e08c1ccdacf56c7ac291951e8822f2f9f2564eb752628517d5315d2116965f6e",
+        "video.mp4": "60eea01fbb4c2b557bf08333d72c44bb6de4ad0be0115ca5078bde535df5cea3"
+      },
+      "installed_bsp_sha256_at_capture": null,
+      "review_summary": "Eight evenly spaced frames visually reviewed: ordinary spawn view, approach/pickup and carry progression, cube at the pressure button, exit transition and goal passage are visible. This is sampled visual review, not frame-level event annotation or exact action-to-render causality verification."
+    },
+    {
+      "id": "20261201_170208_226532",
+      "map": "shionn_cube_layout_dev04",
+      "source": "model_attempts/human_complete_campaign_v1/session01/goal_reached/episode_20261201_170208_226532",
+      "session_id": "human-complete-devtrain-s01",
+      "collection_session_id": "human-complete-devtrain-s01",
+      "proposed_role": "train",
+      "cache_group": "human_complete_session01",
+      "capture_valid": true,
+      "outcome": "goal_reached",
+      "action_rows": 298,
+      "video_frames": 298,
+      "video_fps": 24.0,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "video_duration_seconds": 12.375,
+      "action_duration_seconds": 12.333,
+      "action_frame_indices_contiguous": true,
+      "source_frame_ids_contiguous": true,
+      "timestamps_strictly_increasing": true,
+      "reused_frames": 0,
+      "input_discards_max": 0,
+      "frame_age_ms_median": 4.35,
+      "frame_age_ms_max": 13.92,
+      "leading_near_black_frames_mean_below_2": 16,
+      "action_counts": {
+        "move_w": 168,
+        "move_a": 36,
+        "move_s": 0,
+        "move_d": 44,
+        "jump": 0,
+        "crouch": 0,
+        "use": 6,
+        "fire_left": 0,
+        "fire_right": 0,
+        "mouse_nonzero": 179
+      },
+      "hashes": {
+        "metadata.json": "4e760e303b5045d8cc8656d623176e146600dd62e1123ed4cb5a6cc555e679dc",
+        "actions.csv": "817a19de4b574dcbfdb4755f04681841a82454faed3bce75a2e8ced8d17d07fd",
+        "video.mp4": "536225e0f40aa267e7cbf26f4bc68b57c4ac6b17c21b1d9547a7b0a381571d0c"
+      },
+      "installed_bsp_sha256_at_capture": null,
+      "review_summary": "Eight evenly spaced frames visually reviewed: ordinary spawn view, approach/pickup and carry progression, cube at the pressure button, exit transition and goal passage are visible. This is sampled visual review, not frame-level event annotation or exact action-to-render causality verification."
+    }
+  ],
+  "approval_request": {
+    "requested_decision": "Approve these exact four SHA-256-pinned episodes for development-only train-role preprocessing and fitting in a new split version.",
+    "approval_required_before": [
+      "adding these episodes to a dataset cache",
+      "registering them in a frozen split",
+      "fitting any model with them"
+    ],
+    "excluded_uses": [
+      "validation",
+      "independent evaluation",
+      "annotation-driven tuning of held-out data",
+      "model promotion",
+      "live deployment",
+      "eval01 or sealed data"
+    ],
+    "status": "pending",
+    "approval_scope_if_granted": {
+      "role": "train",
+      "evaluation": false,
+      "promotion": false,
+      "live_deployment": false,
+      "sealed_or_reserved_data": false
+    }
+  }
+}

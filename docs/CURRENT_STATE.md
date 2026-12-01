@@ -1,13 +1,13 @@
 # Current state
 
-Evidence reviewed through 2026-11-30. The historical capability table below
+Evidence reviewed through 2026-12-01. The historical capability table below
 summarizes verified evidence through 2026-11-29; active planning and worktree
 changes are updated here separately. SHIONN's objective is to learn reusable
 visual puzzle-solving capabilities across simple cube-button environments.
 The fixed chamber `shionn_cube_button_v1` is the current teacher testbed, not
 the complete March submission objective. See the [revised delivery objective](MARCH_2027_DELIVERY.md).
 
-## Active development state — 2026-11-30
+## Active development state — 2026-12-01
 
 Repository stabilization baseline: checkout branched from `df9bceff3f173f5343c1830d5dd0e96209091cad` (original branch `main`) to `codex/shionn-data-first-20261130`; no reset or stash was used. The inherited worktree was already broad and mixed: 65 modified tracked paths, 81 tracked deletions, 187 untracked status entries (652 total paths including individual untracked files at inspection), and a 146-file tracked diff before these updates. This inventory is a safety baseline, not an endorsement of every change. Scoped commits have pushed the approved plan, detector feasibility result, recorder session identity, role-separated collection assignments, and current-state reconciliation to the explicit organization topic branch `codex/shionn-data-first-20261130`. No merge or PR was created. The remaining inherited worktree stays unstaged and uncommitted; generated checkpoints/results under `model_attempts/` remain outside Git.
 
@@ -37,6 +37,29 @@ Repository stabilization baseline: checkout branched from `df9bceff3f173f5343c18
   approval during a refresh or when source media changes. This closes the
   recording-to-cache provenance path needed for session-separated dataset
   membership; it does not itself approve any new recording.
+- Assignment A training-candidate session 1 was recorded on 2026-12-01. It has
+  four human `goal_reached` episodes, one each on `dev01`–`dev04`, sharing
+  `human-complete-devtrain-s01`. All metadata marks capture valid. Videos and
+  actions are 1:1 aligned (1,146 rows/frames total at 1920×1080/24 FPS), with
+  contiguous frame indices/source IDs, strictly increasing timestamps, no
+  reused frames, and zero input discards. Eight evenly spaced frames per clip
+  visually show approach/pickup, carry, cube-on-button, and exit/goal
+  progression; this is a sampled review, not per-frame event annotation.
+  About 15–16 near-black startup frames occur at the beginning of each clip;
+  the same 15–16-frame lead-in appears in each of the four Nov. 28 human
+  training-candidate videos, so it is a consistent recorder startup fade. No
+  trimming or event labels are proposed for this lead-in. The exact
+  source-hash-pinned train-only proposal is
+  `docs/proposals/puzzle_bc_human_complete_session01_addendum_20261201.json`;
+  no cache, split, or model includes these episodes yet. Their capture-time BSP
+  hashes are unavailable. The recorder released inputs and closed the mouse,
+  but its `disconnect` received no Source acknowledgement. A cleanup retry
+  released inputs, but both it and a read-only `status` query got no console
+  output, so menu return remains unverified; Portal 2 remains running. The
+  cleanup sidecars are under
+  `model_attempts/human_complete_campaign_v1/session01/`. See the
+  hash-pinned review in the proposal. Session 2 remains unrecorded and reserved
+  for session-held-out development validation.
 - The 150-frame button feasibility proposal has completed visibility triage;
   all source hashes, frame counts, and selected-frame decoding were verified.
   The user approved the exact 11-train/4-evaluation video roles. A source-pixel
