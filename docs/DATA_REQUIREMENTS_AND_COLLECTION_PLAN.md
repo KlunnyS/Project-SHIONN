@@ -197,9 +197,15 @@ for skill in approach_pickup carry_place interaction_recovery; do
 done
 ```
 
-This produces at most one segment per map/category (12 total). Press physical
-`K` after the target behavior plus its correction/outcome, retaining 5–10 seconds
-of preceding context. A clip may end as a failed or incomplete skill attempt;
+This produces at most one segment per map/category (12 total). Implementation
+review confirms `--episodes 0` still loads and records the selected map; it
+means there is no goal-reached quota. `--max-attempts 1` caps the one finalized
+attempt. With `--skill-focus`, physical `K` finalizes the current segment and
+the runner then reaches that cap and returns to the menu. If a goal event or
+capture failure ends the attempt first, that finalized outcome is retained
+under its corresponding outcome folder. Press physical `K` after the target
+behavior plus its correction/outcome, retaining 5–10 seconds of preceding
+context. A clip may end as a failed or incomplete skill attempt;
 `--skill-focus` records intent and `K` records an integrity-checked segment, not
 success or frame-level labels. Keep failed attempts. Do not deliberately create
 unsafe drops. For diversity, vary cube bearing/range and approach direction;
