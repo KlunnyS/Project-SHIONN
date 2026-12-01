@@ -642,5 +642,27 @@
       "previously_assigned_named_start_candidate": 1
     },
     "note": "Validation proves CLI argument compatibility only, not media finalization, runtime readiness, or game cleanup."
+  },
+  "training_contract_validation": {
+    "split_id": "puzzle-bc-dev-2026-12-v3",
+    "base_cache_entries": 24,
+    "base_train": 23,
+    "base_validation": 1,
+    "extra_cache_groups": {
+      "human_reacquisition": {
+        "episodes": 2,
+        "role": "train",
+        "approval_resolved": true
+      },
+      "human_complete_session01": {
+        "episodes": 4,
+        "role": "train",
+        "approval_resolved": true
+      }
+    },
+    "partitioned_training_episodes": 29,
+    "validation_episodes": 1,
+    "evaluation_episodes_in_training_partition": 0,
+    "result": "Existing frozen split and train partition accept the current cache paths and resolve the expected 29 train / 1 validation split. No training epoch was run."
   }
 }
