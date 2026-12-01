@@ -1,0 +1,113 @@
+{
+  "schema": "shionn_puzzle_phase_boundary_review_v1",
+  "date": "2026-12-01",
+  "purpose": "Extend the existing reviewed phase-boundary map to the four approved Assignment A session01 train clips; no model fit is run by this review.",
+  "split": "data/splits/puzzle-bc-dev-2026-12-v3.json",
+  "split_sha256": "afe43746c9a718664b770c67dbd70f5a2cb0f271528f4c302d30be679c5f939d",
+  "parent_labels": "data/annotations/puzzle_phase_boundaries_fullsplit_v2_reviewed_20261129.json",
+  "parent_labels_sha256": "36eb9930b7118f6f68bf116a5598f70d268a4f23a9ed8f5e2074395bcded28a8",
+  "labels": "data/annotations/puzzle_phase_boundaries_fullsplit_v3_reviewed_20261201.json",
+  "labels_sha256": "7ca8e1108c333121ccc8ea632c02d61fe3f9314645fe5f5334066f27c1bc8285",
+  "coverage": {
+    "split_episodes": 30,
+    "labeled_episodes": 19,
+    "null_episodes": 11,
+    "new_train_clips": 4,
+    "validation_changed": false,
+    "eval01_or_sealed_data_used": false
+  },
+  "method": "Native-resolution screenshot/video review. The first boundary is a conservative frame where the cube is clearly visibly held; the second is a conservative frame where an open exit cue is identifiable. Frames are zero-based and align to the cached action rows. These are visual phase boundaries, not exact pickup, placement, or use-event times.",
+  "new_boundaries_zero_based": {
+    "episode_20261201_170116_393995": {
+      "map": "shionn_cube_layout_dev01",
+      "boundaries": [
+        147,
+        248
+      ],
+      "boundary_interpretation": [
+        "first clearly visible held-cube frame",
+        "conservative visibly open-exit cue frame"
+      ]
+    },
+    "episode_20261201_170134_777535": {
+      "map": "shionn_cube_layout_dev02",
+      "boundaries": [
+        124,
+        208
+      ],
+      "boundary_interpretation": [
+        "first clearly visible held-cube frame",
+        "conservative visibly open-exit cue frame"
+      ]
+    },
+    "episode_20261201_170151_030679": {
+      "map": "shionn_cube_layout_dev03",
+      "boundaries": [
+        111,
+        208
+      ],
+      "boundary_interpretation": [
+        "first clearly visible held-cube frame",
+        "conservative visibly open-exit cue frame"
+      ]
+    },
+    "episode_20261201_170208_226532": {
+      "map": "shionn_cube_layout_dev04",
+      "boundaries": [
+        141,
+        248
+      ],
+      "boundary_interpretation": [
+        "first clearly visible held-cube frame",
+        "conservative visibly open-exit cue frame"
+      ]
+    }
+  },
+  "limits": [
+    "The annotations describe visible phase changes and do not assert exact physical interaction timing or action causality.",
+    "For dev03, the user-reported initial failed placement and pickup/realignment are not separately encoded as phase boundaries; available visual review brackets the later inactive-to-active button appearance around frames 190\u2013191, but does not independently verify the reported failed placement.",
+    "This annotation review adds train supervision only; it does not change validation or evaluation membership and does not justify immediate retraining."
+  ],
+  "source_files": {
+    "episode_20261201_170116_393995": {
+      "video.mp4": {
+        "path": "model_attempts/human_complete_campaign_v1/session01/goal_reached/episode_20261201_170116_393995/video.mp4",
+        "sha256": "7042b18e45e5ed39a6462d8eecdebc252c3fb2a62af1c1d2653857af188a5cf2"
+      },
+      "actions.csv": {
+        "path": "model_attempts/human_complete_campaign_v1/session01/goal_reached/episode_20261201_170116_393995/actions.csv",
+        "sha256": "28d1ab0dc54dc1681315f91b0bd8c381fe184f285ef2b611357d47a5543527d1"
+      }
+    },
+    "episode_20261201_170134_777535": {
+      "video.mp4": {
+        "path": "model_attempts/human_complete_campaign_v1/session01/goal_reached/episode_20261201_170134_777535/video.mp4",
+        "sha256": "9107fe2a82820c80f024b746db39dc34184bfecf0bf38828259838f5c88a6678"
+      },
+      "actions.csv": {
+        "path": "model_attempts/human_complete_campaign_v1/session01/goal_reached/episode_20261201_170134_777535/actions.csv",
+        "sha256": "a8768921e07a8b7750fb42e593fc35c98728e93af720c2fd7c1f9cd78af3c969"
+      }
+    },
+    "episode_20261201_170151_030679": {
+      "video.mp4": {
+        "path": "model_attempts/human_complete_campaign_v1/session01/goal_reached/episode_20261201_170151_030679/video.mp4",
+        "sha256": "60eea01fbb4c2b557bf08333d72c44bb6de4ad0be0115ca5078bde535df5cea3"
+      },
+      "actions.csv": {
+        "path": "model_attempts/human_complete_campaign_v1/session01/goal_reached/episode_20261201_170151_030679/actions.csv",
+        "sha256": "e08c1ccdacf56c7ac291951e8822f2f9f2564eb752628517d5315d2116965f6e"
+      }
+    },
+    "episode_20261201_170208_226532": {
+      "video.mp4": {
+        "path": "model_attempts/human_complete_campaign_v1/session01/goal_reached/episode_20261201_170208_226532/video.mp4",
+        "sha256": "536225e0f40aa267e7cbf26f4bc68b57c4ac6b17c21b1d9547a7b0a381571d0c"
+      },
+      "actions.csv": {
+        "path": "model_attempts/human_complete_campaign_v1/session01/goal_reached/episode_20261201_170208_226532/actions.csv",
+        "sha256": "817a19de4b574dcbfdb4755f04681841a82454faed3bce75a2e8ced8d17d07fd"
+      }
+    }
+  }
+}

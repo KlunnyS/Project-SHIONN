@@ -621,6 +621,14 @@ weight override is being tested against the same progress model; the newer
 human clips remain action-only in this fit, although reviewed visible-held and
 open-exit boundaries are ready in
 `data/annotations/puzzle_phase_boundaries_fullsplit_v2_reviewed_20261129.json`.
+After the four approved Assignment A session01 clips were added train-only to
+December split v3, their visible-held/open-exit boundaries were reviewed and
+added in
+`data/annotations/puzzle_phase_boundaries_fullsplit_v3_reviewed_20261201.json`.
+The v2 annotation map remains unchanged; the v3 review record is
+`docs/reviews/puzzle_phase_session01_boundaries_20261201.json`. This adds
+candidate recurrent phase supervision but does not justify an immediate fit;
+the next planned skill batch and session02 validation should be reviewed first.
 
 The reproducing command was:
 
@@ -710,7 +718,10 @@ mouse-to-bearing calibration. Their conservative phase boundaries were later
 reviewed from screenshots and are recorded in
 `data/annotations/puzzle_phase_boundaries_fullsplit_v2_reviewed_20261129.json`;
 this review does not provide frame-exact action causality or independent
-validation.
+validation. The current split-v3 annotation map carries those earlier labels
+forward and adds four visually reviewed session01 train clips; see
+`data/annotations/puzzle_phase_boundaries_fullsplit_v3_reviewed_20261201.json`
+and `docs/reviews/puzzle_phase_session01_boundaries_20261201.json`.
 
 An earlier interrupted dev01 attempt,
 `episode_20261129_132446_981924`, is invalid because ffmpeg failed to finalize
