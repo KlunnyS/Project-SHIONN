@@ -591,8 +591,8 @@
     "exact_pickup_event_count": null,
     "exact_failed_placement_event_count": null,
     "exact_successful_placement_event_count": null,
-    "video_review": "A contiguous frame-by-frame pass over dev03 frames 175–235 shows the cube on the inactive-looking button through frame 190 and an amber/active appearance beginning at frame 191; the cube remains on the button afterward. The action row at 191 is neutral, and the later use span is frames 226–228. This brackets the visible state transition but does not identify its cause or verify the reported failed placement and pickup/realignment. Across all four episodes, the event-centered windows show an apparent grounded-to-held pickup and later a cube on the amber/active button. These are visual observations, not engine events or proof that adjacent use spans caused the transitions.",
-    "explanation": "A positive action tick is one recorded frame with use active; adjacent positive ticks are grouped into a contiguous press span. One span may not equal one semantic pickup or placement event. Visual review supports at least one apparent pickup and one final active-button state in each episode. In dev03, the visible inactive-to-active transition is bracketed at frames 190–191, but no engine event was logged and the frame-191 action row is neutral. Episode-level goal_reached metadata establishes completed puzzles; the precise cause and semantic count/timing of interactions remain unknown.",
+    "video_review": "A contiguous frame-by-frame pass over dev03 frames 175\u2013235 shows the cube on the inactive-looking button through frame 190 and an amber/active appearance beginning at frame 191; the cube remains on the button afterward. The action row at 191 is neutral, and the later use span is frames 226\u2013228. This brackets the visible state transition but does not identify its cause or verify the reported failed placement and pickup/realignment. Across all four episodes, the event-centered windows show an apparent grounded-to-held pickup and later a cube on the amber/active button. These are visual observations, not engine events or proof that adjacent use spans caused the transitions.",
+    "explanation": "A positive action tick is one recorded frame with use active; adjacent positive ticks are grouped into a contiguous press span. One span may not equal one semantic pickup or placement event. Visual review supports at least one apparent pickup and one final active-button state in each episode. In dev03, the visible inactive-to-active transition is bracketed at frames 190\u2013191, but no engine event was logged and the frame-191 action row is neutral. Episode-level goal_reached metadata establishes completed puzzles; the precise cause and semantic count/timing of interactions remain unknown.",
     "visual_episode_level_evidence": {
       "method": "Decoded source videos at their native resolution; action-indexed windows were assembled into contact sheets (320x180 tiles), with a 960x540 detail review for dev03 placement frames. Action/video frame counts are 1:1, but this is visual review rather than engine event logging or exact action-to-render causality.",
       "visually_apparent_cube_pickup_episodes": 4,
@@ -687,7 +687,7 @@
           "mouse_dx": 0,
           "mouse_dy": 0
         },
-        "preceding_nonzero_controls": "move_s and mouse motion at frames 186–187; frames 188–191 have zero recorded movement/use/fire/mouse input.",
+        "preceding_nonzero_controls": "move_s and mouse motion at frames 186\u2013187; frames 188\u2013191 have zero recorded movement/use/fire/mouse input.",
         "later_positive_use_span": [
           226,
           228
@@ -702,8 +702,8 @@
         219,
         235
       ],
-      "method": "Frame-by-frame review of decoded source video displayed at 960×540 from native 1920×1080; cached action rows and video use matching frame indices.",
-      "observation": "The cube remains visibly seated on the activated-looking button throughout this window. The use-action span at frames 226–228 does not show an unambiguous cube lift or a clear grounded-to-held visual transition.",
+      "method": "Frame-by-frame review of decoded source video displayed at 960\u00d7540 from native 1920\u00d71080; cached action rows and video use matching frame indices.",
+      "observation": "The cube remains visibly seated on the activated-looking button throughout this window. The use-action span at frames 226\u2013228 does not show an unambiguous cube lift or a clear grounded-to-held visual transition.",
       "conclusion": "This window does not verify the user-reported failed seat followed by corrective pickup/realignment. Keep that event detail user-reported and unresolved; do not convert the use span into a semantic pickup or placement label.",
       "data_collection_implication": "Prioritize a targeted failed-placement and recovery clip where the cube lift, corrective movement, and final placement state are visually distinguishable."
     }
@@ -755,7 +755,7 @@
     },
     "configuration_metadata": "8/29 v3 train episodes have a configuration fingerprint, representing four distinct fingerprints, all on shionn_cube_button_v1. The other 21 have none.",
     "start_and_map_hash_metadata": "0/29 train episodes have a start_id or map_sha256 in cached metadata.",
-    "new_session01": "One ordinary map start on each of dev01–dev04; no within-layout start variation or capture-time BSP hashes.",
+    "new_session01": "One ordinary map start on each of dev01\u2013dev04; no within-layout start variation or capture-time BSP hashes.",
     "independent_evaluation": 0
   },
   "action_distribution_semantics": "Binary action counts are positive ticks after leading-idle trimming. Mouse summaries report per-axis nonzero ticks, signed direction, observed label range, quantiles and frequent values; these are action labels, not semantic events.",
@@ -1292,5 +1292,95 @@
     ],
     "outcome": "pass",
     "scope_note": "This proves data identity, capture integrity, and split role. It does not establish exact event-to-action causality or stable-placement labels."
+  },
+  "human_skill_batch_session01": {
+    "session_id": "human-skills-2026-12-session01",
+    "episodes": 12,
+    "capture_valid": 12,
+    "goal_reached": 12,
+    "action_rows": 3061,
+    "video_frames": 3061,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "fps": 24,
+    "frame_indices_contiguous": true,
+    "frame_ids_contiguous": true,
+    "frame_sample_times_strictly_increasing": true,
+    "reused_frames": 0,
+    "input_discards": 0,
+    "positive_use_ticks": 59,
+    "use_spans": 24,
+    "by_focus": {
+      "approach_pickup": {
+        "episodes": 4,
+        "action_rows": 1076,
+        "use_ticks": 19,
+        "use_spans": 8,
+        "cleanup_verified": 2,
+        "episode_ids": [
+          "episode_20261201_204314_045412",
+          "episode_20261201_204336_352396",
+          "episode_20261201_204358_307186",
+          "episode_20261201_204420_147923"
+        ]
+      },
+      "carry_place": {
+        "episodes": 4,
+        "action_rows": 1020,
+        "use_ticks": 20,
+        "use_spans": 8,
+        "cleanup_verified": 4,
+        "episode_ids": [
+          "episode_20261201_204442_458673",
+          "episode_20261201_204504_479816",
+          "episode_20261201_204525_180418",
+          "episode_20261201_204545_487005"
+        ]
+      },
+      "interaction_recovery": {
+        "episodes": 4,
+        "action_rows": 965,
+        "use_ticks": 20,
+        "use_spans": 8,
+        "cleanup_verified": 4,
+        "episode_ids": [
+          "episode_20261201_204608_451448",
+          "episode_20261201_204629_257125",
+          "episode_20261201_204650_449051",
+          "episode_20261201_204709_590423"
+        ]
+      }
+    },
+    "cleanup": {
+      "input_release_and_device_detach": "12/12",
+      "menu_return_verified": "10/12",
+      "first_two_source_ack_timeouts": true,
+      "final_attempt_menu_return_verified": true
+    },
+    "proposed_training": {
+      "episodes": 8,
+      "focuses": [
+        "approach_pickup",
+        "carry_place"
+      ],
+      "action_rows": 2096,
+      "use_ticks": 39,
+      "use_spans": 16,
+      "status": "awaiting exact membership approval",
+      "proposal": "docs/proposals/puzzle_bc_human_skill_batch_session01_train_proposal_20261201.json"
+    },
+    "excluded_from_current_proposal": {
+      "episodes": 4,
+      "focus": "interaction_recovery",
+      "reason": "No clear failed interaction followed by correction in reviewed evidence; these are successful full puzzle runs."
+    },
+    "limitations": [
+      "one physical sitting",
+      "ordinary starts on four known layouts",
+      "not independent evaluation",
+      "event receipts are candidate frame brackets, not causal labels"
+    ]
   }
 }

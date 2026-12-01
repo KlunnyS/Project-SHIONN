@@ -269,32 +269,71 @@ preceding context, and failure/success outcome have been reviewed. These clips
 feed a later train-only skill cache proposal; recording does not automatically
 approve membership.
 
-For the exact action coverage and current split counts see
-[`puzzle_bc_dataset_statistics_20261201.json`](reviews/puzzle_bc_dataset_statistics_20261201.json).
-The v3 train split has 29 episodes and 13,572 usable rows (98 encoded `use`
-ticks in 60 contiguous spans); these spans represent button-press labels, not
-verified in-game interactions. The four new clips add 22 ticks in eight spans; these are not event counts. All
-four source metadata records say `goal_reached`. Targeted visual review around
-all eight press spans shows at least one apparent grounded-to-held cube pickup
-and a later cube-on-active-button state in each episode. These are frame-based
-observations, not proof that an adjacent use span caused the transition, and do
-not provide exact semantic event counts. The user reports one failed placement
-followed by corrective pickup/realignment in the dev03 episode; that specific
-failed-seat/correction sequence is not independently resolved. A contiguous
-review brackets the visible inactive-to-amber button transition in dev03
-between video frames 190 and 191; action row 191 is neutral and the later
-positive `use` span is frames 226–228. This is a visual-state timestamp, not an
-engine event or causal action label. Exact semantic event timing and total
-pickup/placement attempt counts remain unknown. Per-episode reviewed frame windows are recorded in the linked JSON
-statistics. The data adds one complete solve on each development layout but no within-map
-start variation. Five maps have train data, but only 8/29 episodes carry a
-configuration fingerprint (four distinct fingerprints, all on the pilot map);
-0/29 cache metadata records a start ID or map hash. The four new captures also
-lack capture-time BSP hashes. Split v3 had one reused teacher validation
-episode and no evaluation episodes. Split v4 adds four human validation clips
-from a separate session on the same known layouts; it is not independent
-configuration evaluation. Full mouse and spatial coverage summaries for both
-human sessions are in the linked JSON review.
+#### Assignment B review — 2026-12-01
+
+The `human-skills-2026-12-session01` sitting produced all 12 requested clips,
+one per map/category pair. All 12 are capture-valid `goal_reached` recordings
+with 3,061 aligned action rows and 24 positive-`use` spans (59 positive ticks).
+Every video is 1920×1080 at 24 FPS; frame counts match action rows, frame
+indices and source IDs are contiguous, sample times increase, and there are no
+reused frames or input discards. `collection_focus` records the intended
+category; it is provenance, not a frame-level label.
+
+Sparse visual review and event-candidate windows support using the four
+`approach_pickup` and four `carry_place` clips as behavior-cloning candidates:
+they show the approach/pickup and carry/button progression. These eight clips
+contain 2,096 rows, 39 positive `use` ticks, and 16 spans. Their exact-hash,
+train-only membership request is
+[`puzzle_bc_human_skill_batch_session01_train_proposal_20261201.json`](proposals/puzzle_bc_human_skill_batch_session01_train_proposal_20261201.json).
+It awaits the user's specific membership approval. Source metadata remains
+`training_approved=false`; no cache, split, or training run has been created
+from them.
+
+The four clips recorded with `interaction_recovery` intent (965 rows, 20
+positive `use` ticks, eight spans) also show successful pickup and button
+activation, but the reviewed evidence does not establish a failed interaction
+followed by corrective recovery. They are excluded from this training proposal.
+Collect a distinct recovery batch with one benign missed pickup or missed
+seating followed by correction on each layout; do not deliberately drop a cube
+into an unsafe location. Candidate event frames are only timestamp brackets,
+not exact action/render causality. All 12 clips come from one physical sitting
+and ordinary starts on four known layouts; they do not establish within-map
+start diversity or independent evaluation.
+
+Input release and virtual-device detach succeeded for all 12 runs. Ten cleanup
+records verified menu return, including the final run. The first two records
+lack a Source disconnect acknowledgement before timeout, so their menu return
+is unverified even though input release succeeded. No further live check was
+run. Full per-episode hashes, action counts, candidate event frames, and cleanup
+status are in [`puzzle_bc_dataset_statistics_20261201.json`](reviews/puzzle_bc_dataset_statistics_20261201.json).
+
+#### Assignment B.2 — interaction-recovery correction clips (4 clips)
+
+This follow-up targets the missing failure-and-correction behavior. In one new
+physical sitting, record one clip on each development layout. Use a mild missed
+pickup or missed seating, then show the correction or reacquisition and its
+outcome. Do not deliberately drop a cube into an unsafe location. Keep 5–10
+seconds of context before the error and press `K` after the correction/outcome.
+Allow about 20–30 minutes. The command structure and focused recorder behavior
+were already validated offline; it does not start gameplay until you run it.
+
+```bash
+set -euo pipefail
+session=human-skills-2026-12-recovery-s02
+maps=(shionn_cube_layout_dev01 shionn_cube_layout_dev02 shionn_cube_layout_dev03 shionn_cube_layout_dev04)
+for map in "${maps[@]}"; do
+  printf 'Recording interaction recovery on %s\n' "$map"
+  .venv/bin/python record_dataset.py \
+    --map "$map" --episodes 0 --max-attempts 1 \
+    --duration 120 --ordered-camera-frames --log-puzzle-progress \
+    --skill-focus interaction_recovery --collection-session-id "$session" \
+    --episodes-root "model_attempts/human_skill_campaign_v1/interaction_recovery_recovery_v1/$map"
+done
+```
+
+This is a candidate collection request, not training authorization. Preserve
+successful, failed, and incomplete captures for review; do not treat focus
+metadata as an automatic label.
 
 #### Targeted-clip path into training
 

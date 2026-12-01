@@ -108,6 +108,20 @@ Repository stabilization baseline: checkout branched from `df9bceff3f173f5343c18
   `data/splits/puzzle-bc-dev-2026-12-v4.json`. The v4 role-aware loader check
   confirms 29 train, five validation, and zero evaluation episodes; its
   phase-map entries for all four session02 clips are null. No model was trained.
+  Assignment B then produced 12 capture-valid goal completions (one per four
+  layouts and three intended focus categories), with 3,061 aligned action rows.
+  Integrity checks found matching video/action frame counts, contiguous frame
+  and source IDs, increasing sample times, and no frame reuse or input discards.
+  Visual review supports eight approach/pickup and carry/place clips as
+  train-only candidates; their exact-hash proposal awaits approval. The four
+  `interaction_recovery`-intent clips show successful runs but no clear failed
+  interaction and correction, so they are excluded from the proposal pending a
+  genuine recovery batch. Input release succeeded in all runs; menu return was
+  verified in 10/12, while the first two Source acknowledgement timeouts remain
+  unverified. No training was run. See
+  `docs/proposals/puzzle_bc_human_skill_batch_session01_train_proposal_20261201.json`
+  and the `human_skill_batch_session01` section of
+  `docs/reviews/puzzle_bc_dataset_statistics_20261201.json`.
 - The 150-frame button feasibility proposal has completed visibility triage;
   all source hashes, frame counts, and selected-frame decoding were verified.
   The user approved the exact 11-train/4-evaluation video roles. A source-pixel
