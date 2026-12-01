@@ -1,0 +1,205 @@
+{
+  "version": 2,
+  "split_id": "puzzle-bc-dev-2026-11-v1",
+  "created_at": "2026-11-29",
+  "map_roles": {},
+  "episodes": [
+    {
+      "id": "episode_20261128_122854_606432",
+      "map": "shionn_cube_layout_dev01",
+      "role": "train",
+      "recorded_at": "2026-11-28",
+      "cache_group": "base",
+      "session_id": "human_layout_validation_v1_user_confirmed_session_2026-11-28"
+    },
+    {
+      "id": "episode_20261128_122912_334924",
+      "map": "shionn_cube_layout_dev02",
+      "role": "train",
+      "recorded_at": "2026-11-28",
+      "cache_group": "base",
+      "session_id": "human_layout_validation_v1_user_confirmed_session_2026-11-28"
+    },
+    {
+      "id": "episode_20261128_122930_668387",
+      "map": "shionn_cube_layout_dev03",
+      "role": "train",
+      "recorded_at": "2026-11-28",
+      "cache_group": "base",
+      "session_id": "human_layout_validation_v1_user_confirmed_session_2026-11-28"
+    },
+    {
+      "id": "episode_20261128_122949_081027",
+      "map": "shionn_cube_layout_dev04",
+      "role": "train",
+      "recorded_at": "2026-11-28",
+      "cache_group": "base",
+      "session_id": "human_layout_validation_v1_user_confirmed_session_2026-11-28"
+    },
+    {
+      "id": "cube_full.direct_floor.6yhhf7",
+      "map": "shionn_cube_button_v1",
+      "role": "train",
+      "recorded_at": "2026-11-23",
+      "cache_group": "base",
+      "session_id": "fingerprinted-date-config-group-2026-11-23-f2490761fd71"
+    },
+    {
+      "id": "cube_full.direct_floor.Lt8B2J",
+      "map": "shionn_cube_button_v1",
+      "role": "train",
+      "recorded_at": "2026-11-23",
+      "cache_group": "base",
+      "session_id": "fingerprinted-date-config-group-2026-11-23-f2490761fd71"
+    },
+    {
+      "id": "cube_full.direct_floor.XkX9HS",
+      "map": "shionn_cube_button_v1",
+      "role": "train",
+      "recorded_at": "2026-11-23",
+      "cache_group": "base",
+      "session_id": "fingerprinted-date-config-group-2026-11-23-f2490761fd71"
+    },
+    {
+      "id": "cube_full.early_floor.Js4HWF",
+      "map": "shionn_cube_button_v1",
+      "role": "validation",
+      "recorded_at": "2026-11-24",
+      "cache_group": "base",
+      "session_id": "fingerprinted-teacher-Nov24-Js4HWF"
+    },
+    {
+      "id": "cube_placement.coordinated_relative.mXo8rZ",
+      "map": "shionn_cube_button_v1",
+      "role": "train",
+      "recorded_at": "2026-11-22",
+      "cache_group": "base",
+      "session_id": "fingerprinted-date-config-group-2026-11-22-fac0ad58763a"
+    },
+    {
+      "id": "cube_placement.direct.tWCbir",
+      "map": "shionn_cube_button_v1",
+      "role": "train",
+      "recorded_at": "2026-11-22",
+      "cache_group": "base",
+      "session_id": "fingerprinted-date-config-group-2026-11-22-890d05705ee5"
+    },
+    {
+      "id": "cube_placement.direct_floor.Bo9mbU",
+      "map": "shionn_cube_button_v1",
+      "role": "train",
+      "recorded_at": "2026-11-23",
+      "cache_group": "base",
+      "session_id": "fingerprinted-date-config-group-2026-11-23-1b06f8498c3c"
+    },
+    {
+      "id": "cube_placement.direct_floor.gR4XVa",
+      "map": "shionn_cube_button_v1",
+      "role": "train",
+      "recorded_at": "2026-11-23",
+      "cache_group": "base",
+      "session_id": "fingerprinted-date-config-group-2026-11-23-1b06f8498c3c"
+    },
+    {
+      "id": "cube_placement.direct_floor.u3yRWN",
+      "map": "shionn_cube_button_v1",
+      "role": "train",
+      "recorded_at": "2026-11-23",
+      "cache_group": "base",
+      "session_id": "fingerprinted-date-config-group-2026-11-23-1b06f8498c3c"
+    },
+    {
+      "id": "cube_carry.spawn.LwC9vF",
+      "map": "shionn_cube_button_v1",
+      "role": "train",
+      "recorded_at": "2026-11-21",
+      "cache_group": "base",
+      "session_id": "legacy-november-development"
+    },
+    {
+      "id": "cube_carry.spawn.k3mUjQ",
+      "map": "shionn_cube_button_v1",
+      "role": "train",
+      "recorded_at": "2026-11-21",
+      "cache_group": "base",
+      "session_id": "legacy-november-development"
+    },
+    {
+      "id": "cube_placement.spawn.8m6m93",
+      "map": "shionn_cube_button_v1",
+      "role": "train",
+      "recorded_at": "2026-11-21",
+      "cache_group": "base",
+      "session_id": "legacy-november-development"
+    },
+    {
+      "id": "cube_repeat.1.QKc2gI",
+      "map": "shionn_cube_button_v1",
+      "role": "train",
+      "recorded_at": "2026-11-21",
+      "cache_group": "base",
+      "session_id": "legacy-november-development"
+    },
+    {
+      "id": "cube_repeat.1.VPW0cC",
+      "map": "shionn_cube_button_v1",
+      "role": "train",
+      "recorded_at": "2026-11-21",
+      "cache_group": "base",
+      "session_id": "legacy-november-development"
+    },
+    {
+      "id": "cube_repeat.1.e7NkiH",
+      "map": "shionn_cube_button_v1",
+      "role": "train",
+      "recorded_at": "2026-11-21",
+      "cache_group": "base",
+      "session_id": "legacy-november-development"
+    },
+    {
+      "id": "cube_repeat.1.pqMFNj",
+      "map": "shionn_cube_button_v1",
+      "role": "train",
+      "recorded_at": "2026-11-21",
+      "cache_group": "base",
+      "session_id": "legacy-november-development"
+    },
+    {
+      "id": "cube_repeat.1.qOFzgs",
+      "map": "shionn_cube_button_v1",
+      "role": "train",
+      "recorded_at": "2026-11-21",
+      "cache_group": "base",
+      "session_id": "legacy-november-development"
+    },
+    {
+      "id": "cube_repeat.3.flvFUy",
+      "map": "shionn_cube_button_v1",
+      "role": "train",
+      "recorded_at": "2026-11-21",
+      "cache_group": "base",
+      "session_id": "legacy-november-development"
+    },
+    {
+      "id": "cube_repeat.3.lSDuT4",
+      "map": "shionn_cube_button_v1",
+      "role": "train",
+      "recorded_at": "2026-11-21",
+      "cache_group": "base",
+      "session_id": "legacy-november-development"
+    },
+    {
+      "id": "cube_repeat.4.LQUARR",
+      "map": "shionn_cube_button_v1",
+      "role": "train",
+      "recorded_at": "2026-11-21",
+      "cache_group": "base",
+      "session_id": "legacy-november-development"
+    }
+  ],
+  "approval": {
+    "proposal_id": "puzzle-bc-dev-2026-11-29-v1",
+    "user_approved_at": "2026-11-29",
+    "scope": "development-only behavior-cloning experiment; no model promotion, sealed evaluation, or live deployment"
+  }
+}

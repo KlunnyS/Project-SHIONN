@@ -131,15 +131,7 @@ consistent with the recorder startup fade. No trim or event labels are
 proposed for that lead-in.
 
 The exact SHA-256-pinned membership request is
-[`puzzle_bc_human_complete_session01_addendum_20261201.json`](proposals/puzzle_bc_human_complete_session01_addendum_20261201.json).
-The four recordings remain raw candidates: they have not been cached, assigned
-to a frozen split, or fitted. Capture-time BSP hashes were not recorded. The
-recorder released inputs and detached the mouse, but its Source `disconnect`
-acknowledgement timed out; a separate cleanup retry also did not receive a
-response. Portal 2 remained running, and menu return could not be verified.
-Cleanup records are in
-`model_attempts/human_complete_campaign_v1/session01/cleanup.json` and
-`cleanup_recovery.json`. Verify/restore the main menu before the next capture.
+[`puzzle_bc_human_complete_session01_addendum_20261201.json`](proposals/puzzle_bc_human_complete_session01_addendum_20261201.json); the user approved these four clips for train-only use. They are cached under `model_attempts/puzzle_bc_human_complete_session01_20261201/cache` and registered in the new split `data/splits/puzzle-bc-dev-2026-12-v3.json`, preserving v1/v2. No model has been fitted with them. Capture-time BSP hashes were not recorded. The `cleanup.json` sidecar is timestamped 15:51:17Z, before all four clips (16:01:30Z–16:02:21Z), and is not cleanup evidence for this batch. The post-capture retry at 16:04:44Z submitted input release but got no Source disconnect acknowledgement; the status query at 16:09:36Z returned no output. Portal 2 remained running; main-menu return is unverified. The retry record is `cleanup_recovery.json`. The user must verify/restore the menu before the next capture.
 
 If either cap is reached before all four maps succeed, inspect the per-map
 summary and make a new bounded invocation only for the incomplete map(s), using
@@ -154,31 +146,51 @@ Target completion is before the first bounded learned-policy gameplay
 diagnostic, planned for December 2026; this is a scheduling target, not a hard
 deadline.
 
-#### Assignment B — targeted skill clips
+#### Assignment B — first targeted skill batch (12 clips)
 
 Use the template below once per selected map. Replace `dev01` through `dev04`,
-the skill name, duration, and output directory. For the first diversity pass,
-set `--max-attempts 2` so each map contributes at most two segments before
-review. Prioritize diversity rather than filling the numeric target with
+the skill name, duration, and output directory. For the approved first diversity pass, capture one reviewed candidate per map in each of three categories: approach/pickup, carry/place, and interaction/recovery (12 clips total). Use `--max-attempts 1` per map invocation so the first pass does not create unreviewed duplicate attempts. Prioritize diversity rather than filling the numeric target with
 repeats from one view. Press `K` after each targeted event to save the current
 segment and continue; stop the invocation after the desired attempts or let the
 cap return the game to the menu.
 
 ```bash
 .venv/bin/python record_dataset.py \
-  --map shionn_cube_layout_dev01 --episodes 0 --max-attempts 2 \
+  --map shionn_cube_layout_dev01 --episodes 0 --max-attempts 1 \
   --duration 60 --ordered-camera-frames --skill-focus approach_pickup \
-  --collection-session-id human-skills-session01 \
+  --collection-session-id human-skills-2026-12-session01 \
   --episodes-root model_attempts/human_skill_campaign_v1/approach_pickup/dev01
 ```
 
-Reuse the same `--collection-session-id` across all per-map and per-skill
-commands in the same physical session. Change the ID when you return another
-day. Use `approach_pickup` (60 s), `carry_place` (90 s),
+Use the same `--collection-session-id human-skills-2026-12-session01` across all 12 per-map/per-skill commands in this one physical sitting. Change the ID for a later sitting. Complete all four maps for a category before starting the next category. After this first session, inspect the clips and adjust remaining counts based on action/event coverage rather than proceeding directly toward the provisional 30-clip targets. Use `approach_pickup` (60 s), `carry_place` (90 s),
 `interaction_recovery` (120 s), or `search_reacquisition` (90 s). For each
 targeted category, cover all four development layouts before repeating a
 layout. A clip may contain more than one behavior; retain the continuous
 context and later annotate the actual event. Do not use `eval01`.
+
+
+**First bounded human skill batch.** On each of `dev01`–`dev04`, record one
+`approach_pickup` segment (60 s), one `carry_place` segment (90 s), and one
+`interaction_recovery` segment (120 s), using the command template with the
+category-specific focus, duration, and output path. Keep each clip continuous;
+press `K` after the target event plus its correction/outcome. Preserve 5–10 s
+of preceding context. Across the four layouts, vary cube bearing/range and
+approach direction; carried cube visibility and pad bearing/release timing;
+and failed pickup or missed seat followed by recovery. Do not deliberately
+create unsafe drops. This is 12 clips, expected human effort about 45–75 min
+including map transitions. Accept a clip only after ordered video/action
+alignment, target behavior, context, and failure/success outcome have been
+reviewed. These clips feed a later train-only skill cache proposal; they are
+not automatically approved by recording.
+
+For the exact action coverage and current split counts see
+[`puzzle_bc_dataset_statistics_20261201.json`](reviews/puzzle_bc_dataset_statistics_20261201.json).
+The v3 train split has 29 episodes and 13,572 usable rows (98 encoded `use`
+ticks in 60 contiguous spans); these spans represent button-press labels, not
+verified in-game interactions. The four new clips add 22 ticks in eight spans.
+The data adds one complete solve on each development layout but no within-map
+start variation. The only validation episode remains the reused teacher clip;
+there are zero independent evaluation episodes.
 
 #### Targeted-clip path into training
 
@@ -190,8 +202,8 @@ ID across that sitting's map-specific invocations. To fit any candidate, obtain
 hash-pinned training-membership approval, then create a new version of the
 puzzle split that retains the old entries and registers the skill cache under
 its own non-`base` `cache_group`, with each capture assigned `train` and its
-actual session ID. Keep the current v2 split immutable and keep development or
-independent-validation sessions out of this extra training group. The training
+actual session ID. Keep the current v3 split immutable and keep development-validation or
+independent-evaluation sessions out of this extra training group. The training
 CLI accepts an extra cache only when its episode IDs and group are registered
 in the selected frozen split; pass that cache through
 `--train-extra-cache-dir`. This preserves provenance and prevents a focused
@@ -206,14 +218,15 @@ hashes and reviewer/outcome records. This set remains sealed from fitting and
 annotation-driven tuning. Use session IDs distinct from every training session;
 keep each physical sitting's ID stable across map-specific recorder invocations.
 
-**Next human session priority:** complete Assignment A session 1 and keep its
-four episodes pending review; record session 2 separately and preserve it as
-development validation. Then collect one diversity-balanced pass of Assignment
-B (about 4–6 clips per skill across different layouts). This is approximately
-60–90 minutes of focused recording;
-remaining target volume should be scheduled after reviewing actual coverage,
-not demanded as one long session. The missing named-start recording is under
-investigation and is not a prerequisite for these standard-start tasks.
+**Next human session priority:** first verify or restore Portal 2 to its main
+menu because post-capture cleanup did not receive a Source acknowledgement.
+Then record Assignment A session 2 in a separate sitting for held-out
+development validation, followed by the 12-clip first pass in Assignment B
+(4 approach/pickup, 4 carry/place, 4 interaction/recovery; one per map and
+category). The expected effort is about 45–75 minutes for the skill batch,
+plus about 30–60 minutes for session02. Review actual coverage before adding
+more volume. The missing named-start recording remains under investigation and
+is not a prerequisite for these standard-start tasks.
 
 ## Capability coverage plan
 

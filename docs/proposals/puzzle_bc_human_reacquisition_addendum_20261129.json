@@ -1,0 +1,115 @@
+{
+  "schema": "shionn_puzzle_bc_data_proposal_addendum_v1",
+  "proposal_id": "puzzle-bc-human-reacquisition-2026-11-29-addendum-v1",
+  "base_proposal": "docs/proposals/puzzle_bc_data_proposal_20261129.json",
+  "status": "approved_train_only",
+  "not_a_training_manifest": true,
+  "purpose": "Propose adding two new human development demonstrations to the existing train role for screenshot-based camera reacquisition and cube-button behavior cloning.",
+  "scope": {
+    "proposed_role": "train",
+    "use": "development-only fitting after hash-verified preprocessing",
+    "evaluation": false,
+    "promotion": false,
+    "live_deployment": false,
+    "sealed_or_reserved_data": false,
+    "session_grouping": "Keep both episodes together. A shared human recording-session identity is not yet confirmed; raw recorder invocation IDs are recorded below."
+  },
+  "episodes": [
+    {
+      "id": "episode_20261129_132700_449245",
+      "map": "shionn_cube_layout_dev01",
+      "source": "model_attempts/human_stationary_turn_reacquisition_v1/dev01/goal_reached/episode_20261129_132700_449245",
+      "collection_session_id": "6cbf4afc46db4785bf140f9f483a8a93",
+      "proposed_role": "train",
+      "capture_valid": true,
+      "outcome": "goal_reached",
+      "current_installed_bsp_sha256": "f8c260ceff236abf3cbd5deb42fc3b147f4d2895daed22c61641672b6b8673ae",
+      "action_rows": 515,
+      "video_frames": 515,
+      "video_fps": 24,
+      "cleanup_status": "verified",
+      "review_summary": "Ordered, decodable video/action sequence. Includes stationary camera turn-away and return after initial movement; not a turn-before-movement-at-spawn example.",
+      "hashes": {
+        "metadata.json": "c6555fc4b104a30576f1330cfed9e888342c10973642e5fa7caebe936af3a95f",
+        "actions.csv": "363b709bc4a50fdaae009364d408b8b46eefd3068bb2d53488b476158ad08b82",
+        "video.mp4": "84dcd2eb73326b2fd021b9cac2b763279f571b66b1fd5cc363d05623f769f224"
+      },
+      "verified_before_cache": {
+        "raw_hashes_match_addendum": true,
+        "capture_valid": true,
+        "goal_reached": true,
+        "cleanup_overall_status": "verified",
+        "contiguous_action_rows": 515
+      }
+    },
+    {
+      "id": "episode_20261129_132748_541829",
+      "map": "shionn_cube_layout_dev02",
+      "source": "model_attempts/human_stationary_turn_reacquisition_v1/dev02/goal_reached/episode_20261129_132748_541829",
+      "collection_session_id": "4142756855bc4cadb959daf564833452",
+      "proposed_role": "train",
+      "capture_valid": true,
+      "outcome": "goal_reached",
+      "current_installed_bsp_sha256": "25f637afbe2bed7a4aea541d08ce781eac269f1d2346b131d723d374b0ac8a7a",
+      "action_rows": 523,
+      "video_frames": 523,
+      "video_fps": 24,
+      "cleanup_status": "verified",
+      "review_summary": "Ordered, decodable video/action sequence. First camera turn overlaps movement; later frames provide mixed movement/camera-reacquisition evidence, not clean stationary turn calibration.",
+      "hashes": {
+        "metadata.json": "c7eafbd878823a16974a49b8c8ed64e4b3e29b400b2118b3481e03693079db1f",
+        "actions.csv": "dac82ccc9aaef67bc80db5a326bfe7ae7a8e85770a008ed67ee90a60ec2f02bd",
+        "video.mp4": "aabb271c51c0b55f0d40d7cf63c39d28eb7a7d2de7f4ead3330abed5cb6f1d3d"
+      },
+      "verified_before_cache": {
+        "raw_hashes_match_addendum": true,
+        "capture_valid": true,
+        "goal_reached": true,
+        "cleanup_overall_status": "verified",
+        "contiguous_action_rows": 523
+      }
+    }
+  ],
+  "exclusions": [
+    {
+      "id": "episode_20261129_132446_981924",
+      "reason": "Invalid capture: ffmpeg video finalization failed (exit 255)."
+    }
+  ],
+  "known_limitations": [
+    "These captures are from standard spawns and do not satisfy the named-start or spatial-diversity gate.",
+    "The capture review established ordering, frame integrity, broad visual progression, and candidate event windows; full action-to-render causality is not established.",
+    "The dev02 recording is not a clean stationary turn pair and must not be labeled as such.",
+    "Capture metadata does not include the installed BSP hash. Current installed BSP files were hash-checked and match the hashes recorded for these maps in the original four-episode proposal, but this does not prove the same files were installed at capture time.",
+    "Shared human-session provenance for these two captures is not confirmed; keep them together in one training role pending clarification.",
+    "The recordings are approved for train-only membership and now reside in data/datasets/puzzle_bc_human_reacquisition_20261129/ under cache_group human_reacquisition in puzzle-bc-dev-2026-11-v2; the original v1 split is unchanged."
+  ],
+  "approval_request": {
+    "requested_decision": "Approve these two exact hash-pinned episodes for development-only train-role preprocessing and fitting under the existing pilot's no-evaluation/no-promotion scope.",
+    "approval_required_before": [
+      "adding either episode to a dataset cache",
+      "adding either episode to a split or training manifest",
+      "fitting any model with either episode"
+    ],
+    "status": "resolved_approved",
+    "resolved_by": "user",
+    "resolved_at": "2026-11-29",
+    "approval_scope": "train only; excluded from validation, promotion, live deployment, and sealed evaluation"
+  },
+  "approval": {
+    "reviewer": "user",
+    "approved_at": "2026-11-29",
+    "decision": "Explicit approval to add these two exact hash-pinned episodes to the development training cohort only.",
+    "scope": {
+      "role": "train",
+      "evaluation": false,
+      "promotion": false,
+      "live_deployment": false,
+      "sealed_or_reserved_data": false
+    },
+    "training_episodes": [
+      "episode_20261129_132700_449245",
+      "episode_20261129_132748_541829"
+    ]
+  }
+}

@@ -36,6 +36,13 @@ class FrozenSplit:
                 f"{group} cache differs from frozen split {self.split_id}: "
                 f"missing {sorted(missing)[:3]}, unregistered {sorted(added)[:3]}"
             )
+        pending = sorted(
+            item.name for item in manifests if item.training_approved is False
+        )
+        if pending:
+            raise ValueError(
+                f"{group} cache contains pending-review episodes: {pending[:5]}"
+            )
         for name, item in actual.items():
             if item.map_name != expected[name]["map"]:
                 raise ValueError(f"Frozen split map mismatch for {name}: {item.map_name}")
@@ -47,13 +54,16 @@ class FrozenSplit:
 def load_frozen_split(path: Path) -> FrozenSplit:
     raw = path.read_bytes()
     payload = json.loads(raw)
-    if payload.get("version") != 1 or not isinstance(payload.get("split_id"), str):
+    version = payload.get("version")
+    if version not in (1, 2) or not isinstance(payload.get("split_id"), str):
         raise ValueError(f"Unsupported frozen split format in {path}")
     map_roles = payload.get("map_roles")
-    if not isinstance(map_roles, dict) or not map_roles or set(map_roles.values()) - ROLES:
+    if (not isinstance(map_roles, dict) or (version == 1 and not map_roles)
+            or set(map_roles.values()) - ROLES):
         raise ValueError("Frozen split needs valid map roles")
     episodes: dict[tuple[str, str], dict] = {}
     ids: set[str] = set()
+    session_roles: dict[str, str] = {}
     for item in payload.get("episodes", []):
         name = item["id"]
         group = item["cache_group"]
@@ -62,8 +72,15 @@ def load_frozen_split(path: Path) -> FrozenSplit:
         date.fromisoformat(item["recorded_at"])
         if not name or not group or (group, name) in episodes or name in ids:
             raise ValueError(f"Duplicate or empty frozen episode ID: {name}")
-        if role not in ROLES or map_roles.get(map_name) != role:
+        map_role = map_roles.get(map_name, role if version == 2 else None)
+        if role not in ROLES or role != map_role:
             raise ValueError(f"Invalid frozen split role for {name} on {map_name}")
+        if version == 2:
+            session = item.get("session_id")
+            if not isinstance(session, str) or not session.strip():
+                raise ValueError(f"Missing frozen collection session for {name}")
+            if session_roles.setdefault(session, role) != role:
+                raise ValueError(f"Frozen collection session {session} crosses roles")
         if group != "base" and role != "train":
             raise ValueError(f"Extra cache episode {name} cannot be {role}")
         ids.add(name)

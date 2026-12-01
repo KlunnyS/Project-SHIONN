@@ -51,15 +51,20 @@ Repository stabilization baseline: checkout branched from `df9bceff3f173f5343c18
   trimming or event labels are proposed for this lead-in. The exact
   source-hash-pinned train-only proposal is
   `docs/proposals/puzzle_bc_human_complete_session01_addendum_20261201.json`;
-  no cache, split, or model includes these episodes yet. Their capture-time BSP
-  hashes are unavailable. The recorder released inputs and closed the mouse,
-  but its `disconnect` received no Source acknowledgement. A cleanup retry
-  released inputs, but both it and a read-only `status` query got no console
-  output, so menu return remains unverified; Portal 2 remains running. The
-  cleanup sidecars are under
-  `model_attempts/human_complete_campaign_v1/session01/`. See the
-  hash-pinned review in the proposal. Session 2 remains unrecorded and reserved
-  for session-held-out development validation.
+  the user approved membership on 2026-12-01. The four clips are cached in
+  `model_attempts/puzzle_bc_human_complete_session01_20261201/cache` and added
+  as a distinct train-only group in immutable split
+  `data/splits/puzzle-bc-dev-2026-12-v3.json`. Split validation resolves 29
+  train episodes, one reused teacher validation episode, and no evaluation
+  episodes. No model has been retrained. Their capture-time BSP hashes are
+  unavailable. The `cleanup.json` timestamp (15:51:17Z) predates the episode
+  metadata timestamps (16:01:30Z–16:02:21Z), so that sidecar is not evidence
+  for this batch. The post-capture retry at 16:04:44Z submitted input release,
+  but Source gave no disconnect acknowledgement; a status query at 16:09:36Z
+  returned no output. Portal 2 remained running and menu return is unverified.
+  Session 2 remains unrecorded and reserved for session-held-out development
+  validation. The dataset count and action-span report is
+  `docs/reviews/puzzle_bc_dataset_statistics_20261201.json`.
 - The 150-frame button feasibility proposal has completed visibility triage;
   all source hashes, frame counts, and selected-frame decoding were verified.
   The user approved the exact 11-train/4-evaluation video roles. A source-pixel
@@ -88,19 +93,21 @@ Repository stabilization baseline: checkout branched from `df9bceff3f173f5343c18
   [`button_heatmap_feasibility_20261130_v2.json`](reviews/button_heatmap_feasibility_20261130_v2.json).
   `eval01` remains excluded.
 - The existing CNN/GRU remains the learned baseline. The latest evidence still
-  shows 1/2 interaction events on the one approved validation episode after
-  targeted weighting, and no learned manipulation success in gameplay. The
-  approved v2 train role has 25 episodes and 12,647 non-idle action rows,
-  including 76 `use` positives (0.60%). These form 52 contiguous encoded action
-  spans: 38 one-tick spans in 19 teacher episodes and 14 spans lasting 2–4
-  ticks across six human episodes. Spans are not independently verified
-  interaction outcomes. The single validation episode has two `use` labels.
-  Do not fit another variant against it. Assignment A separates
-  four-layout demonstrations into a training-candidate session (membership
-  pending hash review/approval) and a session-held-out development-validation
-  group excluded from fitting. This evaluates new human trajectories on known
-  layouts, not unseen-layout generalization. Both command templates passed
-  recorder argument validation; no campaign recordings exist yet.
+  shows 1/2 encoded interaction events on the one approved validation episode
+  after targeted weighting, and no learned manipulation success in gameplay.
+  Split v2 has 25 train episodes and 12,647 usable action rows, with 76 `use`
+  positive ticks (0.60%) across 52 spans. Current split v3 has 29 train
+  episodes and 13,572 usable rows, with 98 `use` positive ticks (0.72%) across
+  60 contiguous action spans: 38 one-tick, 8 two-tick, 12 three-tick, and 2
+  four-tick spans. These are button-action bursts, not independently verified
+  interaction outcomes. The single validation episode has two `use` labels;
+  there are no evaluation episodes. Do not fit another variant yet. First
+  collect the targeted mini-batch and separate session02 held-out data, then
+  assess alignment and coverage for a bounded CNN/GRU cycle. Assignment A
+  session01 is now approved, cached, and train-only in v3; session02 remains
+  unrecorded and excluded from fitting. The four session01 clips add one
+  ordinary-start solve on each known development layout, not within-layout or
+  unseen-configuration diversity.
 - The pre-registered one-attempt learned-policy diagnostic ran on 2026-11-30
   after user approval. It used the ordinary spawn, the v2 checkpoint and split,
   and no teacher substitution. The mouse preflight passed and the policy issued

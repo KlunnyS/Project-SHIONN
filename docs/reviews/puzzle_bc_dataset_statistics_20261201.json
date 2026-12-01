@@ -1,0 +1,135 @@
+{
+  "schema": "shionn_puzzle_bc_dataset_statistics_v1",
+  "generated_at": "2026-12-01",
+  "method": "Counts use existing cached action arrays and the same leading-idle trim as BehaviorCloningDataset. use spans are contiguous positive action ticks, not confirmed in-game interactions.",
+  "v2": {
+    "split_id": "puzzle-bc-dev-2026-11-v2",
+    "split_sha256": "2ee0817df57c7dc4f97e7f13d7c848689fe6e39e2851e463c7c8481098a23753",
+    "train_episodes": 25,
+    "validation_episodes": 1,
+    "evaluation_episodes": 0,
+    "train_raw_rows": 13117,
+    "train_usable_rows": 12647,
+    "leading_idle_rows_trimmed": 470,
+    "train_action_positive_ticks": {
+      "move_w": 2383,
+      "move_a": 87,
+      "move_s": 2,
+      "move_d": 68,
+      "jump": 0,
+      "use": 76,
+      "fire_left": 0,
+      "fire_right": 0
+    },
+    "use_positive_fraction": 0.006009330275954772,
+    "use_positive_ticks": 76,
+    "use_contiguous_spans": 52,
+    "use_span_length_histogram": {
+      "1": 38,
+      "2": 6,
+      "3": 6,
+      "4": 2
+    },
+    "maps_train_episode_counts": {
+      "shionn_cube_layout_dev01": 2,
+      "shionn_cube_layout_dev02": 2,
+      "shionn_cube_layout_dev03": 1,
+      "shionn_cube_layout_dev04": 1,
+      "shionn_cube_button_v1": 19
+    },
+    "collection_sessions": 8
+  },
+  "v3": {
+    "split_id": "puzzle-bc-dev-2026-12-v3",
+    "split_sha256": "afe43746c9a718664b770c67dbd70f5a2cb0f271528f4c302d30be679c5f939d",
+    "train_episodes": 29,
+    "validation_episodes": 1,
+    "evaluation_episodes": 0,
+    "train_raw_rows": 14263,
+    "train_usable_rows": 13572,
+    "leading_idle_rows_trimmed": 691,
+    "train_action_positive_ticks": {
+      "move_w": 2955,
+      "move_a": 164,
+      "move_s": 5,
+      "move_d": 156,
+      "jump": 0,
+      "use": 98,
+      "fire_left": 0,
+      "fire_right": 0
+    },
+    "use_positive_fraction": 0.007220748600058945,
+    "use_positive_ticks": 98,
+    "use_contiguous_spans": 60,
+    "use_span_length_histogram": {
+      "1": 38,
+      "2": 8,
+      "3": 12,
+      "4": 2
+    },
+    "maps_train_episode_counts": {
+      "shionn_cube_layout_dev01": 3,
+      "shionn_cube_layout_dev02": 3,
+      "shionn_cube_layout_dev03": 2,
+      "shionn_cube_layout_dev04": 2,
+      "shionn_cube_button_v1": 19
+    },
+    "collection_sessions": 9
+  },
+  "new_session01": {
+    "episodes": 4,
+    "raw_rows": 1146,
+    "trimmed_leading_idle_rows": 221,
+    "usable_rows": 925,
+    "action_positive_ticks": {
+      "move_w": 572,
+      "move_a": 77,
+      "move_s": 3,
+      "move_d": 88,
+      "jump": 0,
+      "use": 22,
+      "fire_left": 0,
+      "fire_right": 0
+    },
+    "use_positive_ticks": 22,
+    "use_spans_by_episode": {
+      "episode_20261201_170116_393995": {
+        "spans": 2,
+        "lengths": [
+          2,
+          3
+        ]
+      },
+      "episode_20261201_170134_777535": {
+        "spans": 2,
+        "lengths": [
+          2,
+          3
+        ]
+      },
+      "episode_20261201_170151_030679": {
+        "spans": 2,
+        "lengths": [
+          3,
+          3
+        ]
+      },
+      "episode_20261201_170208_226532": {
+        "spans": 2,
+        "lengths": [
+          3,
+          3
+        ]
+      }
+    },
+    "session_id": "human-complete-devtrain-s01",
+    "roles": "train only; no validation or evaluation episode added"
+  },
+  "decision": "Do not fit immediately. First collect a small targeted mini-batch spanning approach/pickup, carry/place, and interaction/recovery; retain session02 separately as development validation. Reassess after those data are reviewed.",
+  "limitations": [
+    "Action bursts do not identify successful pickup or placement events.",
+    "No independent evaluation episodes are present in v3.",
+    "New clips use one ordinary start per each of four related layouts; no within-layout start variation.",
+    "Sampled visual review was not frame-level event annotation."
+  ]
+}

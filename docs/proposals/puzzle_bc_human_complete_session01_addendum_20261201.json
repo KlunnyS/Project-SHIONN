@@ -2,7 +2,7 @@
   "schema": "shionn_puzzle_bc_data_proposal_addendum_v1",
   "proposal_id": "puzzle-bc-human-complete-session01-2026-12-01-addendum-v1",
   "base_proposal": "docs/proposals/puzzle_bc_data_proposal_20261129.json",
-  "status": "pending_user_approval",
+  "status": "approved_train_only",
   "created_at": "2026-12-01",
   "not_a_training_manifest": true,
   "purpose": "Propose adding four complete human cube-button demonstrations from Assignment A session 1 to development-only training after review and approval.",
@@ -36,23 +36,24 @@
       "Each clip has 15\u201316 near-black startup frames, matching the same lead-in in all four Nov. 28 human candidate clips; this is consistent with the recorder startup fade. No trim or event labels are proposed for it.",
       "The exact engine event-to-render timing and per-frame interaction outcomes were not independently annotated.",
       "Capture metadata does not record installed BSP hashes at recording time.",
-      "The recorder cleanup did release inputs and detach the mouse, but its Source disconnect acknowledgement timed out; a separate retry and read-only status query also received no Source output, so menu return remains unverified. These cleanup frames are not part of the finalized episode videos.",
+      "The cleanup.json sidecar predates the four clips and is not their cleanup evidence. A separate post-capture cleanup retry submitted input release, but its Source disconnect acknowledgement timed out; a read-only status query returned no output. Portal 2 remained running and menu return is unverified. These cleanup frames are not part of the finalized episode videos.",
       "Session 2 remains the separate held-out development-validation group and has not been recorded."
     ],
     "cleanup_sidecars": {
       "cleanup.json_sha256": "c4f0dd5d91accd98fc79a68ca6a04fe7cb5bdb32c63b43a3c35ae1a9cb718a1d",
-      "cleanup.json_status": "failed",
+      "cleanup.json_status": "stale_pre_capture_not_applicable",
       "cleanup_recovery.json_sha256": "1d3db35f9ae6cbab81b00424b58555d8e3254ac7b3773384cc0f3876cd92fef4",
-      "cleanup_recovery_status": "failed",
+      "cleanup_recovery_status": "post_capture_retry_failed_menu_ack",
       "input_release_submitted": true,
       "menu_return_verified": false,
       "portal2_process_running_after_attempt": true,
-      "status_query_output": "empty; menu return remains unverified"
+      "status_query_output": "empty; menu return remains unverified",
+      "cleanup_recovery_sha256": "ecfa61d4ef41999c036a636ade0651dc9a15cc7ca5562b7211bc1ee29722ee8e"
     }
   },
   "episodes": [
     {
-      "id": "20261201_170116_393995",
+      "id": "episode_20261201_170116_393995",
       "map": "shionn_cube_layout_dev01",
       "source": "model_attempts/human_complete_campaign_v1/session01/goal_reached/episode_20261201_170116_393995",
       "session_id": "human-complete-devtrain-s01",
@@ -99,7 +100,7 @@
       "review_summary": "Eight evenly spaced frames visually reviewed: ordinary spawn view, approach/pickup and carry progression, cube at the pressure button, exit transition and goal passage are visible. This is sampled visual review, not frame-level event annotation or exact action-to-render causality verification."
     },
     {
-      "id": "20261201_170134_777535",
+      "id": "episode_20261201_170134_777535",
       "map": "shionn_cube_layout_dev02",
       "source": "model_attempts/human_complete_campaign_v1/session01/goal_reached/episode_20261201_170134_777535",
       "session_id": "human-complete-devtrain-s01",
@@ -146,7 +147,7 @@
       "review_summary": "Eight evenly spaced frames visually reviewed: ordinary spawn view, approach/pickup and carry progression, cube at the pressure button, exit transition and goal passage are visible. This is sampled visual review, not frame-level event annotation or exact action-to-render causality verification."
     },
     {
-      "id": "20261201_170151_030679",
+      "id": "episode_20261201_170151_030679",
       "map": "shionn_cube_layout_dev03",
       "source": "model_attempts/human_complete_campaign_v1/session01/goal_reached/episode_20261201_170151_030679",
       "session_id": "human-complete-devtrain-s01",
@@ -193,7 +194,7 @@
       "review_summary": "Eight evenly spaced frames visually reviewed: ordinary spawn view, approach/pickup and carry progression, cube at the pressure button, exit transition and goal passage are visible. This is sampled visual review, not frame-level event annotation or exact action-to-render causality verification."
     },
     {
-      "id": "20261201_170208_226532",
+      "id": "episode_20261201_170208_226532",
       "map": "shionn_cube_layout_dev04",
       "source": "model_attempts/human_complete_campaign_v1/session01/goal_reached/episode_20261201_170208_226532",
       "session_id": "human-complete-devtrain-s01",
@@ -241,12 +242,8 @@
     }
   ],
   "approval_request": {
-    "requested_decision": "Approve these exact four SHA-256-pinned episodes for development-only train-role preprocessing and fitting in a new split version.",
-    "approval_required_before": [
-      "adding these episodes to a dataset cache",
-      "registering them in a frozen split",
-      "fitting any model with them"
-    ],
+    "requested_decision": "Approved by the user for the four exact hash-pinned episodes listed below, development-only train membership.",
+    "approval_required_before": [],
     "excluded_uses": [
       "validation",
       "independent evaluation",
@@ -255,13 +252,44 @@
       "live deployment",
       "eval01 or sealed data"
     ],
-    "status": "pending",
+    "status": "resolved_approved",
     "approval_scope_if_granted": {
       "role": "train",
       "evaluation": false,
       "promotion": false,
       "live_deployment": false,
       "sealed_or_reserved_data": false
+    },
+    "resolved_by": "user",
+    "resolved_at": "2026-12-01",
+    "approval_scope": {
+      "role": "train",
+      "evaluation": false,
+      "independent_evaluation": false,
+      "promotion": false,
+      "live_deployment": false,
+      "eval01": false,
+      "sealed_data": false
     }
+  },
+  "approval": {
+    "reviewer": "user",
+    "approved_at": "2026-12-01",
+    "decision": "Explicit approval of these four exact SHA-256-pinned Assignment A session 1 clips for development-only train membership.",
+    "scope": {
+      "role": "train",
+      "evaluation": false,
+      "independent_evaluation": false,
+      "promotion": false,
+      "live_deployment": false,
+      "eval01": false,
+      "sealed_data": false
+    },
+    "training_episodes": [
+      "episode_20261201_170116_393995",
+      "episode_20261201_170134_777535",
+      "episode_20261201_170151_030679",
+      "episode_20261201_170208_226532"
+    ]
   }
 }
