@@ -1316,41 +1316,415 @@
       "approach_pickup": {
         "episodes": 4,
         "action_rows": 1076,
-        "use_ticks": 19,
-        "use_spans": 8,
-        "cleanup_verified": 2,
-        "episode_ids": [
-          "episode_20261201_204314_045412",
-          "episode_20261201_204336_352396",
-          "episode_20261201_204358_307186",
-          "episode_20261201_204420_147923"
-        ]
+        "keyboard_action_positive_ticks": {
+          "move_w": 562,
+          "move_a": 85,
+          "move_s": 2,
+          "move_d": 67,
+          "jump": 0,
+          "crouch": 0,
+          "use": 19,
+          "fire_left": 0,
+          "fire_right": 0
+        },
+        "mouse_dx": {
+          "rows": 1076,
+          "zero": 503,
+          "nonzero": 573,
+          "negative": 272,
+          "positive": 301,
+          "min": -416,
+          "max": 343,
+          "unique_nonzero_values": 201,
+          "abs_nonzero_median": 18,
+          "abs_nonzero_p95": 207
+        },
+        "mouse_dy": {
+          "rows": 1076,
+          "zero": 500,
+          "nonzero": 576,
+          "negative": 230,
+          "positive": 346,
+          "min": -209,
+          "max": 118,
+          "unique_nonzero_values": 155,
+          "abs_nonzero_median": 16.0,
+          "abs_nonzero_p95": 79
+        },
+        "event_receipt_counts": {
+          "cube_picked_up": 4,
+          "button_activated": 5,
+          "button_released": 1
+        },
+        "positive_use_ticks": 19,
+        "use_contiguous_spans": 8,
+        "spatial_coverage": {
+          "layouts": [
+            "shionn_cube_layout_dev01",
+            "shionn_cube_layout_dev02",
+            "shionn_cube_layout_dev03",
+            "shionn_cube_layout_dev04"
+          ],
+          "episodes_per_layout": 1,
+          "start_id_available": false,
+          "configuration_fingerprint_available": false,
+          "capture_bsp_hash_available": false,
+          "landmark_coordinates_annotated": false,
+          "scope": "layout-level and qualitative sampled frame review only"
+        },
+        "by_map": {
+          "shionn_cube_layout_dev01": {
+            "episodes": 1,
+            "event_receipts": {
+              "cube_picked_up": 1,
+              "button_activated": 2,
+              "button_released": 1
+            },
+            "action_counts": {
+              "move_w": 145,
+              "move_a": 10,
+              "move_s": 0,
+              "move_d": 22,
+              "jump": 0,
+              "crouch": 0,
+              "use": 3,
+              "fire_left": 0,
+              "fire_right": 0
+            },
+            "rows": 275
+          },
+          "shionn_cube_layout_dev02": {
+            "episodes": 1,
+            "event_receipts": {
+              "cube_picked_up": 1,
+              "button_activated": 1
+            },
+            "action_counts": {
+              "move_w": 142,
+              "move_a": 24,
+              "move_s": 0,
+              "move_d": 22,
+              "jump": 0,
+              "crouch": 0,
+              "use": 5,
+              "fire_left": 0,
+              "fire_right": 0
+            },
+            "rows": 263
+          },
+          "shionn_cube_layout_dev03": {
+            "episodes": 1,
+            "event_receipts": {
+              "cube_picked_up": 1,
+              "button_activated": 1
+            },
+            "action_counts": {
+              "move_w": 124,
+              "move_a": 18,
+              "move_s": 2,
+              "move_d": 2,
+              "jump": 0,
+              "crouch": 0,
+              "use": 5,
+              "fire_left": 0,
+              "fire_right": 0
+            },
+            "rows": 264
+          },
+          "shionn_cube_layout_dev04": {
+            "episodes": 1,
+            "event_receipts": {
+              "cube_picked_up": 1,
+              "button_activated": 1
+            },
+            "action_counts": {
+              "move_w": 151,
+              "move_a": 33,
+              "move_s": 0,
+              "move_d": 21,
+              "jump": 0,
+              "crouch": 0,
+              "use": 6,
+              "fire_left": 0,
+              "fire_right": 0
+            },
+            "rows": 274
+          }
+        }
       },
       "carry_place": {
         "episodes": 4,
         "action_rows": 1020,
-        "use_ticks": 20,
-        "use_spans": 8,
-        "cleanup_verified": 4,
-        "episode_ids": [
-          "episode_20261201_204442_458673",
-          "episode_20261201_204504_479816",
-          "episode_20261201_204525_180418",
-          "episode_20261201_204545_487005"
-        ]
+        "keyboard_action_positive_ticks": {
+          "move_w": 532,
+          "move_a": 80,
+          "move_s": 2,
+          "move_d": 48,
+          "jump": 0,
+          "crouch": 0,
+          "use": 20,
+          "fire_left": 0,
+          "fire_right": 0
+        },
+        "mouse_dx": {
+          "rows": 1020,
+          "zero": 518,
+          "nonzero": 502,
+          "negative": 245,
+          "positive": 257,
+          "min": -431,
+          "max": 302,
+          "unique_nonzero_values": 209,
+          "abs_nonzero_median": 23.0,
+          "abs_nonzero_p95": 208
+        },
+        "mouse_dy": {
+          "rows": 1020,
+          "zero": 508,
+          "nonzero": 512,
+          "negative": 229,
+          "positive": 283,
+          "min": -134,
+          "max": 109,
+          "unique_nonzero_values": 145,
+          "abs_nonzero_median": 19.0,
+          "abs_nonzero_p95": 71
+        },
+        "event_receipt_counts": {
+          "cube_picked_up": 4,
+          "button_activated": 4
+        },
+        "positive_use_ticks": 20,
+        "use_contiguous_spans": 8,
+        "spatial_coverage": {
+          "layouts": [
+            "shionn_cube_layout_dev01",
+            "shionn_cube_layout_dev02",
+            "shionn_cube_layout_dev03",
+            "shionn_cube_layout_dev04"
+          ],
+          "episodes_per_layout": 1,
+          "start_id_available": false,
+          "configuration_fingerprint_available": false,
+          "capture_bsp_hash_available": false,
+          "landmark_coordinates_annotated": false,
+          "scope": "layout-level and qualitative sampled frame review only"
+        },
+        "by_map": {
+          "shionn_cube_layout_dev01": {
+            "episodes": 1,
+            "event_receipts": {
+              "cube_picked_up": 1,
+              "button_activated": 1
+            },
+            "action_counts": {
+              "move_w": 138,
+              "move_a": 18,
+              "move_s": 2,
+              "move_d": 7,
+              "jump": 0,
+              "crouch": 0,
+              "use": 5,
+              "fire_left": 0,
+              "fire_right": 0
+            },
+            "rows": 265
+          },
+          "shionn_cube_layout_dev02": {
+            "episodes": 1,
+            "event_receipts": {
+              "cube_picked_up": 1,
+              "button_activated": 1
+            },
+            "action_counts": {
+              "move_w": 120,
+              "move_a": 22,
+              "move_s": 0,
+              "move_d": 15,
+              "jump": 0,
+              "crouch": 0,
+              "use": 4,
+              "fire_left": 0,
+              "fire_right": 0
+            },
+            "rows": 239
+          },
+          "shionn_cube_layout_dev03": {
+            "episodes": 1,
+            "event_receipts": {
+              "cube_picked_up": 1,
+              "button_activated": 1
+            },
+            "action_counts": {
+              "move_w": 112,
+              "move_a": 16,
+              "move_s": 0,
+              "move_d": 11,
+              "jump": 0,
+              "crouch": 0,
+              "use": 6,
+              "fire_left": 0,
+              "fire_right": 0
+            },
+            "rows": 226
+          },
+          "shionn_cube_layout_dev04": {
+            "episodes": 1,
+            "event_receipts": {
+              "cube_picked_up": 1,
+              "button_activated": 1
+            },
+            "action_counts": {
+              "move_w": 162,
+              "move_a": 24,
+              "move_s": 0,
+              "move_d": 15,
+              "jump": 0,
+              "crouch": 0,
+              "use": 5,
+              "fire_left": 0,
+              "fire_right": 0
+            },
+            "rows": 290
+          }
+        }
       },
       "interaction_recovery": {
         "episodes": 4,
         "action_rows": 965,
-        "use_ticks": 20,
-        "use_spans": 8,
-        "cleanup_verified": 4,
-        "episode_ids": [
-          "episode_20261201_204608_451448",
-          "episode_20261201_204629_257125",
-          "episode_20261201_204650_449051",
-          "episode_20261201_204709_590423"
-        ]
+        "keyboard_action_positive_ticks": {
+          "move_w": 564,
+          "move_a": 152,
+          "move_s": 0,
+          "move_d": 63,
+          "jump": 0,
+          "crouch": 0,
+          "use": 20,
+          "fire_left": 0,
+          "fire_right": 0
+        },
+        "mouse_dx": {
+          "rows": 965,
+          "zero": 515,
+          "nonzero": 450,
+          "negative": 194,
+          "positive": 256,
+          "min": -452,
+          "max": 308,
+          "unique_nonzero_values": 198,
+          "abs_nonzero_median": 28.0,
+          "abs_nonzero_p95": 235
+        },
+        "mouse_dy": {
+          "rows": 965,
+          "zero": 520,
+          "nonzero": 445,
+          "negative": 194,
+          "positive": 251,
+          "min": -202,
+          "max": 79,
+          "unique_nonzero_values": 149,
+          "abs_nonzero_median": 27,
+          "abs_nonzero_p95": 76
+        },
+        "event_receipt_counts": {
+          "cube_picked_up": 4,
+          "button_activated": 4
+        },
+        "positive_use_ticks": 20,
+        "use_contiguous_spans": 8,
+        "spatial_coverage": {
+          "layouts": [
+            "shionn_cube_layout_dev01",
+            "shionn_cube_layout_dev02",
+            "shionn_cube_layout_dev03",
+            "shionn_cube_layout_dev04"
+          ],
+          "episodes_per_layout": 1,
+          "start_id_available": false,
+          "configuration_fingerprint_available": false,
+          "capture_bsp_hash_available": false,
+          "landmark_coordinates_annotated": false,
+          "scope": "layout-level and qualitative sampled frame review only"
+        },
+        "by_map": {
+          "shionn_cube_layout_dev01": {
+            "episodes": 1,
+            "event_receipts": {
+              "cube_picked_up": 1,
+              "button_activated": 1
+            },
+            "action_counts": {
+              "move_w": 128,
+              "move_a": 31,
+              "move_s": 0,
+              "move_d": 4,
+              "jump": 0,
+              "crouch": 0,
+              "use": 5,
+              "fire_left": 0,
+              "fire_right": 0
+            },
+            "rows": 240
+          },
+          "shionn_cube_layout_dev02": {
+            "episodes": 1,
+            "event_receipts": {
+              "cube_picked_up": 1,
+              "button_activated": 1
+            },
+            "action_counts": {
+              "move_w": 146,
+              "move_a": 28,
+              "move_s": 0,
+              "move_d": 12,
+              "jump": 0,
+              "crouch": 0,
+              "use": 5,
+              "fire_left": 0,
+              "fire_right": 0
+            },
+            "rows": 247
+          },
+          "shionn_cube_layout_dev03": {
+            "episodes": 1,
+            "event_receipts": {
+              "cube_picked_up": 1,
+              "button_activated": 1
+            },
+            "action_counts": {
+              "move_w": 128,
+              "move_a": 62,
+              "move_s": 0,
+              "move_d": 10,
+              "jump": 0,
+              "crouch": 0,
+              "use": 5,
+              "fire_left": 0,
+              "fire_right": 0
+            },
+            "rows": 201
+          },
+          "shionn_cube_layout_dev04": {
+            "episodes": 1,
+            "event_receipts": {
+              "cube_picked_up": 1,
+              "button_activated": 1
+            },
+            "action_counts": {
+              "move_w": 162,
+              "move_a": 31,
+              "move_s": 0,
+              "move_d": 37,
+              "jump": 0,
+              "crouch": 0,
+              "use": 5,
+              "fire_left": 0,
+              "fire_right": 0
+            },
+            "rows": 277
+          }
+        }
       }
     },
     "cleanup": {
@@ -1381,6 +1755,26 @@
       "ordinary starts on four known layouts",
       "not independent evaluation",
       "event receipts are candidate frame brackets, not causal labels"
-    ]
+    ],
+    "interaction_semantics": {
+      "puzzle_event_receipts_total": 26,
+      "cube_picked_up_receipts": 12,
+      "button_activated_receipts": 13,
+      "button_released_receipts": 1,
+      "positive_use_action_ticks": 59,
+      "contiguous_positive_use_spans": 24,
+      "meaning": "Receipts are engine-log milestones; use ticks and spans are human action labels. No exact action-to-render causality or stable-placement labels are asserted."
+    },
+    "spatial_coverage": {
+      "physical_sessions": 1,
+      "session_id": "human-skills-2026-12-session01",
+      "development_layouts": 4,
+      "episodes_per_layout_per_focus": 1,
+      "start_id_or_named_start": null,
+      "configuration_fingerprints": null,
+      "capture_bsp_hashes": null,
+      "coordinate_annotations": 0,
+      "conclusion": "Four known layouts have one ordinary-start clip for each focus category. This adds layout-level visual variety but does not measure within-layout start, heading, or object-coordinate diversity."
+    }
   }
 }

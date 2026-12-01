@@ -79,8 +79,8 @@ Repository stabilization baseline: checkout branched from `df9bceff3f173f5343c18
   for the four added clips were offline-validated against cache frame counts
   and the trainer contract.
   Commit `cbd5ee0` is pushed to the explicit organization topic branch.
-  No training was run; the held-out session02 and targeted skill batch remain
-  the next evidence needed to determine whether a new fit is worthwhile.
+  No training was run. Session02 and Assignment B are now recorded separately;
+  the next-cycle decision is summarized in the active queue and below.
   Capture-time BSP hashes for these four clips are unavailable. The
   `cleanup.json` timestamp (15:51:17Z) predates the episode
   metadata timestamps (16:01:30Z–16:02:21Z), so that sidecar is not evidence
@@ -118,7 +118,17 @@ Repository stabilization baseline: checkout branched from `df9bceff3f173f5343c18
   interaction and correction, so they are excluded from the proposal pending a
   genuine recovery batch. Input release succeeded in all runs; menu return was
   verified in 10/12, while the first two Source acknowledgement timeouts remain
-  unverified. No training was run. See
+  unverified. A bounded offline code/artifact review found that cleanup sends
+  `disconnect`, then polls the nonblocking netconsole for two seconds for a
+  Source disconnect response. Both timeouts record `command_sent=true`, empty
+  output, successful input release, and closed virtual devices. The later ten
+  runs received the expected `Dropped <player> from server` response (preceded
+  by a recurring Source warning). Evidence identifies a missing acknowledgement,
+  not an input-release failure; it cannot establish whether the first two
+  disconnects changed the rendered screen. No reproducible cause supports
+  changing the timeout or cleanup code, and no new live run was made. Treat
+  these two menu returns as unverified, but not a blocker to offline work.
+  No training was run. See
   `docs/proposals/puzzle_bc_human_skill_batch_session01_train_proposal_20261201.json`
   and the `human_skill_batch_session01` section of
   `docs/reviews/puzzle_bc_dataset_statistics_20261201.json`.

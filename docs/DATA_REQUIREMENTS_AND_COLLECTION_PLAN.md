@@ -273,7 +273,12 @@ approve membership.
 
 The `human-skills-2026-12-session01` sitting produced all 12 requested clips,
 one per map/category pair. All 12 are capture-valid `goal_reached` recordings
-with 3,061 aligned action rows and 24 positive-`use` spans (59 positive ticks).
+with 3,061 aligned action rows. Keyboard counts are 1,658 forward, 317 left,
+178 right, 4 backward, and 59 positive `use` ticks; jump, crouch, and portal
+fire were unused. The action labels contain 24 contiguous `use` spans. Separately,
+engine logs recorded 12 `cube_picked_up`, 13 `button_activated`, and one
+`button_released` receipt. Receipts, spans, and ticks are distinct measures;
+none provides exact action-to-render causality or a stable-placement label.
 Every video is 1920×1080 at 24 FPS; frame counts match action rows, frame
 indices and source IDs are contiguous, sample times increase, and there are no
 reused frames or input discards. `collection_focus` records the intended
@@ -297,8 +302,10 @@ Collect a distinct recovery batch with one benign missed pickup or missed
 seating followed by correction on each layout; do not deliberately drop a cube
 into an unsafe location. Candidate event frames are only timestamp brackets,
 not exact action/render causality. All 12 clips come from one physical sitting
-and ordinary starts on four known layouts; they do not establish within-map
-start diversity or independent evaluation.
+and ordinary starts on four known layouts; each layout has one clip per
+focus category. No start IDs, configuration fingerprints, BSP hashes, or
+object/button pixel coordinates were recorded, so the campaign adds no measured
+within-map spatial coverage or independent evaluation.
 
 Input release and virtual-device detach succeeded for all 12 runs. Ten cleanup
 records verified menu return, including the final run. The first two records
@@ -402,14 +409,16 @@ session, including failures and missing success targets. The later autonomous
 gameplay evaluation still requires its own live authorization and must use the
 frozen learned policy to make meaningful actions.
 
-**Human recording order:** Assignment A session02 is complete and its runner
-verified main-menu return. In a separate later sitting collect the 12-clip
-Assignment B train-candidate skill batch. After that batch is reviewed, decide
-whether the first bounded training cycle has adequate coverage. After the first
-training cycle and before inspecting Assignment C labels, freeze the selected checkpoint
-and scoring procedure, then collect Assignment C across its two sittings. The
+**Human recording order:** Assignment A session02 and Assignment B are complete.
+First resolve train-only membership for the eight reviewed Assignment B
+approach/pickup and carry/place clips, and collect the four prepared
+interaction-recovery corrections in one new sitting. These targeted clips add
+the missing error-correction decisions without waiting for the full provisional
+quotas. Then run one bounded offline comparison against v4 validation. After
+selecting and freezing a checkpoint, action decoding, scoring code, and
+thresholds, collect Assignment C across two separate physical sessions. The
 missing named-start recording remains worth locating for configuration-level
-coverage but no longer gates this known-layout independent-session evaluation.
+coverage but does not gate this known-layout, session-independent evaluation.
 
 ## Capability coverage plan
 
