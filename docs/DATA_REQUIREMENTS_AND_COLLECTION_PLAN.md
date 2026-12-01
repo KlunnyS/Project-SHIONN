@@ -161,40 +161,49 @@ deadline.
 
 #### Assignment B — first targeted skill batch (12 clips)
 
-Use the template below once per selected map. Replace `dev01` through `dev04`,
-the skill name, duration, and output directory. For the approved first diversity pass, capture one reviewed candidate per map in each of three categories: approach/pickup, carry/place, and interaction/recovery (12 clips total). Use `--max-attempts 1` per map invocation so the first pass does not create unreviewed duplicate attempts. Prioritize diversity rather than filling the numeric target with
-repeats from one view. Press `K` after each targeted event to save the current
-segment and continue; stop the invocation after the desired attempts or let the
-cap return the game to the menu.
+Run this exact batch only after Portal 2 is confirmed at the main menu. It starts
+one bounded invocation for each map/category pair. Reuse the one session ID for
+all twelve commands in this physical sitting. The commands passed offline
+`parse_args()` and `validate_args()`; this does not verify live capture or
+cleanup.
 
 ```bash
-.venv/bin/python record_dataset.py \
-  --map shionn_cube_layout_dev01 --episodes 0 --max-attempts 1 \
-  --duration 60 --ordered-camera-frames --skill-focus approach_pickup \
-  --collection-session-id human-skills-2026-12-session01 \
-  --episodes-root model_attempts/human_skill_campaign_v1/approach_pickup/dev01
+set -euo pipefail
+session=human-skills-2026-12-session01
+maps=(shionn_cube_layout_dev01 shionn_cube_layout_dev02 shionn_cube_layout_dev03 shionn_cube_layout_dev04)
+for skill in approach_pickup carry_place interaction_recovery; do
+  case "$skill" in
+    approach_pickup) duration=60 ;;
+    carry_place) duration=90 ;;
+    interaction_recovery) duration=120 ;;
+  esac
+  for map in "${maps[@]}"; do
+    printf 'Recording %s on %s\n' "$skill" "$map"
+    .venv/bin/python record_dataset.py \
+      --map "$map" --episodes 0 --max-attempts 1 \
+      --duration "$duration" --ordered-camera-frames \
+      --skill-focus "$skill" --collection-session-id "$session" \
+      --episodes-root "model_attempts/human_skill_campaign_v1/$skill/$map"
+  done
+done
 ```
 
-Use the same `--collection-session-id human-skills-2026-12-session01` across all 12 per-map/per-skill commands in this one physical sitting. Change the ID for a later sitting. Complete all four maps for a category before starting the next category. After this first session, inspect the clips and adjust remaining counts based on action/event coverage rather than proceeding directly toward the provisional 30-clip targets. Use `approach_pickup` (60 s), `carry_place` (90 s),
-`interaction_recovery` (120 s), or `search_reacquisition` (90 s). For each
-targeted category, cover all four development layouts before repeating a
-layout. A clip may contain more than one behavior; retain the continuous
-context and later annotate the actual event. Do not use `eval01`.
+This produces at most one segment per map/category (12 total). Press physical
+`K` after the target behavior plus its correction/outcome, retaining 5–10 seconds
+of preceding context. A clip may end as a failed or incomplete skill attempt;
+`--skill-focus` records intent and `K` records an integrity-checked segment, not
+success or frame-level labels. Keep failed attempts. Do not deliberately create
+unsafe drops. For diversity, vary cube bearing/range and approach direction;
+carried-cube visibility, pad bearing and release timing; and failed pickup or
+missed seating followed by recovery. Complete all four maps in one category
+before moving to the next. After reviewing this first batch, adjust future
+counts from action/event coverage instead of filling quotas with repetitions.
+Allow about 45–75 minutes for this sitting.
 
-
-**First bounded human skill batch.** On each of `dev01`–`dev04`, record one
-`approach_pickup` segment (60 s), one `carry_place` segment (90 s), and one
-`interaction_recovery` segment (120 s), using the command template with the
-category-specific focus, duration, and output path. Keep each clip continuous;
-press `K` after the target event plus its correction/outcome. Preserve 5–10 s
-of preceding context. Across the four layouts, vary cube bearing/range and
-approach direction; carried cube visibility and pad bearing/release timing;
-and failed pickup or missed seat followed by recovery. Do not deliberately
-create unsafe drops. This is 12 clips, expected human effort about 45–75 min
-including map transitions. Accept a clip only after ordered video/action
-alignment, target behavior, context, and failure/success outcome have been
-reviewed. These clips feed a later train-only skill cache proposal; they are
-not automatically approved by recording.
+Accept a candidate only after ordered video/action alignment, target behavior,
+preceding context, and failure/success outcome have been reviewed. These clips
+feed a later train-only skill cache proposal; recording does not automatically
+approve membership.
 
 For the exact action coverage and current split counts see
 [`puzzle_bc_dataset_statistics_20261201.json`](reviews/puzzle_bc_dataset_statistics_20261201.json).
