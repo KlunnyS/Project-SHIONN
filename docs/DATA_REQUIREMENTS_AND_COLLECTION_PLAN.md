@@ -132,8 +132,13 @@ milestone emission has not been confirmed in a live human capture. When present,
 `--log-puzzle-progress` records pickup/button activation/release events with a
 `time.monotonic()` receive time that shares the action CSV's monotonic clock;
 use these as candidate frame-boundary cues for visual review, not as policy
-inputs or automatic semantic labels. Missing events do not invalidate an
-otherwise valid recording.
+inputs or automatic semantic labels. The cache loader consumes only screenshot
+arrays and action arrays; `puzzle_events` is not read by the model pipeline.
+When using the recurrent phase head, `--puzzle-phase-labels` separately requires
+reviewed `[pickup_frame, placement_frame]` boundaries (or `null`) for every
+active episode. Event times may guide frame review, but each boundary must be
+visually checked and written to that explicit annotation file. Missing events
+do not invalidate an otherwise valid recording.
 
 #### Assignment A session 1 capture review — 2026-12-01
 
