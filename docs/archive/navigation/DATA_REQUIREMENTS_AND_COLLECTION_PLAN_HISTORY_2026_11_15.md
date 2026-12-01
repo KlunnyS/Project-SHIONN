@@ -1,4 +1,4 @@
-> Historical record. Use [the current navigation guide](../../NAVIGATION.md) for operational instructions.
+> Historical record. Use [the current navigation guide](NAVIGATION.md) for operational instructions.
 
 # Data requirements and collection plan
 

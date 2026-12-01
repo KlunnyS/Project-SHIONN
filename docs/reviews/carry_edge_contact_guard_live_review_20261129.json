@@ -1,0 +1,68 @@
+{
+  "schema": "shionn_carry_edge_contact_guard_review_v1",
+  "date_utc": "2026-11-29",
+  "purpose": "Investigate and guard against release after held-cube glow is mistaken for pad activation while the cube is off-center.",
+  "map": "shionn_cube_button_v1",
+  "checkpoint": "docs/local/puzzle-first-completion-k3mUjQ/pilot.pt",
+  "checkpoint_sha256": "e6f34e08025e4b06fd4f5a565bd030cb30c15e68e8ae895a1394e45cc3540b46",
+  "failed_release_evidence": {
+    "attempt_dir": "model_attempts/continuity_pad_tracking_live_20261129",
+    "controller": "MemoryAwareCubeCarry",
+    "ticks": 410,
+    "stop_reason": "placement_visual_uncertain",
+    "release_tick": 374,
+    "release_candidate": {
+      "x": 0.6240433673469388,
+      "y": 0.7985260770975057,
+      "area": 147,
+      "confidence": 0.98
+    },
+    "other_visible_pad_component": {
+      "x": 0.7731031659388646,
+      "y": 0.903178068898593,
+      "area": 229,
+      "confidence": 1.0
+    },
+    "activation_pixels": 818,
+    "activation_center_x": 0.49922830073349633,
+    "horizontal_separation": 0.12481506673347568,
+    "visual_review": "Video shows the cube held left of the red pressure button. After release it fell to the floor left of the button and returned blue; placement was missed.",
+    "attempt_log_sha256": "a391228ab1ccfc89e871efa50aaef20642655e1aa7d1684d72aeccb52c38ab71",
+    "video": "model_attempts/continuity_pad_tracking_live_20261129/attempt_20261129_201609_468424.mp4",
+    "cleanup_status": "verified"
+  },
+  "correction": {
+    "files": [
+      "models/imitation/cube_carry.py",
+      "run_imitation.py"
+    ],
+    "behavior": "When placement is enabled outside staged-contact mode, activate the edge-contact veto by default. When a visible pad cue and held-cube activation cue differ horizontally by more than 0.12, do not let held activation authorize release, regardless of pad-component size. The effective setting is recorded in attempt metadata.",
+    "scope": "This guards one false release path. It does not yet center the held cube over the pad or solve pad tracking under occlusion."
+  },
+  "offline_verification": {
+    "command": ".venv/bin/python -m unittest tests.test_cube_carry tests.test_memory_aware_carry -q",
+    "result": "56 tests passed",
+    "regression_case": "Fragmented pad component at x=0.624, area 147 with held activation center x=0.499 is rejected as edge contact."
+  },
+  "guarded_live_attempt": {
+    "attempt_dir": "model_attempts/edge_contact_guard_live_20261129",
+    "controller": "MemoryAwareCubeCarry",
+    "edge_contact_guard": true,
+    "ticks": 436,
+    "stop_reason": "placement_reposition_budget",
+    "use_ticks": [137],
+    "interpretation": "The sole use command was the pickup interaction; no placement release occurred. held_contact_stable remained zero, so the run did not demonstrate the edge veto firing. It confirms the effective guard configuration and a no-release stop at the bounded reposition deadline, but does not verify placement.",
+    "controller_source_sha256": {
+      "run_imitation.py": "06afcb0684e709f08c494f162b5838c5351ff3661ab5935e2dc5e6a87b927af7",
+      "models/imitation/cube_carry.py": "0c64c6a8dde1f6fd73d7df67e7d2167c056c2bc02f9790ddfbdcf6cbfadb80d6"
+    },
+    "attempt_log_sha256": "d0aa4ae0ba520e97ba83cd712e011a60bd9672fbe6a2f245b0c025e9cd0f447e",
+    "video": "model_attempts/edge_contact_guard_live_20261129/attempt_20261129_202027_442923.mp4",
+    "video_sha256": "549351931f587d14c51bbdaa6ead668d01927e573df8a6985f1818853b7f179f",
+    "cleanup": "model_attempts/edge_contact_guard_live_20261129/cleanup.json",
+    "cleanup_sha256": "67dae4c43113cab7e847e70fd4c0a53e72f8e201f2236de8998bf7b7749fe72c",
+    "cleanup_status": "verified",
+    "main_menu_return": "verified"
+  },
+  "decision": "Keep the veto in the non-staged placement path. Do not claim a placement improvement. Next placement work must address approaching the actual pad center and maintaining its identity under cube occlusion; placement remains unverified."
+}

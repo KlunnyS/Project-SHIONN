@@ -1,11 +1,13 @@
 # Training runbook
 
-> Current navigation work: [status](NAVIGATION.md), [paired collection](PAIRED_VISUAL_GOAL_COLLECTION_2026_11_15.md), [data plan](DATA_REQUIREMENTS_AND_COLLECTION_PLAN.md). Dated results/schedules below remain historical records, not authorization to launch a new experiment.
+For current puzzle priorities, use [next actions](NEXT_ACTIONS.md). Dated run
+records below preserve prior commands and outcomes. Use the [puzzle operating
+guide](guides/CUBE_BUTTON_PUZZLE.md) for cube-button capture and scoring.
 
 This is the operational source of truth for training SHIONN's current behavior
 cloning policy on the local Arch Linux workstation. For model design and data
-contracts, see the [program guide](PROGRAM_GUIDE.md). For every trainer flag,
-see the [CLI reference](CLI_REFERENCE.md).
+contracts, see the [program guide](architecture/PROGRAM_GUIDE.md). For every trainer flag,
+see the [CLI reference](guides/CLI_REFERENCE.md).
 
 ## Historical balanced-data training status (2026-10-04)
 
@@ -139,7 +141,7 @@ baseline until repeated clean trials are available.
 
 ## Preflight checks
 
-For new training runs, the [frozen split](DATA_SPLIT.md) is enforced by default.
+For new training runs, the [frozen split](guides/DATA_SPLIT.md) is enforced by default.
 The historical commands below document runs started before that manifest was
 introduced; the same test11/test12 holdouts are now selected automatically.
 
@@ -345,7 +347,7 @@ The matched 90/5/5 candidate has also completed four epochs and 121,276 steps.
 Its best epoch is 3, with validation loss 2.74413; epoch 4 worsened to 2.85681.
 Saved settings match the control apart from the intended correction grouping.
 Do not claim navigation improvement from these losses; neither new checkpoint
-has a live score yet. See [the comparison](GROUP_SAMPLING_COMPARISON_2026_10_31.md).
+has a live score yet. See [the comparison](archive/training/GROUP_SAMPLING_COMPARISON_2026_10_31.md).
 Paired expert-frame scoring also did not support the grouped recipe: exact
 binary match fell from 84.43% to 83.52% and horizontal MAE rose from 6.503 to
 6.744. Do not automatically start a higher correction fraction or promote the
@@ -422,7 +424,7 @@ Status verified 2026-11-02: **both arms completed in 11m27s**, each at 1,000
 updates with full evaluation. `paired_complete` is true and the parent model
 is unchanged. The boost did not improve the initial all-zero decisions: both
 endpoints still predict idle at the first recovery frame in 6/6 assessment clips.
-See [the result review](GROUP_SAMPLING_COMPARISON_2026_10_31.md).
+See [the result review](archive/training/GROUP_SAMPLING_COMPARISON_2026_10_31.md).
 The commands below document the completed experiment; its default output now
 exists, so **do not rerun it** or extend it automatically.
 
@@ -431,7 +433,7 @@ run. Default invocation prints a plan without
 constructing a GPU model, changing weights or creating an output directory:
 
 ```bash
-.venv/bin/python run_recovery_probe.py
+.venv/bin/python -m scripts.experiments.run_recovery_probe
 ```
 
 Both arms start independently from the exact weights in
@@ -470,7 +472,7 @@ systemd-run --user --unit=shionn-recovery-probe-v1 --collect \
   -p LimitNOFILE=8192 -p MemoryHigh=16G -p MemoryMax=20G -p MemorySwapMax=2G \
   -p RuntimeMaxSec=20min -p TimeoutStopSec=1s \
   /home/user/Documents/GitHub/Project-SHIONN/.venv/bin/python -u \
-  run_recovery_probe.py --execute
+  scripts/experiments/run_recovery_probe.py --execute
 ```
 
 Monitor with:
@@ -531,7 +533,7 @@ at evaluation increased idle predictions from 19/144 to 84/144 frames. This
 shows sensitivity to history, but removes legitimate motion cues and introduces
 distribution shift; it does not prove a cause or that augmentation will help.
 
-`run_recovery_history_probe.py` tests one hypothesis: repeat the newest RGB image
+`scripts/experiments/run_recovery_history_probe.py` tests one hypothesis: repeat the newest RGB image
 across all four history slots on 50% of sampled recovery draws, keeping the
 expert target. Base and proactive-turn samples stay unchanged. The verified
 sample order produces 221 augmented draws out of 424 recovery draws; total
@@ -550,7 +552,7 @@ including preparation/evaluation and a **12-minute outer limit**. No extension
 or automatic retry follows a timeout. Default invocation only prints the plan:
 
 ```bash
-.venv/bin/python run_recovery_history_probe.py
+.venv/bin/python -m scripts.experiments.run_recovery_history_probe
 ```
 
 Preparation checks: all 228 project tests pass, including nine new CPU synthetic
@@ -567,7 +569,7 @@ systemd-run --user --unit=shionn-recovery-history-probe-v1 --collect \
   -p LimitNOFILE=8192 -p MemoryHigh=16G -p MemoryMax=20G -p MemorySwapMax=2G \
   -p RuntimeMaxSec=12min -p TimeoutStopSec=1s \
   /home/user/Documents/GitHub/Project-SHIONN/.venv/bin/python -u \
-  run_recovery_history_probe.py --execute
+  scripts/experiments/run_recovery_history_probe.py --execute
 ```
 
 Follow with `journalctl --user -u shionn-recovery-history-probe-v1 -f`.
@@ -586,7 +588,7 @@ ran near 24 Hz. Saved-video motion analysis did not identify a consistent label
 shift. Capture receive timing was absent, so frame age/reuse remained unknown.
 Diagnostics have now been added, without changing labels, model or controls.
 No training or game action was launched. See the
-[audit and one short manual timing check](HISTORY_TIMING_AUDIT_2026_11_02.md).
+[audit and one short manual timing check](archive/timing_and_input/HISTORY_TIMING_AUDIT_2026_11_02.md).
 Keep this diagnostic recording outside all frozen gradient and assessment data.
 
 The user subsequently completed the 20-second manual calibration (481 aligned
@@ -631,7 +633,7 @@ Historical rationale and protocol: the timing/learning audit found
 training recordings. This diagnostic tests whether that warm start can fit
 these known examples under a concentrated fixed budget before another full run.
 
-`run_recovery_fit_probe.py` reads only the 31 frozen-v3 recovery TRAIN clips,
+`scripts/experiments/run_recovery_fit_probe.py` reads only the 31 frozen-v3 recovery TRAIN clips,
 selecting each first active action and repeating its newest RGB across all four
 history slots. It keeps their targets and source mouse bins unchanged. Exact
 duplicate inputs with conflicting encoded labels are rejected; none exist in
@@ -655,7 +657,7 @@ report is saved; no model checkpoint or optimizer state is written, and the
 source/current model stays untouched. Default invocation only prints the plan:
 
 ```bash
-.venv/bin/python run_recovery_fit_probe.py
+.venv/bin/python -m scripts.experiments.run_recovery_fit_probe
 ```
 
 Historical execution command (completed; existing output is refused):
@@ -666,7 +668,7 @@ systemd-run --user --unit=shionn-recovery-fit-probe-v1 --collect \
   -p LimitNOFILE=8192 -p MemoryHigh=16G -p MemoryMax=20G -p MemorySwapMax=2G \
   -p RuntimeMaxSec=5min -p TimeoutStopSec=1s \
   /home/user/Documents/GitHub/Project-SHIONN/.venv/bin/python -u \
-  run_recovery_fit_probe.py --execute
+  scripts/experiments/run_recovery_fit_probe.py --execute
 ```
 
 Follow with `journalctl --user -u shionn-recovery-fit-probe-v1 -f`.
@@ -707,7 +709,7 @@ report-only fit diagnostic reached 31/31 correct actions on known stationary
 recovery starts. That supports testing a mixed candidate; it does not establish
 recovery transfer or navigation preservation.
 
-`run_stationary_replay.py` starts from the saved
+`scripts/experiments/run_stationary_replay.py` starts from the saved
 `recovery_history_probe_v1/endpoint.pt`, using a fresh AdamW optimizer, LR
 `5e-5`, batch 8 and exactly 2,000 updates. Each batch contains two repeated-current
 RGB recovery starts and six regular frames. The 31 starts come only from frozen
@@ -746,13 +748,13 @@ limit**. Runtime is not verified on the real GPU until the user executes it.
 Default invocation only validates data and prints the plan:
 
 ```bash
-.venv/bin/python run_stationary_replay.py
+.venv/bin/python -m scripts.experiments.run_stationary_replay
 ```
 
 Run from the project directory (one line):
 
 ```bash
-systemd-run --user --unit=shionn-stationary-replay-v1 --collect -p WorkingDirectory="$PWD" -p LimitNOFILE=8192 -p MemoryHigh=16G -p MemoryMax=20G -p MemorySwapMax=2G -p RuntimeMaxSec=14min -p TimeoutStopSec=1s "$PWD/.venv/bin/python" -u run_stationary_replay.py --execute
+systemd-run --user --unit=shionn-stationary-replay-v1 --collect -p WorkingDirectory="$PWD" -p LimitNOFILE=8192 -p MemoryHigh=16G -p MemoryMax=20G -p MemorySwapMax=2G -p RuntimeMaxSec=14min -p TimeoutStopSec=1s "$PWD/.venv/bin/python" -u scripts/experiments/run_stationary_replay.py --execute
 ```
 
 Follow with `journalctl --user -u shionn-stationary-replay-v1 -f`.
@@ -793,7 +795,7 @@ screen, these mixed sustained results justify a small six-attempt user-run
 autonomous comparison of the existing deployed/replay checkpoints before more
 training. This is a smoke comparison, not promotion evidence by itself. The
 proposed clean-source paired training experiment is deferred, not scheduled.
-See the [protocol and prepared live command](RECOVERY_TRANSFER_PROTOCOL_2026_11_03.md).
+See the [protocol and prepared live command](archive/navigation/RECOVERY_TRANSFER_PROTOCOL_2026_11_03.md).
 Only `--plan-only` was executed by the agent; the user runs all game work.
 
 ## Prepared turn-onset comparison — 2026-11-03
@@ -806,7 +808,7 @@ proactive clips versus 4,000 recovery starts. This is recent-run exposure, not
 lifetime exposure; existing models still reproduce much of the trained turning
 signal. Sampling is a hypothesis to test, not an established cause.
 
-`run_turn_onset_comparison.py` tests one factor with two matched arms:
+`scripts/experiments/run_turn_onset_comparison.py` tests one factor with two matched arms:
 
 - `whole_episode`: proactive frames sampled from whole usable recordings.
 - `onset_window`: proactive frames sampled from
@@ -868,13 +870,13 @@ or used different sources/recipes and cannot establish this effect.
 Default invocation only prints the validated plan:
 
 ```bash
-.venv/bin/python run_turn_onset_comparison.py
+.venv/bin/python -m scripts.experiments.run_turn_onset_comparison
 ```
 
 Run from the project directory, as one line:
 
 ```bash
-systemd-run --user --unit=shionn-turn-onset-comparison-v1 --collect -p WorkingDirectory="$PWD" -p LimitNOFILE=8192 -p MemoryHigh=16G -p MemoryMax=20G -p MemorySwapMax=2G -p RuntimeMaxSec=20min -p TimeoutStopSec=1s "$PWD/.venv/bin/python" -u run_turn_onset_comparison.py --execute
+systemd-run --user --unit=shionn-turn-onset-comparison-v1 --collect -p WorkingDirectory="$PWD" -p LimitNOFILE=8192 -p MemoryHigh=16G -p MemoryMax=20G -p MemorySwapMax=2G -p RuntimeMaxSec=20min -p TimeoutStopSec=1s "$PWD/.venv/bin/python" -u scripts/experiments/run_turn_onset_comparison.py --execute
 ```
 
 Follow with `journalctl --user -u shionn-turn-onset-comparison-v1 -f`.

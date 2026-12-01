@@ -92,10 +92,10 @@ The recorder's `--episodes N` means N goal-reached episodes per map; failed
 attempts are retained and retried on that map. `--max-attempts` is a total
 finalized-attempt cap. `--skill-focus` records intended focus only; it is not a
 frame-level annotation or automatic training label. Time-limit captures require
-review and explicit membership approval before fitting. When one physical
-recording sitting spans multiple per-map recorder processes, pass the same
-`--collection-session-id` to every process so split logic keeps the clips in one
-session group; use a new ID for a later sitting.
+review and explicit membership approval before fitting.
+When one physical recording sitting spans multiple per-map recorder processes,
+pass the same `--collection-session-id` to every process so split logic keeps
+the clips in one session group; use a new ID for a later sitting.
 
 ## Repository stabilization and GitHub
 

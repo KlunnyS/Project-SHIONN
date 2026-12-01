@@ -1,0 +1,71 @@
+{
+  "schema": "shionn_button_loss_probe_early_memory_review_v1",
+  "date_utc": "2026-11-28",
+  "purpose": "Review of the early-handoff MemoryAwareCubeCarry button-loss diagnostic. This is a controlled reacquisition result, not teacher calibration, training data, or full-puzzle evaluation.",
+  "environment": {
+    "map": "shionn_cube_button_v1",
+    "checkpoint_sha256": "e6f34e08025e4b06fd4f5a565bd030cb30c15e68e8ae895a1394e45cc3540b46",
+    "resolution": "1280x720",
+    "fps": 24,
+    "probe": {
+      "visible_observations_before_probe": 12,
+      "mouse_step": 32,
+      "turn_updates": 9,
+      "missing_frames": 3,
+      "memory_confidence_floor": 0.6
+    }
+  },
+  "baseline": {
+    "controller": "CubeCarry",
+    "log": "model_attempts/button_loss_probe_fixed_baseline_20261128.8MCYQB/attempt.jsonl",
+    "log_sha256": "f7be3fbdc383c8e146e71d86fdbe3ab526a772e0ee3ac0b79f3278e8975f5e5b",
+    "ticks": 239,
+    "pickup_confirmed_tick": 153,
+    "probe_started_tick": 218,
+    "stop_reason": "button_occlusion_budget",
+    "button_reacquired": false,
+    "cleanup": "verified main-menu return; Portal 2 remained running"
+  },
+  "memory_early_handoff": {
+    "controller": "MemoryAwareCubeCarry",
+    "log": "model_attempts/button_loss_probe_early_memory_20261128.QpMHC4/attempt.jsonl",
+    "log_sha256": "dcc09eb276989ace3e4b0e75df1245228a5cc48e9c1cb898df9b63bb18c2cb37",
+    "video": "model_attempts/button_loss_probe_early_memory_20261128.QpMHC4/attempt_20261128_224351_149045.mp4",
+    "video_sha256": "47f0859596b443e2d8304d8c4e567ca26e596289b3fdc1d0a58e14bcc1241dc4",
+    "controller_source_sha256": "0cfa099d59d96d83c8c56b6b901023d0dfa9bd2d8f590d8aecf71c1f0627d012",
+    "ticks": 1080,
+    "pickup_confirmed_tick": 169,
+    "probe_started_tick": 223,
+    "reacquisition": {
+      "tick_238": {
+        "candidate": {"x": 0.9829, "y": 0.4540, "width": 0.0344, "area": 76, "confidence": 0.5067},
+        "button_visible": false,
+        "memory_updates": 7
+      },
+      "tick_239": {
+        "candidate": {"x": 0.9755, "y": 0.4519, "width": 0.05, "area": 120, "confidence": 0.8},
+        "button_visible": true,
+        "memory_updates_after_acquisition": 0
+      },
+      "visual_confirmation": "The saved video frame at approximately 10.0 seconds shows the red floor-button pedestal at the far-right edge, consistent with the tick-239 candidate location. The candidate remains detected at tick 240."
+    },
+    "outcome": "Memory scan reacquired the visually confirmed button after seven active scan updates. The controller continued after reacquisition but reached the 45-second time limit at 1080 ticks; placement and full-puzzle completion were not confirmed.",
+    "focus_losses": 0,
+    "injection_failures": 0,
+    "cleanup": "verified main-menu return; Portal 2 remained running"
+  },
+  "assessment": {
+    "supported": [
+      "The early memory handoff path ran beyond the base button-occlusion stop.",
+      "A screenshot-derived button candidate passed the 0.6 confidence gate and matched the red pad in the saved video.",
+      "The matched baseline ended at button_occlusion_budget without reacquisition, while this memory run continued after reacquisition."
+    ],
+    "not_established": [
+      "A statistical reliability advantage; this is one baseline and one memory attempt.",
+      "Reliable button reacquisition across varied starts or layouts.",
+      "Successful placement, stable button activation after release, or full-puzzle completion.",
+      "Training suitability; this controlled runtime diagnostic is not demonstration data."
+    ]
+  },
+  "training_approval": "Not training data; controlled runtime diagnostic only."
+}

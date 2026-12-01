@@ -1,0 +1,219 @@
+{
+  "schema": "shionn_memory_aware_matched_livepair_review_v1",
+  "date_utc": "2026-11-29",
+  "purpose": "Matched current-source comparison of screenshot-only baseline and memory-aware button reacquisition with controlled target loss.",
+  "scope": "One standard-spawn pair on the fixed pilot map. This is direct verification of one reacquisition, not a reliability estimate or promotion gate.",
+  "shared_conditions": {
+    "map": "shionn_cube_button_v1",
+    "map_bsp_sha256": "d60fee0165612e5d38d10e06430e591aaa4fcbfe13c014a5ca72da5e724f7360",
+    "checkpoint": "docs/local/puzzle-first-completion-k3mUjQ/pilot.pt",
+    "checkpoint_sha256": "e6f34e08025e4b06fd4f5a565bd030cb30c15e68e8ae895a1394e45cc3540b46",
+    "standard_spawn_reload_each_run": true,
+    "capture": "1920x1080 at 24 FPS",
+    "input": "uinput with mouse preflight, focus guard and pointer confinement",
+    "post_preflight_settle_seconds": 3,
+    "duration_limit_seconds": 45,
+    "button_confidence_floor": 0.6,
+    "placement_enabled": false,
+    "exit_traversal_enabled": false,
+    "device": "CPU (the CLI received --device cuda, but runner metadata reports CPU for this rule-based controller)."
+  },
+  "baseline": {
+    "attempt_dir": "model_attempts/memory_fix_livepair_baseline_cuda_20261129",
+    "controller": "CubeCarry",
+    "controller_source_sha256": {
+      "run_imitation.py": "8ec1bd53f629b7aa9bdd2281be67ec05310d68b5de7e49d4985330ea39e1eeb2",
+      "models/imitation/cube_approach.py": "eee946fb901d9261dbe45484118c21da9899f8518e1d20f55754c7945ca524fa",
+      "models/imitation/cube_pickup.py": "d842483865a3694d20044749bc73a5e775b136f2d987b4b4d86f5c8b34684c87",
+      "models/imitation/cube_carry.py": "3c22b0aa5cfd5581e485e903211c5ab19abc8fffede81345adf465f488b01ecc",
+      "models/imitation/cube_heatmap.py": "bf1b7fc734e1c23ba9c2fc817cc55e7dfeb8c0faa5acd2b0b714bea89c49638e",
+      "models/imitation/puzzle_landmarks.py": "7072c61e82f8859cc7c9eff22c8e3a9b5f171114b479d0cbacc958a5fcea968f",
+      "models/imitation/button_loss_probe.py": "b9b6423455566a92992d738d939846c5402fa0bf829b5f5a11bd4a1fd6eca1c6"
+    },
+    "checkpoint": "docs/local/puzzle-first-completion-k3mUjQ/pilot.pt",
+    "checkpoint_sha256": "e6f34e08025e4b06fd4f5a565bd030cb30c15e68e8ae895a1394e45cc3540b46",
+    "map": "shionn_cube_button_v1",
+    "map_bsp_sha256": "d60fee0165612e5d38d10e06430e591aaa4fcbfe13c014a5ca72da5e724f7360",
+    "capture": {
+      "output": "DP-1",
+      "width": 1920,
+      "height": 1080,
+      "fps": 24.0,
+      "model_fps": 24.0,
+      "decision_interval_ticks": 1,
+      "mouse_repeat_semantics": "per_control_tick_delta",
+      "frame_timestamp": "complete_raw_frame_received_in_python",
+      "frame_timing_version": 1
+    },
+    "policy_device": "cpu",
+    "probe_config": {
+      "acquire_frames": 12,
+      "miss_frames": 3,
+      "max_turn_updates": 16,
+      "mouse_step": 32,
+      "minimum_confidence": 0.6,
+      "max_wait_updates": 180
+    },
+    "events": [
+      {
+        "milestone": "cube_picked_up",
+        "tick": 146,
+        "time_utc": "2026-11-29T12:36:24.959600+00:00"
+      }
+    ],
+    "ticks": 221,
+    "stop_reason": "button_occlusion_budget",
+    "focus_losses": 0,
+    "injection_failures": 0,
+    "summary_mean_visual_delta": 6.78861593879976,
+    "attempt_log_sha256": "43255c5d161b92df44a427a8ef4e558a9aa03dec51e25cfd878a2dfc553c4b7a",
+    "video": "model_attempts/memory_fix_livepair_baseline_cuda_20261129/attempt_20261129_133610_199308.mp4",
+    "video_sha256": "74a654f453caf594d63f28c43bdcd6e611523f1e68e6379565a411bf695d113e",
+    "video_frame_count": 222,
+    "cleanup_status": "verified",
+    "cleanup_failures": {},
+    "first_external_pickup_event_tick": 146,
+    "first_screenshot_lift_seen_tick": 150,
+    "probe_loss_confirmed_tick": 207,
+    "probe_visible_updates": 12,
+    "probe_turn_updates": 7,
+    "memory_reacquisition_updates": 0,
+    "outcome": "Base controller stopped at button_occlusion_budget without target reacquisition."
+  },
+  "memory_aware": {
+    "attempt_dir": "model_attempts/memory_fix_livepair_memory_20261129",
+    "controller": "MemoryAwareCubeCarry",
+    "controller_source_sha256": {
+      "run_imitation.py": "8ec1bd53f629b7aa9bdd2281be67ec05310d68b5de7e49d4985330ea39e1eeb2",
+      "models/imitation/cube_approach.py": "eee946fb901d9261dbe45484118c21da9899f8518e1d20f55754c7945ca524fa",
+      "models/imitation/cube_pickup.py": "d842483865a3694d20044749bc73a5e775b136f2d987b4b4d86f5c8b34684c87",
+      "models/imitation/cube_carry.py": "3c22b0aa5cfd5581e485e903211c5ab19abc8fffede81345adf465f488b01ecc",
+      "models/imitation/cube_heatmap.py": "bf1b7fc734e1c23ba9c2fc817cc55e7dfeb8c0faa5acd2b0b714bea89c49638e",
+      "models/imitation/puzzle_landmarks.py": "7072c61e82f8859cc7c9eff22c8e3a9b5f171114b479d0cbacc958a5fcea968f",
+      "models/imitation/memory_aware_carry.py": "e43ddf9c504947ab1375acfe6c8ae69b011659368508578137d39af850d448a6",
+      "models/imitation/visual_memory.py": "ded164aaeda62707ba7b2481f746da8d7566c98f4481caade83db82f3a4a3d88",
+      "models/imitation/button_loss_probe.py": "b9b6423455566a92992d738d939846c5402fa0bf829b5f5a11bd4a1fd6eca1c6"
+    },
+    "checkpoint": "docs/local/puzzle-first-completion-k3mUjQ/pilot.pt",
+    "checkpoint_sha256": "e6f34e08025e4b06fd4f5a565bd030cb30c15e68e8ae895a1394e45cc3540b46",
+    "map": "shionn_cube_button_v1",
+    "map_bsp_sha256": "d60fee0165612e5d38d10e06430e591aaa4fcbfe13c014a5ca72da5e724f7360",
+    "capture": {
+      "output": "DP-1",
+      "width": 1920,
+      "height": 1080,
+      "fps": 24.0,
+      "model_fps": 24.0,
+      "decision_interval_ticks": 1,
+      "mouse_repeat_semantics": "per_control_tick_delta",
+      "frame_timestamp": "complete_raw_frame_received_in_python",
+      "frame_timing_version": 1
+    },
+    "policy_device": "cpu",
+    "probe_config": {
+      "acquire_frames": 12,
+      "miss_frames": 3,
+      "max_turn_updates": 16,
+      "mouse_step": 32,
+      "minimum_confidence": 0.6,
+      "max_wait_updates": 180
+    },
+    "events": [
+      {
+        "milestone": "cube_picked_up",
+        "tick": 150,
+        "time_utc": "2026-11-29T12:37:24.304155+00:00"
+      },
+      {
+        "milestone": "button_activated",
+        "tick": 422,
+        "time_utc": "2026-11-29T12:37:35.645426+00:00"
+      },
+      {
+        "milestone": "button_released",
+        "tick": 428,
+        "time_utc": "2026-11-29T12:37:35.892942+00:00"
+      }
+    ],
+    "ticks": 1071,
+    "stop_reason": "time_limit",
+    "focus_losses": 0,
+    "injection_failures": 0,
+    "summary_mean_visual_delta": 3.541250381772645,
+    "attempt_log_sha256": "ad495f1a18d2570a28b6fbd376022fb0733a3ea3ee7ac44016303618e8b31405",
+    "video": "model_attempts/memory_fix_livepair_memory_20261129/attempt_20261129_133709_609092.mp4",
+    "video_sha256": "b8829948151813396f380bb7e88c449414c1d839e50757fbc8671c5963d37145",
+    "video_frame_count": 1072,
+    "cleanup_status": "verified",
+    "cleanup_failures": {},
+    "first_external_pickup_event_tick": 150,
+    "first_screenshot_lift_seen_tick": 155,
+    "cube_search_deferred_ticks": [
+      146,
+      160
+    ],
+    "cube_search_deferred_tick_count": 15,
+    "pickup_visual_uncertain": false,
+    "cube_recovery_budget_resumes": 0,
+    "button_probe_loss_confirmed_tick": 235,
+    "button_memory_search_ticks": [
+      235,
+      241
+    ],
+    "button_memory_search_updates": 7,
+    "first_trusted_return_tick": 242,
+    "returned_candidate": {
+      "x": 0.9789880952380953,
+      "y": 0.495978835978836,
+      "area": 105,
+      "confidence": 0.7
+    },
+    "visual_review": "Video frame 242 shows the red floor-button/pedestal assembly at the far-right screen edge, consistent with the screenshot-derived candidate.",
+    "post_reacquisition_events": [
+      {
+        "milestone": "button_activated",
+        "tick": 422,
+        "time_utc": "2026-11-29T12:37:35.645426+00:00"
+      },
+      {
+        "milestone": "button_released",
+        "tick": 428,
+        "time_utc": "2026-11-29T12:37:35.892942+00:00"
+      }
+    ],
+    "outcome": "Memory reacquired the screenshot target after 7 updates and continued, but timed out without stable placement or full puzzle completion."
+  },
+  "assessment": {
+    "verified": [
+      "Both controllers reached screenshot-confirmed pickup and tracked the pressure button before the controlled target-loss probe.",
+      "External pickup events preceded the controller screenshot lift confirmation by four and five ticks respectively; these are separate evidence sources.",
+      "The baseline lost the button and stopped at button_occlusion_budget without memory search.",
+      "The current memory-aware source deferred cube search through ticks 146\u2013160 during local pickup confirmation, then visually confirmed lift at tick 155.",
+      "After induced button loss, MemoryAwareCubeCarry searched for seven updates and reacquired a candidate at tick 242. The saved video frame shows the red button/pedestal at the candidate location.",
+      "Both cleanup records verify input release, virtual-device closure, recording finalization and Source main-menu acknowledgement; zero focus losses and injection failures were logged."
+    ],
+    "not_established": [
+      "Repeated reliability across starts/layouts or a statistical advantage.",
+      "Successful stable placement, sustained activation, or full puzzle completion.",
+      "A live cube-reacquisition search: no cube reacquisition updates occurred; only its suppression during pickup confirmation was exercised.",
+      "A live test of recovery-budget resume; the count remained zero."
+    ],
+    "promotion": "Do not promote. Keep issue #36 In Review pending repeated evidence across starts/layouts and continued placement validation."
+  },
+  "visual_contact_sheet": "docs/reviews/memory_aware_reacquisition_current_livepair_20261129.jpg",
+  "visual_contact_sheet_sha256": "d1f524a6fde48027fe84eac002408a5d7ec2b93437d4266a5124fd23a572a32a",
+  "discarded_attempts": [
+    {
+      "attempt": "model_attempts/memory_fix_verify_baseline_20261129",
+      "result": "Interrupted by the user while a human recording was underway; policy/input cleanup ran, but Source did not acknowledge disconnect and the cleanup sidecar records failure. The subsequent human recording invocation got a verified menu acknowledgement; this does not retroactively change this attempt result."
+    },
+    {
+      "attempt": "model_attempts/memory_fix_livepair_baseline_20261129",
+      "result": "Verbose logger raised KeyError on sparse probe action lacking mouse_dy; cleanup verified. Added sparse mouse formatter and regression test."
+    },
+    {
+      "attempt": "model_attempts/memory_fix_livepair_baseline_retry_20261129",
+      "result": "Stopped at approach_stale_action with frame age 101.1 ms, just above the 100 ms threshold; cleanup verified. Not used as a comparison arm."
+    }
+  ]
+}

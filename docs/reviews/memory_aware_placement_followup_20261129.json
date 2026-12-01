@@ -1,0 +1,152 @@
+{
+  "schema": "shionn_memory_aware_placement_followup_review_v1",
+  "date_utc": "2026-11-29",
+  "purpose": "Summarize the two consecutive memory-aware live attempts after pickup-area work, distinguishing transient engine button events from stable placement.",
+  "scope": {
+    "map": "shionn_cube_button_v1",
+    "checkpoint_sha256": "e6f34e08025e4b06fd4f5a565bd030cb30c15e68e8ae895a1394e45cc3540b46",
+    "not_matched_comparison": true,
+    "visual_review": "No new frame-by-frame visual review was performed for this summary; event records establish transient button activation/release, not exact contact geometry."
+  },
+  "attempts": [
+    {
+      "attempt_dir": "model_attempts/memory_aware_near_occlusion_20261129",
+      "mode": "carry_only",
+      "controller": "MemoryAwareCubeCarry",
+      "started_utc": "2026-11-29T19:11:29.270316+00:00",
+      "ticks": 426,
+      "stop_reason": "placement_pose_candidate",
+      "expected_stop_matches": true,
+      "config": {
+        "minimum_pickup_area": 800,
+        "memory_enabled": true,
+        "placement_enabled": false,
+        "early_carry_correction": null,
+        "edge_contact_guard": false
+      },
+      "source_sha256": {
+        "run_imitation.py": "c8a010a7ad218a0f222f3f3e8f0027980806ed667ef04c2032bcdc4f637e0ad7",
+        "models/imitation/cube_approach.py": "eee946fb901d9261dbe45484118c21da9899f8518e1d20f55754c7945ca524fa",
+        "models/imitation/cube_pickup.py": "f9b67829b01f81deeaa2bb010f8e885818e56fa9b42d38fde27ac95de9095074",
+        "models/imitation/cube_carry.py": "3c22b0aa5cfd5581e485e903211c5ab19abc8fffede81345adf465f488b01ecc",
+        "models/imitation/cube_heatmap.py": "bf1b7fc734e1c23ba9c2fc817cc55e7dfeb8c0faa5acd2b0b714bea89c49638e",
+        "models/imitation/puzzle_landmarks.py": "7072c61e82f8859cc7c9eff22c8e3a9b5f171114b479d0cbacc958a5fcea968f",
+        "models/imitation/memory_aware_carry.py": "e43ddf9c504947ab1375acfe6c8ae69b011659368508578137d39af850d448a6",
+        "models/imitation/visual_memory.py": "ded164aaeda62707ba7b2481f746da8d7566c98f4481caade83db82f3a4a3d88"
+      },
+      "progress_events": [
+        {
+          "tick": 145,
+          "milestone": "cube_picked_up"
+        },
+        {
+          "tick": 348,
+          "milestone": "button_activated"
+        },
+        {
+          "tick": 350,
+          "milestone": "button_released"
+        },
+        {
+          "tick": 395,
+          "milestone": "button_activated"
+        },
+        {
+          "tick": 396,
+          "milestone": "button_released"
+        },
+        {
+          "tick": 419,
+          "milestone": "button_activated"
+        },
+        {
+          "tick": 420,
+          "milestone": "button_released"
+        }
+      ],
+      "focus_losses": 0,
+      "injection_failures": 0,
+      "cleanup_status": "verified",
+      "main_menu_cleanup": "verified",
+      "attempt_log_sha256": "1f7c2a49982e33f64d68087029ee6a588ca11a81bb099f16e222b31444db8686",
+      "video_sha256": "f1ea07f045bcd15f92e4ace09673558e5e3ea97e528e4028a8fc755965514bb1",
+      "cleanup_sha256": "e8f935a5e232a810e9f9a5753d6efae552eac95be25e6a83c8adeebcdffd1bd2"
+    },
+    {
+      "attempt_dir": "model_attempts/memory_aware_place_trial_20261129",
+      "mode": "release_enabled",
+      "controller": "MemoryAwareCubeCarry",
+      "started_utc": "2026-11-29T19:12:53.805801+00:00",
+      "ticks": 517,
+      "stop_reason": "placement_reposition_budget",
+      "expected_stop_matches": true,
+      "config": {
+        "minimum_pickup_area": 800,
+        "memory_enabled": true,
+        "placement_enabled": true,
+        "early_carry_correction": null,
+        "edge_contact_guard": false
+      },
+      "source_sha256": {
+        "run_imitation.py": "c8a010a7ad218a0f222f3f3e8f0027980806ed667ef04c2032bcdc4f637e0ad7",
+        "models/imitation/cube_approach.py": "eee946fb901d9261dbe45484118c21da9899f8518e1d20f55754c7945ca524fa",
+        "models/imitation/cube_pickup.py": "f9b67829b01f81deeaa2bb010f8e885818e56fa9b42d38fde27ac95de9095074",
+        "models/imitation/cube_carry.py": "3c22b0aa5cfd5581e485e903211c5ab19abc8fffede81345adf465f488b01ecc",
+        "models/imitation/cube_heatmap.py": "bf1b7fc734e1c23ba9c2fc817cc55e7dfeb8c0faa5acd2b0b714bea89c49638e",
+        "models/imitation/puzzle_landmarks.py": "7072c61e82f8859cc7c9eff22c8e3a9b5f171114b479d0cbacc958a5fcea968f",
+        "models/imitation/memory_aware_carry.py": "e43ddf9c504947ab1375acfe6c8ae69b011659368508578137d39af850d448a6",
+        "models/imitation/visual_memory.py": "ded164aaeda62707ba7b2481f746da8d7566c98f4481caade83db82f3a4a3d88"
+      },
+      "progress_events": [
+        {
+          "tick": 145,
+          "milestone": "cube_picked_up"
+        },
+        {
+          "tick": 361,
+          "milestone": "button_activated"
+        },
+        {
+          "tick": 363,
+          "milestone": "button_released"
+        },
+        {
+          "tick": 375,
+          "milestone": "button_activated"
+        },
+        {
+          "tick": 397,
+          "milestone": "button_released"
+        },
+        {
+          "tick": 403,
+          "milestone": "button_activated"
+        },
+        {
+          "tick": 403,
+          "milestone": "button_released"
+        }
+      ],
+      "focus_losses": 0,
+      "injection_failures": 0,
+      "cleanup_status": "verified",
+      "main_menu_cleanup": "verified",
+      "attempt_log_sha256": "91ff56e135ccb2b3501f501f0792332d5cd40fcaaf5ec6c6c4bab13069c306d8",
+      "video_sha256": "8de6caef83b141bc28cb9db60827a7d16848495dfb1d51e0ea57ba2e760320bb",
+      "cleanup_sha256": "3d860de23309efb9c3ed8e2e20caee678d08b1c66d835d88a08cc1e29184eae9"
+    }
+  ],
+  "assessment": {
+    "verified": [
+      "Both screenshot-only memory-aware attempts visually confirmed pickup via the external progress trace and ended with verified main-menu cleanup.",
+      "The carry-only attempt reached placement_pose_candidate after transient button activation/release events while still carrying; it had placement disabled and does not test release.",
+      "The placement-enabled attempt recorded transient button activation/release events while carrying, then stopped at placement_reposition_budget; no placement release or stable placement was reported."
+    ],
+    "not_established": [
+      "Exact physical contact location or pad centering; no new frame-level visual audit was performed.",
+      "Successful cube release, stable button activation, door opening, full puzzle completion, or memory advantage over baseline.",
+      "A causal effect of any single changed configuration."
+    ],
+    "decision": "Do not count transient activation as placement. Keep experimental settings unpromoted. Future placement work must improve target identity and centering under occlusion; retain named-start and data work as independent priorities."
+  }
+}

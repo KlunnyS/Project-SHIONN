@@ -1,0 +1,19 @@
+{
+  "annotation_size": [200, 112],
+  "sessions": {
+    "puzzle_demo.BV2kYV": {
+      "role": "evaluation",
+      "clips": {
+        "121012_109358": [[300,null,null,"exit"],[328,null,null,"exit"]],
+        "121030_817716": [[163,null,null,"exit"],[175,null,null,"exit"],[194,null,null,"exit"]],
+        "121044_615537": [[198,145,86,"partial"],[210,null,null,"exit"],[244,null,null,"exit"]]
+      }
+    },
+    "puzzle_demo.P6T9Od": {
+      "role": "evaluation",
+      "clips": {
+        "120646_300691": [[225,145,94,"partial"],[235,null,null,"exit"],[275,null,null,"exit"]]
+      }
+    }
+  }
+}

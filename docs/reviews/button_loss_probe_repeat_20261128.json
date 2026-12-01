@@ -1,0 +1,117 @@
+{
+  "schema": "shionn_button_loss_repeat_review_v1",
+  "date_utc": "2026-11-28",
+  "purpose": "Matched screenshot-only baseline versus memory-aware button reacquisition after a bounded induced target loss.",
+  "profile": {
+    "map": "shionn_cube_button_v1",
+    "checkpoint": "docs/local/puzzle-first-completion-k3mUjQ/pilot.pt",
+    "checkpoint_sha256": "e6f34e08025e4b06fd4f5a565bd030cb30c15e68e8ae895a1394e45cc3540b46",
+    "fps": 24,
+    "device": "cpu",
+    "max_seconds": 45,
+    "shared_settings": [
+      "same pilot map and standard spawn",
+      "same checkpoint",
+      "same approach/pickup/carry flags",
+      "same uinput and mouse/focus preflight",
+      "same 0.6 button-confidence gate via controlled probe",
+      "placement disabled",
+      "exit verification/traversal disabled"
+    ],
+    "execution_manifest_sha256": "341fb33f4de305c13491af0e1e139b97cc617d32b2ee09ae669d8eb3b77362d8",
+    "frozen_reference_manifest_sha256": "5dd3ebf58d880b1c2d27e2038be164f9eea9bdb7aba2f525e4fd30a5f6d6ae9f"
+  },
+  "baseline": {
+    "attempt_dir": "model_attempts/button_loss_repeat_baseline_20261128",
+    "controller": "CubeCarry",
+    "ticks": 239,
+    "stop_reason": "button_occlusion_budget",
+    "button_loss_probe": {
+      "phase": "complete",
+      "button_candidate_visible": false,
+      "button_candidate": null,
+      "acquire_frames": 12,
+      "visible_updates": 12,
+      "turn_updates": 8,
+      "missing_updates": 3,
+      "turn_direction": -1,
+      "mouse_step": 32,
+      "action_override": null,
+      "stop_reason": "button_absent_for_required_frames",
+      "policy_action": {}
+    },
+    "attempt_jsonl_sha256": "360d2b941f0a23547977955ffb7a65808647dab8d4b9bb04d964394a5731567e",
+    "video": "attempt_20261128_232947_198182.mp4",
+    "video_sha256": "cef6fafd0a5c71d7687dd7e8502c2e1518b3e608ad8ddaec8c2553f5d836125b",
+    "cleanup_status": "verified",
+    "menu_status": "verified",
+    "cleanup_failures": {}
+  },
+  "memory_aware": {
+    "attempt_dir": "model_attempts/button_loss_repeat_memory3_20261128",
+    "controller": "MemoryAwareCubeCarry",
+    "source_sha256": {
+      "run_imitation.py": "1b3bd7d0da222e2f70176abbcd2db5e68ac5f3b288b45702c2134480e22c76d1",
+      "models/imitation/cube_approach.py": "eee946fb901d9261dbe45484118c21da9899f8518e1d20f55754c7945ca524fa",
+      "models/imitation/cube_pickup.py": "d842483865a3694d20044749bc73a5e775b136f2d987b4b4d86f5c8b34684c87",
+      "models/imitation/cube_carry.py": "f570cc6754275ae31a3f2aa30c4e43145e9c0ffda877faf376dd10e4bb92f59d",
+      "models/imitation/cube_heatmap.py": "bf1b7fc734e1c23ba9c2fc817cc55e7dfeb8c0faa5acd2b0b714bea89c49638e",
+      "models/imitation/puzzle_landmarks.py": "c961983428fe3c8fdefa7d32cec1ed5f23bcad608a8b2f4680338c861c533b8a",
+      "models/imitation/memory_aware_carry.py": "e43ddf9c504947ab1375acfe6c8ae69b011659368508578137d39af850d448a6",
+      "models/imitation/visual_memory.py": "ded164aaeda62707ba7b2481f746da8d7566c98f4481caade83db82f3a4a3d88",
+      "models/imitation/button_loss_probe.py": "b9b6423455566a92992d738d939846c5402fa0bf829b5f5a11bd4a1fd6eca1c6"
+    },
+    "ticks": 1069,
+    "stop_reason": "time_limit",
+    "target_loss_confirmed_tick": 226,
+    "reacquisition_scan_start_tick": 227,
+    "trusted_candidate_return_tick": 232,
+    "active_scan_updates": 6,
+    "trusted_candidate": {
+      "x": 0.9722826086956522,
+      "y": 0.48706004140786757,
+      "width": 0.0625,
+      "area": 161,
+      "confidence": 1.0
+    },
+    "visual_review": "Saved frame at the return tick shows the red floor-pad assembly at the far-right screen edge, consistent with the screenshot candidate. This verifies target reacquisition once; it does not verify stable placement or puzzle completion.",
+    "cube_recovery_budget_resumes": 0,
+    "attempt_jsonl_sha256": "67297a84fd2a193eded8bfad53cadf83025460813a667e620a186601245c7141",
+    "video": "attempt_20261128_233413_215229.mp4",
+    "video_sha256": "b2e7c28e06022942524aabafeb1d62b4d56bd5244a6c580c2f03dfc508bf6d4d",
+    "cleanup_status": "verified",
+    "menu_status": "verified",
+    "cleanup_failures": {}
+  },
+  "other_matched_memory_attempts": [
+    {
+      "attempt_dir": "model_attempts/button_loss_repeat_memory_20261128",
+      "ticks": 172,
+      "stop_reason": "pickup_visual_uncertain",
+      "probe_reached": false
+    },
+    {
+      "attempt_dir": "model_attempts/button_loss_repeat_memory2_20261128",
+      "ticks": 134,
+      "stop_reason": "recovery_budget",
+      "probe_reached": false
+    }
+  ],
+  "assessment": {
+    "verified": [
+      "The baseline probe acquired the button and induced target loss, then the base controller stopped at button_occlusion_budget.",
+      "The memory-aware run reached the same controlled loss; screenshot memory searched and produced a trusted pad candidate after a bounded stationary scan.",
+      "Both scored comparison runs returned to the main menu with no cleanup errors."
+    ],
+    "not_established": [
+      "Reliability or a statistically meaningful performance difference.",
+      "Cube reacquisition benefit.",
+      "Stable placement, button activation, or full-puzzle completion."
+    ],
+    "failure_modes": [
+      "Two earlier memory attempts ended before the target-loss probe: one at pickup_visual_uncertain and one at recovery_budget.",
+      "The successful memory probe run ended at the 45-second time limit without placement."
+    ],
+    "live_cube_recovery_budget_resume_tested": false
+  }
+}

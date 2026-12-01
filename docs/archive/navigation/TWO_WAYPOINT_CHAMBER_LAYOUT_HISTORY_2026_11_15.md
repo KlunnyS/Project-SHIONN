@@ -1,6 +1,6 @@
-> Historical record. Use [the current navigation guide](../../NAVIGATION.md) for operational instructions.
+> Historical record. Use [the current navigation guide](NAVIGATION.md) for operational instructions.
 
-> Superseded for construction by [the Puzzle Maker specification](../../GOAL_CHOICE_CHAMBER_SPEC.md) and [SVG layout](../../diagrams/goal_choice_v1_layout.svg). Custom colored symbols below are historical proposal details, not current asset requirements.
+> Superseded for construction by [the Puzzle Maker specification](../goal_conditioning/GOAL_CHOICE_CHAMBER_SPEC.md) and [SVG layout](../../diagrams/goal_choice_v1_layout.svg). Custom colored symbols below are historical proposal details, not current asset requirements.
 
 # Two-waypoint navigation chamber
 

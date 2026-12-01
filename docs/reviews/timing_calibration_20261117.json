@@ -1,0 +1,297 @@
+{
+  "schema": "shionn_timing_calibration_review_v1",
+  "session": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/control_timing_20261117/calibration_20261117_111522_703784",
+  "ownership": {
+    "metadata_sha256": "cc4e889b5a2d3bc416903ed2277c67c560df52aac45f93ef890ba607f2d57f53",
+    "trace_sha256": "272a30a3a503d83d248314eed3c0decdf41573953aaa90c3b73ef6ea35f5d82b",
+    "actions_sha256": "0a40433f855ccc24f36bdd22916b0789f7536d2af9621d3d23c73c8d6b9e4687",
+    "status": "pass",
+    "failure_reasons": [],
+    "warnings": [],
+    "rows": 721,
+    "matched_rows": 721,
+    "physical_key_events": 33,
+    "physical_mouse_events": 902,
+    "kernel_clock": "unspecified_do_not_subtract_from_host",
+    "limits": [
+      "Host handler time is not hardware contact or render exposure",
+      "Trace is opt-in and adds bounded locking/allocation overhead",
+      "Ownership consistency does not select a causal training target offset"
+    ]
+  },
+  "alignment": {
+    "schema": "shionn_action_alignment_diagnostic_v1",
+    "offset_definition": "image[t] -> action[t+k]",
+    "selected_training_offset": null,
+    "live_submission_latency": [],
+    "episodes": [
+      {
+        "episode": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/control_timing_20261117/calibration_20261117_111522_703784/episodes/timeout/episode_20261117_111533_861420",
+        "actions_sha256": "0a40433f855ccc24f36bdd22916b0789f7536d2af9621d3d23c73c8d6b9e4687",
+        "video_sha256": "67957a2585d01de06849ead0e8d21697961768237b982b0172d6b122daeaf052",
+        "rows": 721,
+        "timing": {
+          "rows": 721,
+          "window_relationships": {
+            "unknown_initial_window": 1,
+            "discard_boundary": 0,
+            "receipt_inside_action_window": 720,
+            "receipt_before_action_window": 0,
+            "receipt_after_action_window": 0,
+            "reset_boundary_uncertain": 0
+          },
+          "median_receive_to_snapshot_ms": 19.36393699998007,
+          "median_receive_age_ms": 19.4043170004079,
+          "max_receive_age_ms": 26.871803000176442,
+          "limits": [
+            "Mouse labels sum events across a reset-to-reset interval; events cannot be split retrospectively",
+            "Held/latched keyboard state is not the same quantity as interval mouse displacement",
+            "Receive time is not capture exposure; event timestamps and engine latency are unobserved",
+            "No fixed future label shift is selected or validated by this report"
+          ]
+        },
+        "candidate_intervals": {
+          "0": {
+            "available_intervals": 720,
+            "median_possible_interval_start_ms": -41.70767500022521,
+            "median_possible_interval_end_ms": -0.001799999836293864,
+            "median_possible_interval_start_after_receipt_ms": -22.291682999821205,
+            "median_possible_interval_end_after_receipt_ms": 19.401152000000366,
+            "fully_after_receipt_intervals": 0,
+            "fully_after_sample_intervals": 0,
+            "fully_before_sample_intervals": 720
+          },
+          "1": {
+            "available_intervals": 720,
+            "median_possible_interval_start_ms": -0.040695000052437535,
+            "median_possible_interval_end_ms": 41.66309500010357,
+            "median_possible_interval_start_after_receipt_ms": 19.36201200010146,
+            "median_possible_interval_end_after_receipt_ms": 61.085051499958354,
+            "fully_after_receipt_intervals": 720,
+            "fully_after_sample_intervals": 0,
+            "fully_before_sample_intervals": 0
+          },
+          "2": {
+            "available_intervals": 719,
+            "median_possible_interval_start_ms": 41.625344999829395,
+            "median_possible_interval_end_ms": 83.33194999977422,
+            "median_possible_interval_start_after_receipt_ms": 61.03567300033319,
+            "median_possible_interval_end_after_receipt_ms": 102.73324700028752,
+            "fully_after_receipt_intervals": 719,
+            "fully_after_sample_intervals": 719,
+            "fully_before_sample_intervals": 0
+          }
+        },
+        "comparisons": {
+          "candidate_label_correlations_response_proxy_only": {
+            "0": {
+              "common_observation_rows": 718,
+              "incoming_horizontal_flow_vs_mouse_dx_correlation": 0.9150241972244094,
+              "incoming_flow_magnitude_vs_W_correlation": 0.3702235880734845
+            },
+            "1": {
+              "common_observation_rows": 718,
+              "incoming_horizontal_flow_vs_mouse_dx_correlation": 0.8439253331017099,
+              "incoming_flow_magnitude_vs_W_correlation": 0.3527416725055603
+            },
+            "2": {
+              "common_observation_rows": 718,
+              "incoming_horizontal_flow_vs_mouse_dx_correlation": 0.7726921487278863,
+              "incoming_flow_magnitude_vs_W_correlation": 0.33914084402991146
+            }
+          },
+          "input_to_visible_response_lag_rows": {
+            "0": {
+              "common_input_rows": 656,
+              "input_dx_vs_later_horizontal_motion_correlation": 0.9299393166459093
+            },
+            "1": {
+              "common_input_rows": 656,
+              "input_dx_vs_later_horizontal_motion_correlation": 0.9741761969260905
+            },
+            "2": {
+              "common_input_rows": 656,
+              "input_dx_vs_later_horizontal_motion_correlation": 0.9825045025435124
+            },
+            "3": {
+              "common_input_rows": 656,
+              "input_dx_vs_later_horizontal_motion_correlation": 0.9376898863665433
+            },
+            "4": {
+              "common_input_rows": 656,
+              "input_dx_vs_later_horizontal_motion_correlation": 0.8576310619858415
+            }
+          }
+        },
+        "action_change_boundaries": [
+          {
+            "row": 49,
+            "changes": [
+              "mouse_dx onset >=5"
+            ]
+          },
+          {
+            "row": 50,
+            "changes": [
+              "mouse_dy reversal"
+            ]
+          },
+          {
+            "row": 73,
+            "changes": [
+              "mouse_dx stopping <5"
+            ]
+          },
+          {
+            "row": 160,
+            "changes": [
+              "mouse_dx onset >=5"
+            ]
+          },
+          {
+            "row": 164,
+            "changes": [
+              "mouse_dy onset >=5"
+            ]
+          },
+          {
+            "row": 166,
+            "changes": [
+              "mouse_dy stopping <5"
+            ]
+          },
+          {
+            "row": 172,
+            "changes": [
+              "mouse_dy reversal"
+            ]
+          },
+          {
+            "row": 181,
+            "changes": [
+              "mouse_dx stopping <5"
+            ]
+          },
+          {
+            "row": 185,
+            "changes": [
+              "mouse_dx onset >=5"
+            ]
+          },
+          {
+            "row": 186,
+            "changes": [
+              "mouse_dx stopping <5"
+            ]
+          },
+          {
+            "row": 236,
+            "changes": [
+              "W press/latched"
+            ]
+          },
+          {
+            "row": 261,
+            "changes": [
+              "W release"
+            ]
+          },
+          {
+            "row": 338,
+            "changes": [
+              "W press/latched"
+            ]
+          },
+          {
+            "row": 348,
+            "changes": [
+              "W release"
+            ]
+          },
+          {
+            "row": 399,
+            "changes": [
+              "W press/latched"
+            ]
+          },
+          {
+            "row": 402,
+            "changes": [
+              "W release"
+            ]
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "No exact hardware event, render exposure or human perception timestamps",
+      "Optical flow measures incoming scene displacement, not intended future action",
+      "Keyboard held-or-latched labels are not instantaneous press/release times",
+      "No training, membership, cache or source-data changes"
+    ]
+  },
+  "W_holds_seconds": [
+    0.996,
+    0.398,
+    0.101
+  ],
+  "review": "Capture and ownership passed; diagnostic_only, not a successful route source; no offset selection.",
+  "handler_event_relationships_by_target_offset": {
+    "0": {
+      "before_receipt": 421,
+      "receipt_to_sample": 421,
+      "after_sample": 0
+    },
+    "1": {
+      "before_receipt": 0,
+      "receipt_to_sample": 0,
+      "after_sample": 842
+    },
+    "2": {
+      "before_receipt": 0,
+      "receipt_to_sample": 0,
+      "after_sample": 842
+    }
+  },
+  "W_release_diagnostics": [
+    {
+      "release_relative_seconds": 10.82721306800022,
+      "first_zero_W_row": 261,
+      "handler_to_first_zero_snapshot_ms": 47.853685000063706,
+      "first_post_release_snapshot": {
+        "row": 260,
+        "mouse_reset_trace_index": 1449,
+        "event_count": 0,
+        "W_emitted": true,
+        "W_held": false,
+        "W_latched": true
+      }
+    },
+    {
+      "release_relative_seconds": 14.442919690000053,
+      "first_zero_W_row": 348,
+      "handler_to_first_zero_snapshot_ms": 57.135474999995495,
+      "first_post_release_snapshot": {
+        "row": 347,
+        "mouse_reset_trace_index": 1630,
+        "event_count": 0,
+        "W_emitted": true,
+        "W_held": false,
+        "W_latched": true
+      }
+    },
+    {
+      "release_relative_seconds": 16.72129074700024,
+      "first_zero_W_row": 402,
+      "handler_to_first_zero_snapshot_ms": 28.76052700003129,
+      "first_post_release_snapshot": {
+        "row": 402,
+        "mouse_reset_trace_index": 1742,
+        "event_count": 0,
+        "W_emitted": false,
+        "W_held": false,
+        "W_latched": false
+      }
+    }
+  ]
+}

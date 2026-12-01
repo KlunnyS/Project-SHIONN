@@ -1,0 +1,143 @@
+{
+  "schema": "shionn_saved_head_decoder_compatibility_v1",
+  "manifest_sha256": "ee9f6a41a4c654a05cc6cfc842d58a1199ec1a9f51fef82149c9a89a3cd6c41a",
+  "comparison_sha256": "61c1188793c6c3633d657314ce26a63c14d9224b0a861f8eb03a218b1d0c3666",
+  "summary_sha256": "446cb98188e2cdc62a5bb3a959363ad99097cf9136d1bd4ffbc742fa2f9a81e1",
+  "episodes": 200,
+  "rows": 39769,
+  "checkpoint_sha256": "2ac674293279370b3fd37aadae7914abc2ede84f2941298ded24c054701c2483",
+  "candidate_metrics": {
+    "train_mean": {
+      "dx": {
+        "rows": 39769,
+        "l1": 264277.0,
+        "squared": 14892815.0,
+        "zero_predictions": 29675,
+        "mae": 6.645301616837235,
+        "rmse": 19.351563616623007
+      },
+      "dy": {
+        "rows": 39769,
+        "l1": 97734.0,
+        "squared": 2858304.0,
+        "zero_predictions": 33181,
+        "mae": 2.4575423068218964,
+        "rmse": 8.477774745667999
+      }
+    },
+    "balanced_mean": {
+      "dx": {
+        "rows": 39769,
+        "l1": 263560.0,
+        "squared": 14794222.0,
+        "zero_predictions": 29675,
+        "mae": 6.6272724986798766,
+        "rmse": 19.28740190805635
+      },
+      "dy": {
+        "rows": 39769,
+        "l1": 98810.0,
+        "squared": 2869840.0,
+        "zero_predictions": 33181,
+        "mae": 2.484598556664739,
+        "rmse": 8.49486549760941
+      }
+    },
+    "signed_median": {
+      "dx": {
+        "rows": 39769,
+        "l1": 249849.0,
+        "squared": 13216153.0,
+        "zero_predictions": 29675,
+        "mae": 6.282506474892505,
+        "rmse": 18.229728200628838
+      },
+      "dy": {
+        "rows": 39769,
+        "l1": 93918.0,
+        "squared": 2904060.0,
+        "zero_predictions": 33181,
+        "mae": 2.3615881716915186,
+        "rmse": 8.545361843255131
+      }
+    },
+    "balanced_magnitude_median": {
+      "dx": {
+        "rows": 39769,
+        "l1": 249086.0,
+        "squared": 13171992.0,
+        "zero_predictions": 29675,
+        "mae": 6.26332067690915,
+        "rmse": 18.199245931923482
+      },
+      "dy": {
+        "rows": 39769,
+        "l1": 93918.0,
+        "squared": 2904060.0,
+        "zero_predictions": 33181,
+        "mae": 2.3615881716915186,
+        "rmse": 8.545361843255131
+      }
+    },
+    "current": {
+      "dx": {
+        "rows": 39769,
+        "l1": 250239.0,
+        "squared": 13248361.0,
+        "zero_predictions": 29675,
+        "mae": 6.2923131081998545,
+        "rmse": 18.251927769655122
+      },
+      "dy": {
+        "rows": 39769,
+        "l1": 93918.0,
+        "squared": 2904060.0,
+        "zero_predictions": 33181,
+        "mae": 2.3615881716915186,
+        "rmse": 8.545361843255131
+      }
+    },
+    "bounded_mean25": {
+      "dx": {
+        "rows": 39769,
+        "l1": 264277.0,
+        "squared": 14892815.0,
+        "zero_predictions": 29675,
+        "mae": 6.645301616837235,
+        "rmse": 19.351563616623007
+      },
+      "dy": {
+        "rows": 39769,
+        "l1": 97132.0,
+        "squared": 2865792.0,
+        "zero_predictions": 33181,
+        "mae": 2.4424048882295257,
+        "rmse": 8.488872245344915
+      }
+    },
+    "bounded_mean25_carry": {
+      "dx": {
+        "rows": 39769,
+        "l1": 264388.0,
+        "squared": 14883512.0,
+        "zero_predictions": 29675,
+        "mae": 6.648092735547788,
+        "rmse": 19.3455185633781
+      },
+      "dy": {
+        "rows": 39769,
+        "l1": 97364.0,
+        "squared": 2869844.0,
+        "zero_predictions": 33181,
+        "mae": 2.4482385777867184,
+        "rmse": 8.494871417704285
+      }
+    }
+  },
+  "network_executed": false,
+  "limits": [
+    "Existing exposed validation predictions; not untouched data or gameplay improvement",
+    "Class heads are held fixed; reconstruction from ideal expert classes is a separate question",
+    "Mechanical same-shape compatibility is not behavioral compatibility or promotion"
+  ]
+}

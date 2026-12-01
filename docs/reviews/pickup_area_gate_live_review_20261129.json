@@ -1,0 +1,141 @@
+{
+  "schema": "shionn_pickup_area_gate_live_review_v1",
+  "date_utc": "2026-11-29",
+  "purpose": "Check the opt-in pickup-area gate after a near-threshold 900 px^2 stop, then assess carry progress and a guarded local-aim fallback.",
+  "scope": "One frozen-reference attempt at 900 px^2, one 800 px^2 pickup-only attempt, one 800 px^2 carry attempt without local aim, and one carry attempt with local aim enabled on the same pilot map. This is targeted development evidence, not a reliability estimate or teacher promotion gate.",
+  "shared_conditions": {
+    "map": "shionn_cube_button_v1",
+    "map_bsp_sha256": "d60fee0165612e5d38d10e06430e591aaa4fcbfe13c014a5ca72da5e724f7360",
+    "checkpoint": "docs/local/puzzle-first-completion-k3mUjQ/pilot.pt",
+    "checkpoint_sha256": "e6f34e08025e4b06fd4f5a565bd030cb30c15e68e8ae895a1394e45cc3540b46",
+    "capture": "DP-1, 1280x720, 24 FPS",
+    "input": "uinput, mouse preflight, focus guard, pointer confinement",
+    "source_sha256": {
+      "run_imitation.py": "4e42beb5f38bb9b3381ef5fe8c26add0f292f83cd73f2cc44f642a6db72046a2",
+      "models/imitation/cube_approach.py": "eee946fb901d9261dbe45484118c21da9899f8518e1d20f55754c7945ca524fa",
+      "models/imitation/cube_pickup.py": "d842483865a3694d20044749bc73a5e775b136f2d987b4b4d86f5c8b34684c87",
+      "models/imitation/cube_carry.py": "3c22b0aa5cfd5581e485e903211c5ab19abc8fffede81345adf465f488b01ecc",
+      "models/imitation/cube_heatmap.py": "bf1b7fc734e1c23ba9c2fc817cc55e7dfeb8c0faa5acd2b0b714bea89c49638e",
+      "models/imitation/puzzle_landmarks.py": "7072c61e82f8859cc7c9eff22c8e3a9b5f171114b479d0cbacc958a5fcea968f"
+    }
+  },
+  "baseline_900": {
+    "attempt_dir": "model_attempts/cube_full.early_floor.pPwSpN",
+    "runner": "calibrate_puzzle.py --run --attempts 1",
+    "controller_class": "CubeCarry",
+    "ticks": 133,
+    "stop_reason": "pickup_close_view_lost",
+    "final_pickup_observation": {
+      "near_blue_area": 892,
+      "minimum_pickup_area": 900,
+      "stationary_frames": 1,
+      "ring": [0.49180738508968613, 0.5716398854010961]
+    },
+    "attempt_log_sha256": "3c39a374090d5d5b8a5b2db68e6df25623d6899983856b9b08223e0f970d5f16",
+    "video": "model_attempts/cube_full.early_floor.pPwSpN/attempt_20261129_194523_956010.mp4",
+    "video_sha256": "c0c218de0f5ae2f5865a8d140911b22b3d9751284b875cc2066546a2155cb8d4",
+    "cleanup": "model_attempts/cube_full.early_floor.pPwSpN/cleanup.json",
+    "cleanup_status": "verified"
+  },
+  "pickup_only_800": {
+    "attempt_dir": "model_attempts/pickup_area_800_live_20261129",
+    "controller_class": "CubePickup",
+    "minimum_pickup_area": 800,
+    "ticks": 152,
+    "stop_reason": "pickup_visual_confirmation",
+    "external_pickup_event_tick": 146,
+    "final_pickup_observation": {
+      "near_blue_area": 1860,
+      "carry_glow_pixels": 52,
+      "stationary_frames": 4,
+      "observation_frames_after_use": 7,
+      "confirmation_frames": 3,
+      "lift_frames": 5,
+      "lift_seen": true,
+      "ring": [0.4900848454301075, 0.6830809438470729]
+    },
+    "attempt_log_sha256": "b40ffc28d41d8525b66c42972690ddd6189bbd28d005f8905d3fe80d1e3bf814",
+    "video": "model_attempts/pickup_area_800_live_20261129/attempt_20261129_194741_830475.mp4",
+    "video_sha256": "84e23af94180093da2dad750a8f2c68c3abfbce87978ae0967b50e3336f7be74",
+    "cleanup": "model_attempts/pickup_area_800_live_20261129/cleanup.json",
+    "cleanup_status": "verified"
+  },
+  "carry_followup_800": {
+    "attempt_dir": "model_attempts/pickup_area_800_carry_live_20261129",
+    "controller_class": "CubeCarry",
+    "minimum_pickup_area": 800,
+    "ticks": 99,
+    "stop_reason": "pickup_aim_lost_target",
+    "pickup_confirmed": false,
+    "placement_enabled": false,
+    "attempt_log_sha256": "9c9b2d69a4c26a148d971fd1beb2810da58c4dd5fb5886cda5cfa19d82dd64b8",
+    "video": "model_attempts/pickup_area_800_carry_live_20261129/attempt_20261129_194917_111530.mp4",
+    "video_sha256": "4ad0d4925d8136d49912d9841cd91f0848e6d6a6830237fa5e7c53d338e4182a",
+    "cleanup": "model_attempts/pickup_area_800_carry_live_20261129/cleanup.json",
+    "cleanup_status": "verified"
+  },
+  "carry_followup_800_local_aim_enabled": {
+    "attempt_dir": "model_attempts/pickup_local_aim_800_carry_live_20261129",
+    "controller_class": "CubeCarry",
+    "minimum_pickup_area": 800,
+    "pickup_local_aim_enabled": true,
+    "pickup_local_aim_active_ticks": [],
+    "ticks": 456,
+    "stop_reason": "button_occluded_near_placement",
+    "placement_enabled": false,
+    "puzzle_events": [
+      {"milestone": "cube_picked_up", "tick": 132},
+      {"milestone": "button_activated", "tick": 325},
+      {"milestone": "button_released", "tick": 327},
+      {"milestone": "button_activated", "tick": 357},
+      {"milestone": "button_released", "tick": 359}
+    ],
+    "final_carry_state": {
+      "held_glow_pixels": 395,
+      "held_ring_supported": true,
+      "placement_confirmed": false,
+      "release_age": null
+    },
+    "attempt_log_sha256": "20faf70607431a4ca7d750d1cca9449a8ebc5ea9758810bdea2101fc4973339f",
+    "video": "model_attempts/pickup_local_aim_800_carry_live_20261129/attempt_20261129_200159_730457.mp4",
+    "video_sha256": "90ac8d10fc6b2e9beda189195d04cfd83c031ff4a6afaeb9d07a26cad0d5250a",
+    "cleanup": "model_attempts/pickup_local_aim_800_carry_live_20261129/cleanup.json",
+    "cleanup_sha256": "af3727e5fd90abab2a90f308d4d1d47cd79af5714fde4c543ddacbb5b99bc69b",
+    "cleanup_status": "verified",
+    "source_sha256": {
+      "run_imitation.py": "c8a010a7ad218a0f222f3f3e8f0027980806ed667ef04c2032bcdc4f637e0ad7",
+      "models/imitation/cube_pickup.py": "f9b67829b01f81deeaa2bb010f8e885818e56fa9b42d38fde27ac95de9095074"
+    },
+    "visual_review": "The video shows the cube move to the gun with a carrying tether around 5.6–5.8 seconds; at 13.5–14.9 seconds the tether remains while the cube contacts the button area. Near 18.5–19 seconds it remains held and obscures most of the pad. No release or stable placement is visible."
+  },
+  "local_aim_implementation": {
+    "flag": "--cube-pickup-local-aim",
+    "default": "disabled",
+    "gates": {
+      "local_blue_area_minimum": 40,
+      "consecutive_consistent_centroids": 2,
+      "maximum_axis_change_between_centroids": 0.08,
+      "minimum_heatmap_confidence": 0.5,
+      "maximum_horizontal_disagreement": 0.12,
+      "minimum_vertical_peak_disagreement": 0.08
+    },
+    "offline_tests": "Focused pickup/approach/carry/memory/CLI suites passed (87 tests).",
+    "live_status": "Enabled in the latest carry attempt but had zero active ticks. Its behavioral effect remains unverified."
+  },
+  "assessment": {
+    "verified": [
+      "The 900 px^2 run stopped when its local blue cue measured 892 px^2, one frame below the gate; the final video frame still visibly contains the cube.",
+      "With the same checkpoint and controller source, the opt-in 800 px^2 pickup-only run reached screenshot-based pickup confirmation, including held-cube glow and five lift frames; the independent VScript event log recorded cube_picked_up at tick 146.",
+      "The 800 px^2 carry follow-up did not confirm pickup; it stopped earlier in pickup aiming after a large cube-bearing change.",
+      "A subsequent 800 px^2 carry run recorded cube_picked_up, carried the cube to the button area, and logged two brief button activation/release cycles; the cube remained held and placement was not confirmed.",
+      "The local-aim option was enabled on that later run but its active flag remained false on every tick, so it did not cause the later progress.",
+      "All four runner exits released inputs, finalized video and logs, detached attempt devices, and verified return to Portal 2's main menu."
+    ],
+    "not_established": [
+      "Reliable improvement from the lower area gate across repeated trials or starts.",
+      "Whether the gate change improves full carry, placement, button activation, or puzzle completion.",
+      "Whether pickup_aim_lost_target in the follow-up arose from perception, camera correction, or changed approach geometry."
+    ],
+    "decision": "Retain 800 px^2 as an opt-in development setting only and keep the frozen 900 px^2 reference unchanged. The latest carry run reached button contact but not placement; the local-aim fallback was enabled but not exercised. Do not claim the fallback caused the progress or infer reliability. Further teacher work should target the near-placement button occlusion and keep placement release disabled until visibility and contact evidence are sufficient."
+  }
+}

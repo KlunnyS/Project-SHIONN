@@ -37,6 +37,8 @@ model_attempts
 # Generated visual review products stay alongside local source recordings.
 docs/experiments/**/*.jpg
 docs/experiments/**/*.png
+docs/experiments/**/*.svg
+docs/experiments/**/per_frame.csv
 docs/reviews/*.jpg
 docs/reviews/*.png
 

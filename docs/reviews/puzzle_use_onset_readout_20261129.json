@@ -1,0 +1,134 @@
+{
+  "schema": "shionn_use_onset_readout_experiment_review_v1",
+  "date": "2026-11-29",
+  "question": "Can a low-capacity readout over frozen visual/GRU state anticipate the next demonstrated use press more cleanly than the current action head or a causal elapsed-time baseline?",
+  "reproduction": {
+    "command": ".venv/bin/python -m scripts.analysis.train_use_onset_readout --output-dir model_attempts/puzzle_use_onset_probe_20261129",
+    "script": "scripts/analysis/train_use_onset_readout.py",
+    "full_run_report": "model_attempts/puzzle_use_onset_probe_20261129/report.json",
+    "full_run_report_sha256": "84136216960469aadc863bc3bb06b85dff8eaf0febc0aee4c0e3efd470044ed7",
+    "readout_checkpoint": "model_attempts/puzzle_use_onset_probe_20261129/use_onset_readout.pt",
+    "readout_checkpoint_sha256": "a538be6591b2fb0a6c2cfaa4a3f4ead1ac2e7a128ee5ae9f221bbfdfa8300ab0",
+    "superseded_trimmed_run": "model_attempts/puzzle_use_onset_probe_20261129/label_trimmed_superseded/report_superseded.json; it selected recurrent reset/scored rows from the first non-idle action label and is excluded from conclusions"
+  },
+  "data": {
+    "split_id": "puzzle-bc-dev-2026-11-v2",
+    "split_sha256": "2ee0817df57c7dc4f97e7f13d7c848689fe6e39e2851e463c7c8481098a23753",
+    "train_episodes": 25,
+    "train_press_onsets": 52,
+    "train_replay_frames": 13117,
+    "upcoming_onset_positive_frames": 208,
+    "validation_episode": "cube_full.early_floor.Js4HWF",
+    "validation_frames": 710,
+    "validation_frame_range_zero_based_inclusive": [
+      0,
+      709
+    ],
+    "validation_press_onsets_zero_based": [
+      132,
+      495
+    ],
+    "eval01_and_sealed_data": "excluded"
+  },
+  "method": {
+    "frozen_parent_checkpoint": "/home/user/Documents/GitHub/Project-SHIONN/model_attempts/puzzle_phase_useweight_20261129/progress/checkpoints/best.pt",
+    "frozen_parent_sha256": "0b3cfe0ca9eb35e16994a59553919aa62479ea5dae12a2bfc8fba60422f1ab9b",
+    "unweighted_action_baseline_sha256": "5bf952457de4ccb1e13c55abee1ef410c7ef2391f6a3c42daa9e6d3c1530f9c6",
+    "weighted_action_baseline_sha256": "0b3cfe0ca9eb35e16994a59553919aa62479ea5dae12a2bfc8fba60422f1ab9b",
+    "readout": "single linear sigmoid head over frozen 256D recurrent state",
+    "target": "a demonstrated use press onset in the next 1..4 frames",
+    "future_actions_used_as_targets_only": true,
+    "replay_reset": "frame 0 for every episode; independent of demonstrated actions",
+    "fit": "200 epochs; negative_count / positive_count positive weighting; seed 20261129",
+    "validation_threshold": 0.5,
+    "event_rule": "Each contiguous alert run is one event; its onset must precede a distinct labeled press by 1..4 frames.",
+    "timing_baseline": "matched one-feature logistic readout over elapsed seconds from episode video frame 0; causal and does not use final episode length",
+    "approved_split_pin": "The script rejects any split ID or SHA-256 other than the approved v2 split and validates both baseline roles.",
+    "integration": "Offline only; no controller changes or gameplay inputs."
+  },
+  "results": {
+    "frozen_state_onset_readout": {
+      "final_model_weighted_bce": 0.2811056673526764,
+      "alert_spans_zero_based_inclusive": [
+        [
+          125,
+          139
+        ],
+        [
+          447,
+          501
+        ]
+      ],
+      "matched": 0,
+      "extra_alerts": 2,
+      "missed_presses": 2
+    },
+    "elapsed_time_baseline": {
+      "final_model_weighted_bce": 1.3641445636749268,
+      "alert_spans_zero_based_inclusive": [
+        [
+          281,
+          709
+        ]
+      ],
+      "matched": 0,
+      "extra_alerts": 1,
+      "missed_presses": 2
+    },
+    "existing_unweighted_action_head": {
+      "matched": 0,
+      "extra_alerts": 0,
+      "missed_presses": 2
+    },
+    "existing_use_weight_5_action_head": {
+      "event_score": {
+        "threshold": 0.5,
+        "alert_spans": [
+          [
+            130,
+            134
+          ]
+        ],
+        "matched": [
+          {
+            "alert_start": 130,
+            "alert_end": 134,
+            "press_onset": 132,
+            "lead_frames": 2
+          }
+        ],
+        "extra": [],
+        "missed_press_onsets": [
+          495
+        ],
+        "counts": {
+          "matched": 1,
+          "extra": 0,
+          "missed": 1
+        }
+      },
+      "predicted_use_rows": [
+        130,
+        131,
+        132,
+        133,
+        134
+      ]
+    }
+  },
+  "assessment": {
+    "decision": "The frozen-state onset readout does not meet the event screen and is not an improvement over the existing weighted action head. Its broad spans mark phases rather than press timing. Do not integrate or tune against this same holdout.",
+    "verified": [
+      "All 25 approved v2 train episodes were used for fitting; 52 press onsets supplied 208 upcoming-onset positive frame targets.",
+      "The readout and baselines were replayed over every validation screenshot from frame 0; demonstrated action labels do not select recurrent reset or the first scored row.",
+      "The exact approved split digest and the action baseline weighting roles were checked before fitting/replay.",
+      "The causal elapsed-time baseline also failed the event screen."
+    ],
+    "not_established": [
+      "Learned interaction timing on an independent session; this sole teacher clip was already used in prior phase/action comparisons and checkpoint selection.",
+      "Successful pickup, cube release, stable placement, or full puzzle completion.",
+      "Any live or deployable benefit."
+    ],
+    "next_step": "Do not tune this readout on the reused validation clip. Locate and audit the reported named-start human recording for fresh interaction-rich validation. Continue independent manipulation work using approved data without treating this failed onset readout as a project-wide blocker."
+  }
+}

@@ -1,0 +1,382 @@
+{
+  "schema": "shionn_cube_extent_qualitative_review_v1",
+  "purpose": "Development-only qualitative labels for selected full-timeline detector outputs; not an accuracy benchmark.",
+  "source_timeline": "docs/experiments/cube_detection/cube_extent_full_timeline_20261128.json",
+  "source_audit": "docs/reviews/human_layout_validation_v1_audit.json",
+  "source_audit_sha256": "a189e4b596228a66f2be53fdbf50fc01b894cc1165fd8a73ddd3e1981f6e4f44",
+  "checkpoint_sha256": "e6f34e08025e4b06fd4f5a565bd030cb30c15e68e8ae895a1394e45cc3540b46",
+  "training_approved": false,
+  "reviewed_start_frames": [
+    {
+      "map": "shionn_cube_layout_dev01",
+      "episode_id": "episode_20261128_122854_606432",
+      "video_sha256": "014c1193843a137c2a0df3fb375571121f3c45d47ba2f516622cfea97a10b176",
+      "frame_index": 48,
+      "time_seconds": 2.0,
+      "cube_visible": true,
+      "cube_state": "grounded",
+      "visual_center_normalized_x_640": 0.409,
+      "predicted_center_normalized_x": 0.4,
+      "predicted_confidence": 0.5742796,
+      "horizontal_error_px_640": 6,
+      "within_16px": true,
+      "review": "Approximate horizontal center from a small distant cube."
+    },
+    {
+      "map": "shionn_cube_layout_dev02",
+      "episode_id": "episode_20261128_122912_334924",
+      "video_sha256": "1c1dc8bcd90975dafd8a2728284f5d4d42521343169bdccebcc0b7ea148dea23",
+      "frame_index": 48,
+      "time_seconds": 2.0,
+      "cube_visible": true,
+      "cube_state": "grounded",
+      "visual_center_normalized_x_640": 0.589,
+      "predicted_center_normalized_x": 0.5875,
+      "predicted_confidence": 0.5622277,
+      "horizontal_error_px_640": 1,
+      "within_16px": true,
+      "review": "Approximate horizontal center from a small distant cube."
+    },
+    {
+      "map": "shionn_cube_layout_dev03",
+      "episode_id": "episode_20261128_122930_668387",
+      "video_sha256": "0275430613a5a7bf349174ac0b197792892d078420e1bc812260048d0f7a455e",
+      "frame_index": 48,
+      "time_seconds": 2.0,
+      "cube_visible": true,
+      "cube_state": "grounded",
+      "visual_center_normalized_x_640": 0.383,
+      "predicted_center_normalized_x": 0.38125,
+      "predicted_confidence": 0.5621064,
+      "horizontal_error_px_640": 1,
+      "within_16px": true,
+      "review": "Approximate horizontal center from a small distant cube."
+    },
+    {
+      "map": "shionn_cube_layout_dev04",
+      "episode_id": "episode_20261128_122949_081027",
+      "video_sha256": "8fda862a73f8950d9c3f52f7fd653ae03dd1fc6944b5083a397bfd4095733ddd",
+      "frame_index": 48,
+      "time_seconds": 2.0,
+      "cube_visible": true,
+      "cube_state": "grounded",
+      "visual_center_normalized_x_640": 0.572,
+      "predicted_center_normalized_x": 0.3375,
+      "predicted_confidence": 0.324687,
+      "horizontal_error_px_640": 150,
+      "within_16px": false,
+      "review": "Approximate horizontal center from a small distant cube; detector peak is far from the cube."
+    }
+  ],
+  "reviewed_frames": [
+    {
+      "map": "shionn_cube_layout_dev01",
+      "episode_id": "episode_20261128_122854_606432",
+      "video_sha256": "014c1193843a137c2a0df3fb375571121f3c45d47ba2f516622cfea97a10b176",
+      "frame_index": 283,
+      "time_seconds": 11.79,
+      "confidence": 0.5557263,
+      "predicted_center_normalized": [
+        0.96875,
+        0.1222222
+      ],
+      "above_threshold": true,
+      "cube_visible": false,
+      "scene": "exit_corridor",
+      "review": "Prediction is at the right edge of the exit view; no cube is visible."
+    },
+    {
+      "map": "shionn_cube_layout_dev02",
+      "episode_id": "episode_20261128_122912_334924",
+      "video_sha256": "1c1dc8bcd90975dafd8a2728284f5d4d42521343169bdccebcc0b7ea148dea23",
+      "frame_index": 299,
+      "time_seconds": 12.46,
+      "confidence": 0.5490596,
+      "predicted_center_normalized": [
+        0.08125,
+        0.8111111
+      ],
+      "above_threshold": true,
+      "cube_visible": false,
+      "scene": "exit_corridor",
+      "review": "Prediction is near the left edge of the exit view; no cube is visible."
+    },
+    {
+      "map": "shionn_cube_layout_dev03",
+      "episode_id": "episode_20261128_122930_668387",
+      "video_sha256": "0275430613a5a7bf349174ac0b197792892d078420e1bc812260048d0f7a455e",
+      "frame_index": 304,
+      "time_seconds": 12.67,
+      "confidence": 0.5588878,
+      "predicted_center_normalized": [
+        0.98125,
+        0.5666667
+      ],
+      "above_threshold": true,
+      "cube_visible": false,
+      "scene": "exit_corridor",
+      "review": "Prediction is at the right edge of the view; no cube is visible."
+    },
+    {
+      "map": "shionn_cube_layout_dev04",
+      "episode_id": "episode_20261128_122949_081027",
+      "video_sha256": "8fda862a73f8950d9c3f52f7fd653ae03dd1fc6944b5083a397bfd4095733ddd",
+      "frame_index": 301,
+      "time_seconds": 12.54,
+      "confidence": 0.5494748,
+      "predicted_center_normalized": [
+        0.025,
+        0.7444444
+      ],
+      "above_threshold": true,
+      "cube_visible": false,
+      "scene": "exit_corridor",
+      "review": "Prediction is at the left edge of the view; no cube is visible."
+    }
+  ],
+  "reviewed_transition_frames": [
+    {
+      "map": "shionn_cube_layout_dev01",
+      "episode_id": "episode_20261128_122854_606432",
+      "video_sha256": "014c1193843a137c2a0df3fb375571121f3c45d47ba2f516622cfea97a10b176",
+      "frame_index": 147,
+      "time_seconds": 6.125,
+      "event_milestone": "cube_picked_up",
+      "event_receipt_frame": 147,
+      "cube_visible": true,
+      "visual_stage": "appears_on_or_near_floor_pre_lift",
+      "carry_beam_visible": false,
+      "button_visible": false,
+      "predicted_confidence": 0.582,
+      "predicted_center_normalized": [
+        0.45,
+        0.544
+      ],
+      "above_threshold": true,
+      "review": "The screenshot looks pre-lift despite the evaluator event receipt; exact input-to-render timing is unresolved.",
+      "visual_cube_center_normalized_x_640": 0.466,
+      "horizontal_error_signed_px_640": -10,
+      "within_16px_approx": true
+    },
+    {
+      "map": "shionn_cube_layout_dev01",
+      "episode_id": "episode_20261128_122854_606432",
+      "video_sha256": "014c1193843a137c2a0df3fb375571121f3c45d47ba2f516622cfea97a10b176",
+      "frame_index": 209,
+      "time_seconds": 8.708333,
+      "event_milestone": "button_activated",
+      "event_receipt_frame": 209,
+      "cube_visible": true,
+      "visual_stage": "over_pad_contact_or_held",
+      "carry_beam_visible": true,
+      "button_visible": true,
+      "cube_color": "yellow",
+      "predicted_confidence": 0.422,
+      "predicted_center_normalized": [
+        0.994,
+        0.233
+      ],
+      "above_threshold": false,
+      "review": "Cube remains over the partly occluded pad with a carry beam; stable released placement is not established from this still.",
+      "visual_cube_center_normalized_x_640": 0.503,
+      "horizontal_error_signed_px_640": 314,
+      "within_16px_approx": false
+    },
+    {
+      "map": "shionn_cube_layout_dev02",
+      "episode_id": "episode_20261128_122912_334924",
+      "video_sha256": "1c1dc8bcd90975dafd8a2728284f5d4d42521343169bdccebcc0b7ea148dea23",
+      "frame_index": 160,
+      "time_seconds": 6.666667,
+      "event_milestone": "cube_picked_up",
+      "event_receipt_frame": 160,
+      "cube_visible": true,
+      "visual_stage": "appears_on_or_near_floor_pre_lift",
+      "carry_beam_visible": false,
+      "button_visible": false,
+      "predicted_confidence": 0.577,
+      "predicted_center_normalized": [
+        0.481,
+        0.556
+      ],
+      "above_threshold": true,
+      "review": "The screenshot looks pre-lift despite the evaluator event receipt; exact input-to-render timing is unresolved.",
+      "visual_cube_center_normalized_x_640": 0.47,
+      "horizontal_error_signed_px_640": 7,
+      "within_16px_approx": true
+    },
+    {
+      "map": "shionn_cube_layout_dev02",
+      "episode_id": "episode_20261128_122912_334924",
+      "video_sha256": "1c1dc8bcd90975dafd8a2728284f5d4d42521343169bdccebcc0b7ea148dea23",
+      "frame_index": 227,
+      "time_seconds": 9.458333,
+      "event_milestone": "button_activated",
+      "event_receipt_frame": 227,
+      "cube_visible": true,
+      "visual_stage": "over_pad_contact_or_held",
+      "carry_beam_visible": true,
+      "button_visible": true,
+      "cube_color": "blue",
+      "predicted_confidence": 0.617,
+      "predicted_center_normalized": [
+        0.519,
+        0.756
+      ],
+      "above_threshold": true,
+      "review": "Cube is over the partly occluded pad with a carry beam; stable released placement is not established from this still.",
+      "visual_cube_center_normalized_x_640": 0.498,
+      "horizontal_error_signed_px_640": 13,
+      "within_16px_approx": true
+    },
+    {
+      "map": "shionn_cube_layout_dev03",
+      "episode_id": "episode_20261128_122930_668387",
+      "video_sha256": "0275430613a5a7bf349174ac0b197792892d078420e1bc812260048d0f7a455e",
+      "frame_index": 118,
+      "time_seconds": 4.916667,
+      "event_milestone": "cube_picked_up",
+      "event_receipt_frame": 118,
+      "cube_visible": true,
+      "visual_stage": "appears_on_or_near_floor_pre_lift",
+      "carry_beam_visible": false,
+      "button_visible": false,
+      "predicted_confidence": 0.58,
+      "predicted_center_normalized": [
+        0.525,
+        0.556
+      ],
+      "above_threshold": true,
+      "review": "The screenshot looks pre-lift despite the evaluator event receipt; exact input-to-render timing is unresolved.",
+      "visual_cube_center_normalized_x_640": 0.472,
+      "horizontal_error_signed_px_640": 34,
+      "within_16px_approx": false
+    },
+    {
+      "map": "shionn_cube_layout_dev03",
+      "episode_id": "episode_20261128_122930_668387",
+      "video_sha256": "0275430613a5a7bf349174ac0b197792892d078420e1bc812260048d0f7a455e",
+      "frame_index": 228,
+      "time_seconds": 9.5,
+      "event_milestone": "cube_picked_up",
+      "event_receipt_frame": 228,
+      "cube_visible": true,
+      "visual_stage": "over_pad_contact_held_or_resting_uncertain",
+      "carry_beam_visible": false,
+      "button_visible": true,
+      "predicted_confidence": 0.58,
+      "predicted_center_normalized": [
+        0.406,
+        0.6
+      ],
+      "above_threshold": true,
+      "review": "This is the intentional corrective pickup; the cube is over the pad but the still does not distinguish held from resting.",
+      "visual_cube_center_normalized_x_640": 0.48,
+      "horizontal_error_signed_px_640": -47,
+      "within_16px_approx": false
+    },
+    {
+      "map": "shionn_cube_layout_dev03",
+      "episode_id": "episode_20261128_122930_668387",
+      "video_sha256": "0275430613a5a7bf349174ac0b197792892d078420e1bc812260048d0f7a455e",
+      "frame_index": 234,
+      "time_seconds": 9.75,
+      "event_milestone": "button_activated",
+      "event_receipt_frame": 234,
+      "cube_visible": true,
+      "visual_stage": "over_pad_contact_or_held",
+      "carry_beam_visible": true,
+      "button_visible": true,
+      "cube_color": "blue",
+      "predicted_confidence": 0.577,
+      "predicted_center_normalized": [
+        0.4,
+        0.578
+      ],
+      "above_threshold": true,
+      "review": "Cube remains over the partly occluded pad with a carry beam; the intentional correction is preserved and release is not established.",
+      "visual_cube_center_normalized_x_640": 0.48,
+      "horizontal_error_signed_px_640": -51,
+      "within_16px_approx": false
+    },
+    {
+      "map": "shionn_cube_layout_dev04",
+      "episode_id": "episode_20261128_122949_081027",
+      "video_sha256": "8fda862a73f8950d9c3f52f7fd653ae03dd1fc6944b5083a397bfd4095733ddd",
+      "frame_index": 159,
+      "time_seconds": 6.625,
+      "event_milestone": "cube_picked_up",
+      "event_receipt_frame": 159,
+      "cube_visible": true,
+      "visual_stage": "appears_on_or_near_floor_pre_lift",
+      "carry_beam_visible": false,
+      "button_visible": false,
+      "predicted_confidence": 0.577,
+      "predicted_center_normalized": [
+        0.45,
+        0.622
+      ],
+      "above_threshold": true,
+      "review": "The screenshot looks pre-lift despite the evaluator event receipt; exact input-to-render timing is unresolved.",
+      "visual_cube_center_normalized_x_640": 0.453,
+      "horizontal_error_signed_px_640": -2,
+      "within_16px_approx": true
+    },
+    {
+      "map": "shionn_cube_layout_dev04",
+      "episode_id": "episode_20261128_122949_081027",
+      "video_sha256": "8fda862a73f8950d9c3f52f7fd653ae03dd1fc6944b5083a397bfd4095733ddd",
+      "frame_index": 218,
+      "time_seconds": 9.083333,
+      "event_milestone": "button_activated",
+      "event_receipt_frame": 218,
+      "cube_visible": true,
+      "visual_stage": "over_pad_contact_or_held",
+      "carry_beam_visible": true,
+      "button_visible": true,
+      "cube_color": "blue",
+      "predicted_confidence": 0.615,
+      "predicted_center_normalized": [
+        0.512,
+        0.767
+      ],
+      "above_threshold": true,
+      "review": "Cube is over the partly occluded pad with a carry beam; stable released placement is not established from this still.",
+      "visual_cube_center_normalized_x_640": 0.489,
+      "horizontal_error_signed_px_640": 15,
+      "within_16px_approx": true
+    },
+    {
+      "map": "shionn_cube_layout_dev04",
+      "episode_id": "episode_20261128_122949_081027",
+      "video_sha256": "8fda862a73f8950d9c3f52f7fd653ae03dd1fc6944b5083a397bfd4095733ddd",
+      "frame_index": 221,
+      "time_seconds": 9.208333,
+      "event_milestone": "button_activated",
+      "event_receipt_frame": 221,
+      "cube_visible": true,
+      "visual_stage": "over_pad_contact_or_held",
+      "carry_beam_visible": true,
+      "button_visible": true,
+      "cube_color": "blue",
+      "predicted_confidence": 0.609,
+      "predicted_center_normalized": [
+        0.456,
+        0.656
+      ],
+      "above_threshold": true,
+      "review": "The second activation follows a short release/reactivation; cube remains over the partly occluded pad with a carry beam.",
+      "visual_cube_center_normalized_x_640": 0.475,
+      "horizontal_error_signed_px_640": -12,
+      "within_16px_approx": true
+    }
+  ],
+  "limitations": [
+    "Four terminal exit-corridor screenshots from one human development cohort; highly correlated cases.",
+    "The four frame-48 cube centers are approximate visual estimates; only horizontal error was reviewed.",
+    "Event markers are external telemetry; screenshot content in these samples does not establish exact input-to-render timing or stable placement.",
+    "These selected negatives do not establish a false-positive rate on other scenes or layouts.",
+    "Detector confidence is not calibrated; above-threshold output does not imply a cube is visible.",
+    "The replay does not measure closed-loop behavior or autonomous camera movement."
+  ]
+}

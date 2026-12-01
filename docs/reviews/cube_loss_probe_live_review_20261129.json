@@ -1,0 +1,372 @@
+{
+  "schema": "shionn_cube_loss_probe_live_review_v1",
+  "date_utc": "2026-11-29",
+  "purpose": "Evaluate whether screenshot-only cube memory recovers a deliberately hidden cube and whether probe candidate detections correspond to the cube.",
+  "scope": "One exploratory pair produced apparent telemetry reacquisition but visual review showed no cube return. A stricter-evidence pair rejected that candidate; the baseline then stopped before target loss. No recovery comparison or reliability estimate is established.",
+  "shared_conditions": {
+    "map": "shionn_cube_button_v1",
+    "checkpoint": "docs/local/puzzle-first-completion-k3mUjQ/pilot.pt",
+    "capture": "1920x1080 at 24 FPS",
+    "input": "uinput; mouse preflight; focus guard and pointer confinement",
+    "countdown_seconds": 3,
+    "post_preflight_settle_seconds": 3,
+    "placement_enabled": false,
+    "next_chamber_entered": false
+  },
+  "initial_probe_pair_before_stricter_validation": {
+    "memory": {
+      "attempt_dir": "model_attempts/cube_loss_memory_consensus_20261129",
+      "controller": "MemoryAwareCubeCarry",
+      "memory_enabled": true,
+      "checkpoint_sha256": "e6f34e08025e4b06fd4f5a565bd030cb30c15e68e8ae895a1394e45cc3540b46",
+      "source_sha256": {
+        "run_imitation.py": "4e42beb5f38bb9b3381ef5fe8c26add0f292f83cd73f2cc44f642a6db72046a2",
+        "models/imitation/cube_approach.py": "eee946fb901d9261dbe45484118c21da9899f8518e1d20f55754c7945ca524fa",
+        "models/imitation/cube_pickup.py": "d842483865a3694d20044749bc73a5e775b136f2d987b4b4d86f5c8b34684c87",
+        "models/imitation/cube_carry.py": "3c22b0aa5cfd5581e485e903211c5ab19abc8fffede81345adf465f488b01ecc",
+        "models/imitation/cube_heatmap.py": "bf1b7fc734e1c23ba9c2fc817cc55e7dfeb8c0faa5acd2b0b714bea89c49638e",
+        "models/imitation/puzzle_landmarks.py": "7072c61e82f8859cc7c9eff22c8e3a9b5f171114b479d0cbacc958a5fcea968f",
+        "models/imitation/memory_aware_carry.py": "e43ddf9c504947ab1375acfe6c8ae69b011659368508578137d39af850d448a6",
+        "models/imitation/visual_memory.py": "ded164aaeda62707ba7b2481f746da8d7566c98f4481caade83db82f3a4a3d88",
+        "models/imitation/cube_loss_probe.py": "4d5d95cae2aea01650354ea4c142db23c1c300118f14452fd23378a7b6af3d6b"
+      },
+      "probe_config": {
+        "acquire_frames": 4,
+        "settle_updates": 6,
+        "calibration_observations": 6,
+        "miss_frames": 3,
+        "max_turn_updates": 64,
+        "mouse_step": 32,
+        "minimum_confidence": 0.5,
+        "max_wait_updates": 240,
+        "reacquisition_wait_updates": 60
+      },
+      "ticks": 71,
+      "stop_reason": "cube_target_reacquired_after_loss",
+      "focus_losses": 0,
+      "injection_failures": 0,
+      "mouse_preflight": "passed",
+      "attempt_log_sha256": "7c8ccfac0129f209f36b2f0b2cc904a4e796df0b278dc18dfd989c0e29ce20fe",
+      "video": "model_attempts/cube_loss_memory_consensus_20261129/attempt_20261129_141938_780014.mp4",
+      "video_sha256": "903ca8ace4bf4e27cc5f281ab7b486b1d6e8f0b0b17456191b9dbd59f9c4b301",
+      "cleanup_status": "verified",
+      "main_menu_cleanup": "verified",
+      "cleanup_failures": {},
+      "probe_events": [
+        {
+          "tick": 70,
+          "phase": "waiting_for_reacquisition",
+          "stop_reason": "cube_absent_for_required_frames",
+          "controller_search_started": false,
+          "reacquisition_visible_updates": null,
+          "reacquisition_candidate_trusted": null,
+          "confidence": 0.47195640206336975,
+          "x": 0.825,
+          "y": 0.9666666666666667,
+          "ring_area": 0,
+          "approach_stop": null
+        },
+        {
+          "tick": 71,
+          "phase": "reacquired",
+          "stop_reason": "cube_reacquired_after_loss",
+          "controller_search_started": true,
+          "reacquisition_visible_updates": null,
+          "reacquisition_candidate_trusted": null,
+          "confidence": 0.5054776668548584,
+          "x": 0.81875,
+          "y": 0.9666666666666667,
+          "ring_area": 0,
+          "approach_stop": "cube_target_reacquired_after_loss"
+        }
+      ]
+    },
+    "baseline": {
+      "attempt_dir": "model_attempts/cube_loss_baseline_consensus_20261129",
+      "controller": "CubeCarry",
+      "memory_enabled": false,
+      "checkpoint_sha256": "e6f34e08025e4b06fd4f5a565bd030cb30c15e68e8ae895a1394e45cc3540b46",
+      "source_sha256": {
+        "run_imitation.py": "4e42beb5f38bb9b3381ef5fe8c26add0f292f83cd73f2cc44f642a6db72046a2",
+        "models/imitation/cube_approach.py": "eee946fb901d9261dbe45484118c21da9899f8518e1d20f55754c7945ca524fa",
+        "models/imitation/cube_pickup.py": "d842483865a3694d20044749bc73a5e775b136f2d987b4b4d86f5c8b34684c87",
+        "models/imitation/cube_carry.py": "3c22b0aa5cfd5581e485e903211c5ab19abc8fffede81345adf465f488b01ecc",
+        "models/imitation/cube_heatmap.py": "bf1b7fc734e1c23ba9c2fc817cc55e7dfeb8c0faa5acd2b0b714bea89c49638e",
+        "models/imitation/puzzle_landmarks.py": "7072c61e82f8859cc7c9eff22c8e3a9b5f171114b479d0cbacc958a5fcea968f",
+        "models/imitation/cube_loss_probe.py": "4d5d95cae2aea01650354ea4c142db23c1c300118f14452fd23378a7b6af3d6b"
+      },
+      "probe_config": {
+        "acquire_frames": 4,
+        "settle_updates": 6,
+        "calibration_observations": 6,
+        "miss_frames": 3,
+        "max_turn_updates": 64,
+        "mouse_step": 32,
+        "minimum_confidence": 0.5,
+        "max_wait_updates": 240,
+        "reacquisition_wait_updates": 60
+      },
+      "ticks": 65,
+      "stop_reason": "cube_target_reacquired_after_loss",
+      "focus_losses": 0,
+      "injection_failures": 0,
+      "mouse_preflight": "passed",
+      "attempt_log_sha256": "b5aa5d265b3ec6e0c014713cd20eef6d13ff4e27622f1ebee4307dc5ecd99c0e",
+      "video": "model_attempts/cube_loss_baseline_consensus_20261129/attempt_20261129_142046_869608.mp4",
+      "video_sha256": "9d37c15591c0f720c090ed0aa8cc613c9cd3658271775ccfbfbfaf140a7cce7f",
+      "cleanup_status": "verified",
+      "main_menu_cleanup": "verified",
+      "cleanup_failures": {},
+      "probe_events": [
+        {
+          "tick": 64,
+          "phase": "waiting_for_reacquisition",
+          "stop_reason": "cube_absent_for_required_frames",
+          "controller_search_started": false,
+          "reacquisition_visible_updates": null,
+          "reacquisition_candidate_trusted": null,
+          "confidence": 0.4913111925125122,
+          "x": 0.1,
+          "y": 0.5222222222222223,
+          "ring_area": 0,
+          "approach_stop": null
+        },
+        {
+          "tick": 65,
+          "phase": "reacquired",
+          "stop_reason": "cube_reacquired_after_loss",
+          "controller_search_started": true,
+          "reacquisition_visible_updates": null,
+          "reacquisition_candidate_trusted": null,
+          "confidence": 0.5004006624221802,
+          "x": 0.81875,
+          "y": 0.9666666666666667,
+          "ring_area": 0,
+          "approach_stop": "cube_target_reacquired_after_loss"
+        }
+      ]
+    },
+    "visual_review": {
+      "reviewer": "shionn_vision",
+      "finding": "In both videos the blue-centered cube moves off the left edge around 2.4–2.5 seconds and does not return before the final frame (memory about 3.0 s; baseline about 2.75 s). The final views show wall/doorway/button/portal gun without a visible cube.",
+      "assessment": "The logged cube_target_reacquired_after_loss outcome is a false positive or timing mismatch; neither video establishes cube reacquisition."
+    },
+    "false_candidate": {
+      "x": 0.81875,
+      "y": 0.9667,
+      "confidence": 0.5004,
+      "ring_area": 0,
+      "interpretation": "low-confidence bottom-edge candidate without blue cube-component evidence"
+    }
+  },
+  "stricter_probe_pair": {
+    "memory": {
+      "attempt_dir": "model_attempts/cube_loss_memory_strict_20261129",
+      "controller": "MemoryAwareCubeCarry",
+      "memory_enabled": true,
+      "checkpoint_sha256": "e6f34e08025e4b06fd4f5a565bd030cb30c15e68e8ae895a1394e45cc3540b46",
+      "source_sha256": {
+        "run_imitation.py": "4e42beb5f38bb9b3381ef5fe8c26add0f292f83cd73f2cc44f642a6db72046a2",
+        "models/imitation/cube_approach.py": "eee946fb901d9261dbe45484118c21da9899f8518e1d20f55754c7945ca524fa",
+        "models/imitation/cube_pickup.py": "d842483865a3694d20044749bc73a5e775b136f2d987b4b4d86f5c8b34684c87",
+        "models/imitation/cube_carry.py": "3c22b0aa5cfd5581e485e903211c5ab19abc8fffede81345adf465f488b01ecc",
+        "models/imitation/cube_heatmap.py": "bf1b7fc734e1c23ba9c2fc817cc55e7dfeb8c0faa5acd2b0b714bea89c49638e",
+        "models/imitation/puzzle_landmarks.py": "7072c61e82f8859cc7c9eff22c8e3a9b5f171114b479d0cbacc958a5fcea968f",
+        "models/imitation/memory_aware_carry.py": "e43ddf9c504947ab1375acfe6c8ae69b011659368508578137d39af850d448a6",
+        "models/imitation/visual_memory.py": "ded164aaeda62707ba7b2481f746da8d7566c98f4481caade83db82f3a4a3d88",
+        "models/imitation/cube_loss_probe.py": "03eb4092585834e8111e27431c2b9445673cc7a6fb825caac1bd7d53ad12ef69"
+      },
+      "probe_config": {
+        "acquire_frames": 4,
+        "settle_updates": 6,
+        "calibration_observations": 6,
+        "miss_frames": 3,
+        "max_turn_updates": 64,
+        "mouse_step": 32,
+        "minimum_confidence": 0.5,
+        "reacquisition_min_confidence": 0.55,
+        "reacquisition_min_ring_area": 12,
+        "reacquisition_confirm_frames": 3,
+        "max_wait_updates": 240,
+        "reacquisition_wait_updates": 60
+      },
+      "ticks": 73,
+      "stop_reason": "cube_target_loss_probe_controller_stopped_before_cube_reacquisition",
+      "focus_losses": 0,
+      "injection_failures": 0,
+      "mouse_preflight": "passed",
+      "attempt_log_sha256": "99b9a025bf01f98c0be26e13acea0f793810ad0518aed5278da620dc3e7e003a",
+      "video": "model_attempts/cube_loss_memory_strict_20261129/attempt_20261129_142500_520241.mp4",
+      "video_sha256": "36945386236415c3312e62148b171e9f5ff67720d3b83377352088f2886f8d3e",
+      "cleanup_status": "verified",
+      "main_menu_cleanup": "verified",
+      "cleanup_failures": {},
+      "probe_events": [
+        {
+          "tick": 68,
+          "phase": "waiting_for_reacquisition",
+          "stop_reason": "cube_absent_for_required_frames",
+          "controller_search_started": false,
+          "reacquisition_visible_updates": 0,
+          "reacquisition_candidate_trusted": false,
+          "confidence": 0.47485285997390747,
+          "x": 0.81875,
+          "y": 0.9666666666666667,
+          "ring_area": 0,
+          "approach_stop": null
+        },
+        {
+          "tick": 69,
+          "phase": "waiting_for_reacquisition",
+          "stop_reason": "cube_absent_for_required_frames",
+          "controller_search_started": true,
+          "reacquisition_visible_updates": 0,
+          "reacquisition_candidate_trusted": false,
+          "confidence": 0.47682833671569824,
+          "x": 0.81875,
+          "y": 0.9666666666666667,
+          "ring_area": 0,
+          "approach_stop": null
+        },
+        {
+          "tick": 70,
+          "phase": "waiting_for_reacquisition",
+          "stop_reason": "cube_absent_for_required_frames",
+          "controller_search_started": true,
+          "reacquisition_visible_updates": 0,
+          "reacquisition_candidate_trusted": false,
+          "confidence": 0.4777650237083435,
+          "x": 0.81875,
+          "y": 0.9666666666666667,
+          "ring_area": 0,
+          "approach_stop": null
+        },
+        {
+          "tick": 71,
+          "phase": "waiting_for_reacquisition",
+          "stop_reason": "cube_absent_for_required_frames",
+          "controller_search_started": true,
+          "reacquisition_visible_updates": 0,
+          "reacquisition_candidate_trusted": false,
+          "confidence": 0.4995634853839874,
+          "x": 0.825,
+          "y": 0.9666666666666667,
+          "ring_area": 0,
+          "approach_stop": null
+        },
+        {
+          "tick": 72,
+          "phase": "waiting_for_reacquisition",
+          "stop_reason": "cube_absent_for_required_frames",
+          "controller_search_started": true,
+          "reacquisition_visible_updates": 0,
+          "reacquisition_candidate_trusted": false,
+          "confidence": 0.49933189153671265,
+          "x": 0.83125,
+          "y": 0.9666666666666667,
+          "ring_area": 0,
+          "approach_stop": null
+        },
+        {
+          "tick": 73,
+          "phase": "complete",
+          "stop_reason": "controller_stopped_before_cube_reacquisition",
+          "controller_search_started": true,
+          "reacquisition_visible_updates": 0,
+          "reacquisition_candidate_trusted": false,
+          "confidence": 0.5063031911849976,
+          "x": 0.8375,
+          "y": 0.9666666666666667,
+          "ring_area": 0,
+          "approach_stop": "cube_target_loss_probe_controller_stopped_before_cube_reacquisition"
+        }
+      ]
+    },
+    "baseline": {
+      "attempt_dir": "model_attempts/cube_loss_baseline_strict_20261129",
+      "controller": "CubeCarry",
+      "memory_enabled": false,
+      "checkpoint_sha256": "e6f34e08025e4b06fd4f5a565bd030cb30c15e68e8ae895a1394e45cc3540b46",
+      "source_sha256": {
+        "run_imitation.py": "4e42beb5f38bb9b3381ef5fe8c26add0f292f83cd73f2cc44f642a6db72046a2",
+        "models/imitation/cube_approach.py": "eee946fb901d9261dbe45484118c21da9899f8518e1d20f55754c7945ca524fa",
+        "models/imitation/cube_pickup.py": "d842483865a3694d20044749bc73a5e775b136f2d987b4b4d86f5c8b34684c87",
+        "models/imitation/cube_carry.py": "3c22b0aa5cfd5581e485e903211c5ab19abc8fffede81345adf465f488b01ecc",
+        "models/imitation/cube_heatmap.py": "bf1b7fc734e1c23ba9c2fc817cc55e7dfeb8c0faa5acd2b0b714bea89c49638e",
+        "models/imitation/puzzle_landmarks.py": "7072c61e82f8859cc7c9eff22c8e3a9b5f171114b479d0cbacc958a5fcea968f",
+        "models/imitation/cube_loss_probe.py": "03eb4092585834e8111e27431c2b9445673cc7a6fb825caac1bd7d53ad12ef69"
+      },
+      "probe_config": {
+        "acquire_frames": 4,
+        "settle_updates": 6,
+        "calibration_observations": 6,
+        "miss_frames": 3,
+        "max_turn_updates": 64,
+        "mouse_step": 32,
+        "minimum_confidence": 0.5,
+        "reacquisition_min_confidence": 0.55,
+        "reacquisition_min_ring_area": 12,
+        "reacquisition_confirm_frames": 3,
+        "max_wait_updates": 240,
+        "reacquisition_wait_updates": 60
+      },
+      "ticks": 70,
+      "stop_reason": "cube_target_loss_probe_controller_stopped_before_cube_loss",
+      "focus_losses": 0,
+      "injection_failures": 0,
+      "mouse_preflight": "passed",
+      "attempt_log_sha256": "8755abb77cde83c131a4093f0b2785e731acfe5d00e9389f5b1b2c18a291840e",
+      "video": "model_attempts/cube_loss_baseline_strict_20261129/attempt_20261129_142546_159781.mp4",
+      "video_sha256": "1ed22f7a8bd2c7cb389d8c0d779557fa47aff0316d480ba5442bbd4d08b67c8f",
+      "cleanup_status": "verified",
+      "main_menu_cleanup": "verified",
+      "cleanup_failures": {},
+      "probe_events": [
+        {
+          "tick": 70,
+          "phase": "complete",
+          "stop_reason": "controller_stopped_before_cube_loss",
+          "controller_search_started": false,
+          "reacquisition_visible_updates": 0,
+          "reacquisition_candidate_trusted": false,
+          "confidence": 0.4679303467273712,
+          "x": 0.81875,
+          "y": 0.9666666666666667,
+          "ring_area": 0,
+          "approach_stop": "cube_target_loss_probe_controller_stopped_before_cube_loss"
+        }
+      ]
+    },
+    "visual_review": {
+      "reviewer": "shionn_vision",
+      "finding": "In both videos the blue-centered cube leaves view around 2.4–2.5 s and does not visibly return; final views contain no cube."
+    },
+    "assessment": "The stricter check rejected the repeated bottom-edge candidate (confidence below 0.55 and ring area 0). The memory controller stopped before a visually verified cube return. The baseline stopped at controller_stopped_before_cube_loss, so it never reached the induced-loss comparison."
+  },
+  "implementation_change": {
+    "file": "models/imitation/cube_loss_probe.py",
+    "reacquisition_rules": {
+      "minimum_confidence": 0.55,
+      "minimum_ring_area": 12,
+      "consecutive_confirmations": 3,
+      "requires_controller_search_started": true
+    },
+    "offline_verification": "80 focused tests passed across cube probe, approach, carry and memory-aware carry."
+  },
+  "assessment": {
+    "verified": [
+      "The prior probe accepted an unverified low-confidence bottom-edge heatmap candidate as reacquisition.",
+      "The stricter probe rejected that candidate in live gameplay.",
+      "All four automated attempts released inputs, finalized logs/video, detached virtual devices and verified Portal 2 main-menu cleanup.",
+      "All runs had zero focus losses and injection failures."
+    ],
+    "not_established": [
+      "Actual cube reacquisition by either controller.",
+      "A matched memory-versus-baseline cube-recovery result.",
+      "Reliability across repeats or layouts.",
+      "Placement or puzzle completion."
+    ],
+    "next_action": "Do not repeat this fixed-start probe without changing its trigger or setup so that both controllers reach the same deliberate cube-loss state. Advance the existing approved-cohort manipulation analysis or named-start readiness in parallel.",
+    "promotion": "Keep issue #36 In Review; no cube-recovery promotion."
+  }
+}

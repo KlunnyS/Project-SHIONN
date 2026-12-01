@@ -1,0 +1,61 @@
+{
+  "schema": "shionn_reset_release_probe_v1",
+  "source": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/expert_oracle_20261117/sources_pending/goal_reached/episode_20261117_112506_882662",
+  "source_manifest_sha256": "17eb1201b7ec0d7cadd4ccbd88bf6942884ebac3ce0f82a42a877a8f309567c9",
+  "raw_reference": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/expert_oracle_20261117/replays/oracle_20261117_115212_843147/raw/attempt_20261117_115223_759656.jsonl",
+  "raw_reference_sha256": "a4aab7fa247dbc032ba9e8f827dcdd0ba7754651c13a80e54e91d58b7166ecd0",
+  "experimental_decoder": null,
+  "order": [
+    "clear",
+    "baseline",
+    "baseline",
+    "clear"
+  ],
+  "fps": 24,
+  "source_frames": 320,
+  "release_tail_ticks": 12,
+  "maximum_action_seconds_per_attempt": 14.833333333333334,
+  "code_sha256": {
+    "run_counterbalanced_replay.py": "eb93fa5c4a3cf5f84b0fb54739c9c87a4c594b8c053f9a101d9ef940bfdba431",
+    "run_expert_replay.py": "6cc57ea76421c54113435f4e4fd983b3461e7c457c7787f59aceb8911894dae2",
+    "run_imitation.py": "3cae737787dccd6782f36d914ecde7f79129c8d4c1dafe85f568497d40e3b09f",
+    "expert_action_replay.py": "bb24a3e4228c1ebf3ea30a8ab6036f170f760932039180e3a26197fc3d5fe3c8",
+    "experimental_mouse_decoder.py": "45a3ac67bbc0942ace6b8d6f901ddef818686df0fb66396a031ee4a147d2e989",
+    "replay_input_guard.py": "b973f5df2d5c8df3bae52b1c011c4c05e8bc1f7ed01de8f00dfba86c471ddb40",
+    "wrapper.py": "559c09bae9b5db47df32136c16a556e49768df7b8ef9cb4e2eebdb1f82db56ce",
+    "live_input_telemetry.py": "ff2119dabeeeacf4fc1613ac5fc95d947b6b859e2ce624bc1ca7cf6112e49947",
+    "recorder.py": "5de4ff2130a55f4386b3ca5cf9f89940146cac8222d99cacb4d21a58804cba8f",
+    "run_model_sequence.py": "cd9a1559e50476d83f8439b9fe6b073bab877b5a0119d477caf9c3811e3251a5",
+    "registered_starts.py": "35111fb698f582ad09e01203861bc5410f1614ef4a7a8465845c4bac267567f3",
+    "analyze_counterbalanced_replay.py": "9948a7acb6c914eef3a402ca3f3e6c328e9bb0a3239a22e5c0d9637fc67b5dcb",
+    "analyze_quantization_route.py": "9fc33911d8fe5ae40a5feb21b4f63ac958be7df26b1cc9cabacce356cdc69981",
+    "episode_events.py": "aeca8c3496562cd024464c9d469e7d800ecad430e5fad8a61f765708cd953db9",
+    "focus_guard.py": "e24c66195662bf3eade688bc81f9eed180469411fa09be3c1756c082a17c598b",
+    "policy_decision_rate.py": "8f1cd748015715698bb1a8baff8f232f953f550f1dea170cc89a035137886ad8",
+    "models/imitation/mouse_bins.py": "a15d3ce28c0715aa6e7ae3dbbc8351ecad3c2fe77548a402ea779e7ec7b1fced"
+  },
+  "installed_event_scripts": {
+    "/mnt/game-main/SteamLibrary/steamapps/common/Portal 2/portal2/scripts/vscripts/shionn_events.nut": "b44ebf93fc7c3ca33330b96635568c43235c5b81d5a800b0c58168e93b43701a",
+    "/mnt/game-main/SteamLibrary/steamapps/common/Portal 2/portal2/scripts/vscripts/shionn_waypoints.nut": "745f2b889c3aabfd33131b1df0827065b28db67537db632988a573efde78d129"
+  },
+  "environment_versions": {
+    "python": "3.14.7 (main, Aug 10 2026, 07:46:56) [GCC 16.1.1 20260728]",
+    "numpy": "2.5.3",
+    "torch": "2.14.0",
+    "evdev": "2.0.0",
+    "opencv-python": null,
+    "opencv-python-headless": "5.0.0.93"
+  },
+  "input_guard_required": true,
+  "training_approved": false,
+  "historical_trials_included": false,
+  "interpretation": "Fixed counterbalanced order; keep valid noncompletion outcomes. Abort on invalid capture/control/source evidence. Historical raw-first trials are reference only.",
+  "conditions": [
+    true,
+    false,
+    false,
+    true
+  ],
+  "hypothesis": "Explicit release of unknown held inputs changes binned repeatability",
+  "probe_code_sha256": "0474c4b380f6723fc9e63f74f22e6fb808111f174dcdddbad38ff75aad05fde3"
+}

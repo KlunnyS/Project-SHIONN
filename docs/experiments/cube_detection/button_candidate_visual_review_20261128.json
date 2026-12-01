@@ -1,0 +1,159 @@
+{
+  "schema": "shionn_button_candidate_visual_review_v1",
+  "review_date": "2026-11-28",
+  "purpose": "Qualitatively identify shape-filtered red candidates in selected interaction frames; this is not a detector benchmark.",
+  "source_audit": "docs/reviews/human_layout_validation_v1_audit.json",
+  "annotated_contact_sheet": {
+    "path": "docs/experiments/cube_detection/button_candidate_visual_review_20261128.jpg",
+    "sha256": "a1971b3048b3ff8cffcbb413bc9e1d72f427745b933835d89cc28e3e5a36f991"
+  },
+  "source_videos": {
+    "shionn_cube_layout_dev01": {
+      "episode_id": "episode_20261128_122854_606432",
+      "video_sha256": "014c1193843a137c2a0df3fb375571121f3c45d47ba2f516622cfea97a10b176"
+    },
+    "shionn_cube_layout_dev02": {
+      "episode_id": "episode_20261128_122912_334924",
+      "video_sha256": "1c1dc8bcd90975dafd8a2728285f4d4d42521343169bdccebcc0b7ea148dea23"
+    },
+    "shionn_cube_layout_dev03": {
+      "episode_id": "episode_20261128_122930_668387",
+      "video_sha256": "0275430613a5a7bf349174ac0b197792892d078420e1bc812260048d0f7a455e"
+    },
+    "shionn_cube_layout_dev04": {
+      "episode_id": "episode_20261128_122949_081027",
+      "video_sha256": "8fda862a73f8950d9c3f52f7fd653ae03dd1fc6944b5083a397bfd4095733ddd"
+    }
+  },
+  "candidate_source": {
+    "utility": "scripts/analysis/analyze_floor_button_timeline.py",
+    "resize": [640, 360],
+    "mask": "r >= 12 and r-g >= 8 and r-b >= 8",
+    "component_filter": "area >= 20 and width >= 6",
+    "shape_filter": "width >= 2 * height",
+    "coordinate_format": "[x, y, width, height, area] in resized-frame pixels"
+  },
+  "review_scope": "11 selected frames with multiple shape-filtered components; reviewer classified screenshot appearance only.",
+  "frames": [
+    {
+      "map": "shionn_cube_layout_dev01",
+      "frame": 101,
+      "button_visibility": "visible_distant",
+      "candidates": [
+        {"id": 1, "bbox_xywh_area_640x360": [421, 197, 16, 6, 74], "class": "button_fragment", "bearing_suitability": "rough_only"},
+        {"id": 2, "bbox_xywh_area_640x360": [446, 198, 18, 6, 61], "class": "button_fragment", "bearing_suitability": "rough_only"}
+      ],
+      "notes": "Two separated red fragments appear to belong to one distant pad assembly; either fragment alone is offset, and the combined extent only approximates its bearing."
+    },
+    {
+      "map": "shionn_cube_layout_dev01",
+      "frame": 201,
+      "button_visibility": "partly_visible_occluded",
+      "candidates": [
+        {"id": 1, "bbox_xywh_area_640x360": [289, 333, 55, 21, 509], "class": "ambiguous_overlap", "bearing_suitability": "unsuitable"},
+        {"id": 2, "bbox_xywh_area_640x360": [275, 348, 12, 2, 21], "class": "ambiguous_overlap", "bearing_suitability": "unsuitable"},
+        {"id": 3, "bbox_xywh_area_640x360": [277, 350, 22, 10, 116], "class": "ambiguous_overlap", "bearing_suitability": "unsuitable"},
+        {"id": 4, "bbox_xywh_area_640x360": [305, 354, 25, 6, 76], "class": "ambiguous_overlap", "bearing_suitability": "unsuitable"}
+      ],
+      "notes": "Components are clipped at the bottom and overlap cube, pad, beam, and foreground."
+    },
+    {
+      "map": "shionn_cube_layout_dev01",
+      "frame": 229,
+      "button_visibility": "unclear",
+      "candidates": [
+        {"id": 1, "bbox_xywh_area_640x360": [470, 263, 11, 5, 29], "class": "ambiguous_cube_or_foreground", "bearing_suitability": "unsuitable"},
+        {"id": 2, "bbox_xywh_area_640x360": [502, 266, 29, 12, 141], "class": "cube_or_foreground", "bearing_suitability": "unsuitable"},
+        {"id": 3, "bbox_xywh_area_640x360": [508, 291, 35, 13, 237], "class": "cube_or_foreground", "bearing_suitability": "unsuitable"}
+      ],
+      "notes": "Candidates fall on yellow cube detail amid the portal gun/foreground; no reliable button bearing is visible."
+    },
+    {
+      "map": "shionn_cube_layout_dev02",
+      "frame": 194,
+      "button_visibility": "partly_visible_occluded",
+      "candidates": [
+        {"id": 1, "bbox_xywh_area_640x360": [227, 318, 150, 42, 3650], "class": "button_fragment_occluded_by_cube", "bearing_suitability": "rough_only"},
+        {"id": 2, "bbox_xywh_area_640x360": [336, 341, 40, 19, 560], "class": "ambiguous_pad_beam_foreground", "bearing_suitability": "unsuitable"}
+      ],
+      "notes": "Candidate 1 overlaps the red pad beneath the cube; its large clipped box is a biased bearing."
+    },
+    {
+      "map": "shionn_cube_layout_dev02",
+      "frame": 205,
+      "button_visibility": "partly_visible_occluded",
+      "candidates": [
+        {"id": 1, "bbox_xywh_area_640x360": [293, 328, 20, 8, 84], "class": "ambiguous_cube_pad_beam_boundary", "bearing_suitability": "unsuitable"},
+        {"id": 2, "bbox_xywh_area_640x360": [265, 331, 79, 29, 1334], "class": "pad_region_with_beam_overlap", "bearing_suitability": "rough_only"}
+      ],
+      "notes": "The larger component includes a clipped pad region and beam; neither gives a clean button center."
+    },
+    {
+      "map": "shionn_cube_layout_dev02",
+      "frame": 238,
+      "button_visibility": "visible_beneath_cube",
+      "candidates": [
+        {"id": 1, "bbox_xywh_area_640x360": [279, 191, 19, 7, 62], "class": "cube_detail", "bearing_suitability": "unsuitable"},
+        {"id": 2, "bbox_xywh_area_640x360": [294, 190, 38, 11, 110], "class": "cube_detail", "bearing_suitability": "unsuitable"}
+      ],
+      "notes": "Red candidates are on split yellow cube-top detail; the visible red pad beneath the cube is not represented by these boxes."
+    },
+    {
+      "map": "shionn_cube_layout_dev03",
+      "frame": 253,
+      "button_visibility": "partly_visible_occluded",
+      "candidates": [
+        {"id": 1, "bbox_xywh_area_640x360": [280, 193, 60, 13, 317], "class": "cube_detail", "bearing_suitability": "unsuitable"},
+        {"id": 2, "bbox_xywh_area_640x360": [243, 339, 57, 21, 515], "class": "ambiguous_pad_foreground_overlap", "bearing_suitability": "unsuitable"}
+      ],
+      "notes": "The pad is partly visible at the bottom edge; neither candidate is a clean bearing."
+    },
+    {
+      "map": "shionn_cube_layout_dev03",
+      "frame": 261,
+      "button_visibility": "partly_visible_occluded",
+      "candidates": [
+        {"id": 1, "bbox_xywh_area_640x360": [258, 194, 61, 14, 379], "class": "cube_detail", "bearing_suitability": "unsuitable"},
+        {"id": 2, "bbox_xywh_area_640x360": [253, 338, 67, 22, 750], "class": "ambiguous_pad_foreground_overlap", "bearing_suitability": "unsuitable"}
+      ],
+      "notes": "The cube-top false candidate persists while the bottom-clipped pad/foreground component remains ambiguous."
+    },
+    {
+      "map": "shionn_cube_layout_dev03",
+      "frame": 271,
+      "button_visibility": "not_clearly_visible",
+      "candidates": [
+        {"id": 1, "bbox_xywh_area_640x360": [504, 204, 39, 13, 211], "class": "cube_detail", "bearing_suitability": "unsuitable"},
+        {"id": 2, "bbox_xywh_area_640x360": [552, 206, 47, 15, 196], "class": "cube_detail", "bearing_suitability": "unsuitable"}
+      ],
+      "notes": "Both candidates fall on yellow cube detail; no button bearing is available in this screenshot."
+    },
+    {
+      "map": "shionn_cube_layout_dev04",
+      "frame": 216,
+      "button_visibility": "partly_visible_occluded",
+      "candidates": [
+        {"id": 1, "bbox_xywh_area_640x360": [222, 300, 127, 53, 2581], "class": "button_region_with_cube_occlusion", "bearing_suitability": "rough_only"},
+        {"id": 2, "bbox_xywh_area_640x360": [314, 336, 48, 22, 670], "class": "ambiguous_pad_beam_gun_overlap", "bearing_suitability": "unsuitable"}
+      ],
+      "notes": "Candidate 1 covers the red pad beneath and partly occluded by the cube; its box spans mixed content."
+    },
+    {
+      "map": "shionn_cube_layout_dev04",
+      "frame": 234,
+      "button_visibility": "visible_occluded",
+      "candidates": [
+        {"id": 1, "bbox_xywh_area_640x360": [281, 171, 61, 22, 601], "class": "cube_detail", "bearing_suitability": "unsuitable"},
+        {"id": 2, "bbox_xywh_area_640x360": [204, 240, 197, 95, 6961], "class": "pad_region_mixed_with_cube_and_foreground", "bearing_suitability": "unsuitable"}
+      ],
+      "notes": "Candidate 2 spans the pad, cube, and foreground, so it cannot supply an accurate button-center bearing."
+    }
+  ],
+  "limitations": [
+    "Only 11 selected frames from four correlated human-controlled development episodes were reviewed.",
+    "Visibility and candidate classes are qualitative screenshot judgments; no continuous visibility labels or measured target-center boxes were created.",
+    "A component overlapping the button is not necessarily centered on it.",
+    "This review does not measure precision, recall, closed-loop discovery, reacquisition, or control readiness.",
+    "These annotations remain development-only and are not approved for training or evaluation membership."
+  ]
+}

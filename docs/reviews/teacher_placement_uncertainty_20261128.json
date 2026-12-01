@@ -1,0 +1,291 @@
+{
+  "schema": "shionn_teacher_placement_uncertainty_review_v1",
+  "date_utc": "2026-11-28",
+  "attempt": {
+    "id": "O856yr",
+    "map": "shionn_cube_button_v1",
+    "checkpoint_sha256": "e6f34e08025e4b06fd4f5a565bd030cb30c15e68e8ae895a1394e45cc3540b46",
+    "reference_configuration_sha256": "5dd3ebf58d880b1c2d27e2038be164f9eea9bdb7aba2f525e4fd30a5f6d6ae9f",
+    "execution_fingerprint": "32315da3ff39c17934cc27809b75758426a7edb8c57fbae22f2ba6f7e14564be",
+    "direct_placement": true,
+    "log": "model_attempts/cube_full.early_floor.O856yr/attempt.jsonl",
+    "log_sha256": "268313605c76089e5dced7f10e45d3cac5acabd3f41c0c143632fe2d8ffd2152",
+    "video": "model_attempts/cube_full.early_floor.O856yr/attempt_20261128_194334_048677.mp4",
+    "video_sha256": "8d67289b0181d9a8650b4b1f58bf9b72ccb3eac59034c0eefce407114527dbc5",
+    "outcome": "placement_visual_uncertain",
+    "ticks": 469,
+    "elapsed_seconds": 19.51,
+    "cleanup": "verified main-menu return; Portal 2 remained running"
+  },
+  "release_evidence": {
+    "pre_release_ticks": {
+      "429": {
+        "candidate_x": 0.4588,
+        "candidate_y": 0.9547,
+        "area_px2": 383,
+        "held_glow_px": 188
+      },
+      "430": {
+        "candidate_x": 0.4609,
+        "candidate_y": 0.9575,
+        "area_px2": 371,
+        "held_glow_px": 176
+      },
+      "431": {
+        "candidate_x": 0.4617,
+        "candidate_y": 0.9647,
+        "area_px2": 249,
+        "held_glow_px": 210
+      },
+      "432": {
+        "candidate_x": 0.4603,
+        "candidate_y": 0.9686,
+        "area_px2": 183,
+        "held_glow_px": 298
+      }
+    },
+    "release_tick_433": {
+      "action": {
+        "use": 1
+      },
+      "candidate_x": 0.4549,
+      "candidate_y": 0.9708,
+      "candidate_area_px2": 147,
+      "candidate_confidence": 0.98,
+      "held_glow_px": 82
+    },
+    "code_interpretation": "At release, the candidate was below the full-placement-view area threshold of 220 px\u00b2 but met the occluded-strip predicate (prior near-button evidence, y>=0.95, area>=65, x within 0.04 of 0.45). With direct_placement enabled, this predicate can advance release stability without the reveal actions used by the non-direct branch.",
+    "counterfactual_first_divergence": "At tick 432 the logged candidate area was 183 px\u00b2, so it was no longer a full-placement view but still met the occluded-strip predicate. Because direct_placement was enabled, reveal was bypassed and the controller reached use at tick 433. With direct_placement disabled, the same logged observation would enter the existing reveal branch (initial reveal state); subsequent screenshots and outcome cannot be inferred because the action would change the camera.",
+    "post_release": "Candidate area fell to 49 px\u00b2 by tick 437 and was absent by tick 438; held glow was 36 px at tick 438. No activation pixels or visual placement confirmation were logged. The attempt stopped at placement_visual_uncertain.",
+    "video_review": "Frames near 19.3-19.5 seconds show the cube in the foreground and the pad outside the visible view. They do not establish whether the cube rested on or beside the pad."
+  },
+  "assessment": {
+    "verified": [
+      "The run used direct_placement and released while the screenshot-derived pad candidate was a narrow, partly occluded cue.",
+      "The button candidate disappeared shortly after release, with no visual activation or placement confirmation.",
+      "The saved video does not resolve the cube-to-pad relation."
+    ],
+    "hypothesis": "Bypassing the existing reveal path may have contributed to losing the pad cue after release; this single failure does not prove causation.",
+    "next_comparison": "After live testing is authorized, repeat on the same pilot and checkpoint with all settings held constant except direct placement disabled (omit --cube-direct-placement). Compare whether the reveal branch preserves a usable pad view through release and confirmation. Do not change release thresholds or the frozen reference as part of this comparison.",
+    "not_established": [
+      "The cube's final physical position.",
+      "That direct placement is generally unreliable; a previous direct-placement attempt tWCbir succeeded.",
+      "That disabling direct placement will improve placement success."
+    ]
+  },
+  "training_approval": "Not training data; teacher evaluation only.",
+  "no_direct_placement_followup": {
+    "date_utc": "2026-11-29",
+    "attempt_directory": "model_attempts/cube_placement_reveal_20261128",
+    "log": "model_attempts/cube_placement_reveal_20261128/attempt.jsonl",
+    "log_sha256": "5dbd4f820c665c83a8799e97eaa04dff3564f172d89416ff8f0942d897c3a3ff",
+    "video": "model_attempts/cube_placement_reveal_20261128/attempt_20261128_232019_011571.mp4",
+    "video_sha256": "3e31c9181e2e161eae214299cf351b7a8a6a1ce8f5359c87c752587718a01dde",
+    "configuration": {
+      "map": "shionn_cube_button_v1",
+      "controller": "CubeCarry",
+      "checkpoint_sha256": "e6f34e08025e4b06fd4f5a565bd030cb30c15e68e8ae895a1394e45cc3540b46",
+      "direct_placement": false,
+      "traverse_exit": false,
+      "capture": "1920x1080 at 24 FPS"
+    },
+    "result": {
+      "ticks": 450,
+      "elapsed_seconds": 19.0163,
+      "stop_reason": "placement_reposition_budget",
+      "release_occurred": false,
+      "placement_probe_age_at_stop": 37,
+      "placement_probe_steps": 0,
+      "placement_reveal_turns": 4,
+      "actions_ticks_413_to_449": [
+        {
+          "tick": 413,
+          "action": {
+            "mouse_dy": 16
+          }
+        },
+        {
+          "tick": 416,
+          "action": {
+            "mouse_dy": 16
+          }
+        },
+        {
+          "tick": 419,
+          "action": {
+            "mouse_dx": -24
+          }
+        },
+        {
+          "tick": 422,
+          "action": {
+            "mouse_dx": -24
+          }
+        },
+        {
+          "tick": 425,
+          "action": {
+            "mouse_dx": -24
+          }
+        },
+        {
+          "tick": 428,
+          "action": {
+            "mouse_dx": -24
+          }
+        },
+        {
+          "tick": 431,
+          "action": {
+            "mouse_dy": 16
+          }
+        },
+        {
+          "tick": 434,
+          "action": {
+            "mouse_dy": 16
+          }
+        },
+        {
+          "tick": 439,
+          "action": {
+            "mouse_dy": 16
+          }
+        },
+        {
+          "tick": 442,
+          "action": {
+            "mouse_dy": 16
+          }
+        },
+        {
+          "tick": 445,
+          "action": {
+            "mouse_dy": 16
+          }
+        },
+        {
+          "tick": 448,
+          "action": {
+            "mouse_dx": 24,
+            "mouse_dy": -16
+          }
+        },
+        {
+          "tick": 449,
+          "action": {
+            "mouse_dx": 24,
+            "mouse_dy": -16
+          }
+        }
+      ],
+      "tracked_candidate_range_ticks_413_to_450": {
+        "x": [
+          0.4439,
+          0.7479
+        ],
+        "y": [
+          0.8115,
+          0.985
+        ],
+        "area_px2": [
+          41,
+          245
+        ]
+      },
+      "final_candidate": {
+        "tick": 450,
+        "x": 0.6845,
+        "y": 0.9079,
+        "area_px2": 191,
+        "confidence": 1.0,
+        "held_glow_px": 102
+      }
+    },
+    "visual_review": {
+      "video_timestamps_seconds": [
+        17.1,
+        17.85,
+        18.35,
+        18.7
+      ],
+      "observation": "The cube remained centered and occluded most of the floor pad; a red portion of the pad was visible near the lower-right edge. The reveal corrections did not produce a full-placement view in the sampled frames.",
+      "limits": "Sampled frames and logged candidate centers do not prove that every candidate was the same physical target or resolve the cube-to-pad contact state. Action-to-frame timing is not exact."
+    },
+    "assessment": {
+      "verified": [
+        "The no-direct-placement branch executed four horizontal reveal turns, additional pitch corrections, and two opposite camera corrections before stopping at its reposition budget.",
+        "It stopped before release with a 191 px2 candidate and no full-placement confirmation.",
+        "The logged candidate center varied substantially during the probe, while the video showed most of the pad occluded by the cube."
+      ],
+      "interpretation": "The no-direct comparison did not establish that reveal improves placement or that the reposition budget alone is too small. Candidate identity and camera/frame timing remain confounds; high detector confidence does not establish correct pad identity.",
+      "next_action": "Do not increase the reposition budget or change release thresholds from this single run. Once netconsole is available, repeat the no-direct branch with the same frozen checkpoint and inspect candidate identity against the video; if cue switching recurs, address visual target association before tuning the budget."
+    },
+    "training_approval": "Not training data; teacher evaluation only.",
+    "candidate_overlay_review": {
+      "date_utc": "2026-11-29",
+      "source_video": "model_attempts/cube_placement_reveal_20261128/attempt_20261128_232019_011571.mp4",
+      "source_video_sha256": "3e31c9181e2e161eae214299cf351b7a8a6a1ce8f5359c87c752587718a01dde",
+      "overlay": "docs/reviews/teacher_placement_candidate_overlay_20261129.jpg",
+      "method": {
+        "tool": "scripts/review/overlay_carry_candidate.py",
+        "tick_range": [
+          412,
+          450
+        ],
+        "stride_ticks": 2,
+        "video_frames": 451,
+        "warmup_frames": 1,
+        "action_tick_records": 450,
+        "unique_inference_frame_ids": 450,
+        "alignment": "The runner writes the warmup frame once, then writes the same captured inference frame once per tick. The contact sheet aligns by encoded sequence; it does not align candidate observations to effects of the submitted action."
+      },
+      "observations": [
+        {
+          "tick": 414,
+          "center_xy_normalized": [
+            0.677,
+            0.929
+          ],
+          "area_px2": 69,
+          "note": "brief rightward candidate; tick 416 returns beneath the cube"
+        },
+        {
+          "tick": 434,
+          "center_xy_normalized": [
+            0.481,
+            0.974
+          ],
+          "area_px2": 156,
+          "note": "marker lies near the lower edge beneath the cube"
+        },
+        {
+          "tick": 436,
+          "center_xy_normalized": [
+            0.745,
+            0.978
+          ],
+          "area_px2": 102,
+          "note": "marker jumps to the lower-right foreground near the portal gun with little visible scene change from tick 434"
+        },
+        {
+          "tick": 440,
+          "center_xy_normalized": [
+            0.688,
+            0.894
+          ],
+          "area_px2": 131,
+          "note": "marker remains in the lower-right foreground region"
+        }
+      ],
+      "assessment": {
+        "supported": "The detector center switches abruptly between distinct image regions/fragments during the reveal interval; severe occlusion and unstable image-region localization are supported.",
+        "not_established": "The overlay does not prove those regions are different physical objects, identify which one is the pressure pad, or establish that a particular action caused the jump. The cube obscures most of the pad, and candidate centers can fall on partial or dark pixels. Source inspection explains how a competing component could replace the selected cue, but the run does not preserve every raw-frame component or identify the physical object under either center.",
+        "confidence": "high for abrupt image-coordinate jumps; low for physical target identity",
+        "next_step": "Repeat the no-direct branch with frozen settings and retain the candidate-center overlay. Determine whether the same image-region jumps recur. If they do, compare the selected cue with visual pad evidence and investigate temporal candidate association before changing reposition budgets or release thresholds."
+      },
+      "overlay_sha256": "17aa74737f897f91d32d26bed81308102f6932b5a21801b47113966890a9e632",
+      "implementation_context": "observe_floor_button thresholds red connected components in a resized screenshot and returns the component with maximum area; it does not associate candidate identity across frames. CubeCarry resets its stability count when the selected center shifts by more than 0.15 horizontally, then stores the new candidate and can accept it after subsequent stable updates. This makes component-selection changes a plausible source of the observed center jump, but does not identify either component as the physical pressure pad."
+    }
+  }
+}

@@ -1,0 +1,1790 @@
+{
+  "schema": "shionn_human_capture_audit_v1",
+  "created_from": "read-only audit of existing captures and pinned layout installation manifest",
+  "collection_cohort": "human_layout_validation_v1",
+  "cohort_session_id": null,
+  "cohort_source": "The user confirmed on 2026-11-29 that all four goal_reached episodes were recorded by them in one session. Raw episode metadata has no demonstrator_source or collection_session_id; record this as external review-level provenance only, preserve the raw metadata unchanged, and do not treat the episodes as independent sessions.",
+  "training_approved": false,
+  "membership": "not added to any training or evaluation manifest",
+  "held_out_map": "shionn_cube_layout_eval01",
+  "goal_reached_episodes": [
+    {
+      "episode_id": "episode_20261128_122854_606432",
+      "relative_path": "model_attempts/human_layout_validation_v1/goal_reached/episode_20261128_122854_606432",
+      "map": "shionn_cube_layout_dev01",
+      "layout_role": "development",
+      "layout_status_at_install": "compiled_installed_pending_live_validation",
+      "source_vmf_sha256": "7fc3a6879eb6d7419ada779d7f9e4f5648936ff70b9e9c3a91edfa3677f5b670",
+      "generated_vmf_sha256": "4fe42e24a2bd48a24856668f42e8a38762212275a94072a06dc25c78bed656f2",
+      "installed_bsp_sha256": "f8c260ceff236abf3cbd5deb42fc3b147f4d2895daed22c61641672b6b8673ae",
+      "files": {
+        "actions.csv": {
+          "bytes": 39983,
+          "sha256": "c6517aba196f845dbd93472c6fdcd08bb5e30da5965339dc4c5da1cd01d2f7ba"
+        },
+        "video.mp4": {
+          "bytes": 6938440,
+          "sha256": "014c1193843a137c2a0df3fb375571121f3c45d47ba2f516622cfea97a10b176"
+        },
+        "metadata.json": {
+          "bytes": 626,
+          "sha256": "bbd7abd284961bc5ed499348ed6bf31e005335bc8d6cef139867b3d5b3a6e232"
+        }
+      },
+      "capture": {
+        "valid": true,
+        "status": "complete",
+        "outcome": "goal_reached",
+        "camera_sampling": "ordered",
+        "action_rows": 286,
+        "decoded_video_frames": 286,
+        "video_fps": 24.0,
+        "contiguous_frame_indices": true,
+        "strictly_increasing_sample_times": true
+      },
+      "events": [
+        "cube_picked_up",
+        "button_activated"
+      ],
+      "raw_metadata_source_fields": {
+        "demonstrator_source": null,
+        "collection_session_id": null
+      },
+      "data_role": "human_development_pending_review",
+      "training_approved": false,
+      "review_status": "full_frame_action_contact_sheet_reviewed; user_confirmed_shared_session; training_pending",
+      "notes": [],
+      "transition_review": {
+        "episode": "model_attempts/human_layout_validation_v1/goal_reached/episode_20261128_122854_606432",
+        "frame_count": 286,
+        "use_frames": [
+          146,
+          147,
+          148,
+          149,
+          204,
+          205
+        ],
+        "candidate_transitions": [
+          {
+            "milestone": "cube_picked_up",
+            "last_frame_before_receipt": 146,
+            "first_frame_at_or_after_receipt": 147
+          },
+          {
+            "milestone": "button_activated",
+            "last_frame_before_receipt": 208,
+            "first_frame_at_or_after_receipt": 209
+          }
+        ],
+        "status": "candidate_frames_action_run_starts_and_targeted_intermediate_samples_reviewed; exhaustive_action_effect_review_pending"
+      },
+      "action_coverage": {
+        "whole_episode": {
+          "move_w": 136,
+          "move_a": 13,
+          "move_s": 0,
+          "move_d": 2,
+          "use": 6,
+          "mouse_dx": 135,
+          "mouse_dy": 137
+        },
+        "first_pickup_to_activation_event_window": {
+          "start_frame": 147,
+          "end_frame": 209,
+          "rows": 63,
+          "nonzero_mouse_dx_negative_rows": 24,
+          "nonzero_mouse_dx_positive_rows": 31,
+          "move_w_rows": 20,
+          "move_a_rows": 2,
+          "move_d_rows": 2,
+          "use_rows": 5,
+          "interpretation": "Raw action coverage only; mouse-delta signs are not behaviorally annotated turn labels and do not establish a trustworthy carry-correction example."
+        }
+      },
+      "manual_visual_review": {
+        "status": "24fps_full_frame_contact_sheet_action_alignment_reviewed",
+        "action_run_start_frames_reviewed": 153,
+        "evidence": "Reviewed the chronological 4 fps full-video overview and the screenshot at the start of every distinct action run with its action vector. At these sampled points, approach, pickup/use, carry/alignment, button response and exit movement track the visible stage progression; no obvious large-scale action/video phase mismatch was seen. This does not inspect every intervening frame or establish correctness of each continuous action effect.",
+        "correction_note": null,
+        "targeted_intermediate_frames_reviewed": [
+          100,
+          140,
+          146,
+          149,
+          220,
+          260,
+          285
+        ],
+        "targeted_action_effect_review": "Sampled forward approach at frames 100–140; use begins at 146 and lifted-cube appearance is visible by 149; cube is over the button at 220; frames 260–285 show progression through the open exit.",
+        "limits": "Targeted sampled frames show no obvious large action/video phase mismatch. This is not continuous review of every frame or proof of exact input-to-render timing/action semantics; raw demonstrator/session provenance remains unavailable.",
+        "full_frame_action_contact_sheet_review": {
+          "review_date": "2026-11-29",
+          "frames_reviewed": 286,
+          "pairing": "Each decoded video frame was displayed with the action row at the same contiguous frame_idx; per-frame movement keys, use, mouse_dx and mouse_dy were overlaid.",
+          "method": "Read-only, downsampled contact sheets built from the pinned source video and actions.csv; temporary sheets were stored outside the repository and source recordings were not modified.",
+          "finding": "No obvious large-scale video/action phase mismatch was seen across this episode. Visible stage progression remained consistent with the adjacent action sequence. The user-confirmed dev03 failed placement and corrective pickup remain part of the record.",
+          "limits": "Thumbnail review does not establish exact input-to-render causality, the physical effect of each individual action, subtle interaction state, or missing demonstrator/session provenance."
+        }
+      },
+      "review_level_provenance_confirmation": {
+        "source": "user-confirmed",
+        "session_group": "human_layout_validation_v1; user confirmed one shared session on 2026-11-29",
+        "raw_metadata_fields_preserved": true,
+        "training_approved": false
+      }
+    },
+    {
+      "episode_id": "episode_20261128_122912_334924",
+      "relative_path": "model_attempts/human_layout_validation_v1/goal_reached/episode_20261128_122912_334924",
+      "map": "shionn_cube_layout_dev02",
+      "layout_role": "development",
+      "layout_status_at_install": "compiled_installed_pending_live_validation",
+      "source_vmf_sha256": "7fc3a6879eb6d7419ada779d7f9e4f5648936ff70b9e9c3a91edfa3677f5b670",
+      "generated_vmf_sha256": "d5409cae39c4537a9e14a452e330dc422b0719100a618c611a42c4587568a015",
+      "installed_bsp_sha256": "25f637afbe2bed7a4aea541d08ce781eac269f1d2346b131d723d374b0ac8a7a",
+      "files": {
+        "actions.csv": {
+          "bytes": 42135,
+          "sha256": "f996bee076b3d4d94e65d9844ab7b1806cbad12232731d447d3c19e2522eb6ba"
+        },
+        "video.mp4": {
+          "bytes": 7870382,
+          "sha256": "1c1dc8bcd90975dafd8a2728285f4d4d42521343169bdccebcc0b7ea148dea23"
+        },
+        "metadata.json": {
+          "bytes": 626,
+          "sha256": "65e567054b0b455dc3b12d59980814576f5b29ad98a690c1d6cdff0aa6c80034"
+        }
+      },
+      "capture": {
+        "valid": true,
+        "status": "complete",
+        "outcome": "goal_reached",
+        "camera_sampling": "ordered",
+        "action_rows": 302,
+        "decoded_video_frames": 302,
+        "video_fps": 24.0,
+        "contiguous_frame_indices": true,
+        "strictly_increasing_sample_times": true
+      },
+      "events": [
+        "cube_picked_up",
+        "button_activated"
+      ],
+      "raw_metadata_source_fields": {
+        "demonstrator_source": null,
+        "collection_session_id": null
+      },
+      "data_role": "human_development_pending_review",
+      "training_approved": false,
+      "review_status": "full_frame_action_contact_sheet_reviewed; user_confirmed_shared_session; training_pending",
+      "notes": [],
+      "transition_review": {
+        "episode": "model_attempts/human_layout_validation_v1/goal_reached/episode_20261128_122912_334924",
+        "frame_count": 302,
+        "use_frames": [
+          159,
+          160,
+          223,
+          224
+        ],
+        "candidate_transitions": [
+          {
+            "milestone": "cube_picked_up",
+            "last_frame_before_receipt": 159,
+            "first_frame_at_or_after_receipt": 160
+          },
+          {
+            "milestone": "button_activated",
+            "last_frame_before_receipt": 226,
+            "first_frame_at_or_after_receipt": 227
+          }
+        ],
+        "status": "candidate_frames_action_run_starts_and_targeted_intermediate_samples_reviewed; exhaustive_action_effect_review_pending"
+      },
+      "action_coverage": {
+        "whole_episode": {
+          "move_w": 134,
+          "move_a": 8,
+          "move_s": 2,
+          "move_d": 10,
+          "use": 4,
+          "mouse_dx": 165,
+          "mouse_dy": 156
+        },
+        "first_pickup_to_activation_event_window": {
+          "start_frame": 160,
+          "end_frame": 227,
+          "rows": 68,
+          "nonzero_mouse_dx_negative_rows": 32,
+          "nonzero_mouse_dx_positive_rows": 17,
+          "move_w_rows": 23,
+          "move_a_rows": 8,
+          "move_d_rows": 0,
+          "use_rows": 3,
+          "interpretation": "Raw action coverage only; mouse-delta signs are not behaviorally annotated turn labels and do not establish a trustworthy carry-correction example."
+        }
+      },
+      "manual_visual_review": {
+        "status": "24fps_full_frame_contact_sheet_action_alignment_reviewed",
+        "action_run_start_frames_reviewed": 178,
+        "evidence": "Reviewed the chronological 4 fps full-video overview and the screenshot at the start of every distinct action run with its action vector. At these sampled points, approach, pickup/use, carry/alignment, button response and exit movement track the visible stage progression; no obvious large-scale action/video phase mismatch was seen. This does not inspect every intervening frame or establish correctness of each continuous action effect.",
+        "correction_note": null,
+        "targeted_intermediate_frames_reviewed": [
+          159,
+          162,
+          180,
+          220,
+          260,
+          290
+        ],
+        "targeted_action_effect_review": "Use begins at frame 159 and a lifted-cube view appears by 162; frames 180–220 show carrying toward the button; frames 260–290 show approach to and passage through the open exit.",
+        "limits": "Targeted sampled frames show no obvious large action/video phase mismatch. This is not continuous review of every frame or proof of exact input-to-render timing/action semantics; raw demonstrator/session provenance remains unavailable.",
+        "full_frame_action_contact_sheet_review": {
+          "review_date": "2026-11-29",
+          "frames_reviewed": 302,
+          "pairing": "Each decoded video frame was displayed with the action row at the same contiguous frame_idx; per-frame movement keys, use, mouse_dx and mouse_dy were overlaid.",
+          "method": "Read-only, downsampled contact sheets built from the pinned source video and actions.csv; temporary sheets were stored outside the repository and source recordings were not modified.",
+          "finding": "No obvious large-scale video/action phase mismatch was seen across this episode. Visible stage progression remained consistent with the adjacent action sequence. The user-confirmed dev03 failed placement and corrective pickup remain part of the record.",
+          "limits": "Thumbnail review does not establish exact input-to-render causality, the physical effect of each individual action, subtle interaction state, or missing demonstrator/session provenance."
+        }
+      },
+      "review_level_provenance_confirmation": {
+        "source": "user-confirmed",
+        "session_group": "human_layout_validation_v1; user confirmed one shared session on 2026-11-29",
+        "raw_metadata_fields_preserved": true,
+        "training_approved": false
+      }
+    },
+    {
+      "episode_id": "episode_20261128_122930_668387",
+      "relative_path": "model_attempts/human_layout_validation_v1/goal_reached/episode_20261128_122930_668387",
+      "map": "shionn_cube_layout_dev03",
+      "layout_role": "development",
+      "layout_status_at_install": "compiled_installed_pending_live_validation",
+      "source_vmf_sha256": "7fc3a6879eb6d7419ada779d7f9e4f5648936ff70b9e9c3a91edfa3677f5b670",
+      "generated_vmf_sha256": "c22d123aded76072c401ded28dc332419281dc8539ea525b08a6ea2d3ec0e038",
+      "installed_bsp_sha256": "363b81db4c9f71dda0b871ca98918405bbd619cd1b16c6d89165b0d94bfc75f4",
+      "files": {
+        "actions.csv": {
+          "bytes": 42995,
+          "sha256": "11a194560338a2f1e1549cec1e7f30d69ce858ddeb8e6de09c0e9c3331c687a8"
+        },
+        "video.mp4": {
+          "bytes": 7082883,
+          "sha256": "0275430613a5a7bf349174ac0b197792892d078420e1bc812260048d0f7a455e"
+        },
+        "metadata.json": {
+          "bytes": 719,
+          "sha256": "dc91b9a87625939ede687624286b6fa37c6405886ad6473cd7a4b6996d63a6b3"
+        }
+      },
+      "capture": {
+        "valid": true,
+        "status": "complete",
+        "outcome": "goal_reached",
+        "camera_sampling": "ordered",
+        "action_rows": 306,
+        "decoded_video_frames": 306,
+        "video_fps": 24.0,
+        "contiguous_frame_indices": true,
+        "strictly_increasing_sample_times": true
+      },
+      "events": [
+        "cube_picked_up",
+        "cube_picked_up",
+        "button_activated"
+      ],
+      "raw_metadata_source_fields": {
+        "demonstrator_source": null,
+        "collection_session_id": null
+      },
+      "data_role": "human_development_pending_review",
+      "training_approved": false,
+      "review_status": "full_frame_action_contact_sheet_reviewed; user_confirmed_shared_session; training_pending",
+      "notes": [
+        "Episode 3 includes intentional corrective pickup and realignment per user report; preserve as correction behavior."
+      ],
+      "transition_review": {
+        "episode": "model_attempts/human_layout_validation_v1/goal_reached/episode_20261128_122930_668387",
+        "frame_count": 306,
+        "use_frames": [
+          117,
+          118,
+          208,
+          209,
+          227,
+          228,
+          229,
+          246,
+          247,
+          248
+        ],
+        "candidate_transitions": [
+          {
+            "milestone": "cube_picked_up",
+            "last_frame_before_receipt": 117,
+            "first_frame_at_or_after_receipt": 118
+          },
+          {
+            "milestone": "cube_picked_up",
+            "last_frame_before_receipt": 227,
+            "first_frame_at_or_after_receipt": 228
+          },
+          {
+            "milestone": "button_activated",
+            "last_frame_before_receipt": 233,
+            "first_frame_at_or_after_receipt": 234
+          }
+        ],
+        "status": "candidate_frames_action_run_starts_and_targeted_intermediate_samples_reviewed; exhaustive_action_effect_review_pending"
+      },
+      "action_coverage": {
+        "whole_episode": {
+          "move_w": 124,
+          "move_a": 12,
+          "move_s": 0,
+          "move_d": 11,
+          "use": 10,
+          "mouse_dx": 140,
+          "mouse_dy": 141
+        },
+        "first_pickup_to_activation_event_window": {
+          "start_frame": 118,
+          "end_frame": 234,
+          "rows": 117,
+          "nonzero_mouse_dx_negative_rows": 17,
+          "nonzero_mouse_dx_positive_rows": 44,
+          "move_w_rows": 37,
+          "move_a_rows": 0,
+          "move_d_rows": 11,
+          "use_rows": 6,
+          "interpretation": "Raw action coverage only; mouse-delta signs are not behaviorally annotated turn labels and do not establish a trustworthy carry-correction example."
+        }
+      },
+      "manual_visual_review": {
+        "status": "24fps_full_frame_contact_sheet_action_alignment_reviewed",
+        "action_run_start_frames_reviewed": 168,
+        "evidence": "Reviewed the chronological 4 fps full-video overview and the screenshot at the start of every distinct action run with its action vector. At these sampled points, approach, pickup/use, carry/alignment, button response and exit movement track the visible stage progression; no obvious large-scale action/video phase mismatch was seen. This does not inspect every intervening frame or establish correctness of each continuous action effect.",
+        "correction_note": "Preserve the user-confirmed failed first seating, pickup and realignment segment.",
+        "targeted_intermediate_frames_reviewed": [
+          117,
+          120,
+          208,
+          216,
+          227,
+          233,
+          236,
+          246,
+          255,
+          260
+        ],
+        "targeted_action_effect_review": "Use begins at 117 and the cube appears lifted by 120. After use at 208, the holding effect is absent by 216; use at 227 is followed by a held view at 233; the cube is yellow at the button by 236. Use at 246 is followed by the cube remaining at the button and an open exit at 255–260. This supports retaining the intentional correction; sampled frames do not establish exactly when or why initial seating failed.",
+        "limits": "Targeted sampled frames show no obvious large action/video phase mismatch. This is not continuous review of every frame or proof of exact input-to-render timing/action semantics; raw demonstrator/session provenance remains unavailable.",
+        "full_frame_action_contact_sheet_review": {
+          "review_date": "2026-11-29",
+          "frames_reviewed": 306,
+          "pairing": "Each decoded video frame was displayed with the action row at the same contiguous frame_idx; per-frame movement keys, use, mouse_dx and mouse_dy were overlaid.",
+          "method": "Read-only, downsampled contact sheets built from the pinned source video and actions.csv; temporary sheets were stored outside the repository and source recordings were not modified.",
+          "finding": "No obvious large-scale video/action phase mismatch was seen across this episode. Visible stage progression remained consistent with the adjacent action sequence. The user-confirmed dev03 failed placement and corrective pickup remain part of the record.",
+          "limits": "Thumbnail review does not establish exact input-to-render causality, the physical effect of each individual action, subtle interaction state, or missing demonstrator/session provenance."
+        }
+      },
+      "review_level_provenance_confirmation": {
+        "source": "user-confirmed",
+        "session_group": "human_layout_validation_v1; user confirmed one shared session on 2026-11-29",
+        "raw_metadata_fields_preserved": true,
+        "training_approved": false
+      }
+    },
+    {
+      "episode_id": "episode_20261128_122949_081027",
+      "relative_path": "model_attempts/human_layout_validation_v1/goal_reached/episode_20261128_122949_081027",
+      "map": "shionn_cube_layout_dev04",
+      "layout_role": "development",
+      "layout_status_at_install": "compiled_installed_pending_live_validation",
+      "source_vmf_sha256": "7fc3a6879eb6d7419ada779d7f9e4f5648936ff70b9e9c3a91edfa3677f5b670",
+      "generated_vmf_sha256": "8a22c1efd0cc2a5680d5e99fc4aa6eb8741fb57627c451db3a770da6f97a2cbb",
+      "installed_bsp_sha256": "7e4dfa8f9ad94be0bdbdfabe2426a9ebaddaad73db1d205dd2693e05a82ac78f",
+      "files": {
+        "actions.csv": {
+          "bytes": 42642,
+          "sha256": "bf8561bd60da95e2e6881504c10f2d33a3c6eff771872aebd9ed3c9ded9b779c"
+        },
+        "video.mp4": {
+          "bytes": 8729441,
+          "sha256": "8fda862a73f8950d9c3f52f7fd653ae03dd1fc6944b5083a397bfd4095733ddd"
+        },
+        "metadata.json": {
+          "bytes": 813,
+          "sha256": "71febf6f5e93d93179d699b4d6dd27ed095240ea74aa9a5686ce977fec84010a"
+        }
+      },
+      "capture": {
+        "valid": true,
+        "status": "complete",
+        "outcome": "goal_reached",
+        "camera_sampling": "ordered",
+        "action_rows": 304,
+        "decoded_video_frames": 304,
+        "video_fps": 24.0,
+        "contiguous_frame_indices": true,
+        "strictly_increasing_sample_times": true
+      },
+      "events": [
+        "cube_picked_up",
+        "button_activated",
+        "button_released",
+        "button_activated"
+      ],
+      "raw_metadata_source_fields": {
+        "demonstrator_source": null,
+        "collection_session_id": null
+      },
+      "data_role": "human_development_pending_review",
+      "training_approved": false,
+      "review_status": "full_frame_action_contact_sheet_reviewed; user_confirmed_shared_session; training_pending",
+      "notes": [],
+      "transition_review": {
+        "episode": "model_attempts/human_layout_validation_v1/goal_reached/episode_20261128_122949_081027",
+        "frame_count": 304,
+        "use_frames": [
+          159,
+          160,
+          161,
+          230,
+          231
+        ],
+        "candidate_transitions": [
+          {
+            "milestone": "cube_picked_up",
+            "last_frame_before_receipt": 158,
+            "first_frame_at_or_after_receipt": 159
+          },
+          {
+            "milestone": "button_activated",
+            "last_frame_before_receipt": 217,
+            "first_frame_at_or_after_receipt": 218
+          },
+          {
+            "milestone": "button_released",
+            "last_frame_before_receipt": 217,
+            "first_frame_at_or_after_receipt": 218
+          },
+          {
+            "milestone": "button_activated",
+            "last_frame_before_receipt": 220,
+            "first_frame_at_or_after_receipt": 221
+          }
+        ],
+        "status": "candidate_frames_action_run_starts_and_targeted_intermediate_samples_reviewed; exhaustive_action_effect_review_pending"
+      },
+      "action_coverage": {
+        "whole_episode": {
+          "move_w": 174,
+          "move_a": 20,
+          "move_s": 0,
+          "move_d": 25,
+          "use": 5,
+          "mouse_dx": 117,
+          "mouse_dy": 111
+        },
+        "first_pickup_to_activation_event_window": {
+          "start_frame": 159,
+          "end_frame": 218,
+          "rows": 60,
+          "nonzero_mouse_dx_negative_rows": 27,
+          "nonzero_mouse_dx_positive_rows": 21,
+          "move_w_rows": 30,
+          "move_a_rows": 20,
+          "move_d_rows": 0,
+          "use_rows": 3,
+          "interpretation": "Raw action coverage only; mouse-delta signs are not behaviorally annotated turn labels and do not establish a trustworthy carry-correction example."
+        }
+      },
+      "manual_visual_review": {
+        "status": "24fps_full_frame_contact_sheet_action_alignment_reviewed",
+        "action_run_start_frames_reviewed": 130,
+        "evidence": "Reviewed the chronological 4 fps full-video overview and the screenshot at the start of every distinct action run with its action vector. At these sampled points, approach, pickup/use, carry/alignment, button response and exit movement track the visible stage progression; no obvious large-scale action/video phase mismatch was seen. This does not inspect every intervening frame or establish correctness of each continuous action effect.",
+        "correction_note": "The action-transition review supports the recorded button activation, release and reactivation sequence.",
+        "targeted_intermediate_frames_reviewed": [
+          159,
+          162,
+          228,
+          230,
+          260,
+          290
+        ],
+        "targeted_action_effect_review": "Use begins at 159 and a lifted-cube view appears by 162. The cube is yellow over the button at 228, before use at 230; frames 260–290 show progression toward and through the open exit.",
+        "limits": "Targeted sampled frames show no obvious large action/video phase mismatch. This is not continuous review of every frame or proof of exact input-to-render timing/action semantics; raw demonstrator/session provenance remains unavailable.",
+        "full_frame_action_contact_sheet_review": {
+          "review_date": "2026-11-29",
+          "frames_reviewed": 304,
+          "pairing": "Each decoded video frame was displayed with the action row at the same contiguous frame_idx; per-frame movement keys, use, mouse_dx and mouse_dy were overlaid.",
+          "method": "Read-only, downsampled contact sheets built from the pinned source video and actions.csv; temporary sheets were stored outside the repository and source recordings were not modified.",
+          "finding": "No obvious large-scale video/action phase mismatch was seen across this episode. Visible stage progression remained consistent with the adjacent action sequence. The user-confirmed dev03 failed placement and corrective pickup remain part of the record.",
+          "limits": "Thumbnail review does not establish exact input-to-render causality, the physical effect of each individual action, subtle interaction state, or missing demonstrator/session provenance."
+        }
+      },
+      "review_level_provenance_confirmation": {
+        "source": "user-confirmed",
+        "session_group": "human_layout_validation_v1; user confirmed one shared session on 2026-11-29",
+        "raw_metadata_fields_preserved": true,
+        "training_approved": false
+      }
+    }
+  ],
+  "invalid_capture_attempts": [
+    {
+      "episode_id": "episode_20261128_122610_496170",
+      "relative_path": "model_attempts/human_layout_validation_v1/invalid/episode_20261128_122610_496170",
+      "capture_valid": false,
+      "failure_reason": "camera frame gap detected (564 to 566)",
+      "files": {
+        "actions.csv": {
+          "bytes": 819,
+          "sha256": "1b4e00ca3531922d676274e4f09caa39901484aa1c53374cdd6b5469b16657d5"
+        },
+        "video.mp4": {
+          "bytes": 2227,
+          "sha256": "1f482ea6abfdca668d2370ff1b2a18de6289120f16d1daea467bba5bf74fff26"
+        },
+        "metadata.json": {
+          "bytes": 441,
+          "sha256": "1ae98c95a9706aa64e77cb951711fb0d76b95664753a7235e9df92ba24469a7e"
+        }
+      },
+      "map": "shionn_cube_layout_dev01",
+      "outcome": "capture_error"
+    },
+    {
+      "episode_id": "episode_20261128_122626_661696",
+      "relative_path": "model_attempts/human_layout_validation_v1/invalid/episode_20261128_122626_661696",
+      "capture_valid": false,
+      "failure_reason": "camera frame gap detected (359 to 361)",
+      "files": {
+        "actions.csv": {
+          "bytes": 20674,
+          "sha256": "6009e4a45f4faeaa566c88d2369a44bb9eb5e038a338bf33355f516b1cc86064"
+        },
+        "video.mp4": {
+          "bytes": 1740850,
+          "sha256": "4976bcd8bddfd6632af2b322f9ab4fa943211b922144baf3b5749cc3eacbec01"
+        },
+        "metadata.json": {
+          "bytes": 441,
+          "sha256": "d6cfce42bc988cf7ff186a6b4b18217657120969b70dbee8e41311be16562f85"
+        }
+      },
+      "map": "shionn_cube_layout_dev01",
+      "outcome": "capture_error"
+    },
+    {
+      "episode_id": "episode_20261128_122732_045119",
+      "relative_path": "model_attempts/human_layout_validation_v1/invalid/episode_20261128_122732_045119",
+      "capture_valid": false,
+      "failure_reason": "camera frame gap detected (212 to 214)",
+      "files": {
+        "actions.csv": {
+          "bytes": 681,
+          "sha256": "fbefa98820936fafd909179e1e1104097a668c9876487616bfb98c014ef545d8"
+        },
+        "video.mp4": {
+          "bytes": 2155,
+          "sha256": "d707f1861985e3489dd025e575106ca851487ed8777e88c149f045d0d815890d"
+        },
+        "metadata.json": {
+          "bytes": 441,
+          "sha256": "c18bed2defcb9756cd4399d9d3fc29a58259b22c99926afe5769977a290f2520"
+        }
+      },
+      "map": "shionn_cube_layout_dev01",
+      "outcome": "capture_error"
+    },
+    {
+      "episode_id": "episode_20261128_122749_624086",
+      "relative_path": "model_attempts/human_layout_validation_v1/invalid/episode_20261128_122749_624086",
+      "capture_valid": false,
+      "failure_reason": "camera frame gap detected (284 to 286)",
+      "files": {
+        "actions.csv": {
+          "bytes": 822,
+          "sha256": "54b4dcb40ef8d1c48bd3bbf85fec5c98dff80131016d748492d666a42c6213a9"
+        },
+        "video.mp4": {
+          "bytes": 2227,
+          "sha256": "1f482ea6abfdca668d2370ff1b2a18de6289120f16d1daea467bba5bf74fff26"
+        },
+        "metadata.json": {
+          "bytes": 441,
+          "sha256": "8d03db2126f9573eaf01c63377809ab67775fba7d6ce0d241cbc4a063e9213a5"
+        }
+      },
+      "map": "shionn_cube_layout_dev01",
+      "outcome": "capture_error"
+    }
+  ],
+  "timeline_review": {
+    "sampling": "4 fps full-video timeline plus screenshot at the first frame of every run-length encoded action-vector change; source video/action alignment remains 24 FPS.",
+    "action_run_start_frames_reviewed": {
+      "episode_20261128_122854_606432": 153,
+      "episode_20261128_122912_334924": 178,
+      "episode_20261128_122930_668387": 168,
+      "episode_20261128_122949_081027": 130
+    },
+    "action_run_start_frame_total": 629,
+    "result": "The reviewed transition frames show the action sequence progressing with approach, interaction, carry/alignment and exit stages. The intentional dev03 correction is retained; dev04 activation, release and reactivation are supported. Targeted intermediate frames around approach, use, carry/correction, placement and exit were also reviewed; no obvious action/video phase mismatch was found in those samples.",
+    "limits": "The additional review samples selected intermediate frames, not every 24 FPS frame; exact input-to-render timing and continuous action-effect semantics remain unverified. Raw metadata still lacks demonstrator identity and collection_session_id.",
+    "training_approval": false
+  },
+  "human_review_conclusion": "On 2026-11-29, all 1,198 decoded frames across the four valid episodes were reviewed in 24 FPS contact sheets paired with their same-index action rows, in addition to the chronological 4 FPS overview, all 629 distinct action-run starts, and targeted intermediate frames. No obvious large-scale video/action phase mismatch was seen; visible progression is consistent with the action sequence, including the user-confirmed dev03 corrective re-pickup. The user also confirmed that all four episodes were recorded by them in one session. This visual and review-level provenance evidence does not establish exact input-to-render causality or every individual action effect; raw metadata remains unchanged and training approval remains false.",
+  "targeted_action_effect_review": {
+    "method": "Offline visual review of selected decoded frames in each existing 24 FPS video, cross-referenced to action CSV indices. No game execution or data modification.",
+    "episodes": {
+      "episode_20261128_122854_606432": {
+        "frames": [
+          100,
+          140,
+          146,
+          149,
+          220,
+          260,
+          285
+        ],
+        "summary": "Sampled forward approach at frames 100–140; use begins at 146 and lifted-cube appearance is visible by 149; cube is over the button at 220; frames 260–285 show progression through the open exit."
+      },
+      "episode_20261128_122912_334924": {
+        "frames": [
+          159,
+          162,
+          180,
+          220,
+          260,
+          290
+        ],
+        "summary": "Use begins at frame 159 and a lifted-cube view appears by 162; frames 180–220 show carrying toward the button; frames 260–290 show approach to and passage through the open exit."
+      },
+      "episode_20261128_122930_668387": {
+        "frames": [
+          117,
+          120,
+          208,
+          216,
+          227,
+          233,
+          236,
+          246,
+          255,
+          260
+        ],
+        "summary": "Use begins at 117 and the cube appears lifted by 120. After use at 208, the holding effect is absent by 216; use at 227 is followed by a held view at 233; the cube is yellow at the button by 236. Use at 246 is followed by the cube remaining at the button and an open exit at 255–260. This supports retaining the intentional correction; sampled frames do not establish exactly when or why initial seating failed."
+      },
+      "episode_20261128_122949_081027": {
+        "frames": [
+          159,
+          162,
+          228,
+          230,
+          260,
+          290
+        ],
+        "summary": "Use begins at 159 and a lifted-cube view appears by 162. The cube is yellow over the button at 228, before use at 230; frames 260–290 show progression toward and through the open exit."
+      }
+    },
+    "conclusion": "The sampled interactions show no obvious phase mismatch and do not contradict capture validity. The dev03 failed placement followed by pickup/realignment remains an intentional correction. Sampling does not establish exact input-to-render latency, continuous action semantics, provenance, or training eligibility.",
+    "training_approval": false
+  },
+  "stationary_turn_action_coverage": {
+    "method": "Offline scan of the four existing actions.csv files. A row counts as mouse-only when mouse_dx is nonzero, mouse_dy is zero, and movement, use, and fire controls are all released. Consecutive qualifying rows form a stationary-turn interval.",
+    "reproduction": ".venv/bin/python -m scripts.analysis.analyze_stationary_turn_coverage --output /tmp/shionn-stationary-turn-coverage.json",
+    "episodes": {
+      "episode_20261128_122854_606432": {
+        "map": "shionn_cube_layout_dev01",
+        "action_rows": 286,
+        "mouse_only_rows": 0,
+        "intervals": 0,
+        "longest_interval": 0
+      },
+      "episode_20261128_122912_334924": {
+        "map": "shionn_cube_layout_dev02",
+        "action_rows": 302,
+        "mouse_only_rows": 4,
+        "intervals": 3,
+        "longest_interval": 2
+      },
+      "episode_20261128_122930_668387": {
+        "map": "shionn_cube_layout_dev03",
+        "action_rows": 306,
+        "mouse_only_rows": 3,
+        "intervals": 2,
+        "longest_interval": 2
+      },
+      "episode_20261128_122949_081027": {
+        "map": "shionn_cube_layout_dev04",
+        "action_rows": 304,
+        "mouse_only_rows": 1,
+        "intervals": 1,
+        "longest_interval": 1
+      }
+    },
+    "total_mouse_only_rows": 8,
+    "longest_interval_any_episode": 2,
+    "conclusion": "These captures contain no sustained stationary camera turn suitable for estimating a stable mouse-action-to-bearing change from this cohort. Keep invalidating old bearings after yaw. Include a deliberate stationary turn before movement in future discovery assignments.",
+    "training_approval": false
+  },
+  "initial_view_review": {
+    "method": "Decoded video frame 48 from each ordered capture and cross-referenced the first nonzero forward and mouse_dx action rows in actions.csv. Frame 48 precedes all listed actions.",
+    "episodes": [
+      {
+        "map": "shionn_cube_layout_dev01",
+        "episode": "episode_20261128_122854_606432",
+        "video_frame": 48,
+        "cube_bearing": "left",
+        "button_bearing": "right",
+        "both_visible": true,
+        "first_forward_action_row": 79,
+        "first_mouse_dx_row": 89,
+        "first_mouse_dx": -19
+      },
+      {
+        "map": "shionn_cube_layout_dev02",
+        "episode": "episode_20261128_122912_334924",
+        "video_frame": 48,
+        "cube_bearing": "right",
+        "button_bearing": "left",
+        "both_visible": true,
+        "first_forward_action_row": 77,
+        "first_mouse_dx_row": 84,
+        "first_mouse_dx": 10
+      },
+      {
+        "map": "shionn_cube_layout_dev03",
+        "episode": "episode_20261128_122930_668387",
+        "video_frame": 48,
+        "cube_bearing": "left",
+        "button_bearing": "right",
+        "both_visible": true,
+        "first_forward_action_row": 61,
+        "first_mouse_dx_row": 78,
+        "first_mouse_dx": -5
+      },
+      {
+        "map": "shionn_cube_layout_dev04",
+        "episode": "episode_20261128_122949_081027",
+        "video_frame": 48,
+        "cube_bearing": "right",
+        "button_bearing": "left",
+        "both_visible": true,
+        "first_forward_action_row": 75,
+        "first_mouse_dx_row": 92,
+        "first_mouse_dx": 1
+      }
+    ],
+    "conclusion": "The four development layouts cover both cube/button bearing arrangements from the standard spawn, and the first logged camera corrections have both mouse_dx signs. In all four clips both cube and button are visible at frame 48, forward movement begins before the first mouse_dx action, so this does not demonstrate an initially off-screen target or a turn-before-movement start. It supplies object-bearing and signed-correction coverage only; it is not a varied player-start/orientation cohort.",
+    "training_approval": false
+  },
+  "cube_detector_initial_frame_screen": {
+    "purpose": "Offline exposed development screen of the existing cube detector on one initial-view frame from each human-validated development layout. No gradients, data membership changes, or live gameplay.",
+    "checkpoint": "docs/local/puzzle-first-completion-k3mUjQ/pilot.pt",
+    "checkpoint_sha256": "e6f34e08025e4b06fd4f5a565bd030cb30c15e68e8ae895a1394e45cc3540b46",
+    "extent_checkpoint": true,
+    "confidence_threshold": 0.5,
+    "input_size": [
+      640,
+      360
+    ],
+    "targets_reviewed_visually": true,
+    "approximate_target_centers_are_not_frame_annotation": true,
+    "episodes": [
+      {
+        "map": "shionn_cube_layout_dev01",
+        "episode": "episode_20261128_122854_606432",
+        "video_frame": 48,
+        "approx_visible_cube_x": 0.41,
+        "confidence": 0.5742796063,
+        "predicted_x": 0.4,
+        "predicted_y": 0.5777777778,
+        "predicted_width": 0.1995268017,
+        "interpretation": "Peak approximately coincides with visible cube."
+      },
+      {
+        "map": "shionn_cube_layout_dev02",
+        "episode": "episode_20261128_122912_334924",
+        "video_frame": 48,
+        "approx_visible_cube_x": 0.59,
+        "confidence": 0.5622276664,
+        "predicted_x": 0.5875,
+        "predicted_y": 0.5777777778,
+        "predicted_width": 0.2546891272,
+        "interpretation": "Peak approximately coincides with visible cube."
+      },
+      {
+        "map": "shionn_cube_layout_dev03",
+        "episode": "episode_20261128_122930_668387",
+        "video_frame": 48,
+        "approx_visible_cube_x": 0.38,
+        "confidence": 0.5621063709,
+        "predicted_x": 0.38125,
+        "predicted_y": 0.6,
+        "predicted_width": 0.2422286868,
+        "interpretation": "Peak approximately coincides with visible cube."
+      },
+      {
+        "map": "shionn_cube_layout_dev04",
+        "episode": "episode_20261128_122949_081027",
+        "video_frame": 48,
+        "approx_visible_cube_x": 0.57,
+        "confidence": 0.3246870339,
+        "predicted_x": 0.3375,
+        "predicted_y": 0.5666666667,
+        "predicted_width": 0.1868091272,
+        "interpretation": "Confidence is below the 0.50 threshold and the peak is on the opposite side from the visible cube; approximate bearing error is about 150 px at 640-wide input."
+      }
+    ],
+    "conclusion": "The peak is visually aligned with the cube in three sampled frames. On dev04 it is below threshold and points far to the left of the visible cube. This four-frame screen is development evidence from one capture cohort, not independent layout generalization or a substitute for the 90%/16-pixel pilot gate. Training approval remains false.",
+    "training_approval": false,
+    "dev04_timeline_replay": {
+      "sampling": "Every 24 frames from video frame 48 through 288 (about 1 second at 24 FPS); selected-frame replay only.",
+      "samples": [
+        {
+          "frame": 48,
+          "confidence": 0.3247,
+          "predicted_x": 0.3375,
+          "interpretation": "Below cutoff; visible cube is on the opposite side.",
+          "predicted_y": 0.5667,
+          "predicted_width": 0.1868
+        },
+        {
+          "frame": 72,
+          "confidence": 0.3232,
+          "predicted_x": 0.3375,
+          "interpretation": "Below cutoff; visible cube is on the opposite side.",
+          "predicted_y": 0.5667,
+          "predicted_width": 0.1853
+        },
+        {
+          "frame": 96,
+          "confidence": 0.5393,
+          "predicted_x": 0.5625,
+          "predicted_y": 0.5667,
+          "predicted_width": 0.2871
+        },
+        {
+          "frame": 120,
+          "confidence": 0.5326,
+          "predicted_x": 0.4625,
+          "predicted_y": 0.5556,
+          "predicted_width": 0.3352
+        },
+        {
+          "frame": 144,
+          "confidence": 0.575,
+          "predicted_x": 0.425,
+          "predicted_y": 0.6222,
+          "predicted_width": 0.1508
+        },
+        {
+          "frame": 168,
+          "confidence": 0.5845,
+          "predicted_x": 0.4938,
+          "predicted_y": 0.6556,
+          "predicted_width": 0.1141
+        },
+        {
+          "frame": 192,
+          "confidence": 0.61,
+          "predicted_x": 0.5375,
+          "predicted_y": 0.7667,
+          "predicted_width": 0.0499
+        },
+        {
+          "frame": 216,
+          "confidence": 0.6212,
+          "predicted_x": 0.4875,
+          "predicted_y": 0.6222,
+          "predicted_width": 0.0365
+        },
+        {
+          "frame": 240,
+          "confidence": 0.4445,
+          "predicted_x": 0.975,
+          "interpretation": "Below cutoff; cube is visually yellow at the button.",
+          "predicted_y": 0.0,
+          "predicted_width": 0.2752
+        },
+        {
+          "frame": 264,
+          "confidence": 0.4854,
+          "predicted_x": 0.375,
+          "predicted_y": 0.0,
+          "predicted_width": 0.2866
+        },
+        {
+          "frame": 288,
+          "confidence": 0.4673,
+          "predicted_x": 0.5188,
+          "predicted_y": 0.0,
+          "predicted_width": 0.285
+        }
+      ],
+      "conclusion": "In selected frames, confidence is below the 0.50 cutoff at frames 48 and 72, rises above it from 96 through 216, then is below the cutoff at frame 240 as the cube is yellow at the button. Approximate visual boxes show the grounded cube localized within about 16 px at frames 96/120/144, but held-cube center errors are about 24–33 px at frames 168/192/216 despite confidence above threshold. This suggests an early acquisition miss, face-vs-object-center error while held, and reduced confidence during the placement state change. Selected-frame replay only; exact localization and intermediate frames are not exhaustively measured.",
+      "training_approval": false,
+      "visual_box_review": {
+        "reviewer_method": "Rough visual box estimates from selected screenshots; not pixel-precise annotations. Detector peak pixels are predicted_x/y multiplied by 640/360.",
+        "samples": [
+          {
+            "frame": 48,
+            "state": "grounded_distant",
+            "approx_box_640x360": [
+              358,
+              190,
+              374,
+              203
+            ],
+            "approx_center": [
+              366,
+              196.5
+            ],
+            "detector_peak": [
+              216,
+              204
+            ],
+            "approx_center_error_px": 150,
+            "within_16px": false
+          },
+          {
+            "frame": 72,
+            "state": "grounded_distant",
+            "approx_box_640x360": [
+              358,
+              190,
+              374,
+              203
+            ],
+            "approx_center": [
+              366,
+              196.5
+            ],
+            "detector_peak": [
+              216,
+              204
+            ],
+            "approx_center_error_px": 150,
+            "within_16px": false
+          },
+          {
+            "frame": 96,
+            "state": "grounded",
+            "approx_box_640x360": [
+              350,
+              187,
+              369,
+              205
+            ],
+            "approx_center": [
+              359.5,
+              196
+            ],
+            "detector_peak": [
+              360,
+              204
+            ],
+            "approx_center_error_px": 8,
+            "within_16px": true
+          },
+          {
+            "frame": 120,
+            "state": "grounded",
+            "approx_box_640x360": [
+              281,
+              182,
+              308,
+              207
+            ],
+            "approx_center": [
+              294.5,
+              194.5
+            ],
+            "detector_peak": [
+              296,
+              200
+            ],
+            "approx_center_error_px": 6,
+            "within_16px": true
+          },
+          {
+            "frame": 144,
+            "state": "grounded",
+            "approx_box_640x360": [
+              249,
+              195,
+              299,
+              248
+            ],
+            "approx_center": [
+              274,
+              221.5
+            ],
+            "detector_peak": [
+              272,
+              224
+            ],
+            "approx_center_error_px": 3,
+            "within_16px": true
+          },
+          {
+            "frame": 168,
+            "state": "held",
+            "approx_box_640x360": [
+              254,
+              145,
+              424,
+              310
+            ],
+            "approx_center": [
+              339,
+              227.5
+            ],
+            "detector_peak": [
+              316,
+              236
+            ],
+            "approx_center_error_px": 24,
+            "within_16px": false
+          },
+          {
+            "frame": 192,
+            "state": "held",
+            "approx_box_640x360": [
+              235,
+              171,
+              403,
+              341
+            ],
+            "approx_center": [
+              319,
+              256
+            ],
+            "detector_peak": [
+              344,
+              276
+            ],
+            "approx_center_error_px": 33,
+            "within_16px": false
+          },
+          {
+            "frame": 216,
+            "state": "held_over_button",
+            "approx_box_640x360": [
+              232,
+              166,
+              405,
+              333
+            ],
+            "approx_center": [
+              318.5,
+              249.5
+            ],
+            "detector_peak": [
+              312,
+              224
+            ],
+            "approx_center_error_px": 26,
+            "within_16px": false
+          },
+          {
+            "frame": 240,
+            "state": "yellow_cube_at_button_beam_absent",
+            "approx_box_640x360": [
+              123,
+              156,
+              307,
+              329
+            ],
+            "approx_center": [
+              215,
+              242.5
+            ],
+            "detector_peak": [
+              624,
+              0
+            ],
+            "approx_center_error_px": null,
+            "within_16px": false,
+            "note": "Below confidence threshold; peak unrelated to cube."
+          },
+          {
+            "frame": 264,
+            "state": "cube_out_of_view_exit_visible",
+            "approx_box_640x360": null,
+            "detector_peak": [
+              240,
+              0
+            ],
+            "approx_center_error_px": null,
+            "within_16px": null
+          },
+          {
+            "frame": 288,
+            "state": "cube_out_of_view_exit_visible",
+            "approx_box_640x360": null,
+            "detector_peak": [
+              332,
+              0
+            ],
+            "approx_center_error_px": null,
+            "within_16px": null
+          }
+        ],
+        "conclusion": "The grounded cube is poorly localized at 48/72 and approximately centered at 96/120/144. Although confidence remains above 0.50 at 168/192/216, the cube is held and the heatmap peak is on a face; estimated whole-object center error is 24–33 px, outside the 16 px gate. At 240 the yellow cube remains at the button while confidence is below threshold and the peak is unrelated. This is evidence that confidence alone does not establish whole-object localization or held-object tracking.",
+        "limits": "Selected frames only; bounding boxes are approximate and adjacent frames were not reviewed."
+      },
+      "reproduction": {
+        "script": "scripts/analysis/replay_cube_detector.py",
+        "script_sha256": "49c6a98e3bb2800c7c732e0fc111be621492bdea5fa9687ce722a94261debfec",
+        "video_sha256": "8fda862a73f8950d9c3f52f7fd653ae03dd1fc6944b5083a397bfd4095733ddd",
+        "command": [
+          ".venv/bin/python",
+          "-m",
+          "scripts.analysis.replay_cube_detector",
+          "model_attempts/human_layout_validation_v1/goal_reached/episode_20261128_122949_081027/video.mp4",
+          "--checkpoint",
+          "docs/local/puzzle-first-completion-k3mUjQ/pilot.pt",
+          "--frame",
+          "48",
+          "--frame",
+          "72",
+          "--frame",
+          "96",
+          "--frame",
+          "120",
+          "--frame",
+          "144",
+          "--frame",
+          "168",
+          "--frame",
+          "192",
+          "--frame",
+          "216",
+          "--frame",
+          "240",
+          "--frame",
+          "264",
+          "--frame",
+          "288"
+        ]
+      }
+    }
+  },
+  "button_detector_start_screen": {
+    "purpose": "Offline evaluation of the existing screenshot-based pressure-button cue on frames from the human-validated development recordings. No gameplay or training.",
+    "source": "models/imitation/puzzle_landmarks.py:observe_floor_button",
+    "source_sha256": "c961983428fe3c8fdefa7d32cec1ed5f23bcad608a8b2f4680338c861c533b8a",
+    "configuration": {
+      "include_high": true,
+      "internal_resize": [
+        320,
+        180
+      ]
+    },
+    "initial_view_frame": 48,
+    "initial_view_results": [
+      {
+        "map": "shionn_cube_layout_dev01",
+        "episode": "episode_20261128_122854_606432",
+        "result": null
+      },
+      {
+        "map": "shionn_cube_layout_dev02",
+        "episode": "episode_20261128_122912_334924",
+        "result": null
+      },
+      {
+        "map": "shionn_cube_layout_dev03",
+        "episode": "episode_20261128_122930_668387",
+        "result": null
+      },
+      {
+        "map": "shionn_cube_layout_dev04",
+        "episode": "episode_20261128_122949_081027",
+        "result": null
+      }
+    ],
+    "dev04_selected_frames": [
+      {
+        "frame": 48,
+        "result": null
+      },
+      {
+        "frame": 72,
+        "result": null
+      },
+      {
+        "frame": 96,
+        "result": null
+      },
+      {
+        "frame": 120,
+        "result": null
+      },
+      {
+        "frame": 144,
+        "result": null
+      },
+      {
+        "frame": 168,
+        "result": null
+      },
+      {
+        "frame": 192,
+        "result": {
+          "x": 0.3430274566,
+          "y": 0.7554271034,
+          "width": 0.103125,
+          "area": 346,
+          "confidence": 1.0
+        }
+      },
+      {
+        "frame": 216,
+        "result": {
+          "x": 0.4352025082,
+          "y": 0.9261787281,
+          "width": 0.196875,
+          "area": 608,
+          "confidence": 1.0
+        }
+      },
+      {
+        "frame": 240,
+        "result": {
+          "x": 0.3439318859,
+          "y": 0.8668016091,
+          "width": 0.35625,
+          "area": 2182,
+          "confidence": 1.0
+        }
+      },
+      {
+        "frame": 264,
+        "result": null
+      },
+      {
+        "frame": 288,
+        "result": null
+      }
+    ],
+    "conclusion": "The cue returns no candidate at frame 48 in any of the four layouts although the red floor button is visibly present. In the sampled dev04 timeline, the first candidate appears at frame 192, after the demo has picked up the cube; later detections occur while the human continues carrying/placing. This establishes a spawn-view false negative for this cue, not a closed-loop search failure. It does not characterize all frames, thresholds, or false positives.",
+    "training_approval": false
+  },
+  "button_detector_threshold_screen": {
+    "purpose": "Offline sensitivity screen for the four standard-spawn initial views after the existing detector returned no candidate. No gameplay, training, or detector modification.",
+    "method": {
+      "source_frames": "same frame 48 videos listed in button_detector_start_screen",
+      "resize": [
+        640,
+        360
+      ],
+      "red_mask": "r >= 12 and r-g >= 8 and r-b >= 8",
+      "candidate_filter": "connected component area >= 20 pixels and width >= 6 pixels",
+      "selection": "all components passing the filter",
+      "visual_review": "manual inspection of the four source frames with candidate boxes overlaid"
+    },
+    "results": [
+      {
+        "map": "shionn_cube_layout_dev01",
+        "episode": "episode_20261128_122854_606432",
+        "candidate_count": 1,
+        "candidate": {
+          "bbox_xywh_640x360": [
+            364,
+            197,
+            26,
+            4
+          ],
+          "area": 67,
+          "center_normalized": [
+            0.586,
+            0.551
+          ]
+        },
+        "visual_match": "box overlays the visible pressure pad"
+      },
+      {
+        "map": "shionn_cube_layout_dev02",
+        "episode": "episode_20261128_122912_334924",
+        "candidate_count": 1,
+        "candidate": {
+          "bbox_xywh_640x360": [
+            250,
+            197,
+            26,
+            4
+          ],
+          "area": 78,
+          "center_normalized": [
+            0.41,
+            0.551
+          ]
+        },
+        "visual_match": "box overlays the visible pressure pad"
+      },
+      {
+        "map": "shionn_cube_layout_dev03",
+        "episode": "episode_20261128_122930_668387",
+        "candidate_count": 1,
+        "candidate": {
+          "bbox_xywh_640x360": [
+            356,
+            194,
+            20,
+            2
+          ],
+          "area": 39,
+          "center_normalized": [
+            0.571,
+            0.54
+          ]
+        },
+        "visual_match": "box overlays the visible pressure pad"
+      },
+      {
+        "map": "shionn_cube_layout_dev04",
+        "episode": "episode_20261128_122949_081027",
+        "candidate_count": 1,
+        "candidate": {
+          "bbox_xywh_640x360": [
+            227,
+            202,
+            36,
+            6
+          ],
+          "area": 155,
+          "center_normalized": [
+            0.382,
+            0.567
+          ]
+        },
+        "visual_match": "box overlays the visible pressure pad"
+      }
+    ],
+    "conclusion": "The relaxed color/component screen found one visually matching candidate in each of the four initial views, with no other component passing this prototype filter in those frames. This resolves the initial-frame false-negative observation for a prototype threshold only. It does not establish false-positive performance across other views, layouts, lighting, or gameplay and is not approved for controller use."
+  },
+  "button_detector_threshold_timeline_screen": {
+    "purpose": "Offline screen of the relaxed prototype on selected frames from the same four human demonstration videos. No gameplay, training, or detector modification.",
+    "method": {
+      "sampled_frames": [
+        48,
+        72,
+        96,
+        120,
+        144,
+        168,
+        192,
+        216,
+        240,
+        264,
+        288
+      ],
+      "sampling": "every 24 frames",
+      "resize": [
+        640,
+        360
+      ],
+      "red_mask": "r >= 12 and r-g >= 8 and r-b >= 8",
+      "candidate_filter": "connected component area >= 20 pixels and width >= 6 pixels",
+      "count": "number of connected components passing the filter; selected-frame montage visually reviewed"
+    },
+    "candidate_counts_by_map": {
+      "dev01": [
+        {
+          "frame": 48,
+          "count": 1
+        },
+        {
+          "frame": 72,
+          "count": 1
+        },
+        {
+          "frame": 96,
+          "count": 1
+        },
+        {
+          "frame": 120,
+          "count": 1
+        },
+        {
+          "frame": 144,
+          "count": 0
+        },
+        {
+          "frame": 168,
+          "count": 0
+        },
+        {
+          "frame": 192,
+          "count": 3
+        },
+        {
+          "frame": 216,
+          "count": 3
+        },
+        {
+          "frame": 240,
+          "count": 0
+        },
+        {
+          "frame": 264,
+          "count": 0
+        },
+        {
+          "frame": 288,
+          "count": null
+        }
+      ],
+      "dev02": [
+        {
+          "frame": 48,
+          "count": 1
+        },
+        {
+          "frame": 72,
+          "count": 1
+        },
+        {
+          "frame": 96,
+          "count": 2
+        },
+        {
+          "frame": 120,
+          "count": 1
+        },
+        {
+          "frame": 144,
+          "count": 0
+        },
+        {
+          "frame": 168,
+          "count": 0
+        },
+        {
+          "frame": 192,
+          "count": 1
+        },
+        {
+          "frame": 216,
+          "count": 3
+        },
+        {
+          "frame": 240,
+          "count": 4
+        },
+        {
+          "frame": 264,
+          "count": 0
+        },
+        {
+          "frame": 288,
+          "count": 0
+        }
+      ],
+      "dev03": [
+        {
+          "frame": 48,
+          "count": 1
+        },
+        {
+          "frame": 72,
+          "count": 1
+        },
+        {
+          "frame": 96,
+          "count": 1
+        },
+        {
+          "frame": 120,
+          "count": 0
+        },
+        {
+          "frame": 144,
+          "count": 1
+        },
+        {
+          "frame": 168,
+          "count": 0
+        },
+        {
+          "frame": 192,
+          "count": 4
+        },
+        {
+          "frame": 216,
+          "count": 3
+        },
+        {
+          "frame": 240,
+          "count": 3
+        },
+        {
+          "frame": 264,
+          "count": 9
+        },
+        {
+          "frame": 288,
+          "count": 1
+        }
+      ],
+      "dev04": [
+        {
+          "frame": 48,
+          "count": 1
+        },
+        {
+          "frame": 72,
+          "count": 1
+        },
+        {
+          "frame": 96,
+          "count": 2
+        },
+        {
+          "frame": 120,
+          "count": 1
+        },
+        {
+          "frame": 144,
+          "count": 1
+        },
+        {
+          "frame": 168,
+          "count": 0
+        },
+        {
+          "frame": 192,
+          "count": 1
+        },
+        {
+          "frame": 216,
+          "count": 3
+        },
+        {
+          "frame": 240,
+          "count": 3
+        },
+        {
+          "frame": 264,
+          "count": 0
+        },
+        {
+          "frame": 288,
+          "count": 0
+        }
+      ]
+    },
+    "manual_observations": [
+      {
+        "map": "shionn_cube_layout_dev02",
+        "frame": 96,
+        "observation": "The pad candidate is accompanied by a small component at normalized center near (0.50, 0.51), visually aligned with the centered aiming reticle rather than the pad."
+      },
+      {
+        "map": "shionn_cube_layout_dev04",
+        "frame": 96,
+        "observation": "The pad candidate is accompanied by a small component at normalized center near (0.50, 0.51), visually aligned with the centered aiming reticle rather than the pad."
+      },
+      {
+        "map": "shionn_cube_layout_dev04",
+        "frames": [
+          120,
+          144
+        ],
+        "observation": "The passing component is near normalized center (0.50, 0.51), aligned with the aiming reticle while the pad is elsewhere or out of view; visually judged non-pad detections."
+      },
+      {
+        "map": "shionn_cube_layout_dev03",
+        "frame": 288,
+        "observation": "The candidate is a tall narrow component on a bright vertical seam in the exit aperture, not the floor pad."
+      },
+      {
+        "map": "multiple",
+        "frames": [
+          192,
+          216,
+          240,
+          264
+        ],
+        "observation": "Several views show multiple red components during carry, placement, or close interaction. The current color/component representation does not identify the intended pad; not every candidate in these frames was individually labeled."
+      }
+    ],
+    "conclusion": "The relaxed threshold recovers pads in the initial views but also detects the centered aiming reticle and a bright exit-aperture seam. Multiple components appear near interaction. The prototype is not a valid detector change; it needs target-specific cues and broader labeled evaluation before implementation or gameplay use.",
+    "limitations": "Only 11 frames per human episode were sampled, all from four standard-spawn demonstrations. Counts are not precision/recall estimates; labels are visual judgments and not pixel-accurate annotations. Not every candidate was individually labeled."
+  },
+  "button_detector_geometry_screen": {
+    "purpose": "Offline screen of a simple component-shape constraint against the same 44 sampled frames. No gameplay, training, or source change.",
+    "method": {
+      "base_mask": "640x360; r >= 12, r-g >= 8, r-b >= 8",
+      "candidate_filter": "area >= 20, width >= 6, width >= 2 * height",
+      "samples": "same frame list and four episodes as button_detector_threshold_timeline_screen"
+    },
+    "initial_view_results": [
+      {
+        "map": "shionn_cube_layout_dev01",
+        "frame": 48,
+        "candidate_count": 1,
+        "candidate_bbox_xywh": [
+          364,
+          197,
+          26,
+          4
+        ]
+      },
+      {
+        "map": "shionn_cube_layout_dev02",
+        "frame": 48,
+        "candidate_count": 1,
+        "candidate_bbox_xywh": [
+          250,
+          197,
+          26,
+          4
+        ]
+      },
+      {
+        "map": "shionn_cube_layout_dev03",
+        "frame": 48,
+        "candidate_count": 1,
+        "candidate_bbox_xywh": [
+          356,
+          194,
+          20,
+          2
+        ]
+      },
+      {
+        "map": "shionn_cube_layout_dev04",
+        "frame": 48,
+        "candidate_count": 1,
+        "candidate_bbox_xywh": [
+          227,
+          202,
+          36,
+          6
+        ]
+      }
+    ],
+    "frames_with_at_least_one_candidate": {
+      "dev01": [
+        48,
+        72,
+        96,
+        120,
+        192,
+        216
+      ],
+      "dev02": [
+        48,
+        72,
+        96,
+        120,
+        192,
+        240
+      ],
+      "dev03": [
+        48,
+        72,
+        96,
+        144,
+        264
+      ],
+      "dev04": [
+        48,
+        72,
+        96,
+        192,
+        216,
+        240
+      ]
+    },
+    "visual_observations": [
+      "The aspect constraint removes the observed near-square/vertical reticle components and the tall exit-aperture seam from the sampled outputs.",
+      "Remaining components include off-target lower-screen regions and components on or adjacent to the carried cube; candidate identity is unresolved in some interaction frames."
+    ],
+    "conclusion": "A simple width-to-height constraint preserves the pad candidate in all four initial frames and removes two observed false-detection types in this small sample. This is a promising cheap feature to include in a broader labeled offline comparison, but remaining ambiguous detections and limited sample coverage do not justify implementing or using it yet.",
+    "limitations": "This is a selected-frame screen on four episodes from standard starts. It does not provide exhaustive candidate labels, precision/recall, transfer to varied starts, or lighting robustness."
+  },
+  "membership_verification": {
+    "checked_at": "2026-11-28",
+    "episode_ids": [
+      "episode_20261128_122854_606432",
+      "episode_20261128_122912_334924",
+      "episode_20261128_122930_668387",
+      "episode_20261128_122949_081027"
+    ],
+    "frozen_split_manifests": [
+      {
+        "path": "data/splits/frozen_v1.json",
+        "split_id": "frozen-2026-10-06-v1",
+        "sha256": "b518a5996b5e51307ac6faaf3a3c8e33005a805f096ab24e39e20e804903a321",
+        "contains_cohort_ids": false,
+        "episode_count": 1301
+      },
+      {
+        "path": "data/splits/frozen_v2.json",
+        "split_id": "frozen-2026-10-18-v2",
+        "sha256": "cbfb23045fbd97e08f5c3979aa14a570400393530b164564aaee75b8d2f33108",
+        "contains_cohort_ids": false,
+        "episode_count": 1331
+      },
+      {
+        "path": "data/splits/frozen_v3.json",
+        "split_id": "frozen-2026-10-18-v3",
+        "sha256": "2680429b46e154c23ae0a8c651575c6704cbf8a860c049059eb017e8abaaee4e",
+        "contains_cohort_ids": false,
+        "episode_count": 1351
+      }
+    ],
+    "cache_directories": [
+      {
+        "path": "data/datasets/cached_frames",
+        "contains_cohort_ids": false
+      },
+      {
+        "path": "data/datasets/recovery_cached_frames",
+        "contains_cohort_ids": false
+      },
+      {
+        "path": "data/datasets/proactive_turn_cached_frames",
+        "contains_cohort_ids": false
+      }
+    ],
+    "result": "All four captures remain only under model_attempts/human_layout_validation_v1/goal_reached; no episode is in a frozen split or base/recovery/proactive-turn cache. Their raw metadata has no dataset_role or training_approved field. Default frozen membership is currently intact.",
+    "limitations": "This verifies the named cohort against the current local manifests and cache paths only. It does not validate every possible external cache. A later code change adds a fail-closed gate for new explicitly pending cache entries."
+  },
+  "pending_training_gate": {
+    "status": "implemented_unverified_by_tests",
+    "scope": "Cached episodes with training_approved=false are blocked from split generation, behavior-cloning training, and shared frozen-split cache verification, including --unfrozen-split and custom experiment trainers. Cache preprocessing also assigns pending/development_only to sources beneath model_attempts/ unless source metadata explicitly approves them. Review approval must be true, have non-empty reviewer/reviewed_at/evidence, require cache_source_hash_status=verified, and match source_metadata_sha256, source_video_sha256, and source_actions_sha256. Explicit source approval is also accepted only when cache source hashes are verified.",
+    "legacy_compatibility": "Cached episodes without a training_approved field remain membership-controlled by the frozen split; current frozen caches have no explicit false values.",
+    "source_metadata_mutation": "none; approval is stored only in cached metadata.",
+    "code_sha256": {
+      "models/imitation/preprocess.py": "97d7209d22628b74e3618577650a48c9f6d096c20dac990941d922c7739c16ed",
+      "models/imitation/dataset.py": "7fa6a913b668cc461cea40856422cca1a4c75219e25279c64726ffa2e3ffc0d4",
+      "scripts/preparation/generate_frozen_split.py": "b38b35ad901b595941fabb15c1669d91d52098249dd5f9b944f60caf50772e59",
+      "models/imitation/train_bc.py": "8999456f94cbe666d3bac5013eb1bc04fc95dbdd7385462f97f3ffd1dd8017b7",
+      "models/imitation/frozen_split.py": "19f59215b9b5a92aee6d78b3fe347c5e020b7b1bf8545993d2ecb8eba4218759"
+    },
+    "tests_run": false,
+    "live_game_run": false,
+    "training_approval": false,
+    "media_refresh": "Preprocessing hashes source actions before/after reading and source video/actions before/after decoding. Once cached source hashes exist, media changes cause rebuild; the existing cache is marked pending and approval removed before array replacement. Legacy caches without creation-time hashes are marked legacy_unverified without pretending their arrays match current files; --overwrite rebuilds and verifies them. An interrupted refresh remains blocked.",
+    "model_attempts_default_pending": "At cache preprocessing, any source path containing a model_attempts path component is assigned training_approved=false and dataset_role=development_only unless source metadata explicitly sets training_approved=true. The source metadata is not edited."
+  },
+  "cohort_session_grouping": "one_user_confirmed_session; no embedded collection_session_id",
+  "provenance_confirmation": {
+    "confirmed_by": "user",
+    "confirmed_on": "2026-11-29",
+    "confirmation": "All four dev01-dev04 goal_reached episodes were recorded by the user in one session.",
+    "scope": "Review-level evidence; raw episode metadata remains unchanged.",
+    "training_approval_granted": false
+  }
+}

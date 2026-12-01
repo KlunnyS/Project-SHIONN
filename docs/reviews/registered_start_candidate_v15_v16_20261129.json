@@ -1,0 +1,77 @@
+{
+  "schema": "shionn_registered_start_two_load_review_v1",
+  "date": "2026-11-29",
+  "question": "Does a BSP-pinned named start restore reproducibly, and does its focused screenshot expose the cube and pressure plate for a human interaction assignment?",
+  "candidate": {
+    "id": "cube_floor_y697_yaw270_v7",
+    "map": "shionn_cube_button_v1",
+    "config_used": "configs/cube_approach_starts_v7.json",
+    "config_sha256": "3d84e663f943a689a74b2d9ec232f1d7b3bd951bf684625814e2c440e4f1666d",
+    "pose": {
+      "position": [320.0, 697.778564, 64.03125],
+      "angles": [0.143022, 270.0, 0.0]
+    },
+    "map_bsp_sha256": "d60fee0165612e5d38d10e06430e591aaa4fcbfe13c014a5ca72da5e724f7360",
+    "eligibility": "development_pending_until_human_accessibility_and_interaction_review"
+  },
+  "implementation": {
+    "files": [
+      "registered_starts.py",
+      "record_dataset.py"
+    ],
+    "change": "Persist setup console-query command, response, markers, elapsed time, and timeout tail in start metadata or a setup_failure sidecar. Bound each telemetry query at 2 s and allow up to 8 s total per pose stabilization attempt.",
+    "focused_offline_tests": "16 tests passed across tests.test_registered_starts and two named-start setup tests in tests.test_record_dataset."
+  },
+  "runs": [
+    {
+      "id": "registered_start_query_diag_v15",
+      "attempt": "model_attempts/registered_start_query_diag_v15/timeout/episode_20261129_170804_321538",
+      "metadata_sha256": "112eca1cef519c8a58e881851470debdd68bd30fc9ba66fc40cdc1a050c4ca19",
+      "video_sha256": "dd23b395255a7b3c58a0a7f1160ef9fc0fa244cfb75eba8e35a20cac500f9cd4",
+      "review_frame": "model_attempts/registered_start_query_diag_v15/start-review-frame.png",
+      "review_frame_sha256": "8c4e9182f54e01dead2f84f69cd73b99fd7f0c410256ddd08f3e72335037795b",
+      "restore": "Verified on first restore: two stable getpos samples and two further pre-recording samples; every sample remained within 1 unit and 0.5 degrees.",
+      "capture": "2 s diagnostic-only, 24 FPS, ordered frames, capture_valid=true; no gameplay policy actions were enabled.",
+      "cleanup": "cleanup.json overall_status=verified; inputs released, virtual mouse closed, Source menu acknowledgement received."
+    },
+    {
+      "id": "registered_start_query_diag_v16",
+      "attempt": "model_attempts/registered_start_query_diag_v16/timeout/episode_20261129_170911_917693",
+      "metadata_sha256": "1ef82c54bd8922d69e03b9e28cae400e2495eb65340bbfef263b6b92b79d0466",
+      "video_sha256": "a3dd0973a5a0cea417b5710de950db079a26823a7c392304093d70703e32acf9",
+      "review_frame": "model_attempts/registered_start_query_diag_v16/start-review-frame.png",
+      "review_frame_sha256": "c1e5406225f06e3e9b24e31d434ba77c3dd914cf8578ddbd54c62449440a0a3d",
+      "restore": "Verified on first restore after a separate fresh map load: two stable getpos samples and two further pre-recording samples within tolerance.",
+      "capture": "2 s diagnostic-only, 24 FPS, ordered frames, capture_valid=true; game window explicitly focused before capture; no gameplay policy actions were enabled.",
+      "cleanup": "cleanup.json overall_status=verified; inputs released, virtual mouse closed, Source menu acknowledgement received."
+    }
+  ],
+  "visual_review": {
+    "basis": "Focused Portal 2 screenshots only; no engine state was used for visual claims.",
+    "findings": [
+      "The red pressure plate is visible left of center and the cube is visible right of center.",
+      "The floor between them appears open from the initial view.",
+      "The cube is partly obscured by the portal gun."
+    ],
+    "limits": [
+      "A still image cannot establish collision clearance, physical reachability, or successful pickup and placement.",
+      "Captures v13/v14 were desktop terminal views and are excluded from visual review, despite their timing-valid capture metadata."
+    ]
+  },
+  "assessment": {
+    "verified": [
+      "The pose and camera heading restored reproducibly across two separate map loads on the BSP whose hash matches the candidate pin.",
+      "The focused view shows both target objects and a visually open floor path.",
+      "Both diagnostic runs returned to the main menu with verified cleanup."
+    ],
+    "not_established": [
+      "Collision clearance, target reachability, successful cube pickup, stable plate activation, or full-puzzle completion from this start."
+    ],
+    "next": "Collect one human full-solve episode as an independent validation candidate. Keep it out of training pending video/action review and an explicit hash-pinned membership proposal."
+  },
+  "future_assignment_config": {
+    "path": "configs/cube_approach_starts_v8.json",
+    "sha256": "e2ba46ea1c271bd68cecc52eedc5ff6d0ffd1baab12fa77ddb779a6ab397df0e",
+    "purpose": "Same verified pose with provenance updated to summarize the v15/v16 evidence; this exact config was not used by the two validation runs."
+  }
+}

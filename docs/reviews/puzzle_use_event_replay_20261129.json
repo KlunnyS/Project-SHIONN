@@ -1,0 +1,72 @@
+{
+  "schema": "shionn_puzzle_use_event_replay_v1",
+  "date": "2026-11-29",
+  "question": "Do the four frame-level false positives from the use-weighted checkpoint represent extra press events, or one extended alert around the labeled pickup press?",
+  "data": {
+    "split": "data/splits/puzzle-bc-dev-2026-11-v2.json",
+    "split_sha256": "2ee0817df57c7dc4f97e7f13d7c848689fe6e39e2851e463c7c8481098a23753",
+    "validation_episode": "cube_full.early_floor.Js4HWF",
+    "usable_frames": 707,
+    "labeled_use_press_rows_zero_based": [132, 495],
+    "eval01": "Excluded"
+  },
+  "models": {
+    "unweighted_progress": {
+      "checkpoint": "model_attempts/puzzle_phase_human_v2_20261129/progress/checkpoints/best.pt",
+      "checkpoint_sha256": "5bf952457de4ccb1e13c55abee1ef410c7ef2391f6a3c42daa9e6d3c1530f9c6",
+      "frame_counts_at_default_0_5_decision": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "tn": 705
+      },
+      "predicted_use_rows_zero_based": [],
+      "predicted_event_onsets_zero_based": [],
+      "event_counts": {"matched": 0, "extra": 0, "missed": 2}
+    },
+    "use_positive_weight_5": {
+      "checkpoint": "model_attempts/puzzle_phase_useweight_20261129/progress/checkpoints/best.pt",
+      "checkpoint_sha256": "0b3cfe0ca9eb35e16994a59553919aa62479ea5dae12a2bfc8fba60422f1ab9b",
+      "frame_counts_at_default_0_5_decision": {
+        "tp": 1,
+        "fp": 4,
+        "fn": 1,
+        "tn": 701
+      },
+      "predicted_use_rows_zero_based": [130, 131, 132, 133, 134],
+      "predicted_event_spans_zero_based_inclusive": [[130, 134]],
+      "predicted_event_onsets_zero_based": [130],
+      "probability_examples": {
+        "row_130": 0.5146,
+        "row_132_labeled_press": 0.6515,
+        "row_495_labeled_press": 0.1086
+      },
+      "event_counts": {
+        "matched": 1,
+        "extra": 0,
+        "missed": 1,
+        "matched_target_row": 132,
+        "alert_lead_frames": -2
+      }
+    }
+  },
+  "method": {
+    "inference": "Sequential PolicyInference replay over the frozen validation cache episode with hidden state reset at episode start.",
+    "decision": "Existing default two-class argmax decision, equivalent here to positive probability >= 0.5.",
+    "event_definition": "One press alert is the rising edge of a contiguous predicted-use run. The gameplay wrapper emits key transitions only when the action state changes, so the five-frame run maps to one key-down and one key-up, not five key-down events.",
+    "scope": "Teacher-forced offline replay; no game inputs were sent."
+  },
+  "assessment": {
+    "verified": [
+      "The four frame-level false positives are rows 131, 133, and 134 plus row 130 around the same predicted run; they are not four additional press events.",
+      "The weighted checkpoint emits one event two frames before the pickup label and misses the later carry/place label.",
+      "The unweighted checkpoint emits no use events."
+    ],
+    "not_established": [
+      "Whether a two-frame-early press is mechanically useful in Portal 2.",
+      "Whether the pickup alert would produce a successful pickup in closed-loop gameplay.",
+      "Reliable learned release/place interaction or generalization beyond this single validation episode."
+    ],
+    "next_decision": "Do not describe the weighted checkpoint as producing four extra press events. Keep it research-only. A bounded next learning experiment may predict a single use press onset from causal visual history; its carry/place performance requires a fresh interaction-rich independent episode before any closed-loop claim."
+  }
+}

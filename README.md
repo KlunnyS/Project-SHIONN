@@ -8,30 +8,16 @@ The policy is vision-only. A separate training harness uses Source netconsole
 events to detect chamber readiness and outcomes, but those events are never
 provided to the model.
 
-## Current status
+## March 2027 research submission
 
-Status updated **2026-11-15**:
+Demonstrate meaningful learned cube manipulation in a simple Portal 2
+cube-button environment. The research objective is reusable visual behavior
+across varied arrangements, not repeated completion of a single memorized
+layout. The hybrid teacher remains independently runnable as an expert and
+fallback. See the [delivery objective](docs/MARCH_2027_DELIVERY.md).
 
-- The existing imitation/capture pipeline remains available. The deployed
-  `v5_recovery_proactive_v3` checkpoint has not been replaced.
-- Optional GRU memory, observation gating and persistent visual-goal conditioning
-  are implemented with separate checkpoint contracts and CPU tests. No gameplay
-  improvement is established for these additions.
-- The user built and instrumented `goal_choice_v1`. Two A/B pairs are reviewed
-  development material; no visual-goal dataset is approved for training yet.
-- Current work is a fresh three-start collection pilot: six individual
-  trajectories, grouped into two training-candidate A/B pairs and one reserved
-  evaluation pair. Validate the first pair before collecting the rest.
-- PPO, a world model and hierarchical puzzle planning remain future work.
-
-Start with the [current navigation guide](docs/NAVIGATION.md),
-[first-pair procedure](docs/PAIRED_VISUAL_GOAL_COLLECTION_2026_11_15.md), and
-[data plan](docs/DATA_REQUIREMENTS_AND_COLLECTION_PLAN.md).
-The [documentation index](docs/README.md) separates maintained guides from
-historical evidence. Existing training records remain in the
-[runbook](docs/TRAINING_RUNBOOK.md); do not execute historical commands as new
-training prescriptions. See the [March plan](docs/MARCH_2027_PLAN.md) for delivery
-scope and the [frozen split](docs/DATA_SPLIT.md) for existing membership rules.
+Start with the [documentation index](docs/README.md) for verified state,
+delivery gates, and the next development action.
 
 ## Pipeline
 
@@ -80,7 +66,7 @@ Record demonstrations and inspect the dataset:
 
 ```bash
 .venv/bin/python record_dataset.py --map dataset_test1 --episodes 20
-.venv/bin/python dataset_stats.py
+.venv/bin/python -m scripts.analysis.dataset_stats
 ```
 
 Prepare successful expert demonstrations:
@@ -107,7 +93,7 @@ Run or compare checkpoints:
   --map dataset_test1 --map evaluation1 --repeats 3 --keep-focused
 ```
 
-Use the [CLI reference](docs/CLI_REFERENCE.md) for all flags and defaults. Use
+Use the [CLI reference](docs/guides/CLI_REFERENCE.md) for all flags and defaults. Use
 the [training runbook](docs/TRAINING_RUNBOOK.md), rather than the generic command
 above, for the current workstation dataset and resource limits.
 
@@ -133,24 +119,10 @@ the large recording, cache, and checkpoint paths are symlinks into
 
 ## Documentation
 
-| Document | Purpose |
-|---|---|
-| [Documentation index](docs/README.md) | Current guides, evidence and archives. |
-| [Navigation status](docs/NAVIGATION.md) | Current goal-directed milestone and next action. |
-| [Program guide](docs/PROGRAM_GUIDE.md) | Implemented components, data contracts, and end-to-end data flow. |
-| [CLI reference](docs/CLI_REFERENCE.md) | Common workflows plus every supported command and option. |
-| [Training runbook](docs/TRAINING_RUNBOOK.md) | Current run status, resource limits, monitoring, resume, and checkpoint policy. |
-| [Benchmarking](docs/BENCHMARKING.md) | Offline scoring, live trials, calibration, recovery data, and evaluation isolation. |
-| [Chamber authoring](docs/CHAMBER_AUTHORING.md) | Build, instrument, compile, verify, and pilot a chamber. |
-| [March 2027 plan](docs/MARCH_2027_PLAN.md) | Dated puzzle milestones, success criteria, scope decisions, and weekly work. |
-| [Navigation layouts](docs/NAVIGATION_CHAMBER_LAYOUTS.md) | Geometry and intent of the navigation curriculum chambers. |
-| [Changelog](CHANGELOG.md) | Notable repository behavior and compatibility changes. |
-| [Dashboard](dashboard/README.md) | Local Dash control room for recording, training, and benchmarks. |
-
-Each subject has one maintained home: current navigation status is in the
-navigation guide, training records are in the runbook, and implementation details
-belong in the relevant guide. Other documents should link rather than duplicate
-those records.
+- [Start here](docs/README.md)
+- [Puzzle operating guide](docs/guides/CUBE_BUTTON_PUZZLE.md)
+- [CLI reference](docs/guides/CLI_REFERENCE.md)
+- [Training runbook](docs/TRAINING_RUNBOOK.md)
 
 ## Repository map
 
@@ -159,29 +131,21 @@ Project-SHIONN/
 ├── docs/                         maintained guides and runbooks
 ├── models/imitation/             dataset, network, training, and inference
 ├── portal_assets/scripts/        game-side VScript events
-├── scripts/diagnostics/          manual hardware probes
+├── scripts/                      organized standalone commands
+│   ├── analysis/                 offline analysis and audit utilities
+│   ├── benchmarking/             benchmark commands
+│   ├── diagnostics/              environment and puzzle tools
+│   ├── experiments/              controlled experiment runners
+│   ├── preparation/              data/run preparation
+│   └── review/                   capture and episode review
 ├── tests/                        isolated Python tests
 ├── record_dataset.py             demonstration recorder
 ├── run_imitation.py              live policy runner
 ├── run_model_sequence.py         checkpoint/chamber comparison runner
-├── benchmark_*.py                evaluation reports
+├── benchmark_sequence.py         shared sequence summary module
 ├── wrapper.py                    netconsole and input control
 └── recorder.py                   capture and episode primitives
 ```
-
-## Development direction
-
-1. Make behavior cloning reliable on held-out navigation chambers.
-2. Add targeted recovery demonstrations for policy-induced failure states.
-3. Teach button/door and cube puzzles through demonstrations and corrections.
-4. Add simple portal puzzles; keep momentum and PPO outside the March critical
-   path unless the core demonstration is already secured.
-5. Add recurrence only when experiments show that the four-frame window is the
-   limiting factor.
-
-The main constraint is that Portal 2 is a real-time game rather than a
-high-throughput simulator. Autonomous results must therefore be judged with
-repeated live trials and reviewed videos, not offline action accuracy alone.
 
 ## License and third-party notice
 

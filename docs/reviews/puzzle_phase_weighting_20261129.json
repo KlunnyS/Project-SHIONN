@@ -1,0 +1,172 @@
+{
+  "schema": "shionn_puzzle_phase_class_weighting_ablation_v1",
+  "date": "2026-11-29",
+  "question": "Does the existing balanced binary-class weighting make rare pickup/use and carry/forward actions more useful on the same validation trajectory?",
+  "data": {
+    "split": "data/splits/puzzle-bc-dev-2026-11-v1.json",
+    "split_id": "puzzle-bc-dev-2026-11-v1",
+    "train_episodes": 23,
+    "validation_episode": "cube_full.early_floor.Js4HWF",
+    "validation_frames": 707,
+    "cohort": "Same approved four-human and 20-teacher episode cohort; the two supplemental human clips and eval01 were excluded."
+  },
+  "matched_configuration": {
+    "architecture": "PuzzleProgressPolicy",
+    "seed": 20261129,
+    "initial_trunk_sha256": "697454004c1481a6db8a61ccfe62a4a515889dde4ecb0f1a59164df87dad9786",
+    "epochs": 6,
+    "sampling": "uniform",
+    "same phase labels": "data/annotations/puzzle_phase_boundaries_fullsplit_20261129.json",
+    "comparison": "Unweighted phase model at model_attempts/puzzle_phase_fullsplit_20261129/progress/checkpoints/best.pt; only binary-class weighting differs."
+  },
+  "weighting": {
+    "mode": "balanced",
+    "positive_examples_by_action": {
+      "move_w": 2125,
+      "move_a": 53,
+      "move_s": 2,
+      "move_d": 56,
+      "jump": 0,
+      "use": 63,
+      "fire_left": 0,
+      "fire_right": 0
+    },
+    "positive_weights": {
+      "move_w": 2.759999990463257,
+      "move_a": 10.0,
+      "move_s": 1.0,
+      "move_d": 10.0,
+      "jump": 3.0,
+      "use": 10.0,
+      "fire_left": 1.0,
+      "fire_right": 1.0
+    },
+    "note": "Balanced mode uses a minimum-positive-count guard of 20 and caps class weights at 10. use, move_a and move_d receive capped positive weight; move_s and absent fire actions remain unamplified."
+  },
+  "fit": {
+    "checkpoint": "model_attempts/puzzle_phase_weighted_20261129/progress/checkpoints/best.pt",
+    "checkpoint_sha256": "adc7adbd576ac8bccbd67d396e7ccee2d3bd8e3a0716babedf3b28f098d853c4",
+    "best_epoch": 6,
+    "weighted_validation_loss": 1.7280266160169113,
+    "weighted_validation_loss_comparable_to_unweighted": false,
+    "epoch_metrics": "model_attempts/puzzle_phase_weighted_20261129/progress/checkpoints/metrics.jsonl",
+    "epoch_metrics_sha256": "b13bfa3990567b71a8b835b4ee9a0b8b046865611424944d17962a28149b8df4",
+    "sequential_replay": "model_attempts/puzzle_phase_weighted_20261129/offline_progress.json",
+    "sequential_replay_sha256": "88697ec4c8133f53774a8337ffbf9d0b3be81c6548d064fcb3271733127bb18b"
+  },
+  "heldout_unweighted_counts": {
+    "scope": "One sequential teacher-forced validation clip; counts are not independent estimates.",
+    "use": {
+      "unweighted": {
+        "tn": 705,
+        "fp": 0,
+        "fn": 2,
+        "tp": 0,
+        "positive_labels": 2,
+        "predicted_positive": 0
+      },
+      "weighted": {
+        "tn": 701,
+        "fp": 4,
+        "fn": 1,
+        "tp": 1,
+        "positive_labels": 2,
+        "predicted_positive": 5
+      }
+    },
+    "move_w": {
+      "unweighted": {
+        "tn": 567,
+        "fp": 48,
+        "fn": 38,
+        "tp": 54,
+        "positive_labels": 92,
+        "predicted_positive": 102
+      },
+      "weighted": {
+        "tn": 508,
+        "fp": 107,
+        "fn": 0,
+        "tp": 92,
+        "positive_labels": 92,
+        "predicted_positive": 199
+      }
+    },
+    "by_phase": {
+      "approach_pickup": {
+        "use": {
+          "tp": 1,
+          "fp": 4,
+          "fn": 0,
+          "positive_labels": 1,
+          "predicted_positive": 5
+        },
+        "move_w": {
+          "tp": 45,
+          "fp": 24,
+          "fn": 0,
+          "positive_labels": 45,
+          "predicted_positive": 69
+        }
+      },
+      "carry_place": {
+        "use": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "positive_labels": 1,
+          "predicted_positive": 0
+        },
+        "move_w": {
+          "tp": 15,
+          "fp": 7,
+          "fn": 0,
+          "positive_labels": 15,
+          "predicted_positive": 22
+        }
+      },
+      "reach_exit": {
+        "use": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "positive_labels": 0,
+          "predicted_positive": 0
+        },
+        "move_w": {
+          "tp": 32,
+          "fp": 76,
+          "fn": 0,
+          "positive_labels": 32,
+          "predicted_positive": 108
+        }
+      }
+    },
+    "phase_head": {
+      "samples": 707,
+      "accuracy": 0.9929278642149929,
+      "confusion_true_rows_predicted_columns": [
+        [
+          133,
+          1,
+          0
+        ],
+        [
+          0,
+          423,
+          0
+        ],
+        [
+          0,
+          4,
+          146
+        ]
+      ]
+    }
+  },
+  "assessment": {
+    "finding": "Weighting recovered all 92 positive move_w labels, including all 15 carry-phase positives, but also produced 107 move_w false positives. For use, it predicted one of the two positive frames and produced four false positives; the carry/place use frame remained missed.",
+    "decision": "Do not live-run or promote this checkpoint. Global balanced weighting is too aggressive on this single trajectory despite recovering positive labels.",
+    "next": "Consider a use-specific positive-weight control or request additional interaction-rich demonstrations; validate on a separate full-solve session before live gameplay."
+  }
+}

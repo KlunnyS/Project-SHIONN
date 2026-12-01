@@ -1,0 +1,184 @@
+{
+  "schema": "shionn_puzzle_phase_bc_pilot_review_v1",
+  "date_utc": "2026-11-29",
+  "purpose": "Initial bounded comparison of a recurrent binned-action policy with and without the auxiliary visual puzzle-progress head.",
+  "data": {
+    "approval": "Derived only from the user-approved human_layout_validation_v1 and Nov-24 teacher cohorts; the two Nov-29 supplemental recordings remain outside the cache and this experiment.",
+    "source_split": "data/splits/puzzle-bc-dev-2026-11-v1.json",
+    "source_split_sha256": "99cb53ccbd64dd796cc93edabf5368a49f92d1a0e145a0545e98856d3a43d276",
+    "pilot_split": "data/splits/puzzle-bc-fullsolve-phase-2026-11-v1.json",
+    "pilot_split_sha256": "8ea8d0d3614970dcb279aec3c7e16c1014a1f97e5ca822b2e725d82d9f4b6b88",
+    "phase_labels": "data/annotations/puzzle_phase_boundaries_fullsolve_20261129.json",
+    "phase_labels_sha256": "62a23c77f385bece91aaee9ad5aadceac9270f2262cb45a6f5b40b26f9a5f298",
+    "train_episodes": 12,
+    "validation_episodes": 1,
+    "validation_episode": "cube_full.early_floor.Js4HWF",
+    "excluded_placement_only_teacher_episodes": 11,
+    "train_phase_usable_frames": {
+      "approach_pickup": 1468,
+      "carry_place": 3306,
+      "reach_exit": 1468
+    },
+    "train_positive_labels": {
+      "approach_pickup": {
+        "move_w": 662,
+        "use": 16,
+        "mouse_dx_negative": 662,
+        "mouse_dx_positive": 80
+      },
+      "carry_place": {
+        "move_w": 249,
+        "use": 25,
+        "mouse_dx_negative": 506,
+        "mouse_dx_positive": 1491
+      },
+      "reach_exit": {
+        "move_w": 464,
+        "use": 0,
+        "mouse_dx_negative": 663,
+        "mouse_dx_positive": 140
+      }
+    },
+    "validation_phase_frames": {
+      "approach_pickup": 134,
+      "carry_place": 423,
+      "reach_exit": 150
+    },
+    "boundary_method": "Screenshot/video review only. First visibly held-cube frames and conservative frames where an open exit cue was identifiable; event ticks were used only to locate frames. Labels do not assert exact physical pickup/placement timing or stable placement. Some exit cue onsets remain uncertain by a few frames or more."
+  },
+  "training": {
+    "shared": {
+      "architecture_family": "RecurrentBinnedPolicy / PuzzleProgressPolicy",
+      "device": "CUDA",
+      "epochs": 6,
+      "batch_size": 8,
+      "learning_rate": 0.0002,
+      "sequence_length": 8,
+      "burn_in": 4,
+      "seed": 20261129,
+      "sampling": "uniform",
+      "binary_class_weighting": "none",
+      "jump_positive_weight": 3,
+      "initial_trunk_checkpoint": "model_attempts/puzzle_bc_dev_20261129/recurrent_baseline/checkpoints/best.pt",
+      "initial_trunk_sha256": "697454004c1481a6db8a61ccfe62a4a515889dde4ecb0f1a59164df87dad9786",
+      "training_source": "The same previously approved recurrent baseline trunk was used for both new runs; action heads were freshly initialized from the same seed. No model was promoted or deployed."
+    },
+    "baseline": {
+      "checkpoint": "model_attempts/puzzle_phase_pilot_20261129/baseline/checkpoints/best.pt",
+      "checkpoint_sha256": "0a61fbb52790d603a761d00afea78a2e4e21ebb972bdd9e473b6c99d23cc2987",
+      "metrics": "model_attempts/puzzle_phase_pilot_20261129/baseline/checkpoints/metrics.jsonl",
+      "metrics_sha256": "a55f49296e040a525ccc806f071153bec51b2e4baad9d5313e5a3310493a09a6",
+      "best_epoch": 6,
+      "best_validation_action_loss": 1.6105,
+      "offline_replay": "model_attempts/puzzle_phase_pilot_20261129/offline_baseline.json",
+      "offline_replay_sha256": "7d285f0bdfd8f31db1b41eee74c918613966e67a4956a45d33560a69c86942e0"
+    },
+    "progress_head": {
+      "checkpoint": "model_attempts/puzzle_phase_pilot_20261129/progress/checkpoints/best.pt",
+      "checkpoint_sha256": "daa013c75f7924e3b656ae700ef017982def6fd9fecd595e56dc768ad44977b6",
+      "metrics": "model_attempts/puzzle_phase_pilot_20261129/progress/checkpoints/metrics.jsonl",
+      "metrics_sha256": "0cdc73cf128f4872ca345ffe666f5e47995b6d885a6cc9237b54a282e07cde4c",
+      "best_epoch": 5,
+      "best_total_validation_loss": 1.6381,
+      "best_action_only_validation_loss": 1.6191,
+      "progress_validation_loss": 0.019,
+      "validation_phase_accuracy": 0.9943,
+      "validation_phase_confusion_true_rows_predicted_columns": [
+        [
+          134,
+          0,
+          0
+        ],
+        [
+          0,
+          423,
+          0
+        ],
+        [
+          0,
+          4,
+          146
+        ]
+      ],
+      "offline_replay": "model_attempts/puzzle_phase_pilot_20261129/offline_progress.json",
+      "offline_replay_sha256": "92612d215a1f915f82ed3be29a4d35a29b4709ae29864e212584eaf644aa986e"
+    }
+  },
+  "offline_sequential_validation_comparison": {
+    "scope": "One teacher-forced sequential screenshot replay on one held-out teacher episode, with hidden state reset at episode start. Not independent gameplay or a generalization estimate.",
+    "actions_by_phase": {
+      "approach_pickup": {
+        "frames": 134,
+        "move_w_balanced_accuracy": {
+          "baseline": 0.7377,
+          "progress": 0.7709
+        },
+        "move_w_positive_labels": 45,
+        "mouse_dx_bin_agreement": {
+          "baseline": 0.7164,
+          "progress": 0.7239
+        },
+        "mouse_dy_bin_agreement": {
+          "baseline": 0.791,
+          "progress": 0.791
+        }
+      },
+      "carry_place": {
+        "frames": 423,
+        "move_w_balanced_accuracy": {
+          "baseline": 0.5,
+          "progress": 0.5
+        },
+        "move_w_positive_labels": 15,
+        "mouse_dx_bin_agreement": {
+          "baseline": 0.6596,
+          "progress": 0.6832
+        },
+        "mouse_dy_bin_agreement": {
+          "baseline": 0.8889,
+          "progress": 0.8605
+        }
+      },
+      "reach_exit": {
+        "frames": 150,
+        "move_w_balanced_accuracy": {
+          "baseline": 0.5201,
+          "progress": 0.5908
+        },
+        "move_w_accuracy": {
+          "baseline": 0.7467,
+          "progress": 0.5533
+        },
+        "move_w_positive_labels": 32,
+        "move_w_predicted_positive": {
+          "baseline": 14,
+          "progress": 77
+        },
+        "mouse_dx_bin_agreement": {
+          "baseline": 0.6267,
+          "progress": 0.62
+        },
+        "mouse_dy_bin_agreement": {
+          "baseline": 1.0,
+          "progress": 1.0
+        }
+      }
+    },
+    "interaction_limit": "The validation clip contains one `use` positive during approach and one during carry/place; both models predicted zero positives. The dataset therefore does not establish learned pickup, placement or release decisions."
+  },
+  "assessment": {
+    "verified": [
+      "The existing trainer fit both recurrent variants on approved episode groups without using eval01 or the Nov-29 supplemental recordings.",
+      "The auxiliary head learned the reviewed phase sequence on the single held-out episode with 99.4% frame accuracy.",
+      "The progress model action-only validation loss was 1.619 versus 1.611 for the matched baseline; carry dx-bin agreement improved slightly while dy agreement fell.",
+      "The progress model over-predicted forward actions during reach_exit (77 versus 32 positive labels), lowering raw accuracy despite a higher balanced accuracy."
+    ],
+    "not_established": [
+      "Reliable phase recognition across layouts, sessions or starts.",
+      "Improved learned cube approach, pickup/use behavior, carry placement, or full puzzle completion.",
+      "A gameplay benefit or model-promotion readiness."
+    ],
+    "promotion": "Keep both checkpoints research-only. Do not live-deploy or promote from this single validation episode.",
+    "next_action": "Use all approved action clips while masking auxiliary phase loss on the 11 placement-only episodes, then repeat the matched offline comparison. Add more independently sourced full solves to strengthen phase and interaction evaluation; the two new human clips remain pending approval."
+  }
+}

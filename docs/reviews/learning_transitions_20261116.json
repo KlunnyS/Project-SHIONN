@@ -1,0 +1,135 @@
+{
+  "schema": "shionn_action_transition_review_v1",
+  "reports": [
+    {
+      "source_csv": "model_attempts/benchmarks/deployed_validation_corrected_20261113/action_comparison.csv",
+      "source_sha256": "61c1188793c6c3633d657314ce26a63c14d9224b0a861f8eb03a218b1d0c3666",
+      "rows": 39769,
+      "episodes": 200,
+      "excluded_nonconsecutive_pairs": 0,
+      "groups": {
+        "first_observed_row": {
+          "frames": 200,
+          "binary_exact": 166,
+          "predicted_mouse_idle": 200,
+          "binary_exact_rate": 0.83,
+          "dx_mae": 0.265,
+          "dy_mae": 0.205,
+          "mouse_idle_rate": 1.0
+        },
+        "binary_change": {
+          "frames": 1439,
+          "binary_exact": 460,
+          "predicted_mouse_idle": 889,
+          "binary_exact_rate": 0.31966643502432246,
+          "dx_mae": 12.689367616400277,
+          "dy_mae": 4.114662960389159,
+          "mouse_idle_rate": 0.6177901320361362
+        },
+        "binary_sustained": {
+          "frames": 38130,
+          "binary_exact": 33019,
+          "predicted_mouse_idle": 28261,
+          "binary_exact_rate": 0.8659585628114346,
+          "dx_mae": 6.0825072121688954,
+          "dy_mae": 2.306740099659061,
+          "mouse_idle_rate": 0.7411749278783111
+        },
+        "mouse_onset": {
+          "frames": 1306,
+          "binary_exact": 1109,
+          "predicted_mouse_idle": 1244,
+          "binary_exact_rate": 0.8491577335375191,
+          "dx_mae": 7.251914241960184,
+          "dy_mae": 3.091883614088821,
+          "mouse_idle_rate": 0.9525267993874426
+        },
+        "mouse_direction_reversal": {
+          "frames": 509,
+          "binary_exact": 331,
+          "predicted_mouse_idle": 125,
+          "binary_exact_rate": 0.650294695481336,
+          "dx_mae": 27.31237721021611,
+          "dy_mae": 11.220039292730846,
+          "mouse_idle_rate": 0.2455795677799607
+        }
+      },
+      "definitions": {
+        "binary_change": "any of eight expected binary actions changes across consecutive same-episode rows",
+        "mouse_onset": "both raw mouse axes zero then at least one nonzero",
+        "first_observed_row": "not necessarily actual episode/spawn start; trimming may precede this CSV"
+      },
+      "limits": [
+        "Saved prediction diagnostic only; no new model inference or training",
+        "Frames are not independent trials; overlapping groups are not additive",
+        "Transition weakness does not isolate visual-motion copycat causality",
+        "Mouse-bin class transitions differ from raw onset/direction definitions"
+      ]
+    },
+    {
+      "source_csv": "model_attempts/benchmarks/gru_validation_corrected_20261113/action_comparison.csv",
+      "source_sha256": "f32b7eb27f3d9409482aa4132d37c2c9c8a3cce522c0762e5d77e17e4760b9ec",
+      "rows": 39769,
+      "episodes": 200,
+      "excluded_nonconsecutive_pairs": 0,
+      "groups": {
+        "first_observed_row": {
+          "frames": 200,
+          "binary_exact": 125,
+          "predicted_mouse_idle": 200,
+          "binary_exact_rate": 0.625,
+          "dx_mae": 0.265,
+          "dy_mae": 0.205,
+          "mouse_idle_rate": 1.0
+        },
+        "binary_change": {
+          "frames": 1439,
+          "binary_exact": 410,
+          "predicted_mouse_idle": 841,
+          "binary_exact_rate": 0.2849200833912439,
+          "dx_mae": 14.11049339819319,
+          "dy_mae": 4.293954134815844,
+          "mouse_idle_rate": 0.5844336344683808
+        },
+        "binary_sustained": {
+          "frames": 38130,
+          "binary_exact": 32981,
+          "predicted_mouse_idle": 27841,
+          "binary_exact_rate": 0.8649619722003672,
+          "dx_mae": 6.6660372410175714,
+          "dy_mae": 2.3888539207972723,
+          "mouse_idle_rate": 0.730159979019145
+        },
+        "mouse_onset": {
+          "frames": 1306,
+          "binary_exact": 1102,
+          "predicted_mouse_idle": 1207,
+          "binary_exact_rate": 0.8437978560490046,
+          "dx_mae": 7.39739663093415,
+          "dy_mae": 3.143185298621746,
+          "mouse_idle_rate": 0.9241960183767228
+        },
+        "mouse_direction_reversal": {
+          "frames": 509,
+          "binary_exact": 346,
+          "predicted_mouse_idle": 117,
+          "binary_exact_rate": 0.6797642436149313,
+          "dx_mae": 30.231827111984284,
+          "dy_mae": 11.487229862475441,
+          "mouse_idle_rate": 0.22986247544204322
+        }
+      },
+      "definitions": {
+        "binary_change": "any of eight expected binary actions changes across consecutive same-episode rows",
+        "mouse_onset": "both raw mouse axes zero then at least one nonzero",
+        "first_observed_row": "not necessarily actual episode/spawn start; trimming may precede this CSV"
+      },
+      "limits": [
+        "Saved prediction diagnostic only; no new model inference or training",
+        "Frames are not independent trials; overlapping groups are not additive",
+        "Transition weakness does not isolate visual-motion copycat causality",
+        "Mouse-bin class transitions differ from raw onset/direction definitions"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "schema": "shionn_input_window_audit_v1",
+  "reports": [
+    {
+      "episode": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/goal_navigation_pending/two_waypoint/waypoint_A/waypoint_reached/episode_20261115_131841_738444",
+      "actions_sha256": "9d53ef5f7bef998e6786f74cd5e69eb60c80172f2867091b0726c72f5696ad77",
+      "rows": 177,
+      "window_relationships": {
+        "unknown_initial_window": 1,
+        "discard_boundary": 0,
+        "receipt_inside_action_window": 176,
+        "receipt_before_action_window": 0,
+        "receipt_after_action_window": 0,
+        "reset_boundary_uncertain": 0
+      },
+      "median_receive_to_snapshot_ms": 27.829575999930967,
+      "median_receive_age_ms": 27.848355999594787,
+      "max_receive_age_ms": 36.39909500088834,
+      "limits": [
+        "Mouse labels sum events across a reset-to-reset interval; events cannot be split retrospectively",
+        "Held/latched keyboard state is not the same quantity as interval mouse displacement",
+        "Receive time is not capture exposure; event timestamps and engine latency are unobserved",
+        "No fixed future label shift is selected or validated by this report"
+      ]
+    },
+    {
+      "episode": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/goal_navigation_pending/two_waypoint/waypoint_B/waypoint_reached/episode_20261115_132007_546665",
+      "actions_sha256": "b17b9e3a587e26f1f0a172310f04f27c4a32964256906283dd5376a5f28b0c10",
+      "rows": 104,
+      "window_relationships": {
+        "unknown_initial_window": 1,
+        "discard_boundary": 0,
+        "receipt_inside_action_window": 103,
+        "receipt_before_action_window": 0,
+        "receipt_after_action_window": 0,
+        "reset_boundary_uncertain": 0
+      },
+      "median_receive_to_snapshot_ms": 20.830598000429745,
+      "median_receive_age_ms": 20.85079300104553,
+      "max_receive_age_ms": 36.498675999609986,
+      "limits": [
+        "Mouse labels sum events across a reset-to-reset interval; events cannot be split retrospectively",
+        "Held/latched keyboard state is not the same quantity as interval mouse displacement",
+        "Receive time is not capture exposure; event timestamps and engine latency are unobserved",
+        "No fixed future label shift is selected or validated by this report"
+      ]
+    },
+    {
+      "episode": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/goal_navigation_pending/interior_01/waypoint_A/waypoint_reached/episode_20261115_140242_169324",
+      "actions_sha256": "1cad5517f5365987522b62deb7ac522523d182d92629a8ba784030cc9312ff00",
+      "rows": 84,
+      "window_relationships": {
+        "unknown_initial_window": 1,
+        "discard_boundary": 0,
+        "receipt_inside_action_window": 83,
+        "receipt_before_action_window": 0,
+        "receipt_after_action_window": 0,
+        "reset_boundary_uncertain": 0
+      },
+      "median_receive_to_snapshot_ms": 23.77027199963777,
+      "median_receive_age_ms": 23.796221999873524,
+      "max_receive_age_ms": 37.41839800022717,
+      "limits": [
+        "Mouse labels sum events across a reset-to-reset interval; events cannot be split retrospectively",
+        "Held/latched keyboard state is not the same quantity as interval mouse displacement",
+        "Receive time is not capture exposure; event timestamps and engine latency are unobserved",
+        "No fixed future label shift is selected or validated by this report"
+      ]
+    },
+    {
+      "episode": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/goal_navigation_pending/interior_01/waypoint_B/waypoint_reached/episode_20261115_140342_281564",
+      "actions_sha256": "131e4b58c0a817f87331b78e492ae0c1c9ea141183d62fa740da24ff22fda243",
+      "rows": 76,
+      "window_relationships": {
+        "unknown_initial_window": 1,
+        "discard_boundary": 0,
+        "receipt_inside_action_window": 75,
+        "receipt_before_action_window": 0,
+        "receipt_after_action_window": 0,
+        "reset_boundary_uncertain": 0
+      },
+      "median_receive_to_snapshot_ms": 11.69261499944696,
+      "median_receive_age_ms": 11.720869999408023,
+      "max_receive_age_ms": 23.27047100152413,
+      "limits": [
+        "Mouse labels sum events across a reset-to-reset interval; events cannot be split retrospectively",
+        "Held/latched keyboard state is not the same quantity as interval mouse displacement",
+        "Receive time is not capture exposure; event timestamps and engine latency are unobserved",
+        "No fixed future label shift is selected or validated by this report"
+      ]
+    }
+  ]
+}

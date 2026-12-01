@@ -1,0 +1,267 @@
+{
+  "schema": "shionn_puzzle_phase_human_v2_comparison_v1",
+  "date": "2026-11-29",
+  "purpose": "Matched recurrent baseline versus phase-conditioned action model after adding the two user-approved supplemental human clips to train only.",
+  "data": {
+    "split": "data/splits/puzzle-bc-dev-2026-11-v2.json",
+    "split_sha256": "2ee0817df57c7dc4f97e7f13d7c848689fe6e39e2851e463c7c8481098a23753",
+    "split_id": "puzzle-bc-dev-2026-11-v2",
+    "cache_base": "data/datasets/puzzle_bc_dev_20261129/base",
+    "cache_extra": "data/datasets/puzzle_bc_human_reacquisition_20261129",
+    "training_episodes": 25,
+    "validation_episode": "cube_full.early_floor.Js4HWF",
+    "validation_frames": 707,
+    "supplemental_episodes": [
+      "episode_20261129_132700_449245",
+      "episode_20261129_132748_541829"
+    ],
+    "approval": "Train-only approval in docs/proposals/puzzle_bc_human_reacquisition_addendum_20261129.json.",
+    "held_out": "The existing Nov-24 teacher episode remains the only validation episode; eval01 is excluded."
+  },
+  "training": {
+    "paired": "Same seed, trunk initialization, 25 training episodes, action dataset, optimizer schedule and six epochs; baseline has no phase head.",
+    "seed": 20261129,
+    "device": "CUDA",
+    "initial_trunk_sha256": "697454004c1481a6db8a61ccfe62a4a515889dde4ecb0f1a59164df87dad9786",
+    "sequence_length": 8,
+    "burn_in": 4,
+    "sampling": "uniform",
+    "batch_size": 8,
+    "validation_batch_size": 16,
+    "phase_model_new_episode_labels": "null during this fit; the later reviewed boundaries file was not loaded.",
+    "baseline": {
+      "checkpoint": "model_attempts/puzzle_phase_human_v2_20261129/baseline/checkpoints/best.pt",
+      "checkpoint_sha256": "ca67266ec90f89263d25047b7c76563b4862e77b4b494609e77abbb8a74dffc3",
+      "best_epoch": 6,
+      "validation_action_loss": 1.3127481246095736,
+      "metrics": "model_attempts/puzzle_phase_human_v2_20261129/baseline/checkpoints/metrics.jsonl",
+      "metrics_sha256": "3cd11478a9bc3fe5e5d41d0ee8691bf035534402fc60a51cb3ccf4ee69175de6",
+      "offline_replay": "model_attempts/puzzle_phase_human_v2_20261129/offline_baseline.json",
+      "offline_replay_sha256": "b22af89dfbf98d7cc4fd94cb5a6f21ea24eabe606dd59ad40a7c087e55594577"
+    },
+    "progress": {
+      "checkpoint": "model_attempts/puzzle_phase_human_v2_20261129/progress/checkpoints/best.pt",
+      "checkpoint_sha256": "5bf952457de4ccb1e13c55abee1ef410c7ef2391f6a3c42daa9e6d3c1530f9c6",
+      "best_epoch": 6,
+      "validation_total_loss": 1.3280554203872466,
+      "validation_action_only_loss": 1.3040454689429117,
+      "validation_phase_loss": 0.024009951444334827,
+      "validation_phase_accuracy": 0.9929278642149929,
+      "validation_phase_confusion": [
+        [
+          134,
+          0,
+          0
+        ],
+        [
+          0,
+          423,
+          0
+        ],
+        [
+          0,
+          5,
+          145
+        ]
+      ],
+      "metrics": "model_attempts/puzzle_phase_human_v2_20261129/progress/checkpoints/metrics.jsonl",
+      "metrics_sha256": "71579412457e9882ba4e6d7a668a09497395332dfdd0e466080aeaab679f3e29",
+      "offline_replay": "model_attempts/puzzle_phase_human_v2_20261129/offline_progress.json",
+      "offline_replay_sha256": "f411ef8471d2883af0ca3f985b827dfba196d08ccfbaaf8e2a1145b582de46f3"
+    }
+  },
+  "sequential_replay": {
+    "scope": "Teacher-forced sequential screenshot replay of the same single development validation episode; no gameplay or independent session estimate.",
+    "phase_head": {
+      "samples": 707,
+      "accuracy": 0.9929278642149929,
+      "confusion_true_rows_predicted_columns": [
+        [
+          134,
+          0,
+          0
+        ],
+        [
+          0,
+          423,
+          0
+        ],
+        [
+          0,
+          5,
+          145
+        ]
+      ]
+    },
+    "actions_by_phase": {
+      "approach_pickup": {
+        "frames": 134,
+        "move_w": {
+          "baseline": {
+            "tp": 40,
+            "fp": 20,
+            "fn": 5,
+            "positive_labels": 45,
+            "predicted_positive": 60,
+            "accuracy": 0.8134328358208955,
+            "balanced_accuracy": 0.8320848938826466
+          },
+          "progress": {
+            "tp": 36,
+            "fp": 18,
+            "fn": 9,
+            "positive_labels": 45,
+            "predicted_positive": 54,
+            "accuracy": 0.7985074626865671,
+            "balanced_accuracy": 0.798876404494382
+          }
+        },
+        "use": {
+          "baseline": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "positive_labels": 1,
+            "predicted_positive": 0,
+            "accuracy": 0.9925373134328358
+          },
+          "progress": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "positive_labels": 1,
+            "predicted_positive": 0,
+            "accuracy": 0.9925373134328358
+          }
+        },
+        "mouse_bin_agreement": {
+          "dx": {
+            "baseline": 0.746268656716418,
+            "progress": 0.7686567164179104
+          },
+          "dy": {
+            "baseline": 0.8208955223880597,
+            "progress": 0.8134328358208955
+          }
+        }
+      },
+      "carry_place": {
+        "frames": 423,
+        "move_w": {
+          "baseline": {
+            "tp": 5,
+            "fp": 2,
+            "fn": 10,
+            "positive_labels": 15,
+            "predicted_positive": 7,
+            "accuracy": 0.9716312056737588,
+            "balanced_accuracy": 0.6642156862745098
+          },
+          "progress": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 12,
+            "positive_labels": 15,
+            "predicted_positive": 3,
+            "accuracy": 0.9716312056737588,
+            "balanced_accuracy": 0.6
+          }
+        },
+        "use": {
+          "baseline": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "positive_labels": 1,
+            "predicted_positive": 0,
+            "accuracy": 0.9976359338061466
+          },
+          "progress": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "positive_labels": 1,
+            "predicted_positive": 0,
+            "accuracy": 0.9976359338061466
+          }
+        },
+        "mouse_bin_agreement": {
+          "dx": {
+            "baseline": 0.75177304964539,
+            "progress": 0.7423167848699763
+          },
+          "dy": {
+            "baseline": 0.8699763593380615,
+            "progress": 0.8912529550827423
+          }
+        }
+      },
+      "reach_exit": {
+        "frames": 150,
+        "move_w": {
+          "baseline": {
+            "tp": 6,
+            "fp": 7,
+            "fn": 26,
+            "positive_labels": 32,
+            "predicted_positive": 13,
+            "accuracy": 0.78,
+            "balanced_accuracy": 0.5640889830508475
+          },
+          "progress": {
+            "tp": 9,
+            "fp": 6,
+            "fn": 23,
+            "positive_labels": 32,
+            "predicted_positive": 15,
+            "accuracy": 0.8066666666666666,
+            "balanced_accuracy": 0.6152012711864407
+          }
+        },
+        "use": {
+          "baseline": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "positive_labels": 0,
+            "predicted_positive": 0,
+            "accuracy": 1.0
+          },
+          "progress": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "positive_labels": 0,
+            "predicted_positive": 0,
+            "accuracy": 1.0
+          }
+        },
+        "mouse_bin_agreement": {
+          "dx": {
+            "baseline": 0.6666666666666666,
+            "progress": 0.64
+          },
+          "dy": {
+            "baseline": 1.0,
+            "progress": 1.0
+          }
+        }
+      }
+    },
+    "interaction_summary": "Both variants predicted zero `use` actions on the two positive validation rows (one approach, one carry/place). Carry forward: baseline 5 TP / 2 FP; progress 3 TP / 0 FP. Exit forward: baseline 6 TP / 7 FP; progress 9 TP / 6 FP. Approach forward: baseline 40 TP / 20 FP; progress 36 TP / 18 FP."
+  },
+  "assessment": {
+    "verified": [
+      "Both models trained using all 25 training episodes, including the two user-approved supplemental episodes; the single validation episode and eval01 were unchanged.",
+      "The progress head achieved 99.3% sequential validation phase accuracy.",
+      "No phase-model improvement in use prediction is present; both variants missed both held-out use positives.",
+      "Forward and mouse results vary by stage rather than showing consistent gains."
+    ],
+    "not_established": [
+      "Learned pickup/use, cube carry, placement, full solve, gameplay benefit, or generalization beyond one teacher session.",
+      "Independent evaluation of the supplemental human episodes."
+    ],
+    "decision": "Keep both checkpoints research-only. The extra demonstrations are valid train-role data but did not resolve the held-out use gap in this matched pilot.",
+    "next": "Implement a targeted positive-class weight for `use` only, then assess it without changing the dataset split; plan an interaction-rich independent validation session before any live policy trial."
+  }
+}

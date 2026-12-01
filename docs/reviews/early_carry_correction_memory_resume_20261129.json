@@ -1,0 +1,105 @@
+{
+  "schema": "shionn_early_carry_correction_memory_resume_review_v1",
+  "date_utc": "2026-11-29",
+  "purpose": "Expose and test the bounded early pad correction, then verify memory handoff when that correction repeatedly loses the button cue.",
+  "scope": {
+    "map": "shionn_cube_button_v1",
+    "checkpoint": "docs/local/puzzle-first-completion-k3mUjQ/pilot.pt",
+    "checkpoint_sha256": "e6f34e08025e4b06fd4f5a565bd030cb30c15e68e8ae895a1394e45cc3540b46",
+    "capture": "1280x720 at 24 FPS",
+    "frozen_reference_changed": false
+  },
+  "offline_change": {
+    "files": [
+      "run_imitation.py",
+      "models/imitation/cube_carry.py",
+      "models/imitation/memory_aware_carry.py",
+      "tests/test_cube_carry.py",
+      "tests/test_memory_aware_carry.py"
+    ],
+    "changes": [
+      "Expose the existing one-turn/one-lateral-pulse behavior as --cube-early-carry-correction, constrained to unstaged cube placement with the baseline carry offset, and record the setting in attempt metadata.",
+      "After the lateral pulse has been issued, retain the baseline 0.14 carry offset rather than switching to 0.07 and issuing more yaw alignment from the now-fragmented cue.",
+      "Allow MemoryAwareCubeCarry to clear carry_correction_repeated_occlusion and continue bounded visual reacquisition, matching its existing handoff for the other explicit button-search stops."
+    ],
+    "verification": ".venv/bin/python -m unittest tests.test_cube_carry tests.test_memory_aware_carry -q: 59 tests passed"
+  },
+  "initial_live_attempt": {
+    "attempt_dir": "model_attempts/early_pad_correction_live_20261129",
+    "controller_source_sha256": {
+      "run_imitation.py": "b77ebefbc1bbb9b3d2e9a8c6fd8385593632536624b2f1dc02dafb9bd0dfa06e",
+      "models/imitation/cube_carry.py": "0c64c6a8dde1f6fd73d7df67e7d2167c056c2bc02f9790ddfbdcf6cbfadb80d6",
+      "models/imitation/memory_aware_carry.py": "e43ddf9c504947ab1375acfe6c8ae69b011659368508578137d39af850d448a6"
+    },
+    "controller": "MemoryAwareCubeCarry",
+    "early_carry_correction": true,
+    "edge_contact_guard": true,
+    "ticks": 364,
+    "stop_reason": "carry_correction_repeated_occlusion",
+    "correction_turn": {
+      "tick": 295,
+      "mouse_dx": 28,
+      "button": {"x": 0.7246, "y": 0.6318, "area": 1053}
+    },
+    "lateral_pulse": {"tick": 298, "action": "move_d"},
+    "memory_search": {
+      "active_updates": 11,
+      "intervals": 3,
+      "first_return_tick": 346,
+      "candidate": {"x": 0.6557, "y": 0.6505, "area": 287, "confidence": 1.0}
+    },
+    "interpretation": "The one bounded turn and right strafe executed. The camera then repeatedly lost and reacquired a red component. The terminal correction stop remained set, so the runner exited even though memory had begun searching. Visual review confirms the cube stayed held; physical alignment improvement is not established.",
+    "attempt_log_sha256": "0c0721070fcece21e235354aa4c9a6eac42c34db75bf433dc483408297cd1163",
+    "video": "model_attempts/early_pad_correction_live_20261129/attempt_20261129_202724_265984.mp4",
+    "video_sha256": "6a0156eccb2e24cfa5dbf669a474a3e1beffaaa357ed846e614db5ff528ee3be",
+    "cleanup": "model_attempts/early_pad_correction_live_20261129/cleanup.json",
+    "cleanup_sha256": "7efdbf8d9ff302787c01e74da3d95cba8fc7b6988db18e7b2d40f35670d035ff",
+    "cleanup_status": "verified",
+    "main_menu_return": "verified"
+  },
+  "memory_resume_live_attempt": {
+    "attempt_dir": "model_attempts/early_pad_correction_memory_resume_live_20261129",
+    "controller_source_sha256": {
+      "run_imitation.py": "b77ebefbc1bbb9b3d2e9a8c6fd8385593632536624b2f1dc02dafb9bd0dfa06e",
+      "models/imitation/cube_carry.py": "0c64c6a8dde1f6fd73d7df67e7d2167c056c2bc02f9790ddfbdcf6cbfadb80d6",
+      "models/imitation/memory_aware_carry.py": "5c678b2d5b0be647da6dad1bfcc04141500312d5ab4306516e14b825dad220ea"
+    },
+    "ticks": 1080,
+    "stop_reason": "time_limit",
+    "memory_reacquisition_active_updates": 174,
+    "memory_reacquisition_intervals": 44,
+    "use_ticks": [133],
+    "placement_release": false,
+    "visual_review": "At 12.3 s the pressure button is visible right of the held cube. At 14.25-14.42 s a red fragment remains just right of the cube and overlaps the reacquired x≈0.66/y≈0.65 cue. The candidate is visually consistent with the same button fragment, though the hidden button center and exact component boundary are uncertain. Cube remains held; no placement is visible.",
+    "interpretation": "The specific repeated-correction stop no longer terminates gameplay. Memory repeatedly reacquired a cue consistent with the button fragment, and the run continued to the bounded 45-second limit. This is one fixed-start demonstration of continued reacquisition, not a matched causal comparison, reliability estimate, or placement benefit.",
+    "attempt_log_sha256": "a01b753e18cf069d2c5719b7d771e49c6d03960fecacfebc62258056604fb754",
+    "video": "model_attempts/early_pad_correction_memory_resume_live_20261129/attempt_20261129_202956_783768.mp4",
+    "video_sha256": "916dd5c529d7428813a7cdb2ed190803e4b48e414a066326507977d6da02d2cc",
+    "cleanup": "model_attempts/early_pad_correction_memory_resume_live_20261129/cleanup.json",
+    "cleanup_sha256": "db981e2aa01988c7cb1b8e712ac357f7d3683a65c930ac993119b0130f318eff",
+    "cleanup_status": "verified",
+    "main_menu_return": "verified"
+  },
+  "post_strafe_offset_live_attempt": {
+    "attempt_dir": "model_attempts/post_strafe_offset_live_20261129",
+    "controller_source_sha256": {
+      "run_imitation.py": "b77ebefbc1bbb9b3d2e9a8c6fd8385593632536624b2f1dc02dafb9bd0dfa06e",
+      "models/imitation/cube_carry.py": "9760d5bbe911861f4d55a838b1f5be92c4d343940a2ec181894cd81394c15368",
+      "models/imitation/memory_aware_carry.py": "5c678b2d5b0be647da6dad1bfcc04141500312d5ab4306516e14b825dad220ea"
+    },
+    "ticks": 453,
+    "stop_reason": "placement_reposition_budget",
+    "lateral_pulse": {"tick": 328, "action": "move_d"},
+    "near_pad_visual": "Video shows a brief tilted/yellow cube overlapping the pad's left edge while tethered; later the cube is blue and remains held. This does not confirm physical contact.",
+    "placement_release": false,
+    "visual_review": "The pad stayed visible to the right until close approach, but the frames do not establish centered alignment or a stable placement. Different trajectories prevent attributing this to the offset change.",
+    "attempt_log_sha256": "53ae38ac6e772fa5792c45f2e5dbbd96e9ffc670d6fee765114de967f3a8528b",
+    "video": "model_attempts/post_strafe_offset_live_20261129/attempt_20261129_203336_795737.mp4",
+    "video_sha256": "cb49b28275ba3a44ba3a554898b5240e5c82b8b420abb575673140d79df87e0f",
+    "cleanup": "model_attempts/post_strafe_offset_live_20261129/cleanup.json",
+    "cleanup_sha256": "f567db83cea12d1895c67b6702eaaafb04d746e7a2fe3be34c3a115d1ac88910",
+    "cleanup_status": "verified",
+    "main_menu_return": "verified"
+  },
+  "decision": "Keep early carry correction opt-in. The memory handoff fix is live-exercised and the recovered cue is visually consistent with a button fragment, but placement and physical centering remain unverified. Do not repeat this same fixed-start diagnostic; prioritize a verified named start for the next matched evaluation and continue human-data preparation in parallel."
+}

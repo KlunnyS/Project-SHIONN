@@ -1,0 +1,37 @@
+{
+  "schema": "shionn_human_puzzle_phase_boundary_review_v1",
+  "date": "2026-11-29",
+  "review_method": "Visual-only review of decoded video; engine state not used to choose boundaries. Zero-based indices. Phase changes at the named frame. Recorder event windows were only candidate navigation cues.",
+  "clips": {
+    "episode_20261129_132700_449245": {
+      "source": "model_attempts/human_stationary_turn_reacquisition_v1/dev01/goal_reached/episode_20261129_132700_449245/video.mp4",
+      "pickup_boundary": 380,
+      "open_exit_boundary": 464,
+      "confidence": {
+        "pickup": "high",
+        "open_exit": "moderate_high"
+      },
+      "visual_evidence": "Frame 377 still shows the cube on the floor; frames 378\u2013379 show it raised/near camera; frame 380 clearly shows the gravity-gun tether. The exit enters at the clipped left edge around 463 and is clearly open at 464.",
+      "limitation": "The exit may have opened before it entered the camera view; boundary denotes first clearly visible open-exit cue, not physical opening time.",
+      "video_sha256": "84dcd2eb73326b2fd021b9cac2b763279f571b66b1fd5cc363d05623f769f224"
+    },
+    "episode_20261129_132748_541829": {
+      "source": "model_attempts/human_stationary_turn_reacquisition_v1/dev02/goal_reached/episode_20261129_132748_541829/video.mp4",
+      "pickup_boundary": 368,
+      "open_exit_boundary": 471,
+      "confidence": {
+        "pickup": "high",
+        "open_exit": "moderate_high"
+      },
+      "visual_evidence": "Frame 365 shows the cube on the floor, frames 366\u2013367 show it rising, and frame 368 clearly shows the tether. The exit starts entering around 469 and the open doorway and blue field are clear at 471.",
+      "limitation": "The exit may have opened before it entered the camera view; boundary denotes first clearly visible open-exit cue, not physical opening time.",
+      "video_sha256": "aabb271c51c0b55f0d40d7cf63c39d28eb7a7d2de7f4ead3330abed5cb6f1d3d"
+    }
+  },
+  "annotation_source": "data/annotations/puzzle_phase_boundaries_fullsplit_v2_20261129.json",
+  "limitations": [
+    "Visible held-cube cue approximates pickup state and is not the physical grab tick.",
+    "Open-exit cue may appear after the door physically opened while outside the camera view.",
+    "These clips remain train-only and do not provide independent validation."
+  ]
+}

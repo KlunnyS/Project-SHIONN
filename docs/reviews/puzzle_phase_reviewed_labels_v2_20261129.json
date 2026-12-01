@@ -1,0 +1,72 @@
+{
+  "schema": "shionn_puzzle_phase_reviewed_labels_comparison_v1",
+  "date": "2026-11-29",
+  "question": "Does adding visually reviewed phase boundaries for the two approved supplemental human clips improve the v2 phase-conditioned model when action labels, split, trunk initialization, seed and fit schedule are held constant?",
+  "data": {
+    "split": "data/splits/puzzle-bc-dev-2026-11-v2.json",
+    "split_sha256": "2ee0817df57c7dc4f97e7f13d7c848689fe6e39e2851e463c7c8481098a23753",
+    "phase_labels": "data/annotations/puzzle_phase_boundaries_fullsplit_v2_reviewed_20261129.json",
+    "phase_labels_sha256": "36eb9930b7118f6f68bf116a5598f70d268a4f23a9ed8f5e2074395bcded28a8",
+    "new_episode_boundaries_zero_based": {
+      "episode_20261129_132700_449245": [380, 464],
+      "episode_20261129_132748_541829": [368, 471]
+    },
+    "validation_episode": "cube_full.early_floor.Js4HWF",
+    "validation_frames": 707,
+    "eval01": "Excluded"
+  },
+  "training": {
+    "architecture": "shionn_imitation_v5_gru_puzzle_progress_binned",
+    "seed": 20261129,
+    "epochs": 6,
+    "optimizer_steps": 1194,
+    "sequence_length": 8,
+    "burn_in": 4,
+    "sampling": "uniform",
+    "other_fit_settings": "Matched to the v2 unweighted progress fit; same 25 training episodes and action labels. Only the two new clips changed from null phase labels to the reviewed boundaries.",
+    "best_epoch": 6,
+    "best_validation_loss": 1.3319,
+    "validation_use_loss": 0.0183,
+    "checkpoint": "model_attempts/puzzle_phase_reviewed_v2_20261129/progress/checkpoints/best.pt",
+    "checkpoint_sha256": "c1d09ec550e5402573c4c63b0a5ad7fa4730568a448049c2204d80810a4c7dd8",
+    "epoch_metrics": "model_attempts/puzzle_phase_reviewed_v2_20261129/progress/checkpoints/metrics.jsonl",
+    "epoch_metrics_sha256": "7e8afb0bb3cb35aad6e1c55d7719310ec0cbfa26d61f9328b7b5af0201787952"
+  },
+  "sequential_replay": {
+    "scope": "Teacher-forced screenshot replay of the same single development validation episode; hidden state resets per episode. Not gameplay or independent generalization.",
+    "offline_replay": "model_attempts/puzzle_phase_reviewed_v2_20261129/offline_progress.json",
+    "offline_replay_sha256": "23f3fefb6f747b55b75702e31bd7b82e552e7a4563a5e6ef1c9bf2beec10135a",
+    "phase_head": {
+      "samples": 707,
+      "accuracy": 0.9915134370579916,
+      "unweighted_v2_progress_accuracy": 0.9929278642149929
+    },
+    "use": {
+      "positive_labels": 2,
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "predicted_positive": 0,
+      "unweighted_v2_progress": {"tp": 0, "fp": 0, "fn": 2}
+    },
+    "move_w": {
+      "approach_pickup": {"positive_labels": 45, "tp": 38, "fp": 18, "fn": 7},
+      "carry_place": {"positive_labels": 15, "tp": 3, "fp": 0, "fn": 12},
+      "reach_exit": {"positive_labels": 32, "tp": 5, "fp": 3, "fn": 27},
+      "unweighted_v2_progress": {
+        "approach_pickup": {"tp": 36, "fp": 18, "fn": 9},
+        "carry_place": {"tp": 3, "fp": 0, "fn": 12},
+        "reach_exit": {"tp": 9, "fp": 6, "fn": 23}
+      }
+    }
+  },
+  "assessment": {
+    "verified": [
+      "The reviewed phase labels lowered the recorded validation use loss, but the sequential predictions still missed both positive use rows.",
+      "The phase head remained near 99% accuracy on the same clip; this clip is not an independent validation set.",
+      "Forward action agreement changes were mixed: approach recall rose slightly, carry was unchanged, and exit recall fell.",
+      "No learned interaction or manipulation behavior was demonstrated."
+    ],
+    "decision": "Phase labels on the two supplemental clips alone did not resolve the interaction gap. Keep the checkpoint research-only. Further data work should add diverse examples of the carried-cube interaction and reliable carry/place corrections, then test on a genuinely independent interaction-rich episode. Do not infer live readiness from phase accuracy or loss."
+  }
+}

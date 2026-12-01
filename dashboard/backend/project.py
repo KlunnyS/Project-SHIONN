@@ -239,7 +239,7 @@ def build_command(task: str, config: dict) -> tuple[list[str], str]:
             allowed = {"dataset_test11", "dataset_test12"}
             if not maps or any(item not in allowed for item in maps):
                 raise ValueError("Expert benchmark maps must be validation chambers dataset_test11/12.")
-            command = [python, str(ROOT / "benchmark_expert.py"), "--checkpoint", checkpoint,
+            command = [python, str(ROOT / "scripts/benchmarking/benchmark_expert.py"), "--checkpoint", checkpoint,
                        "--subset", "validation", "--device", device]
             for map_name in maps:
                 command.extend(("--map", map_name))

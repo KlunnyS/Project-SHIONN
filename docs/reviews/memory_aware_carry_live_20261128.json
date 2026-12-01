@@ -1,0 +1,328 @@
+{
+  "schema": "shionn_memory_aware_carry_live_audit_v1",
+  "date_utc": "2026-11-28",
+  "environment": "Portal 2 shionn_cube_button_v1, 1280x720 DP-1, virtual uinput, mouse preflight, Hyprland focus guard and pointer confinement",
+  "map_bsp_sha256": "d60fee0165612e5d38d10e06430e591aaa4fcbfe13c014a5ca72da5e724f7360",
+  "extent_checkpoint_sha256": "e6f34e08025e4b06fd4f5a565bd030cb30c15e68e8ae895a1394e45cc3540b46",
+  "runs": [
+    {
+      "run_id": "memory_aware_baseline.OXyvis",
+      "mode": "baseline_v1",
+      "cli_log": "model_attempts/memory_aware_baseline.OXyvis/attempt.jsonl",
+      "video": "model_attempts/memory_aware_baseline.OXyvis/attempt_20261128_132115_847771.mp4",
+      "action_ticks": 65,
+      "decoded_video_frames": 66,
+      "video_fps": 24.0,
+      "stop_reason": "visual_stall",
+      "focus_losses": 0,
+      "injection_failures": 0,
+      "log_sha256": "b17b9decc035dc51bad64b26ce21829f7cef6c660dee864c2e21774b2412f418",
+      "video_sha256": "46d38e4473c3d309794196e659ffc39c21c873a22fa8a5b44f6980d23cd73053",
+      "policy_action_frames": {
+        "move_w": 36,
+        "move_a": 0,
+        "move_d": 0,
+        "use": 0,
+        "mouse_dx": 17,
+        "mouse_dy": 0
+      },
+      "code_source_sha256": {
+        "run_imitation.py": "2028c76b6981334a6d278f9d91025414eb49c1d2f5c184239c1212813e936945",
+        "cube_carry.py": "02acf7914b0b109d49b35408e8cf03e916330b48417379e2f395832f03e58c94",
+        "puzzle_landmarks.py": "c961983428fe3c8fdefa7d32cec1ed5f23bcad608a8b2f4680338c861c533b8a"
+      }
+    },
+    {
+      "run_id": "memory_aware_variant.CzjCFV",
+      "mode": "memory_v1_pre_carry_tracking",
+      "cli_log": "model_attempts/memory_aware_variant.CzjCFV/attempt.jsonl",
+      "video": "model_attempts/memory_aware_variant.CzjCFV/attempt_20261128_132151_646208.mp4",
+      "action_ticks": 177,
+      "decoded_video_frames": 178,
+      "video_fps": 24.0,
+      "stop_reason": "memory_reacquisition_exhausted",
+      "focus_losses": 0,
+      "injection_failures": 0,
+      "log_sha256": "390956de59044ff4ffd2bdd11681cc73192eb097d6bcb3689eaf0bb840228128",
+      "video_sha256": "4604f474038f90a0fff3d7ab8e879d984ac6a8de9226801859e1c3679bc2a311",
+      "policy_action_frames": {
+        "move_w": 47,
+        "move_a": 0,
+        "move_d": 0,
+        "use": 1,
+        "mouse_dx": 91,
+        "mouse_dy": 32
+      },
+      "button_candidate_ticks": 0,
+      "trusted_button_ticks": 0,
+      "first_trusted_button_tick": null,
+      "pickup_use_ticks": [
+        141
+      ],
+      "carry_tick_range": [
+        149,
+        177
+      ],
+      "max_reacquisition_updates": 24,
+      "reacquisition_stop_reasons": [
+        "target_lost"
+      ]
+    },
+    {
+      "run_id": "memory_aware_baseline_v2.dhBZ6a",
+      "mode": "baseline_v2",
+      "cli_log": "model_attempts/memory_aware_baseline_v2.dhBZ6a/attempt.jsonl",
+      "video": "model_attempts/memory_aware_baseline_v2.dhBZ6a/attempt_20261128_132926_853384.mp4",
+      "action_ticks": 171,
+      "decoded_video_frames": 172,
+      "video_fps": 24.0,
+      "stop_reason": "pickup_aim_budget",
+      "focus_losses": 0,
+      "injection_failures": 0,
+      "log_sha256": "297bd5d0a660d689c92f14257dc75ab6e383cf0d574499b0c0f06ce5b3597165",
+      "video_sha256": "f9b3c4b4146e678c4448743710d6785e25fe5ce0bc9c069790cace8b01753c60",
+      "policy_action_frames": {
+        "move_w": 51,
+        "move_a": 0,
+        "move_d": 0,
+        "use": 0,
+        "mouse_dx": 89,
+        "mouse_dy": 56
+      },
+      "code_source_sha256": {
+        "run_imitation.py": "2028c76b6981334a6d278f9d91025414eb49c1d2f5c184239c1212813e936945",
+        "cube_carry.py": "02acf7914b0b109d49b35408e8cf03e916330b48417379e2f395832f03e58c94",
+        "puzzle_landmarks.py": "c961983428fe3c8fdefa7d32cec1ed5f23bcad608a8b2f4680338c861c533b8a"
+      }
+    },
+    {
+      "run_id": "memory_aware_variant_v2.wnBhiL",
+      "mode": "memory_v2_pre_48_update_budget",
+      "cli_log": "model_attempts/memory_aware_variant_v2.wnBhiL/attempt.jsonl",
+      "video": "model_attempts/memory_aware_variant_v2.wnBhiL/attempt_20261128_133003_905845.mp4",
+      "action_ticks": 181,
+      "decoded_video_frames": 182,
+      "video_fps": 24.0,
+      "stop_reason": "memory_reacquisition_exhausted",
+      "focus_losses": 0,
+      "injection_failures": 0,
+      "log_sha256": "599b52fcc0513e89a90a49c3736b4cc89251ec2fbb8c1373551c8570511e5b09",
+      "video_sha256": "778a3c9875968433b5aaa84d3e9b1b7e09015268aeb0e0f4ed2e4aa8aa131efb",
+      "policy_action_frames": {
+        "move_w": 50,
+        "move_a": 0,
+        "move_d": 0,
+        "use": 1,
+        "mouse_dx": 98,
+        "mouse_dy": 37
+      },
+      "button_candidate_ticks": 33,
+      "trusted_button_ticks": 26,
+      "first_trusted_button_tick": 51,
+      "pickup_use_ticks": [
+        146
+      ],
+      "carry_tick_range": [
+        154,
+        181
+      ],
+      "max_reacquisition_updates": 24,
+      "reacquisition_stop_reasons": [
+        "target_lost"
+      ],
+      "code_source_sha256": {
+        "run_imitation.py": "2028c76b6981334a6d278f9d91025414eb49c1d2f5c184239c1212813e936945",
+        "memory_aware_carry.py": "49e3b5f29a2800daba6b34d4489a742ba0fc2d15943ca8ec5ba816ff7d5ff6bf",
+        "visual_memory.py": "4446d4cee1cde2fdfdcb96b39b4ad13f08a912dc2433b96bc0914768354a02d2",
+        "cube_carry.py": "02acf7914b0b109d49b35408e8cf03e916330b48417379e2f395832f03e58c94",
+        "puzzle_landmarks.py": "c961983428fe3c8fdefa7d32cec1ed5f23bcad608a8b2f4680338c861c533b8a"
+      }
+    }
+  ],
+  "findings": [
+    "All four attempts passed mouse preflight with zero reported focus losses and injection failures.",
+    "The first baseline stopped at visual_stall after 65 ticks; the second baseline stopped at pickup_aim_budget after 171 ticks. The differing baseline outcomes show that this one-run comparison is noisy before carry.",
+    "The first memory build did not track the button during cube approach. It visually confirmed pickup, then issued 24 stationary mouse-search updates with no button detections and stopped at memory_reacquisition_exhausted. Its source hash was not saved before the follow-up change, so this run is exploratory and not fully source-reproducible.",
+    "The second memory build tracked a trusted screenshot button cue on 26 ticks during approach, used E at tick 146, visually confirmed carry by tick 154, and then issued 24 stationary search updates without reacquiring the button. It stopped at memory_reacquisition_exhausted.",
+    "The second memory run changed yaw from about 116.46 degrees at the start of search to 88.34 degrees by its end, while the last trusted button view was earlier in the approach. The 24-step look-back search did not restore visibility.",
+    "These runs show the branch executes, reads visual memory, confirms a pickup, and fails safely when the target remains absent. They do not demonstrate successful button reacquisition or a causal improvement over baseline."
+  ],
+  "current_development_change": "After these runs, the bounded visual-memory carry variant search limit was increased from 24 to 48 stationary updates to test a wider look-back arc. This exact build has not been tested live.",
+  "training_approval": false,
+  "frozen_teacher_modified": false,
+  "offline_followup": {
+    "date_utc": "2026-11-28",
+    "change": "MemoryAwareCubeCarry now records cube evidence from the extent detector during approach and refreshes held-cube bearing from CubeCarry held_ring diagnostics only when held_ring_supported is true. CubeCarry exposes the already-computed held ring in diagnostics, avoiding a second image pass.",
+    "confidence_note": "Held-ring memory uses fixed internal trust weight 0.8; this is uncalibrated and not a probability.",
+    "policy_actions_changed": false,
+    "live_tested": false,
+    "focused_offline_tests": "59 tests passed across tests.test_memory_aware_carry, tests.test_visual_memory, tests.test_cube_carry and tests.test_replay_cube_detector.",
+    "code_source_sha256": {
+      "memory_aware_carry.py": "af5df98679cd2bfa1ec4ea0ee3ba7f896712d9f4392a9465bda5b377b4ac3e1f",
+      "visual_memory.py": "71e31c0d577a9416eade859c535d8ffe49c9e2ef8d792c74914bcfa195ca1d6f",
+      "cube_carry.py": "f22d192990d105dc021b52b2d30ed4ba351ff9f1c3b951a1a44666be40b239b8",
+      "run_imitation.py": "7bdadfda24cc0330430c87491e0277a1b560f4323bad7206f2ec60c763a79861"
+    }
+  },
+  "offline_control_flow_review": {
+    "source_run": "memory_aware_variant_v2.wnBhiL",
+    "source_log": "model_attempts/memory_aware_variant_v2.wnBhiL/attempt.jsonl",
+    "method": "Read-only extraction of tick action and policy.visual_memory fields from the saved 181-tick JSONL log, checked against VisualObjectMemory.advance and BoundedVisualReacquirer.step.",
+    "observed_reacquisition_ticks": {
+      "first_tick": 156,
+      "last_tick": 179,
+      "updates": 24,
+      "mouse_dx_each_tick": 32,
+      "search_direction_each_update": 1
+    },
+    "terminal_tick": {
+      "tick": 180,
+      "action": {},
+      "reacquisition_stop": "target_lost"
+    },
+    "finding": "The reacquirer did not alternate directions in this run. The first mouse action invalidated the stale bearing and retained a look-back direction; subsequent search actions left that direction unchanged. The suspected per-tick direction-reversal bug is not supported by the implementation or this trace.",
+    "implication": "No code change is justified for direction oscillation. The 48-update implementation remains unverified live; any approved run should retain per-tick camera yaw, action, visible-candidate and reacquisition-update diagnostics.",
+    "training_approval": false
+  },
+  "offline_candidate_confidence_review": {
+    "scope": "Static control-flow inspection of MemoryAwareCubeCarry.predict_with_diagnostics and CubeCarry.predict_with_diagnostics/carry_step, compared with saved memory_aware_variant_v2.wnBhiL ticks.",
+    "finding": "MemoryAwareCubeCarry marks a cue trusted at confidence >= 0.6 and only stores trusted cues in visual memory. The base CubeCarry independently uses any non-None floor-button component for its carry_step and candidate bookkeeping. The memory-search override additionally requires the raw candidate to be None, so a low-confidence candidate may guide base steering while not updating memory and while suppressing memory reacquisition.",
+    "observed_run_relevance": "In memory_aware_variant_v2.wnBhiL ticks 154-180, button_candidate_visible remained false, including all 24 memory-reacquisition updates. This mismatch did not cause that run’s failed reacquisition.",
+    "status": "Potential confidence-contract issue for future cue changes; no policy change made. Resolve with target-identity labels and a per-tick candidate/action review before integrating a relaxed detector.",
+    "training_approval": false
+  },
+  "confidence_gate_implementation_followup": {
+    "date_utc": "2026-11-28",
+    "change": "CubeCarry now supports an optional minimum button confidence (default 0.0, preserving baseline behavior). MemoryAwareCubeCarry sets it to its existing 0.6 trust threshold and invokes reacquisition when no trusted cue is present, including when only a low-confidence component exists.",
+    "source_files": [
+      "models/imitation/cube_carry.py",
+      "models/imitation/memory_aware_carry.py"
+    ],
+    "baseline_behavior": "Unchanged by the new default threshold.",
+    "live_tested": false,
+    "tests_run": false,
+    "training_approval": false,
+    "instrumentation": "MemoryAwareCubeCarry visual_memory diagnostics now report the minimum_button_confidence alongside raw button_candidate_visible and trusted button_visible."
+  },
+  "post_audit_diagnostic_change": {
+    "date_utc": "2026-11-28",
+    "change": "MemoryAwareCubeCarry diagnostics now include the raw floor-button candidate geometry, area and confidence when a candidate exists, in addition to the candidate-visible boolean and trust decision.",
+    "code_source_sha256": "dba991c78e8c387372a737616536971467ca1ae0096db0a26702eb93b033a0d9",
+    "policy_actions_changed": false,
+    "tests_run": false,
+    "live_tested": false,
+    "training_approval": false
+  },
+  "exploratory_memory_baseline_pair_20261128": {
+    "date_utc": "2026-11-28",
+    "map": "shionn_cube_button_v1",
+    "map_bsp_sha256": "d60fee0165612e5d38d10e06430e591aaa4fcbfe13c014a5ca72da5e724f7360",
+    "checkpoint_sha256": "e6f34e08025e4b06fd4f5a565bd030cb30c15e68e8ae895a1394e45cc3540b46",
+    "memory_log": "model_attempts/live_verification_memory_20261128/memory/attempt.jsonl",
+    "baseline_log": "model_attempts/live_verification_memory_20261128/baseline/attempt.jsonl",
+    "memory_result": "198 ticks; 32 stationary cube-search updates (ticks 166-198); interrupted by pickup_visual_uncertain; no button reacquisition or puzzle progress.",
+    "baseline_result": "196 ticks; engine event cube_picked_up at tick 167 without screenshot pickup confirmation; stopped at pickup_visual_uncertain; no button reacquisition or puzzle progress.",
+    "interpretation": "One exploratory pair, not a reliability estimate. The memory scan overrode a local pickup confirmation opportunity. Follow-up code now defers search during pickup confirmation and post-use visual receipt windows; this correction has not been compared live.",
+    "analyzer_summary": "/tmp/shionn_visual_reacquisition_20261128.json",
+    "focused_offline_tests": 62,
+    "portal2_state_after_pair": "returned to main menu; no further chamber entered",
+    "training_approval": false
+  },
+  "settled_matched_pair_20261128": {
+    "map": "shionn_cube_button_v1",
+    "map_bsp_sha256": "d60fee0165612e5d38d10e06430e591aaa4fcbfe13c014a5ca72da5e724f7360",
+    "checkpoint_sha256": "e6f34e08025e4b06fd4f5a565bd030cb30c15e68e8ae895a1394e45cc3540b46",
+    "protocol": {
+      "resolution": "1280x720",
+      "output": "DP-1",
+      "fps": 24,
+      "initial_countdown_seconds": 3,
+      "post_preflight_settle_seconds": 3,
+      "mouse_preflight": "passed",
+      "input_ready": true
+    },
+    "baseline": {
+      "log": "model_attempts/memory_verify_baseline_settled.vIAJZs/attempt.jsonl",
+      "video": "model_attempts/memory_verify_baseline_settled.vIAJZs/attempt_20261128_185146_971403.mp4",
+      "log_sha256": "b7a3178e05da0d02626368bf74612193704171b719ae24d91ecee87df38900ea",
+      "video_sha256": "5942270382305b629023e033abb7fa5a2a3ca46bffc198ecff90917c4f178f52",
+      "controller": "CubeCarry",
+      "ticks": 436,
+      "elapsed_seconds": 18.16,
+      "pickup_confirmed_tick": 149,
+      "stop_reason": "placement_pose_candidate",
+      "focus_losses": 0,
+      "injection_failures": 0,
+      "cleanup": "verified"
+    },
+    "memory_variant": {
+      "log": "model_attempts/memory_verify_memory_nearstop.kFxgOX/attempt.jsonl",
+      "video": "model_attempts/memory_verify_memory_nearstop.kFxgOX/attempt_20261128_185823_932465.mp4",
+      "log_sha256": "1026415e14d790e8469ba4c85f703d9aece0db74324d00fbf7f64f28de864055",
+      "video_sha256": "deaab39013ea65ffb1571b4c5b1d0bb2b33edfdbbc213b767702bc97ace0b870",
+      "controller": "MemoryAwareCubeCarry",
+      "ticks": 603,
+      "elapsed_seconds": 25.11,
+      "pickup_confirmed_tick": 251,
+      "trusted_button_cue_ticks": 389,
+      "raw_button_candidate_ticks": 454,
+      "button_memory_reacquisition_active_ticks": 0,
+      "stop_reason": "placement_pose_candidate",
+      "focus_losses": 0,
+      "injection_failures": 0,
+      "cleanup": "verified"
+    },
+    "policy_source_sha256": {
+      "run_imitation.py": "73bed4cd69f3b03197a26142d13df1711561ad6af584db8ba3185443355e330d",
+      "models/imitation/cube_approach.py": "eee946fb901d9261dbe45484118c21da9899f8518e1d20f55754c7945ca524fa",
+      "models/imitation/cube_pickup.py": "d842483865a3694d20044749bc73a5e775b136f2d987b4b4d86f5c8b34684c87",
+      "models/imitation/cube_carry.py": "f570cc6754275ae31a3f2aa30c4e43145e9c0ffda877faf376dd10e4bb92f59d",
+      "models/imitation/cube_heatmap.py": "bf1b7fc734e1c23ba9c2fc817cc55e7dfeb8c0faa5acd2b0b714bea89c49638e",
+      "models/imitation/puzzle_landmarks.py": "c961983428fe3c8fdefa7d32cec1ed5f23bcad608a8b2f4680338c861c533b8a",
+      "models/imitation/memory_aware_carry.py": "f1846977f08b02bd7b5e8ba08ee8ccbc04c045f74be4d11206265a8dcfb9586b",
+      "models/imitation/visual_memory.py": "ded164aaeda62707ba7b2481f746da8d7566c98f4481caade83db82f3a4a3d88"
+    },
+    "interpretation": "Both attempts reached pickup confirmation and stopped at the placement-pose candidate. The memory variant logged trusted button cues but did not enter memory reacquisition; it was slower to pickup and used more ticks. The pair does not establish a memory benefit, button reacquisition, placement, or puzzle completion.",
+    "scope": "Both attempts were on the already-used shionn_cube_button_v1 pilot. No next chamber was entered.",
+    "training_approval": false
+  },
+  "teacher_default_action_parity": {
+    "scope": "Archived frozen CubeCarry and current default CubeCarry were run sequentially over identical frames from the saved settled baseline and memory videos, with the reference route flags applied to both. Offline screenshot replay only.",
+    "reference_sources": {
+      "run_imitation.py": "0d8391bfd2ca66a6359ef042a2aa0271b13e51beed0c13f64f9db09ff5223017",
+      "models/imitation/cube_approach.py": "738e7d358ceacecd7f55d83811df055cc2cdbf5f02be5d95cd2380ef6d7b3e1d",
+      "models/imitation/cube_carry.py": "02acf7914b0b109d49b35408e8cf03e916330b48417379e2f395832f03e58c94",
+      "models/imitation/cube_pickup.py": "9c5ffe6f1706867dda443dcdd9a472cff33a08e41c951fcdb6bc9a0920f2c2d5",
+      "models/imitation/cube_heatmap.py": "bf1b7fc734e1c23ba9c2fc817cc55e7dfeb8c0faa5acd2b0b714bea89c49638e",
+      "models/imitation/puzzle_landmarks.py": "c961983428fe3c8fdefa7d32cec1ed5f23bcad608a8b2f4680338c861c533b8a",
+      "docs/local/full-puzzle-early-floor-nov23/run.fish": "45b23b5ce375354dff49881c3d87af4a677922f10381415c5a58d8aab71a351"
+    },
+    "current_sources": {
+      "run_imitation.py": "73bed4cd69f3b03197a26142d13df1711561ad6af584db8ba3185443355e330d",
+      "models/imitation/cube_approach.py": "eee946fb901d9261dbe45484118c21da9899f8518e1d20f55754c7945ca524fa",
+      "models/imitation/cube_pickup.py": "d842483865a3694d20044749bc73a5e775b136f2d987b4b4d86f5c8b34684c87",
+      "models/imitation/cube_carry.py": "f570cc6754275ae31a3f2aa30c4e43145e9c0ffda877faf376dd10e4bb92f59d"
+    },
+    "replays": [
+      {
+        "video": "model_attempts/memory_verify_baseline_settled.vIAJZs/attempt_20261128_185146_971403.mp4",
+        "frames": 437,
+        "action_mismatches": 0,
+        "terminal_stop_both": "placement_reposition_budget"
+      },
+      {
+        "video": "model_attempts/memory_verify_memory_nearstop.kFxgOX/attempt_20261128_185823_932465.mp4",
+        "frames": 604,
+        "action_mismatches": 0,
+        "terminal_stop_both": "placement_visual_uncertain"
+      }
+    ],
+    "aggregate_frames": 1041,
+    "aggregate_action_mismatches": 0,
+    "additional_static_diff_review": "Current run_imitation changes outside policy modules add the cleanup lifecycle and telemetry/fingerprint metadata; no hunk changes the per-tick policy action loop. Current wrapper changes add action-stop/release behavior used during cleanup; normal action submission paths are unchanged. CubeApproach, CubePickup, and CubeCarry default action outputs were directly replay-compared above.",
+    "limitations": "Finite screenshot replay supports default action parity on these saved trajectories; it does not prove equivalence for every possible screenshot or verify the current cleanup wrapper against every exit path.",
+    "gameplay_started": false,
+    "training_approval": false,
+    "preserved_reference_runner": "docs/local/full-puzzle-early-floor-nov23/REFERENCE_RUNNER.fish"
+  }
+}

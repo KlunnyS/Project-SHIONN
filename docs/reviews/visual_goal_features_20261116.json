@@ -1,0 +1,73 @@
+{
+  "schema": "shionn_visual_goal_feature_audit_v1",
+  "device": "cpu",
+  "optimizer_updates": 0,
+  "source_sha256": "338906faa5328ccbe6ace33b946b6adce1775c2cb5487ed2cecb237fd2a1f41b",
+  "source_config_sha256": "e4619696a61309716fee3eb8c8b81790198b1819e6341f36e2935b8c50d966a1",
+  "targets": [
+    {
+      "episode_id": "episode_20261115_131841_738444",
+      "goal_id": "goal_choice_v1_A",
+      "crop_sha256": "d0af341c82b618e427951b356ce97713607f86719acc730777eb902190edb3c4",
+      "identical_repeat_features": true,
+      "norm": 7.232162952423096,
+      "resize_vs_letterbox_cosine": 0.7370918989181519
+    },
+    {
+      "episode_id": "episode_20261115_132007_546665",
+      "goal_id": "goal_choice_v1_B",
+      "crop_sha256": "78a8d9a533a192160633da8ca0baf4276755c98ae104d2c350e2f139a515cba2",
+      "identical_repeat_features": true,
+      "norm": 7.776590824127197,
+      "resize_vs_letterbox_cosine": 0.9876735210418701
+    },
+    {
+      "episode_id": "episode_20261115_140242_169324",
+      "goal_id": "goal_choice_v1_A",
+      "crop_sha256": "eee2e0458599ec1b3d8ab77343ee2346aeebec27d9be76b3739f30deaad52f25",
+      "identical_repeat_features": true,
+      "norm": 8.070148468017578,
+      "resize_vs_letterbox_cosine": 0.7180262207984924
+    },
+    {
+      "episode_id": "episode_20261115_140342_281564",
+      "goal_id": "goal_choice_v1_B",
+      "crop_sha256": "4e07d79c5c990a5391fdbdbdb2860e8b9876ff91ac236f783be7e2d1b31337de",
+      "identical_repeat_features": true,
+      "norm": 7.9042158126831055,
+      "resize_vs_letterbox_cosine": 1.0000001192092896
+    }
+  ],
+  "feature_cosine_matrix": [
+    [
+      0.9999999403953552,
+      0.6184064149856567,
+      0.5252995491027832,
+      0.6689373850822449
+    ],
+    [
+      0.6184064149856567,
+      1.0,
+      0.19656261801719666,
+      0.5567051768302917
+    ],
+    [
+      0.5252995491027832,
+      0.19656261801719666,
+      0.9999998211860657,
+      0.1798909604549408
+    ],
+    [
+      0.6689373850822449,
+      0.5567051768302917,
+      0.1798909604549408,
+      1.0
+    ]
+  ],
+  "limits": [
+    "Features are pretrained scene-trunk outputs, not trained goal embeddings",
+    "Letterbox is a diagnostic perturbation, not a selected replacement preprocessing mode",
+    "Four exposed development crops cannot establish semantic matching or generalization",
+    "Frozen determinism is an engineering property, not goal-following capability"
+  ]
+}

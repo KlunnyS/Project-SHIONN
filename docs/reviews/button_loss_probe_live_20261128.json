@@ -1,0 +1,153 @@
+{
+  "schema": "shionn_button_loss_probe_live_review_v1",
+  "date_utc": "2026-11-28T19:10:30.311456+00:00",
+  "purpose": "Matched controlled target-loss diagnostic for button reacquisition; not teacher calibration or a learned policy evaluation.",
+  "environment": {
+    "map": "shionn_cube_button_v1",
+    "map_bsp_sha256": "d60fee0165612e5d38d10e06430e591aaa4fcbfe13c014a5ca72da5e724f7360",
+    "checkpoint": "docs/local/puzzle-first-completion-k3mUjQ/pilot.pt",
+    "checkpoint_sha256": "e6f34e08025e4b06fd4f5a565bd030cb30c15e68e8ae895a1394e45cc3540b46",
+    "resolution": "1280x720",
+    "fps": 24,
+    "countdown_seconds": 3,
+    "post_preflight_settle_seconds": 3,
+    "max_seconds": 45,
+    "pickup_area_gate": 900,
+    "pickup_vertical_deadband": 0.035,
+    "cube_placement_enabled": false
+  },
+  "probe_configuration": {
+    "confidence_floor": 0.6,
+    "visible_observations_before_probe": 12,
+    "mouse_step": 32,
+    "maximum_turn_updates": 16,
+    "target_absent_frames_to_end_probe": 3,
+    "maximum_wait_updates": 180,
+    "allowed_actions": [
+      "mouse_dx"
+    ],
+    "visual_review": "The tracked red floor-button pedestal is visible at the far right edge before the turn; it moves farther toward the edge and disappears after the bounded yaw. No engine-state cue is used by the probe."
+  },
+  "runs": {
+    "baseline": {
+      "controller": "CubeCarry",
+      "checkpoint_sha256": "e6f34e08025e4b06fd4f5a565bd030cb30c15e68e8ae895a1394e45cc3540b46",
+      "policy_source_sha256": {
+        "run_imitation.py": "edad12f436abfd7233466d83fd328567ec4ee91feb9390b6e358397c66015f3a",
+        "models/imitation/cube_approach.py": "eee946fb901d9261dbe45484118c21da9899f8518e1d20f55754c7945ca524fa",
+        "models/imitation/cube_pickup.py": "d842483865a3694d20044749bc73a5e775b136f2d987b4b4d86f5c8b34684c87",
+        "models/imitation/cube_carry.py": "f570cc6754275ae31a3f2aa30c4e43145e9c0ffda877faf376dd10e4bb92f59d",
+        "models/imitation/cube_heatmap.py": "bf1b7fc734e1c23ba9c2fc817cc55e7dfeb8c0faa5acd2b0b714bea89c49638e",
+        "models/imitation/puzzle_landmarks.py": "c961983428fe3c8fdefa7d32cec1ed5f23bcad608a8b2f4680338c861c533b8a",
+        "models/imitation/button_loss_probe.py": "b9b6423455566a92992d738d939846c5402fa0bf829b5f5a11bd4a1fd6eca1c6"
+      },
+      "log": "model_attempts/button_loss_probe_baseline_20261128/attempt.jsonl",
+      "log_sha256": "c0fce8f2d986fcba01015532ee311cf462fea4a8d0321383f6a844193487283d",
+      "video": "model_attempts/button_loss_probe_baseline_20261128/attempt_20261128_200321_486280.mp4",
+      "video_sha256": "44a02489d5c45dc6af61bd733805e3a97335fe04fc9cd25f1340b9e8a173d365",
+      "ticks": 216,
+      "elapsed_seconds": 9.011275329001364,
+      "pickup_confirmed_tick": 148,
+      "button_loss_probe_start_tick": 195,
+      "button_loss_probe_final_tick": 216,
+      "button_loss_probe_final_state": {
+        "phase": "complete",
+        "button_candidate_visible": false,
+        "button_candidate": null,
+        "acquire_frames": 12,
+        "visible_updates": 12,
+        "turn_updates": 7,
+        "missing_updates": 3,
+        "turn_direction": -1,
+        "mouse_step": 32,
+        "action_override": null,
+        "stop_reason": "button_absent_for_required_frames",
+        "policy_action": {}
+      },
+      "stop_reason": "button_occlusion_budget",
+      "focus_losses": 0,
+      "injection_failures": 0,
+      "cleanup_status": "verified",
+      "main_menu_cleanup": {
+        "status": "verified",
+        "command_sent": true,
+        "verification": "Source confirmed a local-server disconnect or existing menu state",
+        "output_tail": "Attempting to pack entities on server with invalid local client state. Probably a result of VXConsole or con commands. Aborting SV_ComputeClientPacks.\r\nDropped KlunnyS from server (Server shutting down)\r\n"
+      },
+      "memory_reacquisition_active_ticks": 0,
+      "memory_reacquisition_tick_ids": [],
+      "max_memory_reacquisition_updates": 0
+    },
+    "memory": {
+      "controller": "MemoryAwareCubeCarry",
+      "checkpoint_sha256": "e6f34e08025e4b06fd4f5a565bd030cb30c15e68e8ae895a1394e45cc3540b46",
+      "policy_source_sha256": {
+        "run_imitation.py": "edad12f436abfd7233466d83fd328567ec4ee91feb9390b6e358397c66015f3a",
+        "models/imitation/cube_approach.py": "eee946fb901d9261dbe45484118c21da9899f8518e1d20f55754c7945ca524fa",
+        "models/imitation/cube_pickup.py": "d842483865a3694d20044749bc73a5e775b136f2d987b4b4d86f5c8b34684c87",
+        "models/imitation/cube_carry.py": "f570cc6754275ae31a3f2aa30c4e43145e9c0ffda877faf376dd10e4bb92f59d",
+        "models/imitation/cube_heatmap.py": "bf1b7fc734e1c23ba9c2fc817cc55e7dfeb8c0faa5acd2b0b714bea89c49638e",
+        "models/imitation/puzzle_landmarks.py": "c961983428fe3c8fdefa7d32cec1ed5f23bcad608a8b2f4680338c861c533b8a",
+        "models/imitation/memory_aware_carry.py": "f1846977f08b02bd7b5e8ba08ee8ccbc04c045f74be4d11206265a8dcfb9586b",
+        "models/imitation/visual_memory.py": "ded164aaeda62707ba7b2481f746da8d7566c98f4481caade83db82f3a4a3d88",
+        "models/imitation/button_loss_probe.py": "b9b6423455566a92992d738d939846c5402fa0bf829b5f5a11bd4a1fd6eca1c6"
+      },
+      "log": "model_attempts/button_loss_probe_memory_20261128/attempt.jsonl",
+      "log_sha256": "dfa2b9304553ff7175ec1cef5416a955a94ded3e18ffd47c777942b1cd46a278",
+      "video": "model_attempts/button_loss_probe_memory_20261128/attempt_20261128_200433_365742.mp4",
+      "video_sha256": "ee934b41e5c73f7af5084b84b900935f094b9deb6c011296b3d84b1bfe6d365f",
+      "ticks": 245,
+      "elapsed_seconds": 10.189909797001746,
+      "pickup_confirmed_tick": 162,
+      "button_loss_probe_start_tick": 224,
+      "button_loss_probe_final_tick": 245,
+      "button_loss_probe_final_state": {
+        "phase": "complete",
+        "button_candidate_visible": false,
+        "button_candidate": null,
+        "acquire_frames": 12,
+        "visible_updates": 12,
+        "turn_updates": 7,
+        "missing_updates": 3,
+        "turn_direction": -1,
+        "mouse_step": 32,
+        "action_override": null,
+        "stop_reason": "button_absent_for_required_frames",
+        "policy_action": {
+          "mouse_dx": 32
+        }
+      },
+      "stop_reason": "button_occlusion_budget",
+      "focus_losses": 0,
+      "injection_failures": 0,
+      "cleanup_status": "verified",
+      "main_menu_cleanup": {
+        "status": "verified",
+        "command_sent": true,
+        "verification": "Source confirmed a local-server disconnect or existing menu state",
+        "output_tail": "Attempting to pack entities on server with invalid local client state. Probably a result of VXConsole or con commands. Aborting SV_ComputeClientPacks.\r\nDropped KlunnyS from server (Server shutting down)\r\n"
+      },
+      "memory_reacquisition_active_ticks": 1,
+      "memory_reacquisition_tick_ids": [
+        245
+      ],
+      "max_memory_reacquisition_updates": 1
+    }
+  },
+  "findings": [
+    "Both runs passed focus and injection checks, confirmed pickup, induced the same seven-update camera turn, and logged verified main-menu cleanup.",
+    "The baseline CubeCarry stopped at button_occlusion_budget after the target was absent for three probe frames and subsequent base search was exhausted.",
+    "MemoryAwareCubeCarry reached its memory reacquisition branch for one update at tick 245, proposed mouse_dx=32, but run_imitation stopped on the stale approach_stop diagnostic value button_occlusion_budget.",
+    "MemoryAwareCubeCarry clears self.stop before returning its memory action, but the inherited diagnostics field remained stale. The code now refreshes diagnostics[approach_stop] from final self.stop; focused offline regression tests pass. This fix has not been live-tested.",
+    "The one-update result does not establish reacquisition success or a memory benefit. Neither run placed the cube or completed the puzzle."
+  ],
+  "current_source_state": {
+    "memory_aware_carry_sha256": "494fe6450c8fe4fa6aaf1fa6223b1f45b0aedaac96c8955098bbb3ad810c799f",
+    "probe_sha256": "b9b6423455566a92992d738d939846c5402fa0bf829b5f5a11bd4a1fd6eca1c6",
+    "execution_manifest_sha256": "30e1b474fcfafc7340f92a95e00404be481016c9cab3e283df72545ce347ac95",
+    "frozen_reference_manifest_sha256": "5dd3ebf58d880b1c2d27e2038be164f9eea9bdb7aba2f525e4fd30a5f6d6ae9f",
+    "focused_offline_tests": "85 tests passed after the diagnostic stop fix; no live tests were run after the fix."
+  },
+  "training_approval": "Not training data; controlled runtime diagnostic only.",
+  "user_live_test_hold": "No additional live tests are authorized until the user lifts the current hold. Do not load another chamber."
+}

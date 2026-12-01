@@ -1,0 +1,107 @@
+{
+  "schema": "shionn_qualitative_button_frame_labels_v1",
+  "purpose": "Development-only visual reference boxes for the initial pressure-button views; approximate labels, not detector ground truth.",
+  "source_audit": "docs/reviews/human_layout_validation_v1_audit.json",
+  "source_audit_sha256": "a189e4b596228a66f2be53fdbf50fc01b894cc1165fd8a73ddd3e1981f6e4f44",
+  "collection_cohort": "human_layout_validation_v1",
+  "training_approved": false,
+  "frame_index": 48,
+  "video_fps": 24.0,
+  "image_size_px": [1920, 1080],
+  "bbox_format": "[left, top, right, bottom] pixel coordinates, approximate",
+  "labels": [
+    {
+      "map": "shionn_cube_layout_dev01",
+      "episode_id": "episode_20261128_122854_606432",
+      "video_sha256": "014c1193843a137c2a0df3fb375571121f3c45d47ba2f516622cfea97a10b176",
+      "button_visible": true,
+      "occluded_or_clipped": false,
+      "button_assembly_bbox_px": [1060, 589, 1202, 626],
+      "red_top_surface_bbox_px": [1091, 590, 1172, 605],
+      "review": "Small and dark; approximate bounds include gray/black base pieces."
+    },
+    {
+      "map": "shionn_cube_layout_dev02",
+      "episode_id": "episode_20261128_122912_334924",
+      "video_sha256": "1c1dc8bcd90975dafd8a2728285f4d4d42521343169bdccebcc0b7ea148dea23",
+      "button_visible": true,
+      "occluded_or_clipped": false,
+      "button_assembly_bbox_px": [718, 589, 862, 627],
+      "red_top_surface_bbox_px": [749, 590, 830, 605],
+      "review": "Small and dark; approximate bounds include gray/black base pieces."
+    },
+    {
+      "map": "shionn_cube_layout_dev03",
+      "episode_id": "episode_20261128_122930_668387",
+      "video_sha256": "0275430613a5a7bf349174ac0b197792892d078420e1bc812260048d0f7a455e",
+      "button_visible": true,
+      "occluded_or_clipped": false,
+      "button_assembly_bbox_px": [1040, 579, 1157, 610],
+      "red_top_surface_bbox_px": [1066, 580, 1130, 593],
+      "review": "Small and dark; approximate bounds include gray/black base pieces."
+    },
+    {
+      "map": "shionn_cube_layout_dev04",
+      "episode_id": "episode_20261128_122949_081027",
+      "video_sha256": "8fda862a73f8950d9c3f52f7fd653ae03dd1fc6944b5083a397bfd4095733ddd",
+      "button_visible": true,
+      "occluded_or_clipped": false,
+      "button_assembly_bbox_px": [642, 603, 831, 657],
+      "red_top_surface_bbox_px": [680, 605, 791, 625],
+      "review": "Small and dark; approximate bounds include gray/black base pieces."
+    }
+  ],
+  "sampled_cue_gap_observations": [
+    {
+      "map": "shionn_cube_layout_dev01",
+      "episode_id": "episode_20261128_122854_606432",
+      "video_sha256": "014c1193843a137c2a0df3fb375571121f3c45d47ba2f516622cfea97a10b176",
+      "frame_index": 203,
+      "time_seconds": 8.46,
+      "deployed_cue_returned_candidate": false,
+      "button_visibility": "partly_occluded_and_bottom_clipped",
+      "red_pad_visibility": "dark_red_area_exposed_at_bottom_left_center",
+      "review": "The pad is under the held cube; the exposed red area is not strongly bright."
+    },
+    {
+      "map": "shionn_cube_layout_dev02",
+      "episode_id": "episode_20261128_122912_334924",
+      "video_sha256": "1c1dc8bcd90975dafd8a2728285f4d4d42521343169bdccebcc0b7ea148dea23",
+      "frame_index": 150,
+      "time_seconds": 6.25,
+      "deployed_cue_returned_candidate": false,
+      "button_visibility": "out_of_view",
+      "red_pad_visibility": "no_salient_red_object",
+      "review": "The pressure pad is outside the screenshot view."
+    },
+    {
+      "map": "shionn_cube_layout_dev03",
+      "episode_id": "episode_20261128_122930_668387",
+      "video_sha256": "0275430613a5a7bf349174ac0b197792892d078420e1bc812260048d0f7a455e",
+      "frame_index": 264,
+      "time_seconds": 11.0,
+      "deployed_cue_returned_candidate": false,
+      "button_visibility": "partly_occluded_and_bottom_clipped",
+      "red_pad_visibility": "exposed_rim_apparent_at_bottom_left",
+      "review": "The pad is partly under the yellow cube and gun; an exposed red rim is visible."
+    },
+    {
+      "map": "shionn_cube_layout_dev04",
+      "episode_id": "episode_20261128_122949_081027",
+      "video_sha256": "8fda862a73f8950d9c3f52f7fd653ae03dd1fc6944b5083a397bfd4095733ddd",
+      "frame_index": 140,
+      "time_seconds": 5.83,
+      "deployed_cue_returned_candidate": false,
+      "button_visibility": "out_of_view",
+      "red_pad_visibility": "no_salient_red_object",
+      "review": "The pressure pad is outside the screenshot view."
+    }
+  ],
+  "limitations": [
+    "Four standard-spawn start frames from one human capture cohort; not a varied-start evaluation.",
+    "Boxes are qualitative visual estimates and have not been independently double-annotated.",
+    "The boxes do not label every red component or establish precision/recall.",
+    "Each cue-gap observation is one selected frame and does not label its surrounding interval.",
+    "No candidate is approved for training, controller promotion, or held-out evaluation."
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "schema": "shionn_puzzle_phase_fullsplit_comparison_v1",
+  "date": "2026-11-29",
+  "purpose": "Matched offline comparison of recurrent action imitation with versus without masked visual phase supervision on the full approved development cohort.",
+  "data": {
+    "split": "data/splits/puzzle-bc-dev-2026-11-v1.json",
+    "split_sha256": "99cb53ccbd64dd796cc93edabf5368a49f92d1a0e145a0545e98856d3a43d276",
+    "split_id": "puzzle-bc-dev-2026-11-v1",
+    "cache": "data/datasets/puzzle_bc_dev_20261129/base",
+    "episodes": 24,
+    "training_episodes": 23,
+    "validation_episodes": [
+      "cube_full.early_floor.Js4HWF"
+    ],
+    "approved_sources": "User-approved human_layout_validation_v1 and indexed Nov-24 teacher cohort; 4 human and 20 teacher episodes.",
+    "held_out": "eval01 excluded; the two supplemental Nov-29 human clips remain outside cache, split, and fit pending membership approval.",
+    "phase_labels": "data/annotations/puzzle_phase_boundaries_fullsplit_20261129.json",
+    "phase_labels_sha256": "9928c26f6c4f1cd339320a8a87faf4bfca747afa901caca1283b682e8b3b994c",
+    "phase_labeled_episodes": 13,
+    "action_only_episodes": 11,
+    "phase_boundary_method": "Reviewed screenshot/video transitions: first visibly held cube and conservative open-exit cue; these are visual stage cues, not exact physical event times."
+  },
+  "training": {
+    "paired": "Both runs initialized from the same frozen CNN trunk, used the same random seed, episode split, optimizer schedule, and action targets; the baseline has no progress head.",
+    "initial_trunk": "model_attempts/puzzle_bc_dev_20261129/recurrent_baseline/checkpoints/best.pt",
+    "initial_trunk_sha256": "697454004c1481a6db8a61ccfe62a4a515889dde4ecb0f1a59164df87dad9786",
+    "seed": 20261129,
+    "device": "CUDA",
+    "epochs": 6,
+    "batch_size": 8,
+    "validation_batch_size": 16,
+    "learning_rate": 0.0002,
+    "sampling": "uniform",
+    "binary_class_weighting": "none",
+    "jump_positive_weight": 3.0,
+    "sequence_length": 8,
+    "burn_in": 4,
+    "phase_loss": "Cross entropy on valid, post-burn-in frames only where reviewed phase labels exist; unlabeled episodes remain in action loss.",
+    "baseline": {
+      "checkpoint": "model_attempts/puzzle_phase_fullsplit_20261129/baseline/checkpoints/best.pt",
+      "checkpoint_sha256": "8a2aeabc0d6fd0e5b8f2b7c2ca687d56aaecf7ef0f7cf06ec3740a7734e0e19b",
+      "best_epoch": 6,
+      "best_validation_action_loss": 1.323426985167378,
+      "metrics": "model_attempts/puzzle_phase_fullsplit_20261129/baseline/checkpoints/metrics.jsonl",
+      "metrics_sha256": "449c30426ba6e5389f2c5d9d260ca42487ec322a30c024b6434cb5b017b36dfb"
+    },
+    "progress": {
+      "checkpoint": "model_attempts/puzzle_phase_fullsplit_20261129/progress/checkpoints/best.pt",
+      "checkpoint_sha256": "46d98fcdf531628833fa6f8a9b1097ed0ea4fb4aeba1632a8db89c84ce21b33e",
+      "best_epoch": 6,
+      "best_validation_total_loss": 1.3271028236756062,
+      "validation_action_only_loss": 1.3123667068164295,
+      "validation_phase_loss": 0.014736116859176666,
+      "validation_phase_accuracy": 0.9943422913719944,
+      "validation_phase_confusion": [
+        [
+          133,
+          1,
+          0
+        ],
+        [
+          0,
+          423,
+          0
+        ],
+        [
+          0,
+          3,
+          147
+        ]
+      ],
+      "metrics": "model_attempts/puzzle_phase_fullsplit_20261129/progress/checkpoints/metrics.jsonl",
+      "metrics_sha256": "bb38f8bfb0d2b2252572f931cafff6ff3586d996430c023388fb2434f16644ae"
+    }
+  },
+  "offline_sequential_replay": {
+    "validation_frames": 707,
+    "scope": "One teacher-forced sequential replay on one development validation episode; not gameplay or independent generalization.",
+    "baseline_output": "model_attempts/puzzle_phase_fullsplit_20261129/offline_baseline.json",
+    "baseline_output_sha256": "302d58c3d4da9ae7d64d03afcaf2541a719f7b15e74791af743c439f1eec6c19",
+    "progress_output": "model_attempts/puzzle_phase_fullsplit_20261129/offline_progress.json",
+    "progress_output_sha256": "08ae7ca7a4922d909f91fbc987ba3999664f9f6792ec6ace20be908f273048d2",
+    "progress_phase_head": {
+      "samples": 707,
+      "accuracy": 0.9929278642149929,
+      "confusion_true_rows_predicted_columns": [
+        [
+          133,
+          1,
+          0
+        ],
+        [
+          0,
+          423,
+          0
+        ],
+        [
+          0,
+          4,
+          146
+        ]
+      ]
+    },
+    "actions_by_visual_phase": {
+      "approach_pickup": {
+        "frames": 134,
+        "move_w": {
+          "baseline_balanced_accuracy": 0.8265917602996256,
+          "progress_balanced_accuracy": 0.8210986267166043,
+          "baseline_accuracy": 0.8134328358208955,
+          "progress_accuracy": 0.8134328358208955,
+          "positive_labels": 45,
+          "baseline_predicted_positive": 58,
+          "progress_predicted_positive": 56
+        },
+        "use": {
+          "positive_labels": 1,
+          "baseline_predicted_positive": 0,
+          "progress_predicted_positive": 0
+        },
+        "mouse_dx_bin_agreement": {
+          "baseline": 0.7238805970149254,
+          "progress": 0.7014925373134329
+        },
+        "mouse_dy_bin_agreement": {
+          "baseline": 0.8208955223880597,
+          "progress": 0.8208955223880597
+        }
+      },
+      "carry_place": {
+        "frames": 423,
+        "move_w": {
+          "baseline_balanced_accuracy": 0.5666666666666667,
+          "progress_balanced_accuracy": 0.5,
+          "baseline_accuracy": 0.9692671394799054,
+          "progress_accuracy": 0.9645390070921985,
+          "positive_labels": 15,
+          "baseline_predicted_positive": 2,
+          "progress_predicted_positive": 0
+        },
+        "use": {
+          "positive_labels": 1,
+          "baseline_predicted_positive": 0,
+          "progress_predicted_positive": 0
+        },
+        "mouse_dx_bin_agreement": {
+          "baseline": 0.7706855791962175,
+          "progress": 0.7706855791962175
+        },
+        "mouse_dy_bin_agreement": {
+          "baseline": 0.8794326241134752,
+          "progress": 0.8888888888888888
+        }
+      },
+      "reach_exit": {
+        "frames": 150,
+        "move_w": {
+          "baseline_balanced_accuracy": 0.6273834745762712,
+          "progress_balanced_accuracy": 0.6228813559322034,
+          "baseline_accuracy": 0.6466666666666666,
+          "progress_accuracy": 0.6933333333333334,
+          "positive_labels": 32,
+          "baseline_predicted_positive": 59,
+          "progress_predicted_positive": 46
+        },
+        "use": {
+          "positive_labels": 0,
+          "baseline_predicted_positive": 0,
+          "progress_predicted_positive": 0
+        },
+        "mouse_dx_bin_agreement": {
+          "baseline": 0.64,
+          "progress": 0.66
+        },
+        "mouse_dy_bin_agreement": {
+          "baseline": 1.0,
+          "progress": 1.0
+        }
+      }
+    },
+    "interaction_limit": "On the validation clip, both models predicted zero use positives for the single approach positive and single carry/place positive. The progress model predicted zero of 15 carry/place forward positives (baseline predicted 2); no learned pickup, release, placement, or puzzle success is established."
+  },
+  "assessment": {
+    "verified": [
+      "All 24 approved episodes contributed action supervision; the 11 placement-only clips contributed no fabricated phase targets.",
+      "The progress head achieved 99.3% (702/707) sequential validation phase accuracy on one held-out clip.",
+      "The progress model action-only validation loss was 1.312 versus 1.323 for baseline at epoch 6.",
+      "Per-stage action agreement was mixed: the progress model improved exit forward raw accuracy and dx-bin agreement, while carry forward recall and approach dx-bin agreement were lower."
+    ],
+    "not_established": [
+      "Improved cube pickup/use behavior, carrying, placement, full solve, gameplay success, layout transfer, or reliable phase recognition beyond one clip.",
+      "Promotion or deployment readiness. Both checkpoints remain research-only."
+    ],
+    "next": "Inspect action-class imbalance and use-positive coverage; run a bounded action-weighting ablation or collect approved interaction-rich demonstrations before live evaluation. Preserve eval01 and pending supplemental clips outside training."
+  }
+}

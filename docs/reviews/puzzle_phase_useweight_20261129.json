@@ -1,0 +1,74 @@
+{
+  "schema": "shionn_puzzle_phase_positive_action_weight_v1",
+  "date": "2026-11-29",
+  "question": "Does applying a positive weight of 5 only to the use action recover sparse interaction labels on the unchanged v2 split without broad action overactivation?",
+  "data": {
+    "split": "data/splits/puzzle-bc-dev-2026-11-v2.json",
+    "split_sha256": "2ee0817df57c7dc4f97e7f13d7c848689fe6e39e2851e463c7c8481098a23753",
+    "training_episodes": 25,
+    "validation_episode": "cube_full.early_floor.Js4HWF",
+    "validation_frames": 707,
+    "supplemental_human_clips": "Train-only approved; included in the human_reacquisition cache group. New phase labels were null for this fit.",
+    "eval01": "Excluded"
+  },
+  "training": {
+    "architecture": "shionn_imitation_v5_gru_puzzle_progress_binned",
+    "seed": 20261129,
+    "epochs": 6,
+    "optimizer_steps": 1194,
+    "sequence_length": 8,
+    "burn_in": 4,
+    "sampling": "uniform",
+    "positive_action_weight_override": {"use": 5.0},
+    "other_binary_weights": "Unweighted except the existing jump positive weight of 3.0.",
+    "best_epoch": 6,
+    "best_validation_loss": 1.3775289717961572,
+    "validation_use_loss": 0.0665,
+    "checkpoint": "model_attempts/puzzle_phase_useweight_20261129/progress/checkpoints/best.pt",
+    "checkpoint_sha256": "0b3cfe0ca9eb35e16994a59553919aa62479ea5dae12a2bfc8fba60422f1ab9b",
+    "epoch_metrics": "model_attempts/puzzle_phase_useweight_20261129/progress/checkpoints/metrics.jsonl",
+    "epoch_metrics_sha256": "a12149a3d701ca94ca910596ccfee9cce00192c5f028c27c3071129dec45a517"
+  },
+  "sequential_replay": {
+    "scope": "Teacher-forced screenshot replay of the same single development validation episode; hidden state resets per episode. Not gameplay or an independent generalization estimate.",
+    "offline_replay": "model_attempts/puzzle_phase_useweight_20261129/offline_progress.json",
+    "offline_replay_sha256": "c2e6ea5f72422a42d862db74f35e05281a278fed513d05d9052851ccdfc2695c",
+    "checkpoint_sha256": "0b3cfe0ca9eb35e16994a59553919aa62479ea5dae12a2bfc8fba60422f1ab9b",
+    "phase_head_accuracy": 0.9929278642149929,
+    "use": {
+      "positive_labels": 2,
+      "tp": 1,
+      "fp": 4,
+      "fn": 1,
+      "predicted_positive": 5,
+      "by_phase": {
+        "approach_pickup": {"positive_labels": 1, "tp": 1, "fp": 4, "fn": 0},
+        "carry_place": {"positive_labels": 1, "tp": 0, "fp": 0, "fn": 1}
+      },
+      "unweighted_v2_progress": {"tp": 0, "fp": 0, "fn": 2}
+    },
+    "move_w": {
+      "approach_pickup": {"positive_labels": 45, "tp": 41, "fp": 20, "fn": 4},
+      "carry_place": {"positive_labels": 15, "tp": 7, "fp": 2, "fn": 8},
+      "reach_exit": {"positive_labels": 32, "tp": 2, "fp": 0, "fn": 30},
+      "total": {"positive_labels": 92, "tp": 50, "fp": 22, "fn": 42}
+    },
+    "comparison_to_unweighted_v2_progress": {
+      "use": "Recovers one approach-phase use label but adds four false positives; still misses the carry/place use row.",
+      "move_w": "No increased forward false positives overall (22 versus 24), but per-phase recall remains weak in carry/place (7/15) and exit (2/32).",
+      "mouse": "Stage-wise changes are mixed; see the replay artifact for full metrics."
+    }
+  },
+  "assessment": {
+    "verified": [
+      "The named-action weight override was applied only to use positives; training completed all six epochs.",
+      "On the one held-out teacher clip, one of two use labels was recovered, with four false activations; the carry/place use label remained missed.",
+      "Global move_w false positives did not increase relative to the unweighted progress model on this clip."
+    ],
+    "not_established": [
+      "Reliable pickup/use timing, learned manipulation, placement, full solve, live control, or independent generalization.",
+      "Whether the four approach-phase false activations are harmless or disrupt gameplay."
+    ],
+    "decision": "Keep the checkpoint research-only. This is a limited offline signal, not enough evidence for live policy execution. The next useful learning step should add interaction-rich independent validation or explicitly target the carry/place interaction label; do not repeat broad class reweighting."
+  }
+}

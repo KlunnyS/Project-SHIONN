@@ -1,0 +1,15 @@
+{
+  "kind": "shionn_expert_source_review_v1",
+  "source": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/expert_oracle_20261117/sources_pending/goal_reached/episode_20261117_112506_882662",
+  "source_manifest_sha256": "17eb1201b7ec0d7cadd4ccbd88bf6942884ebac3ce0f82a42a877a8f309567c9",
+  "frames": 320,
+  "source_duration_seconds": 13.333333333333334,
+  "capture_valid": true,
+  "outcome": "goal_reached",
+  "source_validator": "load_source via plan-only run_expert_replay.py passed",
+  "visual_review": "Decoded320frames, inspected2second-spaced contact sheet and final frame: spawn, approach, stairs, exit corridor. Not a live replay result.",
+  "training_approved": false,
+  "live_replay_performed": false,
+  "maximum_action_seconds_per_attempt": 14.833333333333334,
+  "next_action": "User executes raw-first wrapper; binned gated on raw completion."
+}

@@ -24,7 +24,7 @@ interpreter and call scripts from the repository root.
 For the separate CUDA environment, first install the project runtime
 dependencies with the provided setup script, then use `./run_gpu.sh` (or its
 Fish/Windows counterpart). See the script comments and project
-[training runbook](../../docs/TRAINING_RUNBOOK.md) for hardware-specific
+[training runbook](../docs/TRAINING_RUNBOOK.md) for hardware-specific
 environment details.
 
 ## Pages

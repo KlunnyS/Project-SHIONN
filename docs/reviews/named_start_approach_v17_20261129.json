@@ -1,0 +1,135 @@
+{
+  "schema": "shionn_named_start_approach_review_v1",
+  "date_utc": "2026-11-29",
+  "purpose": "Check whether the repeated BSP-pinned named start permits screenshot-guided approach to the cube before preparing a human full-manipulation validation.",
+  "scope": {
+    "map": "shionn_cube_button_v1",
+    "registered_start_id": "cube_floor_y697_yaw270_v7",
+    "registered_start_position": [
+      320.0,
+      697.778564,
+      64.03125
+    ],
+    "registered_start_angles": [
+      0.143022,
+      270.0,
+      0.0
+    ],
+    "registered_start_config": "/home/user/Documents/GitHub/Project-SHIONN/configs/cube_approach_starts_v8.json",
+    "registered_start_config_sha256": "e2ba46ea1c271bd68cecc52eedc5ff6d0ffd1baab12fa77ddb779a6ab397df0e",
+    "map_bsp_path": "/mnt/game-main/SteamLibrary/steamapps/common/Portal 2/portal2/maps/shionn_cube_button_v1.bsp",
+    "map_bsp_sha256": "d60fee0165612e5d38d10e06430e591aaa4fcbfe13c014a5ca72da5e724f7360",
+    "map_bsp_hash_status": "matched",
+    "checkpoint": "docs/local/puzzle-first-completion-k3mUjQ/pilot.pt",
+    "checkpoint_sha256": "e6f34e08025e4b06fd4f5a565bd030cb30c15e68e8ae895a1394e45cc3540b46",
+    "execution_manifest_sha256": "68b7e70cf1c080484fad49696ad29da0c4e11edd48bdc6f24021812480a686d1",
+    "frozen_reference_manifest_sha256": "5dd3ebf58d880b1c2d27e2038be164f9eea9bdb7aba2f525e4fd30a5f6d6ae9f"
+  },
+  "command": [
+    ".venv/bin/python",
+    "-m",
+    "scripts.diagnostics.run_registered_start_teacher",
+    "--start-config",
+    "configs/cube_approach_starts_v8.json",
+    "--registered-start",
+    "cube_floor_y697_yaw270_v7",
+    "--map-bsp",
+    "/mnt/game-main/SteamLibrary/steamapps/common/Portal 2/portal2/maps/shionn_cube_button_v1.bsp",
+    "--map",
+    "shionn_cube_button_v1",
+    "--no-launch",
+    "--checkpoint",
+    "docs/local/puzzle-first-completion-k3mUjQ/pilot.pt",
+    "--device",
+    "cpu",
+    "--cube-approach",
+    "docs/local/puzzle-first-completion-k3mUjQ/pilot.pt",
+    "--cube-sustained",
+    "--cube-door-start",
+    "--virtual-policy-input",
+    "--keep-focused",
+    "--mouse-preflight",
+    "--hyprland-focus-guard",
+    "--hyprland-confine-pointer",
+    "--max-seconds",
+    "10",
+    "--record-video",
+    "--log-actions",
+    "--recording-dir",
+    "model_attempts/named_start_approach_v17",
+    "--log-file",
+    "model_attempts/named_start_approach_v17/attempt.jsonl",
+    "--output",
+    "DP-1"
+  ],
+  "result": {
+    "attempt_id": "attempt_20261129_192432_563154",
+    "policy": "SustainedCubeApproach",
+    "policy_source_sha256": {
+      "run_imitation.py": "4e42beb5f38bb9b3381ef5fe8c26add0f292f83cd73f2cc44f642a6db72046a2",
+      "models/imitation/cube_approach.py": "eee946fb901d9261dbe45484118c21da9899f8518e1d20f55754c7945ca524fa",
+      "models/imitation/cube_pickup.py": "d842483865a3694d20044749bc73a5e775b136f2d987b4b4d86f5c8b34684c87",
+      "models/imitation/cube_carry.py": "3c22b0aa5cfd5581e485e903211c5ab19abc8fffede81345adf465f488b01ecc",
+      "models/imitation/cube_heatmap.py": "bf1b7fc734e1c23ba9c2fc817cc55e7dfeb8c0faa5acd2b0b714bea89c49638e",
+      "models/imitation/puzzle_landmarks.py": "7072c61e82f8859cc7c9eff22c8e3a9b5f171114b479d0cbacc958a5fcea968f"
+    },
+    "capture": {
+      "output": "DP-1",
+      "width": 1920,
+      "height": 1080,
+      "fps": 24.0,
+      "model_fps": 24.0,
+      "decision_interval_ticks": 1,
+      "mouse_repeat_semantics": "per_control_tick_delta",
+      "frame_timestamp": "complete_raw_frame_received_in_python",
+      "frame_timing_version": 1
+    },
+    "policy_ticks": 59,
+    "elapsed_policy_seconds": 2.446272647001024,
+    "forward_updates": 16,
+    "stop_reason": "pickup_alignment_candidate",
+    "last_cube_candidate": {
+      "confidence": 0.6119605898857117,
+      "x": 0.55,
+      "y": 0.7333333333333333,
+      "width": 0.046831607818603516,
+      "ring_area": 563
+    },
+    "screenshot_pickup_confirmed": false,
+    "pickup_event_logged": false,
+    "mouse_preflight": "passed",
+    "focus_losses": 0,
+    "injection_failures": 0,
+    "visual_review": "Initial frame shows cube and red pressure plate from the named start. Final frame shows the cube close to the player and still on the floor; the pressure plate remains visible. The candidate reached pickup_alignment_candidate, but no pickup or physical interaction was attempted."
+  },
+  "cleanup": {
+    "status": "verified",
+    "main_menu_cleanup": {
+      "status": "verified",
+      "command_sent": true,
+      "verification": "Source confirmed a local-server disconnect or existing menu state",
+      "output_tail": "Attempting to pack entities on server with invalid local client state. Probably a result of VXConsole or con commands. Aborting SV_ComputeClientPacks.\r\nDropped KlunnyS from server (Server shutting down)\r\n"
+    },
+    "cleanup_failures": {},
+    "main_menu_screenshot": "model_attempts/named_start_approach_v17/main-menu.png"
+  },
+  "assets": {
+    "attempt_log": "model_attempts/named_start_approach_v17/attempt.jsonl",
+    "attempt_log_sha256": "686fc6cb601907ea0b5891d6d0a336a34e17111dbe2d7326069d8e1e4a396d8b",
+    "video": "model_attempts/named_start_approach_v17/attempt_20261129_192432_563154.mp4",
+    "video_sha256": "28467af1cd65b23124a62ea2b7847337d171fd210692490da2ee39a47d2e7bb7",
+    "cleanup_json": "model_attempts/named_start_approach_v17/cleanup.json",
+    "cleanup_json_sha256": "0b0a6a615b91d37b4a1f31b3678f7c71f06b76fcc9c33a7b5ca774f934629f6e",
+    "main_menu_screenshot_sha256": "6a7c82b7c8adef688d194bcf44e564466e188176a166b2293e073734540b2b50"
+  },
+  "assessment": {
+    "verified": "This BSP-pinned pose supports a short screenshot-guided approach to the cube without focus or input failures. Portal 2 returned to its main menu and stayed running.",
+    "not_established": [
+      "Collision clearance at the initial pose.",
+      "Cube pickup or hand reachability from this pose.",
+      "Button placement, activation, or full puzzle completion.",
+      "Start eligibility for automated data collection."
+    ],
+    "next_action": "Locate the user-reported completed human recording; do not issue a duplicate recording assignment. Review its integrity and use it as held-out validation only if its provenance and capture pass."
+  }
+}

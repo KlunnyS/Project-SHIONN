@@ -1,0 +1,1036 @@
+{
+  "schema": "shionn_action_alignment_diagnostic_v1",
+  "offset_definition": "image[t] -> action[t+k]",
+  "selected_training_offset": null,
+  "live_submission_latency": [
+    {
+      "path": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/sequences/model_fps_24_screen/sequence_20261112_132348_971872/001_deployed_dataset_test1_r1/attempt_20261112_132406_225126.jsonl",
+      "sha256": "1e38fd3571f3ea5b3a2aef3107738cbfe8b27ed02510bfc45753f5d8e2e4990c",
+      "latency": {
+        "all_applied": {
+          "applied_ticks": 1410,
+          "missing_timestamps": 0,
+          "sample_to_submission_ms": {
+            "median": 17.073910499959766,
+            "p95": 22.107658950022824,
+            "maximum": 1292.9679090000263
+          },
+          "receipt_to_submission_ms": {
+            "median": 36.5957400000525,
+            "p95": 41.057964550037696,
+            "maximum": 1310.845693000033
+          }
+        },
+        "after_first_three_applied": {
+          "applied_ticks": 1407,
+          "missing_timestamps": 0,
+          "sample_to_submission_ms": {
+            "median": 17.07217499995295,
+            "p95": 22.063660000048912,
+            "maximum": 32.525474000067334
+          },
+          "receipt_to_submission_ms": {
+            "median": 36.593815000060204,
+            "p95": 41.02308830002812,
+            "maximum": 50.13563800002885
+          }
+        }
+      }
+    },
+    {
+      "path": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/sequences/model_fps_24_screen/sequence_20261112_132348_971872/002_deployed_dataset_test11_r1/attempt_20261112_132525_920697.jsonl",
+      "sha256": "0591d51c6059e4408a7f5f70dd9c15576bd950a77d6d2a8c8c12de73d6f07dd6",
+      "latency": {
+        "all_applied": {
+          "applied_ticks": 1440,
+          "missing_timestamps": 0,
+          "sample_to_submission_ms": {
+            "median": 21.07747399998061,
+            "p95": 27.88274175004517,
+            "maximum": 43.891438000173366
+          },
+          "receipt_to_submission_ms": {
+            "median": 44.05131550004171,
+            "p95": 51.95804424993184,
+            "maximum": 90.16804799989586
+          }
+        },
+        "after_first_three_applied": {
+          "applied_ticks": 1437,
+          "missing_timestamps": 0,
+          "sample_to_submission_ms": {
+            "median": 21.08352499999455,
+            "p95": 27.872385399996347,
+            "maximum": 43.891438000173366
+          },
+          "receipt_to_submission_ms": {
+            "median": 44.04756200005977,
+            "p95": 51.94562500005304,
+            "maximum": 90.16804799989586
+          }
+        }
+      }
+    },
+    {
+      "path": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/sequences/model_fps_24_screen/sequence_20261112_132348_971872/003_deployed_dataset_test12_r1/attempt_20261112_132645_366650.jsonl",
+      "sha256": "4f08c02b03e69e776fc0fd512d906e3db2936aad9dbc02fc14a2f6b4c1a7ef0b",
+      "latency": {
+        "all_applied": {
+          "applied_ticks": 148,
+          "missing_timestamps": 0,
+          "sample_to_submission_ms": {
+            "median": 23.25627849995726,
+            "p95": 28.198590499971488,
+            "maximum": 39.02160300003743
+          },
+          "receipt_to_submission_ms": {
+            "median": 55.39673549992585,
+            "p95": 62.505799699931686,
+            "maximum": 69.91762999996354
+          }
+        },
+        "after_first_three_applied": {
+          "applied_ticks": 145,
+          "missing_timestamps": 0,
+          "sample_to_submission_ms": {
+            "median": 23.317028000064965,
+            "p95": 28.242427999975913,
+            "maximum": 39.02160300003743
+          },
+          "receipt_to_submission_ms": {
+            "median": 55.3744829999232,
+            "p95": 62.509777399918676,
+            "maximum": 69.91762999996354
+          }
+        }
+      }
+    }
+  ],
+  "episodes": [
+    {
+      "episode": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/timing_check_20261102/timeout/episode_20261102_211109_841589",
+      "actions_sha256": "53439fa60f6c7795c2c140f41387a30e35cce41bfb496fd353cf5ab6ed161fe0",
+      "video_sha256": "3fa59fe9d18f2fcd2bdfddd83422ddca78ad2e32702da4589c39354a3d69c990",
+      "rows": 481,
+      "timing": {
+        "rows": 481,
+        "window_relationships": {
+          "unknown_initial_window": 1,
+          "discard_boundary": 0,
+          "receipt_inside_action_window": 475,
+          "receipt_before_action_window": 5,
+          "receipt_after_action_window": 0,
+          "reset_boundary_uncertain": 0
+        },
+        "median_receive_to_snapshot_ms": 11.720238995621912,
+        "median_receive_age_ms": 11.755608997191302,
+        "max_receive_age_ms": 51.67875099868979,
+        "limits": [
+          "Mouse labels sum events across a reset-to-reset interval; events cannot be split retrospectively",
+          "Held/latched keyboard state is not the same quantity as interval mouse displacement",
+          "Receive time is not capture exposure; event timestamps and engine latency are unobserved",
+          "No fixed future label shift is selected or validated by this report"
+        ]
+      },
+      "candidate_intervals": {
+        "0": {
+          "available_intervals": 480,
+          "median_possible_interval_start_ms": -41.685901502205525,
+          "median_possible_interval_end_ms": -0.0024700020730961114,
+          "median_possible_interval_start_after_receipt_ms": -29.943437501060544,
+          "median_possible_interval_end_after_receipt_ms": 11.747624499548692,
+          "fully_after_receipt_intervals": 5,
+          "fully_after_sample_intervals": 0,
+          "fully_before_sample_intervals": 480
+        },
+        "1": {
+          "available_intervals": 480,
+          "median_possible_interval_start_ms": -0.01993000114453025,
+          "median_possible_interval_end_ms": 41.66381950562936,
+          "median_possible_interval_start_after_receipt_ms": 11.718938996637007,
+          "median_possible_interval_end_after_receipt_ms": 53.389830001833616,
+          "fully_after_receipt_intervals": 480,
+          "fully_after_sample_intervals": 0,
+          "fully_before_sample_intervals": 0
+        },
+        "2": {
+          "available_intervals": 479,
+          "median_possible_interval_start_ms": 41.645776997029316,
+          "median_possible_interval_end_ms": 83.33158800087404,
+          "median_possible_interval_start_after_receipt_ms": 53.38888699770905,
+          "median_possible_interval_end_after_receipt_ms": 95.06596600112971,
+          "fully_after_receipt_intervals": 479,
+          "fully_after_sample_intervals": 479,
+          "fully_before_sample_intervals": 0
+        }
+      },
+      "comparisons": {
+        "candidate_label_correlations_response_proxy_only": {
+          "0": {
+            "common_observation_rows": 478,
+            "incoming_horizontal_flow_vs_mouse_dx_correlation": 0.8944222761173776,
+            "incoming_flow_magnitude_vs_W_correlation": null
+          },
+          "1": {
+            "common_observation_rows": 478,
+            "incoming_horizontal_flow_vs_mouse_dx_correlation": 0.860308566467022,
+            "incoming_flow_magnitude_vs_W_correlation": null
+          },
+          "2": {
+            "common_observation_rows": 478,
+            "incoming_horizontal_flow_vs_mouse_dx_correlation": 0.8190523147869915,
+            "incoming_flow_magnitude_vs_W_correlation": null
+          }
+        },
+        "input_to_visible_response_lag_rows": {
+          "0": {
+            "common_input_rows": 458,
+            "input_dx_vs_later_horizontal_motion_correlation": 0.9139007769432975
+          },
+          "1": {
+            "common_input_rows": 458,
+            "input_dx_vs_later_horizontal_motion_correlation": 0.9378337838514351
+          },
+          "2": {
+            "common_input_rows": 458,
+            "input_dx_vs_later_horizontal_motion_correlation": 0.9445193136206785
+          },
+          "3": {
+            "common_input_rows": 458,
+            "input_dx_vs_later_horizontal_motion_correlation": 0.9217863511972089
+          },
+          "4": {
+            "common_input_rows": 458,
+            "input_dx_vs_later_horizontal_motion_correlation": 0.8940072601920095
+          }
+        }
+      },
+      "action_change_boundaries": [
+        {
+          "row": 28,
+          "changes": [
+            "mouse_dx onset >=5"
+          ]
+        },
+        {
+          "row": 53,
+          "changes": [
+            "mouse_dx stopping <5"
+          ]
+        },
+        {
+          "row": 127,
+          "changes": [
+            "mouse_dx onset >=5"
+          ]
+        },
+        {
+          "row": 130,
+          "changes": [
+            "mouse_dy reversal"
+          ]
+        },
+        {
+          "row": 164,
+          "changes": [
+            "mouse_dx stopping <5"
+          ]
+        },
+        {
+          "row": 228,
+          "changes": [
+            "mouse_dx onset >=5"
+          ]
+        },
+        {
+          "row": 234,
+          "changes": [
+            "mouse_dy reversal"
+          ]
+        },
+        {
+          "row": 264,
+          "changes": [
+            "mouse_dx stopping <5"
+          ]
+        },
+        {
+          "row": 330,
+          "changes": [
+            "mouse_dx onset >=5"
+          ]
+        },
+        {
+          "row": 331,
+          "changes": [
+            "mouse_dy reversal"
+          ]
+        },
+        {
+          "row": 333,
+          "changes": [
+            "mouse_dy onset >=5"
+          ]
+        },
+        {
+          "row": 336,
+          "changes": [
+            "mouse_dy stopping <5"
+          ]
+        },
+        {
+          "row": 361,
+          "changes": [
+            "mouse_dx stopping <5"
+          ]
+        },
+        {
+          "row": 426,
+          "changes": [
+            "mouse_dx onset >=5"
+          ]
+        },
+        {
+          "row": 429,
+          "changes": [
+            "mouse_dy reversal"
+          ]
+        },
+        {
+          "row": 434,
+          "changes": [
+            "mouse_dy onset >=5"
+          ]
+        },
+        {
+          "row": 439,
+          "changes": [
+            "mouse_dy stopping <5"
+          ]
+        },
+        {
+          "row": 442,
+          "changes": [
+            "mouse_dy reversal"
+          ]
+        },
+        {
+          "row": 460,
+          "changes": [
+            "mouse_dx stopping <5"
+          ]
+        }
+      ]
+    },
+    {
+      "episode": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/goal_navigation_pending/two_waypoint/waypoint_A/waypoint_reached/episode_20261115_131841_738444",
+      "actions_sha256": "9d53ef5f7bef998e6786f74cd5e69eb60c80172f2867091b0726c72f5696ad77",
+      "video_sha256": "c259d21e6b66f8d199ec56941b6e5269fa2ec5ba8c42df27aba79bce47c3d260",
+      "rows": 177,
+      "timing": {
+        "rows": 177,
+        "window_relationships": {
+          "unknown_initial_window": 1,
+          "discard_boundary": 0,
+          "receipt_inside_action_window": 176,
+          "receipt_before_action_window": 0,
+          "receipt_after_action_window": 0,
+          "reset_boundary_uncertain": 0
+        },
+        "median_receive_to_snapshot_ms": 27.829575999930967,
+        "median_receive_age_ms": 27.848355999594787,
+        "max_receive_age_ms": 36.39909500088834,
+        "limits": [
+          "Mouse labels sum events across a reset-to-reset interval; events cannot be split retrospectively",
+          "Held/latched keyboard state is not the same quantity as interval mouse displacement",
+          "Receive time is not capture exposure; event timestamps and engine latency are unobserved",
+          "No fixed future label shift is selected or validated by this report"
+        ]
+      },
+      "candidate_intervals": {
+        "0": {
+          "available_intervals": 176,
+          "median_possible_interval_start_ms": -41.68556950025959,
+          "median_possible_interval_end_ms": -0.0015799987522768788,
+          "median_possible_interval_start_after_receipt_ms": -13.881538499845192,
+          "median_possible_interval_end_after_receipt_ms": 27.816075999908207,
+          "fully_after_receipt_intervals": 0,
+          "fully_after_sample_intervals": 0,
+          "fully_before_sample_intervals": 176
+        },
+        "1": {
+          "available_intervals": 176,
+          "median_possible_interval_start_ms": -0.0189200000022538,
+          "median_possible_interval_end_ms": 41.66547450040525,
+          "median_possible_interval_start_after_receipt_ms": 27.800335999927483,
+          "median_possible_interval_end_after_receipt_ms": 69.51516599929164,
+          "fully_after_receipt_intervals": 176,
+          "fully_after_sample_intervals": 0,
+          "fully_before_sample_intervals": 0
+        },
+        "2": {
+          "available_intervals": 175,
+          "median_possible_interval_start_ms": 41.64889499952551,
+          "median_possible_interval_end_ms": 83.33054000104312,
+          "median_possible_interval_start_after_receipt_ms": 69.50322099874029,
+          "median_possible_interval_end_after_receipt_ms": 111.20617600136029,
+          "fully_after_receipt_intervals": 175,
+          "fully_after_sample_intervals": 175,
+          "fully_before_sample_intervals": 0
+        }
+      },
+      "comparisons": {
+        "candidate_label_correlations_response_proxy_only": {
+          "0": {
+            "common_observation_rows": 174,
+            "incoming_horizontal_flow_vs_mouse_dx_correlation": 0.6404243555460146,
+            "incoming_flow_magnitude_vs_W_correlation": 0.6416307658524164
+          },
+          "1": {
+            "common_observation_rows": 174,
+            "incoming_horizontal_flow_vs_mouse_dx_correlation": 0.5306428522860985,
+            "incoming_flow_magnitude_vs_W_correlation": 0.627054192750762
+          },
+          "2": {
+            "common_observation_rows": 174,
+            "incoming_horizontal_flow_vs_mouse_dx_correlation": 0.48085021313859627,
+            "incoming_flow_magnitude_vs_W_correlation": 0.6097493831170557
+          }
+        },
+        "input_to_visible_response_lag_rows": {
+          "0": {
+            "common_input_rows": 106,
+            "input_dx_vs_later_horizontal_motion_correlation": null
+          },
+          "1": {
+            "common_input_rows": 106,
+            "input_dx_vs_later_horizontal_motion_correlation": null
+          },
+          "2": {
+            "common_input_rows": 106,
+            "input_dx_vs_later_horizontal_motion_correlation": null
+          },
+          "3": {
+            "common_input_rows": 106,
+            "input_dx_vs_later_horizontal_motion_correlation": null
+          },
+          "4": {
+            "common_input_rows": 106,
+            "input_dx_vs_later_horizontal_motion_correlation": null
+          }
+        }
+      },
+      "action_change_boundaries": [
+        {
+          "row": 111,
+          "changes": [
+            "W press/latched"
+          ]
+        },
+        {
+          "row": 131,
+          "changes": [
+            "mouse_dx onset >=5",
+            "mouse_dy onset >=5"
+          ]
+        },
+        {
+          "row": 135,
+          "changes": [
+            "mouse_dy stopping <5"
+          ]
+        },
+        {
+          "row": 136,
+          "changes": [
+            "mouse_dy reversal"
+          ]
+        },
+        {
+          "row": 137,
+          "changes": [
+            "mouse_dy onset >=5"
+          ]
+        },
+        {
+          "row": 139,
+          "changes": [
+            "mouse_dy stopping <5"
+          ]
+        },
+        {
+          "row": 147,
+          "changes": [
+            "mouse_dx stopping <5"
+          ]
+        },
+        {
+          "row": 156,
+          "changes": [
+            "mouse_dx onset >=5"
+          ]
+        },
+        {
+          "row": 158,
+          "changes": [
+            "mouse_dx stopping <5"
+          ]
+        },
+        {
+          "row": 160,
+          "changes": [
+            "mouse_dx onset >=5"
+          ]
+        },
+        {
+          "row": 167,
+          "changes": [
+            "mouse_dy onset >=5"
+          ]
+        },
+        {
+          "row": 168,
+          "changes": [
+            "mouse_dy stopping <5"
+          ]
+        },
+        {
+          "row": 174,
+          "changes": [
+            "W release"
+          ]
+        }
+      ]
+    },
+    {
+      "episode": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/goal_navigation_pending/two_waypoint/waypoint_B/waypoint_reached/episode_20261115_132007_546665",
+      "actions_sha256": "b17b9e3a587e26f1f0a172310f04f27c4a32964256906283dd5376a5f28b0c10",
+      "video_sha256": "d41e96d911e92e7a65283f50e734a80016f3e3fb42aed74af303642801817f1f",
+      "rows": 104,
+      "timing": {
+        "rows": 104,
+        "window_relationships": {
+          "unknown_initial_window": 1,
+          "discard_boundary": 0,
+          "receipt_inside_action_window": 103,
+          "receipt_before_action_window": 0,
+          "receipt_after_action_window": 0,
+          "reset_boundary_uncertain": 0
+        },
+        "median_receive_to_snapshot_ms": 20.830598000429745,
+        "median_receive_age_ms": 20.85079300104553,
+        "max_receive_age_ms": 36.498675999609986,
+        "limits": [
+          "Mouse labels sum events across a reset-to-reset interval; events cannot be split retrospectively",
+          "Held/latched keyboard state is not the same quantity as interval mouse displacement",
+          "Receive time is not capture exposure; event timestamps and engine latency are unobserved",
+          "No fixed future label shift is selected or validated by this report"
+        ]
+      },
+      "candidate_intervals": {
+        "0": {
+          "available_intervals": 103,
+          "median_possible_interval_start_ms": -41.68374500113714,
+          "median_possible_interval_end_ms": -0.0017099991964641958,
+          "median_possible_interval_start_after_receipt_ms": -20.701748000647058,
+          "median_possible_interval_end_after_receipt_ms": 20.860818000073778,
+          "fully_after_receipt_intervals": 0,
+          "fully_after_sample_intervals": 0,
+          "fully_before_sample_intervals": 103
+        },
+        "1": {
+          "available_intervals": 103,
+          "median_possible_interval_start_ms": -0.021819998437422328,
+          "median_possible_interval_end_ms": 41.66397599874472,
+          "median_possible_interval_start_after_receipt_ms": 20.824088000154006,
+          "median_possible_interval_end_after_receipt_ms": 62.72682300004817,
+          "fully_after_receipt_intervals": 103,
+          "fully_after_sample_intervals": 0,
+          "fully_before_sample_intervals": 0
+        },
+        "2": {
+          "available_intervals": 102,
+          "median_possible_interval_start_ms": 41.640125999947486,
+          "median_possible_interval_end_ms": 83.32952099954127,
+          "median_possible_interval_start_after_receipt_ms": 62.682013000085135,
+          "median_possible_interval_end_after_receipt_ms": 104.2322540006353,
+          "fully_after_receipt_intervals": 102,
+          "fully_after_sample_intervals": 102,
+          "fully_before_sample_intervals": 0
+        }
+      },
+      "comparisons": {
+        "candidate_label_correlations_response_proxy_only": {
+          "0": {
+            "common_observation_rows": 101,
+            "incoming_horizontal_flow_vs_mouse_dx_correlation": 0.7040979841944444,
+            "incoming_flow_magnitude_vs_W_correlation": 0.42283371247777957
+          },
+          "1": {
+            "common_observation_rows": 101,
+            "incoming_horizontal_flow_vs_mouse_dx_correlation": 0.7152515376912706,
+            "incoming_flow_magnitude_vs_W_correlation": 0.38686370023612004
+          },
+          "2": {
+            "common_observation_rows": 101,
+            "incoming_horizontal_flow_vs_mouse_dx_correlation": 0.7097808132172801,
+            "incoming_flow_magnitude_vs_W_correlation": 0.3717783268636624
+          }
+        },
+        "input_to_visible_response_lag_rows": {
+          "0": {
+            "common_input_rows": 24,
+            "input_dx_vs_later_horizontal_motion_correlation": null
+          },
+          "1": {
+            "common_input_rows": 24,
+            "input_dx_vs_later_horizontal_motion_correlation": null
+          },
+          "2": {
+            "common_input_rows": 24,
+            "input_dx_vs_later_horizontal_motion_correlation": null
+          },
+          "3": {
+            "common_input_rows": 24,
+            "input_dx_vs_later_horizontal_motion_correlation": null
+          },
+          "4": {
+            "common_input_rows": 24,
+            "input_dx_vs_later_horizontal_motion_correlation": null
+          }
+        }
+      },
+      "action_change_boundaries": [
+        {
+          "row": 29,
+          "changes": [
+            "W press/latched"
+          ]
+        },
+        {
+          "row": 44,
+          "changes": [
+            "mouse_dx onset >=5",
+            "mouse_dy onset >=5"
+          ]
+        },
+        {
+          "row": 46,
+          "changes": [
+            "mouse_dy stopping <5"
+          ]
+        },
+        {
+          "row": 48,
+          "changes": [
+            "mouse_dy onset >=5"
+          ]
+        },
+        {
+          "row": 49,
+          "changes": [
+            "mouse_dy stopping <5"
+          ]
+        },
+        {
+          "row": 55,
+          "changes": [
+            "mouse_dy onset >=5"
+          ]
+        },
+        {
+          "row": 63,
+          "changes": [
+            "mouse_dx stopping <5",
+            "mouse_dy stopping <5"
+          ]
+        },
+        {
+          "row": 83,
+          "changes": [
+            "mouse_dx onset >=5"
+          ]
+        },
+        {
+          "row": 84,
+          "changes": [
+            "mouse_dy onset >=5"
+          ]
+        },
+        {
+          "row": 85,
+          "changes": [
+            "mouse_dy stopping <5"
+          ]
+        },
+        {
+          "row": 86,
+          "changes": [
+            "mouse_dy onset >=5"
+          ]
+        },
+        {
+          "row": 87,
+          "changes": [
+            "mouse_dy stopping <5"
+          ]
+        },
+        {
+          "row": 92,
+          "changes": [
+            "mouse_dy onset >=5"
+          ]
+        },
+        {
+          "row": 93,
+          "changes": [
+            "W release",
+            "mouse_dy stopping <5"
+          ]
+        },
+        {
+          "row": 100,
+          "changes": [
+            "mouse_dy onset >=5"
+          ]
+        },
+        {
+          "row": 101,
+          "changes": [
+            "mouse_dy stopping <5"
+          ]
+        },
+        {
+          "row": 103,
+          "changes": [
+            "W press/latched"
+          ]
+        }
+      ]
+    },
+    {
+      "episode": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/goal_navigation_pending/interior_01/waypoint_A/waypoint_reached/episode_20261115_140242_169324",
+      "actions_sha256": "1cad5517f5365987522b62deb7ac522523d182d92629a8ba784030cc9312ff00",
+      "video_sha256": "e3877b1166c29fe922138fc66578251763ad6007277c3ad79e999f52fd957a2d",
+      "rows": 84,
+      "timing": {
+        "rows": 84,
+        "window_relationships": {
+          "unknown_initial_window": 1,
+          "discard_boundary": 0,
+          "receipt_inside_action_window": 83,
+          "receipt_before_action_window": 0,
+          "receipt_after_action_window": 0,
+          "reset_boundary_uncertain": 0
+        },
+        "median_receive_to_snapshot_ms": 23.77027199963777,
+        "median_receive_age_ms": 23.796221999873524,
+        "max_receive_age_ms": 37.41839800022717,
+        "limits": [
+          "Mouse labels sum events across a reset-to-reset interval; events cannot be split retrospectively",
+          "Held/latched keyboard state is not the same quantity as interval mouse displacement",
+          "Receive time is not capture exposure; event timestamps and engine latency are unobserved",
+          "No fixed future label shift is selected or validated by this report"
+        ]
+      },
+      "candidate_intervals": {
+        "0": {
+          "available_intervals": 83,
+          "median_possible_interval_start_ms": -41.69052100041881,
+          "median_possible_interval_end_ms": -0.0018499995348975062,
+          "median_possible_interval_start_after_receipt_ms": -17.49259899952449,
+          "median_possible_interval_end_after_receipt_ms": 23.796351999408216,
+          "fully_after_receipt_intervals": 0,
+          "fully_after_sample_intervals": 0,
+          "fully_before_sample_intervals": 83
+        },
+        "1": {
+          "available_intervals": 83,
+          "median_possible_interval_start_ms": -0.02055999902950134,
+          "median_possible_interval_end_ms": 41.667920999316266,
+          "median_possible_interval_start_after_receipt_ms": 23.759812000207603,
+          "median_possible_interval_end_after_receipt_ms": 65.86556300135271,
+          "fully_after_receipt_intervals": 83,
+          "fully_after_sample_intervals": 0,
+          "fully_before_sample_intervals": 0
+        },
+        "2": {
+          "available_intervals": 82,
+          "median_possible_interval_start_ms": 41.650900999229634,
+          "median_possible_interval_end_ms": 83.33457150092727,
+          "median_possible_interval_start_after_receipt_ms": 65.90384300034202,
+          "median_possible_interval_end_after_receipt_ms": 107.09770399989793,
+          "fully_after_receipt_intervals": 82,
+          "fully_after_sample_intervals": 82,
+          "fully_before_sample_intervals": 0
+        }
+      },
+      "comparisons": {
+        "candidate_label_correlations_response_proxy_only": {
+          "0": {
+            "common_observation_rows": 81,
+            "incoming_horizontal_flow_vs_mouse_dx_correlation": 0.6956971366904636,
+            "incoming_flow_magnitude_vs_W_correlation": 0.5210583538644896
+          },
+          "1": {
+            "common_observation_rows": 81,
+            "incoming_horizontal_flow_vs_mouse_dx_correlation": 0.685888940200259,
+            "incoming_flow_magnitude_vs_W_correlation": 0.49353198205568793
+          },
+          "2": {
+            "common_observation_rows": 81,
+            "incoming_horizontal_flow_vs_mouse_dx_correlation": 0.6888681361685632,
+            "incoming_flow_magnitude_vs_W_correlation": 0.4568375602520867
+          }
+        },
+        "input_to_visible_response_lag_rows": {
+          "0": {
+            "common_input_rows": 29,
+            "input_dx_vs_later_horizontal_motion_correlation": null
+          },
+          "1": {
+            "common_input_rows": 29,
+            "input_dx_vs_later_horizontal_motion_correlation": null
+          },
+          "2": {
+            "common_input_rows": 29,
+            "input_dx_vs_later_horizontal_motion_correlation": null
+          },
+          "3": {
+            "common_input_rows": 29,
+            "input_dx_vs_later_horizontal_motion_correlation": null
+          },
+          "4": {
+            "common_input_rows": 29,
+            "input_dx_vs_later_horizontal_motion_correlation": null
+          }
+        }
+      },
+      "action_change_boundaries": [
+        {
+          "row": 34,
+          "changes": [
+            "W press/latched"
+          ]
+        },
+        {
+          "row": 36,
+          "changes": [
+            "mouse_dx onset >=5"
+          ]
+        },
+        {
+          "row": 37,
+          "changes": [
+            "mouse_dy reversal"
+          ]
+        },
+        {
+          "row": 40,
+          "changes": [
+            "mouse_dy onset >=5"
+          ]
+        },
+        {
+          "row": 44,
+          "changes": [
+            "mouse_dy stopping <5"
+          ]
+        },
+        {
+          "row": 45,
+          "changes": [
+            "mouse_dy onset >=5"
+          ]
+        },
+        {
+          "row": 48,
+          "changes": [
+            "mouse_dy stopping <5"
+          ]
+        },
+        {
+          "row": 49,
+          "changes": [
+            "mouse_dx stopping <5"
+          ]
+        },
+        {
+          "row": 65,
+          "changes": [
+            "mouse_dx onset >=5"
+          ]
+        },
+        {
+          "row": 74,
+          "changes": [
+            "mouse_dy onset >=5"
+          ]
+        },
+        {
+          "row": 75,
+          "changes": [
+            "mouse_dy stopping <5"
+          ]
+        },
+        {
+          "row": 80,
+          "changes": [
+            "W release",
+            "mouse_dy onset >=5"
+          ]
+        }
+      ]
+    },
+    {
+      "episode": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/goal_navigation_pending/interior_01/waypoint_B/waypoint_reached/episode_20261115_140342_281564",
+      "actions_sha256": "131e4b58c0a817f87331b78e492ae0c1c9ea141183d62fa740da24ff22fda243",
+      "video_sha256": "10b23c2314edf9cd8933082862b6bbd73ad2c549eb159f799d95751e5cb55934",
+      "rows": 76,
+      "timing": {
+        "rows": 76,
+        "window_relationships": {
+          "unknown_initial_window": 1,
+          "discard_boundary": 0,
+          "receipt_inside_action_window": 75,
+          "receipt_before_action_window": 0,
+          "receipt_after_action_window": 0,
+          "reset_boundary_uncertain": 0
+        },
+        "median_receive_to_snapshot_ms": 11.69261499944696,
+        "median_receive_age_ms": 11.720869999408023,
+        "max_receive_age_ms": 23.27047100152413,
+        "limits": [
+          "Mouse labels sum events across a reset-to-reset interval; events cannot be split retrospectively",
+          "Held/latched keyboard state is not the same quantity as interval mouse displacement",
+          "Receive time is not capture exposure; event timestamps and engine latency are unobserved",
+          "No fixed future label shift is selected or validated by this report"
+        ]
+      },
+      "candidate_intervals": {
+        "0": {
+          "available_intervals": 75,
+          "median_possible_interval_start_ms": -41.68690799997421,
+          "median_possible_interval_end_ms": -0.0019499984773574397,
+          "median_possible_interval_start_after_receipt_ms": -29.962763001094572,
+          "median_possible_interval_end_after_receipt_ms": 11.701515000822837,
+          "fully_after_receipt_intervals": 0,
+          "fully_after_sample_intervals": 0,
+          "fully_before_sample_intervals": 75
+        },
+        "1": {
+          "available_intervals": 75,
+          "median_possible_interval_start_ms": -0.019989998691016808,
+          "median_possible_interval_end_ms": 41.66637799971795,
+          "median_possible_interval_start_after_receipt_ms": 11.675604999254574,
+          "median_possible_interval_end_after_receipt_ms": 53.319142998589086,
+          "fully_after_receipt_intervals": 75,
+          "fully_after_sample_intervals": 0,
+          "fully_before_sample_intervals": 0
+        },
+        "2": {
+          "available_intervals": 74,
+          "median_possible_interval_start_ms": 41.647282999292656,
+          "median_possible_interval_end_ms": 83.33181650050392,
+          "median_possible_interval_start_after_receipt_ms": 53.305462999560405,
+          "median_possible_interval_end_after_receipt_ms": 95.00635200038232,
+          "fully_after_receipt_intervals": 74,
+          "fully_after_sample_intervals": 74,
+          "fully_before_sample_intervals": 0
+        }
+      },
+      "comparisons": {
+        "candidate_label_correlations_response_proxy_only": {
+          "0": {
+            "common_observation_rows": 73,
+            "incoming_horizontal_flow_vs_mouse_dx_correlation": 0.4921761642231634,
+            "incoming_flow_magnitude_vs_W_correlation": 0.4096266611523239
+          },
+          "1": {
+            "common_observation_rows": 73,
+            "incoming_horizontal_flow_vs_mouse_dx_correlation": 0.43099621970656393,
+            "incoming_flow_magnitude_vs_W_correlation": 0.39706001122750967
+          },
+          "2": {
+            "common_observation_rows": 73,
+            "incoming_horizontal_flow_vs_mouse_dx_correlation": 0.38302506789743934,
+            "incoming_flow_magnitude_vs_W_correlation": 0.3844600172008291
+          }
+        },
+        "input_to_visible_response_lag_rows": {
+          "0": {
+            "common_input_rows": 20,
+            "input_dx_vs_later_horizontal_motion_correlation": null
+          },
+          "1": {
+            "common_input_rows": 20,
+            "input_dx_vs_later_horizontal_motion_correlation": null
+          },
+          "2": {
+            "common_input_rows": 20,
+            "input_dx_vs_later_horizontal_motion_correlation": null
+          },
+          "3": {
+            "common_input_rows": 20,
+            "input_dx_vs_later_horizontal_motion_correlation": null
+          },
+          "4": {
+            "common_input_rows": 20,
+            "input_dx_vs_later_horizontal_motion_correlation": null
+          }
+        }
+      },
+      "action_change_boundaries": [
+        {
+          "row": 25,
+          "changes": [
+            "W press/latched"
+          ]
+        },
+        {
+          "row": 28,
+          "changes": [
+            "mouse_dx onset >=5",
+            "mouse_dy onset >=5"
+          ]
+        },
+        {
+          "row": 33,
+          "changes": [
+            "mouse_dy stopping <5"
+          ]
+        },
+        {
+          "row": 46,
+          "changes": [
+            "mouse_dx stopping <5"
+          ]
+        },
+        {
+          "row": 52,
+          "changes": [
+            "mouse_dx onset >=5"
+          ]
+        },
+        {
+          "row": 58,
+          "changes": [
+            "mouse_dx stopping <5"
+          ]
+        },
+        {
+          "row": 63,
+          "changes": [
+            "mouse_dx onset >=5"
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "No exact hardware event, render exposure or human perception timestamps",
+    "Optical flow measures incoming scene displacement, not intended future action",
+    "Keyboard held-or-latched labels are not instantaneous press/release times",
+    "No training, membership, cache or source-data changes"
+  ]
+}
