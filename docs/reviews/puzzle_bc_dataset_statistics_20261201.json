@@ -558,7 +558,7 @@
       "within_layout_start_variation": false
     }
   },
-  "decision": "Do not fit immediately. First collect a small targeted mini-batch spanning approach/pickup, carry/place, and interaction/recovery; retain session02 separately as development validation. Reassess after those data are reviewed.",
+  "decision": "Do not fit immediately. First collect and review the bounded 12-clip targeted mini-batch (4 approach/pickup, 4 carry/place, 4 interaction/recovery) and the separate Assignment A session02 held-out validation set. Do not wait to fill the full provisional 30-clip-per-skill campaign targets: after these first batches, verify action/event alignment and spatial coverage, then decide whether a bounded CNN/GRU fit is informative. The present single reused teacher validation episode cannot support reliable model selection.",
   "limitations": [
     "Action bursts do not identify successful pickup or placement events.",
     "No independent evaluation episodes are present in v3.",
@@ -626,5 +626,21 @@
     "new_session01": "One ordinary map start on each of dev01\u2013dev04; no within-layout start variation or capture-time BSP hashes.",
     "independent_evaluation": 0
   },
-  "action_distribution_semantics": "Binary action counts are positive ticks after leading-idle trimming. Mouse summaries report per-axis nonzero ticks, signed direction, observed label range, quantiles and frequent values; these are action labels, not semantic events."
+  "action_distribution_semantics": "Binary action counts are positive ticks after leading-idle trimming. Mouse summaries report per-axis nonzero ticks, signed direction, observed label range, quantiles and frequent values; these are action labels, not semantic events.",
+  "data_readiness_rationale": {
+    "why_four_complete_demos_alone_are_not_enough": "They add full-task order and four map labels but only 22 positive use ticks across eight spans, with no frame-level pickup/place success labels, no within-layout start variation, and no new validation data.",
+    "minimum_next_evidence_before_a_fit_decision": "Review the 12 targeted train-candidate clips and four separate session02 held-out demonstrations; register session02 as validation in a new full base-cache/split revision, not as a train-extra cache, because extra cache groups are train-only.",
+    "numeric_targets": "The provisional 30 approach/pickup and 30 carry/place clips are planning targets, not a prerequisite to the next bounded experiment. Reassess after the first mini-batch; do not collect near-identical repetitions just to fill the quotas."
+  },
+  "recording_command_validation": {
+    "date": "2026-12-01",
+    "method": "record_dataset.parse_args() and validate_args() offline; no Portal 2 process launched or contacted",
+    "validated_commands": 14,
+    "breakdown": {
+      "session02_four_map_invocation": 1,
+      "targeted_skill_one_map_invocations": 12,
+      "previously_assigned_named_start_candidate": 1
+    },
+    "note": "Validation proves CLI argument compatibility only, not media finalization, runtime readiness, or game cleanup."
+  }
 }

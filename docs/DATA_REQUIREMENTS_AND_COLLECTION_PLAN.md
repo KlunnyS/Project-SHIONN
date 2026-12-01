@@ -69,8 +69,12 @@ first map. Reuse the same explicit
 new ID when the human recording session changes. This prevents split logic from
 treating per-map processes as independent sessions.
 
-Assignment A and the earlier Assignment B command templates were parsed and
-passed `validate_args()` on 2026-11-30, including explicit session IDs. The
+Assignment A session02 and all 12 one-map Assignment B command combinations
+were parsed and passed `validate_args()` offline on 2026-12-01, including
+explicit session IDs and category durations. The already assigned named-start
+candidate command also passes argument validation. These checks do not launch or
+contact Portal 2 and do not verify runtime capture or cleanup. Earlier Assignment
+A and Assignment B templates passed the same argument check on 2026-11-30. The
 revised Assignment B command passes argument validation and offline smoke
 checks verify that focused `K` differs from ordinary interruption and that two
 focused clips reach the attempt cap. Actual media finalization and live capture
@@ -112,6 +116,15 @@ annotation-driven tuning:
   --collection-session-id human-complete-devval-s02 \
   --episodes-root model_attempts/human_complete_campaign_v1/session02
 ```
+
+After session02 is captured and reviewed, preprocess it into a new full base-cache
+revision and create a new split version that retains all prior entries and assigns
+the entire `human-complete-devval-s02` session to `validation`. Extra cache groups
+are train-only in the current split contract; do not pass these held-out clips as
+`--train-extra-cache-dir`. This creates session-held-out development validation
+on known layouts, not independent configuration evaluation. The four-map command
+was revalidated offline on 2026-12-01; validation proves argument compatibility
+only, not live capture or cleanup.
 
 #### Assignment A session 1 capture review — 2026-12-01
 
