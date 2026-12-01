@@ -3,6 +3,7 @@
 import json
 import tempfile
 import threading
+import time
 import unittest
 from contextlib import ExitStack
 from pathlib import Path
@@ -218,10 +219,15 @@ class SubmissionTest(unittest.TestCase):
 
 
 class RunnerIntegrationTest(unittest.TestCase):
+    def test_stale_replay_frame_is_rejected_before_submission(self):
+        with tempfile.TemporaryDirectory() as directory:
+            self.run_mocked(Path(directory), oracle_mode='goal', stale_replay_frame=True)
+
     def run_mocked(self, root, *, preflight=False, fail_preflight=False, lose_focus=False,
                    guarded=False, interrupt=False, confined=False, escape_pointer=False, shared_mouse=None,
                    frame_ids=None, post_settle=None, cancel_settle=False, lose_settle_focus=False, countdown=0,
-                   model_fps=None, control_ticks=2, oracle_mode=None):
+                   model_fps=None, control_ticks=2, oracle_mode=None, ownership_guard=False,
+                   stale_replay_frame=False):
         if oracle_mode:
             guarded=confined=preflight=True
         checkpoint = root / "best.pt"
@@ -232,6 +238,8 @@ class RunnerIntegrationTest(unittest.TestCase):
         if oracle_mode:
             argv += ['--expert-replay',str(root/'source'),'--output','test-output',
                      '--disable-chamber-timeout','--no-launch','--post-preflight-settle','3']
+        if ownership_guard:
+            argv += ['--replay-input-guard']
         if model_fps is not None:
             argv += ["--model-fps", str(model_fps)]
         if preflight:
@@ -243,11 +251,28 @@ class RunnerIntegrationTest(unittest.TestCase):
         if confined:
             argv += ["--hyprland-confine-pointer"]
         controller, policy, camera = Mock(), Mock(), Mock()
+        controller.stop_policy_actions.return_value = None
+        controller.release_policy_actions.return_value = True
+        controller.clear_replay_inputs.return_value = True
+        controller.close_virtual_input_devices.return_value = {
+            "mouse": "closed", "keyboard": "not_created",
+        }
+        controller.disconnect.return_value = None
         if shared_mouse is not None:
+            controller.ui = shared_mouse
+            controller.close_virtual_input_devices.side_effect = (
+                lambda **kwargs: Portal2Controller.close_virtual_input_devices(
+                    controller, **kwargs
+                )
+            )
             controller.disconnect.side_effect = lambda: Portal2Controller.disconnect(controller)
-        controller.read_console.side_effect = [""] * (control_ticks - 1) + ["EVT|goal_reached|1\n"]
-        if oracle_mode=='exhaust':controller.read_console.side_effect=['']*15
-        if oracle_mode=='reset':controller.read_console.side_effect=['EVT|chamber_ready|1\n']
+        menu_ack = "Dropped test-player from server (Server shutting down)\n"
+        controller.read_console.side_effect = (
+            [""] * (control_ticks - 1)
+            + ["EVT|goal_reached|1\n", menu_ack]
+        )
+        if oracle_mode=='exhaust':controller.read_console.side_effect=['']*15+[menu_ack]
+        if oracle_mode=='reset':controller.read_console.side_effect=['EVT|chamber_ready|1\n',menu_ack]
         controller.apply_action.return_value = True
         controller.last_action_result = {"mouse_sent": True, "game_consumed": None}
         policy.device = "cpu"
@@ -256,11 +281,16 @@ class RunnerIntegrationTest(unittest.TestCase):
         camera.get_latest_frame.return_value = np.zeros((4, 4, 3), dtype=np.uint8)
         from recorder import FrameSample
         camera.get_latest_frame_sample.return_value = FrameSample(camera.get_latest_frame.return_value, 1, 0.0)
+        camera.stop.return_value = None
+        if oracle_mode and not stale_replay_frame:
+            camera.get_latest_frame_sample.side_effect = lambda: FrameSample(
+                camera.get_latest_frame.return_value, 1, time.monotonic())
         if frame_ids is not None:
             camera.get_latest_frame_sample.side_effect = [FrameSample(camera.get_latest_frame.return_value, i, 0.0) for i in frame_ids]
         camera.output_name = "test-output"
         monitor = Mock(stop_requested=False, session_stop_requested=False,
                        restart_requested=False, handoff_requested=False)
+        monitor.stop.return_value = None
         monitor.wait.return_value = False
         focused = {"portal_focused": True, "class": "steam_app_620", "address": "0x123",
                    "workspace": {"id": 1}, "monitor": 0, "hyprland_instance": "test"}
@@ -273,8 +303,10 @@ class RunnerIntegrationTest(unittest.TestCase):
         desktop.focus_losses = 0 if guarded else int(lose_focus)
         desktop.cursor_exits = 0
         desktop.summary.return_value = {"samples": 4}
+        desktop.stop.return_value = None
         camera_telemetry = Mock()
         camera_telemetry.summary.return_value = {"samples": 2}
+        camera_telemetry.close.return_value = None
         guard = Mock()
         guard.describe.return_value = {"original_follow_mouse": 1}
         guard.restore_result = {"status": "restored"}
@@ -291,7 +323,7 @@ class RunnerIntegrationTest(unittest.TestCase):
             replay.actions=[dict.fromkeys(('move_w','move_a','move_s','move_d','jump','use','fire_left','fire_right','mouse_dx','mouse_dy'),0) for _ in range(3)]
             for a in replay.actions:a['mouse_dx']=10
             replay.source['actions']=replay.actions
-            replay.encoding='raw';replay.device='expert_replay';replay.mouse_bins=None
+            replay.encoding='raw';replay.device='expert_replay';replay.mouse_bins=None;replay.decoder_metadata=None
             replay.started=replay.terminal=False;replay.index=0;replay.first_tick=replay.last_tick=None
             def begin(*_):
                 if oracle_mode=='pose_fail':raise ReplayPoseError('pose mismatch')
@@ -328,10 +360,21 @@ class RunnerIntegrationTest(unittest.TestCase):
                                                  else lambda *_: events.append("preflight")),
             }.items():
                 stack.enter_context(patch.object(run_imitation, name, value))
+            if ownership_guard:
+                ownership=Mock(armed=False)
+                ownership.describe.return_value=[{'path':'/fake/mouse','name':'Fake physical mouse'}]
+                ownership.arm.side_effect=lambda:setattr(ownership,'armed',True)
+                ownership.stop.return_value = None
+                self.last_ownership_guard=ownership
+                stack.enter_context(patch('replay_input_guard.ReplayInputGuard',return_value=ownership))
             neural_loader=stack.enter_context(patch("models.imitation.inference.PolicyInference", return_value=policy))
             if oracle_mode:stack.enter_context(patch('expert_action_replay.ExpertReplay',return_value=replay))
             policy.predict_with_diagnostics.side_effect = KeyboardInterrupt if interrupt else lambda *_: (events.append("predict") or ({"mouse_dx": 10, "mouse_dy": 0}, {}))
-            if oracle_mode in ('pose_fail','reset'):
+            if stale_replay_frame:
+                with self.assertRaisesRegex(RuntimeError, 'Replay first observation'):
+                    run_imitation.main(virtual_mouse=shared_mouse)
+                controller.apply_action.assert_not_called()
+            elif oracle_mode in ('pose_fail','reset'):
                 from expert_action_replay import ReplayPoseError,ReplayResetError
                 with self.assertRaises(ReplayPoseError if oracle_mode=='pose_fail' else ReplayResetError):
                     run_imitation.main(virtual_mouse=shared_mouse)
@@ -349,6 +392,15 @@ class RunnerIntegrationTest(unittest.TestCase):
             guard.restore.assert_called_once()
         records = [json.loads(line) for line in log_path.read_text().splitlines()]
         return controller, records, events
+
+    def test_oracle_input_guard_arms_checks_and_finalizes_without_neural_load(self):
+        with tempfile.TemporaryDirectory() as directory:
+            _,records,_=self.run_mocked(Path(directory),oracle_mode='exhaust',control_ticks=16,ownership_guard=True)
+        guard=self.last_ownership_guard
+        guard.start.assert_called_once();guard.arm.assert_called_once();guard.stop.assert_called_once()
+        self.assertGreater(guard.check.call_count,1)
+        statuses=[r['status'] for r in records if r['type']=='replay_input_ownership']
+        self.assertEqual(statuses,['armed_physical_controls_released','verified_until_control_end'])
 
     def test_oracle_exhaustion_does_not_submit_an_extra_action(self):
         with tempfile.TemporaryDirectory() as directory:

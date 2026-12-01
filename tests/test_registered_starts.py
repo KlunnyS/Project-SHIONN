@@ -70,13 +70,37 @@ class RegisteredStartTests(unittest.TestCase):
             result = starts.read_pose(controller)
         self.assertEqual(result["position"], self.start["position"])
 
+    def test_console_query_records_successful_setup_reply(self):
+        controller = Mock()
+        controller._setup_query_diagnostics = []
+        controller.read_console.return_value = (
+            "SHIONN_START_test_BEGIN\nsv_cheats = 0\nSHIONN_START_test_END\n"
+        )
+        with patch("registered_starts.uuid.uuid4", return_value=Mock(hex="test")):
+            body = starts.console_query(controller, "sv_cheats")
+        self.assertEqual(body, "sv_cheats = 0")
+        self.assertEqual(controller._setup_query_diagnostics[0]["status"], "complete")
+        self.assertEqual(controller._setup_query_diagnostics[0]["response"], body)
+        self.assertGreaterEqual(
+            controller._setup_query_diagnostics[0]["response_bytes"], len(body)
+        )
+
     @patch("registered_starts.time.sleep")
     def test_timeout_and_command_failure(self, sleep):
         c = Mock()
-        c.read_console.return_value = ""
-        with patch("registered_starts.time.monotonic", side_effect=[0, 0, 0, 3]):
-            with self.assertRaisesRegex(RuntimeError, "Timed out"):
-                starts.console_query(c, "getpos")
+        c.read_console.side_effect = [
+            "SHIONN_START_test_BEGIN\nsv_cheats response\n"
+        ]
+        with patch(
+            "registered_starts.time.monotonic",
+            side_effect=[0, 0, 0, 0, 3],
+        ):
+            with patch("registered_starts.uuid.uuid4", return_value=Mock(hex="test")):
+                with self.assertRaisesRegex(
+                    RuntimeError,
+                    "Timed out.*begin_marker_seen=True.*end_marker_seen=False.*sv_cheats response",
+                ):
+                    starts.console_query(c, "getpos")
         c.send_command.return_value = False
         with self.assertRaisesRegex(RuntimeError, "command failed"):
             starts.console_query(c, "getpos")
@@ -91,11 +115,13 @@ class RegisteredStartTests(unittest.TestCase):
             patch(
                 "registered_starts.verify_start",
                 side_effect=[RuntimeError("bad"), {"verified": True}],
-            ),
+            ) as verify,
         ):
             result = starts.restore_start(Mock(), self.start)
         self.assertEqual(result["restore_attempts"], 2)
         self.assertIn("sv_cheats 0; sv_cheats", query.call_args.args)
+        self.assertEqual(verify.call_args.kwargs["timeout"], 8.0)
+        self.assertEqual(verify.call_args.kwargs["query_timeout"], 2.0)
 
     @patch("registered_starts.time.sleep")
     def test_failed_restore_is_bounded_and_cleans_up(self, sleep):

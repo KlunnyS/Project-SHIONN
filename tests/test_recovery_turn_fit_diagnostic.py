@@ -6,7 +6,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 import torch
-import run_recovery_turn_fit_diagnostic as runner
+import scripts.experiments.run_recovery_turn_fit_diagnostic as runner
 import tests.test_route_expansion as fixtures
 
 

@@ -5,15 +5,64 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
 # Project live-sequence runner at the repository root.
-from run_model_sequence import Model, build_jobs, main, parse_args, runner_command, persistent_virtual_mouse, run_persistent_attempt
+from run_model_sequence import (
+    Model, attempt_menu_cleanup, build_jobs, ensure_menu_on_batch_exit, main,
+    parse_args, runner_command, persistent_virtual_mouse, run_persistent_attempt,
+)
 from focus_guard import FOCUS_GUARD_EXIT_CODE, FocusGuardViolation
 
 
 class ModelSequenceTest(unittest.TestCase):
+    def test_batch_exit_requests_menu_when_attempt_cleanup_is_unverified(self):
+        with tempfile.TemporaryDirectory() as directory:
+            manifest = Path(directory) / "sequence.jsonl"
+            manifest.write_text("{}\n")
+            state = {
+                "attempt_active": True, "menu_verified": False,
+                "cleanup_verified": False,
+            }
+            with patch("run_model_sequence.return_game_to_main_menu",
+                       return_value={"status": "verified", "cleanup_status": "verified"}) as cleanup:
+                with ensure_menu_on_batch_exit(8020, manifest, state):
+                    pass
+            cleanup.assert_called_once_with(8020)
+            self.assertTrue(state["menu_verified"])
+            self.assertIn('"reason": "batch_exit_fallback"', manifest.read_text())
+
+    def test_attempt_menu_cleanup_reads_runner_summary(self):
+        with tempfile.TemporaryDirectory() as directory:
+            run_dir = Path(directory)
+            (run_dir / "attempt_test.jsonl").write_text(json.dumps({
+                "type": "summary", "main_menu_cleanup": {"status": "verified"},
+            }) + "\n")
+            self.assertEqual(attempt_menu_cleanup(run_dir), {
+                "main_menu_cleanup": {"status": "verified"},
+                "cleanup_status": None,
+                "cleanup_failures": {},
+            })
+
+    def test_attempt_menu_cleanup_prefers_post_menu_sidecar(self):
+        with tempfile.TemporaryDirectory() as directory:
+            run_dir = Path(directory)
+            (run_dir / "attempt_test.jsonl").write_text(json.dumps({
+                "type": "summary", "cleanup_status": "pending_menu_return",
+                "main_menu_cleanup": {"status": "pending"},
+            }) + "\n")
+            (run_dir / "cleanup.json").write_text(json.dumps({
+                "schema": "shionn_gameplay_cleanup_v1",
+                "status": "verified",
+                "main_menu_cleanup": {"status": "verified"},
+                "cleanup_failures": {},
+            }))
+            self.assertEqual(attempt_menu_cleanup(run_dir), {
+                "main_menu_cleanup": {"status": "verified"},
+                "cleanup_status": "verified",
+                "cleanup_failures": {},
+            })
+
     def test_persistent_mouse_survives_both_attempts_and_closes_once_after_sequence(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -34,13 +83,14 @@ class ModelSequenceTest(unittest.TestCase):
                 run_dir.mkdir()
                 (run_dir / 'attempt_test.jsonl').write_text(json.dumps({
                     'type': 'summary', 'stop_reason': 'time_limit', 'ticks': 120,
+                    'main_menu_cleanup': {'status': 'verified'},
                 }) + '\n')
                 return 0
 
             with patch('wrapper.Portal2Controller', return_value=owner), \
                  patch('run_model_sequence.time.sleep'), \
                  patch('run_model_sequence.run_persistent_attempt', side_effect=fake_attempt), \
-                 patch('run_model_sequence.subprocess.run') as spawn:
+                 patch('run_model_sequence.run_gameplay_child') as spawn:
                 code = main(['--checkpoint', str(checkpoint), '--map', 'test11', '--repeats', '2',
                              '--persistent-mouse', '--recording-root', str(root / 'results')])
             self.assertEqual(code, 0)
@@ -75,18 +125,19 @@ class ModelSequenceTest(unittest.TestCase):
             checkpoint.touch()
             checkpoint.with_suffix(".json").touch()
 
-            def fake_run(command, *, cwd, check):
+            def fake_run(command, *, cwd):
                 run_dir = Path(command[command.index("--recording-dir") + 1])
                 run_dir.mkdir()
                 (run_dir / "attempt_test.jsonl").write_text("".join(
                     json.dumps(row) + "\n" for row in (
                         {"type": "metadata", "capture": {"fps": 24}, "dry_run": False},
-                        {"type": "summary", "stop_reason": "goal_reached", "ticks": 120},
+                        {"type": "summary", "stop_reason": "goal_reached", "ticks": 120,
+                         "main_menu_cleanup": {"status": "verified"}},
                     )
                 ))
-                return SimpleNamespace(returncode=0)
+                return 0
 
-            with patch("run_model_sequence.subprocess.run", side_effect=fake_run):
+            with patch("run_model_sequence.run_gameplay_child", side_effect=fake_run):
                 exit_code = main([
                     "--checkpoint", str(checkpoint), "--map", "test1",
                     "--recording-root", str(root / "results"),
@@ -155,10 +206,11 @@ class ModelSequenceTest(unittest.TestCase):
                     run_dir.mkdir()
                     (run_dir / "attempt_test.jsonl").write_text(json.dumps({
                         "type": "summary", "stop_reason": reason,
+                        "main_menu_cleanup": {"status": "verified"},
                     }) + "\n")
-                    return SimpleNamespace(returncode=1)
+                    return 1
 
-                with patch("run_model_sequence.subprocess.run", side_effect=fail_capture) as run:
+                with patch("run_model_sequence.run_gameplay_child", side_effect=fail_capture) as run:
                     code = main(["--checkpoint", str(checkpoint), "--map", "test1", "--map", "test2",
                                  "--recording-root", str(root / "results"), "--continue-on-error"])
                 self.assertEqual(code, 1)
@@ -194,7 +246,9 @@ class ModelSequenceTest(unittest.TestCase):
             checkpoint = Path(directory) / "best.pt"
             checkpoint.touch()
             checkpoint.with_suffix(".json").touch()
-            with patch("run_model_sequence.subprocess.run", return_value=SimpleNamespace(returncode=3)) as run:
+            with patch("run_model_sequence.run_gameplay_child", return_value=3) as run, \
+                    patch("run_model_sequence.return_game_to_main_menu",
+                          return_value={"status": "verified"}):
                 result = main([
                     "--checkpoint", str(checkpoint), "--map", "test1", "--repeats", "2",
                     "--continue-on-error", "--recording-root", str(Path(directory) / "results"),
@@ -210,21 +264,22 @@ class ModelSequenceTest(unittest.TestCase):
             checkpoint.with_suffix(".json").touch()
             calls = []
 
-            def fake_run(command, *, cwd, check):
+            def fake_run(command, *, cwd):
                 run_dir = Path(command[command.index("--recording-dir") + 1])
                 run_dir.mkdir()
                 reason = "episode_failed" if not calls else "escape_key"
                 records = [
                     {"type": "metadata", "video": str(run_dir / "attempt.mp4")},
-                    {"type": "summary", "stop_reason": reason},
+                    {"type": "summary", "stop_reason": reason,
+                     "main_menu_cleanup": {"status": "verified"}},
                 ]
                 (run_dir / "attempt_test.jsonl").write_text(
                     "".join(json.dumps(record) + "\n" for record in records)
                 )
                 calls.append(command)
-                return SimpleNamespace(returncode=0)
+                return 0
 
-            with patch("run_model_sequence.subprocess.run", side_effect=fake_run):
+            with patch("run_model_sequence.run_gameplay_child", side_effect=fake_run):
                 exit_code = main([
                     "--checkpoint", str(checkpoint),
                     "--map", "test1", "--map", "test2", "--map", "test3",

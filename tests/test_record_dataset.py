@@ -11,11 +11,12 @@ from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
 # Project recording modules at the repository root.
+import record_dataset
 from episode_events import MAX_EVENT_LINE_CHARS
 from record_dataset import (
     EpisodeEvent, EpisodeEventStream, RecordingProgress, event_outcome,
-    parse_args, record_episodes, validate_args,
-    wait_for_proactive_start, wait_for_terminal_event,
+    parse_args, prepare_registered_start, record_episodes, validate_args,
+    wait_for_proactive_start, wait_for_terminal_event, write_cleanup_record,
 )
 from recorder import EpisodeRecorder, FrameSample, InputTracker, _pointer_score, find_input_devices
 from record_recovery import (
@@ -619,19 +620,241 @@ class RecordingQuotaTest(unittest.TestCase):
 
         record_episodes(recorder, controller, EpisodeEventStream(), args, progress)
 
-        recorder.start_recording.assert_called_once_with(
-            map_name="dataset_test2",
-            metadata_extra={
-                "recording_mode": "proactive_turn",
-                "turn_direction": "left",
-            },
-        )
+        recorder.start_recording.assert_called_once()
+        self.assertEqual(recorder.start_recording.call_args.kwargs["map_name"], "dataset_test2")
+        metadata = recorder.start_recording.call_args.kwargs["metadata_extra"]
+        self.assertEqual(metadata["recording_mode"], "proactive_turn")
+        self.assertEqual(metadata["turn_direction"], "left")
         recorder.tracker.get_snapshot_and_reset.assert_called_once()
         self.assertEqual(progress.successes, 1)
 
     def test_duplicate_maps_are_rejected(self):
         with self.assertRaisesRegex(ValueError, "unique"):
             validate_args(parse_args(["--map", "dataset_test5", "--map", "dataset_test5"]))
+
+    def test_named_start_defaults_to_pending_root_and_requires_provenance_and_ordered_frames(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            map_file = root / "test_map.bsp"
+            map_file.write_bytes(b"test bsp")
+            starts = root / "starts.json"
+            starts.write_text(json.dumps({
+                "schema": "shionn_registered_starts_v1",
+                "starts": [{
+                    "id": "test_start", "map": "test_map",
+                    "position": [1.0, 2.0, 3.0], "angles": [0.0, 90.0, 0.0],
+                }],
+            }))
+            args = parse_args([
+                "--map", "test_map", "--registered-start", "test_start",
+                "--start-config", str(starts), "--map-file", str(map_file),
+                "--ordered-camera-frames", "--setup-check-seconds", "2",
+            ])
+            validate_args(args)
+            self.assertEqual(args.episodes_root, Path("model_attempts/registered_start_validation"))
+            self.assertEqual(args.registered_start_record["config_sha256"],
+                             __import__("hashlib").sha256(starts.read_bytes()).hexdigest())
+            self.assertEqual(len(args.map_sha256), 64)
+
+            args = parse_args([
+                "--map", "test_map", "--registered-start", "test_start",
+                "--start-config", str(starts), "--map-file", str(map_file),
+            ])
+            with self.assertRaisesRegex(ValueError, "ordered-camera-frames"):
+                validate_args(args)
+
+    def test_named_start_cannot_write_into_automatic_training_roots(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            map_file = root / "test_map.bsp"
+            map_file.write_bytes(b"test bsp")
+            starts = root / "starts.json"
+            starts.write_text(json.dumps({
+                "schema": "shionn_registered_starts_v1",
+                "starts": [{
+                    "id": "test_start", "map": "test_map",
+                    "position": [1.0, 2.0, 3.0], "angles": [0.0, 90.0, 0.0],
+                }],
+            }))
+            args = parse_args([
+                "--map", "test_map", "--registered-start", "test_start",
+                "--start-config", str(starts), "--map-file", str(map_file),
+                "--ordered-camera-frames", "--episodes-root", "episodes/pending",
+            ])
+            with self.assertRaisesRegex(ValueError, "outside automatic training/data roots"):
+                validate_args(args)
+
+    def test_named_start_setup_discards_inputs_and_returns_final_pose_verification(self):
+        args = SimpleNamespace(
+            registered_start_record={"id": "test_start", "map": "test_map"},
+            ready_timeout=10,
+        )
+        action_snapshot = {key: 0 for key in (
+            "move_w", "move_a", "move_s", "move_d", "jump", "crouch",
+            "use", "fire_left", "fire_right", "mouse_dx", "mouse_dy",
+        )}
+        tracker = Mock()
+        tracker.get_snapshot_and_reset.return_value = action_snapshot
+        tracker.pop_control_events.return_value = []
+        recorder = SimpleNamespace(tracker=tracker)
+        controller = Mock()
+        controller.event_buffer = []
+        controller.console_observer = None
+        controller._reject_setup_terminals = False
+
+        def load_ready(ctrl, stream, map_name, timeout):
+            self.assertEqual(map_name, "test_map")
+            ctrl.console_observer("EVT|chamber_ready|1\n")
+
+        with (
+            patch("record_dataset.load_map_and_wait_for_ready", side_effect=load_ready),
+            patch("registered_starts.restore_start", return_value={"verified": True}),
+            patch("registered_starts.verify_start", return_value={"verified": True}),
+        ):
+            result = prepare_registered_start(
+                recorder, controller, EpisodeEventStream(), args
+            )
+
+        self.assertTrue(result["verified"])
+        self.assertTrue(result["pre_recording_verification"]["verified"])
+        self.assertEqual(tracker.get_snapshot_and_reset.call_count, 2)
+        self.assertIsNone(controller.console_observer)
+        self.assertFalse(controller._reject_setup_terminals)
+
+    def test_named_start_setup_failure_persists_console_query_diagnostics(self):
+        with tempfile.TemporaryDirectory() as directory:
+            args = SimpleNamespace(
+                registered_start_record={
+                    "id": "test_start", "map": "test_map",
+                    "config_sha256": "a" * 64,
+                },
+                ready_timeout=10,
+                episodes_root=Path(directory),
+            )
+            recorder = SimpleNamespace(tracker=Mock())
+            controller = Mock()
+            controller.event_buffer = []
+            controller.console_observer = None
+            controller._reject_setup_terminals = False
+
+            def load_ready(ctrl, stream, map_name, timeout):
+                ctrl.console_observer("EVT|chamber_ready|1\n")
+
+            def fail_restore(ctrl, start):
+                ctrl._setup_query_diagnostics.append({
+                    "command": "getpos", "status": "timeout",
+                    "begin_marker_seen": True, "end_marker_seen": False,
+                })
+                raise RuntimeError("Timed out waiting for fresh start telemetry")
+
+            with (
+                patch("record_dataset.load_map_and_wait_for_ready", side_effect=load_ready),
+                patch("registered_starts.restore_start", side_effect=fail_restore),
+                self.assertRaisesRegex(RuntimeError, "Timed out waiting"),
+            ):
+                prepare_registered_start(
+                    recorder, controller, EpisodeEventStream(), args
+                )
+
+            paths = list(Path(directory).glob("setup_failure_*.json"))
+            self.assertEqual(len(paths), 1)
+            report = json.loads(paths[0].read_text())
+            self.assertEqual(report["stage"], "restore_and_verify_pose")
+            self.assertEqual(report["queries"][0]["command"], "getpos")
+            self.assertFalse(report["queries"][0]["end_marker_seen"])
+
+    def test_named_start_setup_rejects_puzzle_progress_and_control_keys(self):
+        args = SimpleNamespace(
+            registered_start_record={"id": "test_start", "map": "test_map"},
+            ready_timeout=10,
+        )
+        tracker = Mock()
+        recorder = SimpleNamespace(tracker=tracker)
+        controller = Mock()
+        controller.event_buffer = []
+        controller.console_observer = None
+        controller._reject_setup_terminals = False
+
+        def load_with_progress(ctrl, stream, map_name, timeout):
+            ctrl.console_observer("EVT|chamber_ready|1\n")
+            ctrl.console_observer("EVT|puzzle_progress|cube_picked_up\n")
+
+        with (
+            patch("record_dataset.load_map_and_wait_for_ready", side_effect=load_with_progress),
+            patch("registered_starts.restore_start") as restore,
+        ):
+            with self.assertRaisesRegex(RuntimeError, "puzzle_progress"):
+                prepare_registered_start(
+                    recorder, controller, EpisodeEventStream(), args
+                )
+
+    def test_named_start_setup_rejects_control_keys(self):
+        args = SimpleNamespace(
+            registered_start_record={"id": "test_start", "map": "test_map"},
+            ready_timeout=10,
+        )
+        tracker = Mock()
+        tracker.get_snapshot_and_reset.return_value = {
+            key: 0 for key in (
+                "move_w", "move_a", "move_s", "move_d", "jump", "crouch",
+                "use", "fire_left", "fire_right", "mouse_dx", "mouse_dy",
+            )
+        }
+        tracker.pop_control_events.return_value = ["stop"]
+        recorder = SimpleNamespace(tracker=tracker)
+        controller = Mock()
+        controller.event_buffer = []
+        controller.console_observer = None
+        controller._reject_setup_terminals = False
+
+        def load_ready(ctrl, stream, map_name, timeout):
+            ctrl.console_observer("EVT|chamber_ready|1\n")
+
+        with (
+            patch("record_dataset.load_map_and_wait_for_ready", side_effect=load_ready),
+            patch("registered_starts.restore_start", return_value={"verified": True}),
+            patch("registered_starts.verify_start", return_value={"verified": True}),
+        ):
+            with self.assertRaisesRegex(RuntimeError, "control key"):
+                prepare_registered_start(
+                    recorder, controller, EpisodeEventStream(), args
+                )
+
+    @patch("record_dataset.time.sleep")
+    @patch("record_dataset.wait_for_terminal_event", return_value="timeout")
+    @patch("record_dataset.prepare_registered_start", return_value={"verified": True})
+    def test_named_start_smoke_is_one_diagnostic_capture(
+        self, _prepare, _wait, _sleep,
+    ):
+        args = SimpleNamespace(
+            map_names=["test_map"], episodes=0, ready_timeout=10,
+            duration=60, restart_delay=0, registered_start="test_start",
+            registered_start_record={
+                "id": "test_start", "config_sha256": "c" * 64,
+                "position": [1.0, 2.0, 3.0], "angles": [0.0, 90.0, 0.0],
+            },
+            map_sha256="b" * 64, map_file_resolved="/tmp/test_map.bsp",
+            map_file=Path("/tmp/test_map.bsp"), fps=24, width=1920,
+            height=1080, crf=20, output="DP-1", setup_check_seconds=2.0,
+            log_puzzle_progress=False, ordered_camera_frames=True,
+            oracle_source=False, proactive_turn=False,
+        )
+        recorder = Mock()
+        recorder.stop_recording.return_value = "timeout"
+        recorder.ep_dir = "/tmp/named_start_validation"
+        controller = Mock()
+        progress = RecordingProgress()
+
+        record_episodes(recorder, controller, EpisodeEventStream(), args, progress)
+
+        metadata = recorder.start_recording.call_args.kwargs["metadata_extra"]
+        self.assertEqual(metadata["source"], "named_start_validation")
+        self.assertEqual(metadata["dataset_role"], "diagnostic_only")
+        self.assertFalse(metadata["training_approved"])
+        self.assertEqual(metadata["camera_sampling"], "ordered")
+        self.assertEqual(progress.attempts, 1)
+        self.assertEqual(progress.successes, 0)
+        controller.send_command.assert_not_called()
 
     @patch("record_dataset.time.sleep")
     @patch("record_dataset.wait_for_terminal_event")
@@ -659,7 +882,7 @@ class RecordingQuotaTest(unittest.TestCase):
             [call.args[0] for call in recorder.stop_recording.call_args_list],
             ["timeout", "goal_reached", "out_of_bounds", "goal_reached"],
         )
-        controller.send_command.assert_called_once_with("disconnect")
+        controller.send_command.assert_not_called()
 
 
     @patch("record_dataset.time.sleep")
@@ -692,10 +915,22 @@ class RecordingQuotaTest(unittest.TestCase):
         )
         self.assertEqual(progress.successes_by_map, {"dataset_test5": 2, "dataset_test6": 2})
         self.assertEqual(progress.attempts, 5)
-        controller.send_command.assert_called_once_with("disconnect")
+        controller.send_command.assert_not_called()
 
 
 class RecoveryRecordingTest(unittest.TestCase):
+    def setUp(self):
+        cleanup = patch(
+            "record_recovery.cleanup_live_controller",
+            return_value={
+                "status": "verified",
+                "main_menu": {"status": "verified"},
+                "failures": {},
+            },
+        )
+        cleanup.start()
+        self.addCleanup(cleanup.stop)
+
     def test_handoff_diagnostics_detects_large_mouse_motion_without_matching_yaw(self):
         tracker = Mock()
         tracker.mouse_counters_snapshot.side_effect = [
@@ -939,7 +1174,11 @@ class RecoveryRecordingTest(unittest.TestCase):
             self.assertEqual(result["outcome"], "goal_reached")
             self.assertEqual(result["episode"], str(recorder.ep_dir.resolve()))
             recorder.controller.load_map.assert_not_called()
-            recorder.controller.send_command.assert_not_called()
+            self.assertEqual(
+                json.loads((Path(directory) / "result.json").read_text())[
+                    "main_menu_cleanup"]["status"],
+                "verified",
+            )
 
     @patch("record_recovery.time.sleep")
     @patch("record_recovery.wait_for_camera")
@@ -1136,6 +1375,94 @@ class RecoveryRecordingTest(unittest.TestCase):
             recorder.start_recording.assert_called_once()
             self.assertEqual(json.loads(result_file.read_text())["outcome"], "goal_reached")
 
+    def test_cleanup_result_is_persisted_without_overwriting(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / "attempt"
+            expected = {"status": "failed", "main_menu": {"status": "failed"}}
+            path = write_cleanup_record(root, expected)
+            payload = json.loads(path.read_text())
+            self.assertEqual(payload["schema"], "shionn_gameplay_cleanup_v1")
+            self.assertEqual(payload["overall_status"], "failed")
+            self.assertEqual(payload["cleanup"], expected)
+            with self.assertRaises(FileExistsError):
+                write_cleanup_record(root, {"status": "verified"})
+
+    def test_no_launch_preflight_failure_runs_cleanup_and_writes_sidecar(self):
+        with tempfile.TemporaryDirectory() as directory:
+            args = SimpleNamespace(
+                fps=24,
+                width=1920,
+                height=1080,
+                crf=20,
+                port=8020,
+                output="DP-1",
+                mouse_device=None,
+                episodes_root=Path(directory) / "preflight",
+                proactive_turn=False,
+                ordered_camera_frames=False,
+                no_launch=True,
+            )
+            recorder = Mock()
+            recorder.recording = False
+            controller = Mock()
+            with (
+                patch("record_dataset.parse_args", return_value=args),
+                patch("record_dataset.validate_args"),
+                patch("record_dataset.Portal2Controller", return_value=controller),
+                patch("record_dataset.EpisodeRecorder", return_value=recorder),
+                patch("record_dataset.is_game_running", return_value=False),
+                patch(
+                    "record_dataset.cleanup_live_controller",
+                    return_value={"status": "failed", "main_menu": {"status": "failed"}},
+                ) as cleanup,
+            ):
+                with self.assertRaisesRegex(RuntimeError, "Portal 2 is not running"):
+                    record_dataset.main()
+
+            cleanup.assert_called_once_with(controller)
+            sidecar = json.loads((args.episodes_root / "cleanup.json").read_text())
+            self.assertEqual(sidecar["overall_status"], "failed")
+            self.assertEqual(
+                sidecar["cleanup"]["release_and_return_to_menu"]["result"]["status"],
+                "failed",
+            )
+
+    def test_recorder_keyboard_interrupt_runs_cleanup_and_writes_sidecar(self):
+        with tempfile.TemporaryDirectory() as directory:
+            args = SimpleNamespace(
+                fps=24,
+                width=1920,
+                height=1080,
+                crf=20,
+                port=8020,
+                output="DP-1",
+                mouse_device=None,
+                episodes_root=Path(directory) / "interrupted",
+                proactive_turn=False,
+                ordered_camera_frames=False,
+                no_launch=False,
+            )
+            recorder = Mock()
+            recorder.recording = False
+            controller = Mock()
+            with (
+                patch("record_dataset.parse_args", return_value=args),
+                patch("record_dataset.validate_args"),
+                patch("record_dataset.Portal2Controller", return_value=controller),
+                patch("record_dataset.EpisodeRecorder", return_value=recorder),
+                patch("record_dataset.is_game_running", return_value=True),
+                patch("record_dataset.connect_controller", side_effect=KeyboardInterrupt),
+                patch(
+                    "record_dataset.cleanup_live_controller",
+                    return_value={"status": "verified", "main_menu": {"status": "verified"}},
+                ) as cleanup,
+            ):
+                record_dataset.main()
+
+            cleanup.assert_called_once_with(controller)
+            sidecar = json.loads((args.episodes_root / "cleanup.json").read_text())
+            self.assertEqual(sidecar["overall_status"], "verified")
+
     @patch("record_recovery.wait_for_manual_start", return_value="start")
     @patch("record_recovery.wait_for_terminal_event", return_value="goal_reached")
     @patch("record_recovery.wait_for_camera")
@@ -1164,9 +1491,9 @@ class RecoveryRecordingTest(unittest.TestCase):
                 ])
             recorder.start_recording.assert_not_called()
             recorder.stop_recording.assert_not_called()
-            self.assertEqual(json.loads(result_file.read_text()), {
-                "outcome": "goal_reached", "episode": None,
-            })
+            result = json.loads(result_file.read_text())
+            self.assertEqual((result["outcome"], result["episode"]), ("goal_reached", None))
+            self.assertEqual(result["main_menu_cleanup"]["status"], "verified")
 
 
 if __name__ == "__main__":

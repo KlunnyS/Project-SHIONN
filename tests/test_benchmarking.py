@@ -14,7 +14,7 @@ import numpy as np
 import torch
 
 # Project benchmark and dataset modules under test.
-from benchmark_expert import score_checkpoint, select_manifests
+from scripts.benchmarking.benchmark_expert import score_checkpoint, select_manifests
 from benchmark_sequence import summarize_sequence
 from models.imitation.dataset import ACTION_COLUMNS, EpisodeManifest
 from models.imitation.inference import PolicyInference

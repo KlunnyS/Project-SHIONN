@@ -12,6 +12,20 @@ from run_recovery_session import main, model_command, parse_args, recovery_comma
 
 
 class RecoverySessionTest(unittest.TestCase):
+    def setUp(self):
+        cleanup = patch(
+            "run_recovery_session.return_game_to_main_menu",
+            return_value={"status": "verified", "cleanup_status": "verified"},
+        )
+        cleanup.start()
+        self.addCleanup(cleanup.stop)
+        batch_cleanup = patch(
+            "run_model_sequence.return_game_to_main_menu",
+            return_value={"status": "verified", "cleanup_status": "verified"},
+        )
+        batch_cleanup.start()
+        self.addCleanup(batch_cleanup.stop)
+
     def test_commands_keep_model_limit_and_leave_human_unlimited(self):
         with tempfile.TemporaryDirectory() as temporary_directory:
             root = Path(temporary_directory)
@@ -79,17 +93,23 @@ class RecoverySessionTest(unittest.TestCase):
                     attempt_dir = Path(command[command.index("--recording-dir") + 1])
                     attempt_dir.mkdir(parents=True)
                     (attempt_dir / "attempt_test.jsonl").write_text(
-                        json.dumps({"type": "summary", "stop_reason": "recovery_handoff"}) + "\n",
+                        json.dumps({
+                            "type": "summary", "stop_reason": "recovery_handoff",
+                            "main_menu_cleanup": {"status": "deferred"},
+                            "cleanup_status": "deferred_handoff",
+                        }) + "\n",
                         encoding="utf-8",
                     )
                 else:
                     Path(command[command.index("--result-file") + 1]).write_text(
-                        json.dumps({"outcome": "goal_reached", "episode": None}),
+                        json.dumps({"outcome": "goal_reached", "episode": None,
+                                    "main_menu_cleanup": {"status": "verified",
+                                                          "cleanup_status": "verified"}}),
                         encoding="utf-8",
                     )
-                return type("Result", (), {"returncode": 0})()
+                return 0
 
-            with patch("run_recovery_session.subprocess.run", side_effect=run):
+            with patch("run_recovery_session.run_gameplay_child", side_effect=run):
                 result = main([
                     "--checkpoint", str(checkpoint), "--test-mode",
                     "--target-corrections", "1", "--session-root", str(root / "tests"),
@@ -120,7 +140,11 @@ class RecoverySessionTest(unittest.TestCase):
                     attempt_dir = Path(command[command.index("--recording-dir") + 1])
                     attempt_dir.mkdir(parents=True)
                     (attempt_dir / "attempt_test.jsonl").write_text(
-                        json.dumps({"type": "summary", "stop_reason": "recovery_handoff"}) + "\n",
+                        json.dumps({
+                            "type": "summary", "stop_reason": "recovery_handoff",
+                            "main_menu_cleanup": {"status": "deferred"},
+                            "cleanup_status": "deferred_handoff",
+                        }) + "\n",
                         encoding="utf-8",
                     )
                 else:
@@ -128,9 +152,9 @@ class RecoverySessionTest(unittest.TestCase):
                     result_file.write_text(json.dumps({
                         "outcome": "goal_reached", "episode": str(root / "episode_test"),
                     }), encoding="utf-8")
-                return type("Result", (), {"returncode": 0})()
+                return 0
 
-            with patch("run_recovery_session.subprocess.run", side_effect=run):
+            with patch("run_recovery_session.run_gameplay_child", side_effect=run):
                 result = main([
                     "--checkpoint", str(checkpoint), "--map", "dataset_test1",
                     "--map", "dataset_test2", "--target-corrections", "2",
@@ -168,12 +192,14 @@ class RecoverySessionTest(unittest.TestCase):
                     )
                 else:
                     Path(command[command.index("--result-file") + 1]).write_text(
-                        json.dumps({"outcome": "interrupted", "episode": "discarded"}),
+                        json.dumps({"outcome": "interrupted", "episode": "discarded",
+                                    "main_menu_cleanup": {"status": "verified",
+                                                          "cleanup_status": "verified"}}),
                         encoding="utf-8",
                     )
-                return type("Result", (), {"returncode": 0})()
+                return 0
 
-            with patch("run_recovery_session.subprocess.run", side_effect=run):
+            with patch("run_recovery_session.run_gameplay_child", side_effect=run):
                 result = main([
                     "--checkpoint", str(checkpoint), "--target-corrections", "2",
                     "--session-root", str(root / "sessions"),
@@ -207,9 +233,9 @@ class RecoverySessionTest(unittest.TestCase):
                     Path(command[command.index("--result-file") + 1]).write_text(
                         json.dumps({"outcome": outcome, "episode": None}), encoding="utf-8",
                     )
-                return type("Result", (), {"returncode": 0})()
+                return 0
 
-            with patch("run_recovery_session.subprocess.run", side_effect=run):
+            with patch("run_recovery_session.run_gameplay_child", side_effect=run):
                 result = main([
                     "--checkpoint", str(checkpoint), "--map", "dataset_test1",
                     "--map", "dataset_test2", "--target-corrections", "1",
@@ -244,9 +270,9 @@ class RecoverySessionTest(unittest.TestCase):
                         json.dumps({"outcome": "goal_reached", "episode": str(root / "episode")}),
                         encoding="utf-8",
                     )
-                return type("Result", (), {"returncode": 0})()
+                return 0
 
-            with patch("run_recovery_session.subprocess.run", side_effect=run):
+            with patch("run_recovery_session.run_gameplay_child", side_effect=run):
                 result = main([
                     "--checkpoint", str(checkpoint), "--map", "dataset_test1",
                     "--map", "dataset_test2", "--target-corrections", "1",
@@ -279,9 +305,9 @@ class RecoverySessionTest(unittest.TestCase):
                     result_file.write_text(json.dumps({
                         "outcome": next(recovery_outcomes), "episode": None,
                     }), encoding="utf-8")
-                return type("Result", (), {"returncode": 0})()
+                return 0
 
-            with patch("run_recovery_session.subprocess.run", side_effect=run):
+            with patch("run_recovery_session.run_gameplay_child", side_effect=run):
                 result = main([
                     "--checkpoint", str(checkpoint), "--map", "dataset_test1",
                     "--map", "dataset_test2", "--target-corrections", "1",
@@ -309,9 +335,9 @@ class RecoverySessionTest(unittest.TestCase):
                     json.dumps({"type": "summary", "stop_reason": "session_stop"}) + "\n",
                     encoding="utf-8",
                 )
-                return type("Result", (), {"returncode": 0})()
+                return 0
 
-            with patch("run_recovery_session.subprocess.run", side_effect=run):
+            with patch("run_recovery_session.run_gameplay_child", side_effect=run):
                 result = main([
                     "--checkpoint", str(checkpoint),
                     "--session-root", str(root / "sessions"),

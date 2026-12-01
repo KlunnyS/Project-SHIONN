@@ -78,6 +78,7 @@ class SetupEventGuard:
                 "waypoint_reached",
                 "goal_reached",
                 "episode_failed",
+                "puzzle_progress",
             }:
                 self.error = f"Invalid start: setup consumed {event.name}|{event.value}"
 
@@ -98,7 +99,9 @@ def reject_setup_events(controller):
     stream = EpisodeEventStream()
     stream.feed("\n".join(lines) + "\n")
     while (event := stream.pop()) is not None:
-        if event.name in {"waypoint_reached", "goal_reached", "episode_failed"}:
+        if event.name in {
+            "waypoint_reached", "goal_reached", "episode_failed", "puzzle_progress"
+        }:
             raise RuntimeError(
                 f"Invalid start: setup consumed {event.name}|{event.value}"
             )
@@ -107,19 +110,43 @@ def reject_setup_events(controller):
 def console_query(controller, command: str, timeout: float = 2.0) -> str:
     """Require complete unique marker lines; echoed commands are not replies."""
     marker = "SHIONN_START_" + uuid.uuid4().hex
+    diagnostics = getattr(controller, "_setup_query_diagnostics", None)
+    record = None
+    if isinstance(diagnostics, list):
+        record = {
+            "command": command,
+            "marker": marker,
+            "timeout_seconds": timeout,
+            "status": "pending",
+        }
+        diagnostics.append(record)
+    started = time.monotonic()
     if (
         controller.send_command(f"echo {marker}_BEGIN; {command}; echo {marker}_END")
         is False
     ):
+        if record is not None:
+            record.update({"status": "send_failed", "elapsed_seconds": time.monotonic() - started})
         raise RuntimeError("Start verification command failed")
     deadline = time.monotonic() + timeout
     buffer = ""
+
+    def timeout_error(kind: str) -> RuntimeError:
+        lines = buffer.splitlines()
+        begin_seen = marker + "_BEGIN" in lines
+        end_seen = marker + "_END" in lines
+        tail = "\\n".join(lines[-8:])[-1200:]
+        return RuntimeError(
+            f"{kind} (begin_marker_seen={begin_seen}, end_marker_seen={end_seen}, "
+            f"console_tail={tail!r})"
+        )
+
     while time.monotonic() < deadline:
         buffer = (buffer + controller.read_console(print_to_terminal=False))[-65536:]
         if getattr(controller, "_reject_setup_terminals", False) is True:
             reject_setup_events(controller)
         if time.monotonic() >= deadline:
-            raise RuntimeError("Late start telemetry reply")
+            raise timeout_error("Late start telemetry reply")
         lines = buffer.splitlines(keepends=True)
         complete = [line.strip() for line in lines if line.endswith(("\n", "\r"))]
         if marker + "_BEGIN" in complete and marker + "_END" in complete:
@@ -128,9 +155,27 @@ def console_query(controller, command: str, timeout: float = 2.0) -> str:
                 complete.index(marker + "_END"),
             )
             if end > begin:
-                return "\n".join(complete[begin + 1 : end])
+                body = "\n".join(complete[begin + 1 : end])
+                if record is not None:
+                    record.update({
+                        "status": "complete",
+                        "elapsed_seconds": time.monotonic() - started,
+                        "response": body,
+                        "response_bytes": len(body.encode("utf-8")),
+                    })
+                return body
         time.sleep(0.02)
-    raise RuntimeError("Timed out waiting for fresh start telemetry")
+    error = timeout_error("Timed out waiting for fresh start telemetry")
+    if record is not None:
+        lines = buffer.splitlines()
+        record.update({
+            "status": "timeout",
+            "elapsed_seconds": time.monotonic() - started,
+            "begin_marker_seen": marker + "_BEGIN" in lines,
+            "end_marker_seen": marker + "_END" in lines,
+            "console_tail": "\\n".join(lines[-8:])[-1200:],
+        })
+    raise error
 
 
 def read_pose(controller, timeout=2.0) -> dict:
@@ -149,12 +194,13 @@ def read_pose(controller, timeout=2.0) -> dict:
 
 
 def verify_start(
-    controller, start: dict, *, position_tolerance=1.0, angle_tolerance=0.5, timeout=2.0
+    controller, start: dict, *, position_tolerance=1.0, angle_tolerance=0.5,
+    timeout=2.0, query_timeout=2.0,
 ) -> dict:
     """Require two fresh stable pose readings; getpos is setup-only telemetry."""
     if not all(
         math.isfinite(v) and v > 0
-        for v in (position_tolerance, angle_tolerance, timeout)
+        for v in (position_tolerance, angle_tolerance, timeout, query_timeout)
     ):
         raise ValueError("Verification limits must be finite and positive")
     samples = []
@@ -164,7 +210,7 @@ def verify_start(
         remaining = deadline - time.monotonic()
         if remaining <= 0:
             break
-        sample = read_pose(controller, remaining)
+        sample = read_pose(controller, min(query_timeout, remaining))
         distance = math.dist(sample["position"], start["position"])
         error = max(
             abs((a - b + 180) % 360 - 180)
@@ -198,16 +244,23 @@ def verify_start(
         "requested_angles": start["angles"],
         "position_tolerance_units": position_tolerance,
         "angle_tolerance_degrees": angle_tolerance,
+        "verification_timeout_seconds": timeout,
+        "query_timeout_seconds": query_timeout,
         "verified": True,
         "samples": samples,
         "privileged_setup_only": True,
     }
 
 
-def restore_start(controller, start: dict, *, attempts=2, timeout=2.0) -> dict:
+def restore_start(
+    controller, start: dict, *, attempts=2, timeout=2.0,
+    verification_timeout=8.0,
+) -> dict:
     """Use setpos/setang, temporarily enabling cheats and restoring their setting."""
     if type(attempts) is not int or not 1 <= attempts <= 3:
         raise ValueError("Restore attempts must be between one and three")
+    if not math.isfinite(verification_timeout) or verification_timeout <= 0:
+        raise ValueError("Verification timeout must be finite and positive")
     body = console_query(controller, "sv_cheats", timeout)
     match = re.search(r'"sv_cheats"\s*=\s*"([01])"', body)
     if not match:
@@ -220,7 +273,12 @@ def restore_start(controller, start: dict, *, attempts=2, timeout=2.0) -> dict:
             console_query(controller, command, timeout)
             time.sleep(0.1)
             try:
-                result = verify_start(controller, start, timeout=timeout)
+                result = verify_start(
+                    controller,
+                    start,
+                    timeout=verification_timeout,
+                    query_timeout=timeout,
+                )
                 result["restore_attempts"] = attempt + 1
                 return result
             except RuntimeError:

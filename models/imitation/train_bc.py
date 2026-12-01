@@ -23,6 +23,9 @@ from .mouse_bins import MouseBins
 from .network import (ARCHITECTURE_VERSION, BINNED_ARCHITECTURE_VERSION,
                       GATED_BINNED_ARCHITECTURE_VERSION, BinnedImitationPolicy,
                       GatedBinnedImitationPolicy, ImitationPolicy)
+from .puzzle_progress import (
+    PUZZLE_PROGRESS_ARCHITECTURE, PuzzleProgressPolicy, reviewed_phase_boundaries,
+)
 from .recurrent import (RECURRENT_ARCHITECTURE_VERSION, RecurrentBinnedPolicy, SequenceDataset, run_recurrent_epoch)
 from .preprocess import PREPROCESSING_CONFIG
 
@@ -122,6 +125,41 @@ def binary_class_weights_for_mode(
     if mode == "none":
         return torch.ones((len(BINARY_ACTION_COLUMNS), 2), dtype=torch.float32)
     raise ValueError(f"Unknown binary class weighting mode: {mode}")
+
+
+def parse_positive_action_weights(values: list[str]) -> dict[str, float]:
+    """Parse explicit positive-class loss multipliers for named binary actions."""
+    overrides: dict[str, float] = {}
+    for value in values:
+        action, separator, raw_weight = value.partition("=")
+        if not separator or action not in BINARY_ACTION_COLUMNS:
+            raise ValueError(
+                "Use --positive-action-weight ACTION=WEIGHT with a binary action name"
+            )
+        if action in overrides:
+            raise ValueError(f"Duplicate positive action weight for {action}")
+        try:
+            weight = float(raw_weight)
+        except ValueError as error:
+            raise ValueError(f"Invalid positive action weight for {action}") from error
+        if not math.isfinite(weight) or weight <= 0:
+            raise ValueError(f"Positive action weight for {action} must be finite and greater than zero")
+        overrides[action] = weight
+    return overrides
+
+
+def apply_positive_action_weights(
+    weights: torch.Tensor, overrides: dict[str, float],
+) -> torch.Tensor:
+    """Set selected positive-class weights while preserving all other classes."""
+    result = weights.clone()
+    for action, weight in overrides.items():
+        if action not in BINARY_ACTION_COLUMNS:
+            raise ValueError(f"Unknown binary action: {action}")
+        if not math.isfinite(weight) or weight <= 0:
+            raise ValueError(f"Positive action weight for {action} must be finite and greater than zero")
+        result[BINARY_ACTION_COLUMNS.index(action), 1] = weight
+    return result
 
 
 def with_jump_positive_weight(weights: torch.Tensor, ratio: float | None) -> torch.Tensor:
@@ -340,6 +378,7 @@ def checkpoint_config(
             "sampling": args.sampling,
             "binary_class_weighting": args.binary_class_weighting,
             "jump_positive_weight": args.jump_positive_weight,
+            "positive_action_weights": getattr(args, "positive_action_weights", {}),
             "mouse_head": args.mouse_head,
             "maps": sorted(args.maps),
             "train_extra_cache_dirs": [str(path) for path in args.train_extra_cache_dirs],
@@ -632,6 +671,10 @@ def main() -> None:
         "--binary-class-weighting", choices=("balanced", "none"), default="none",
         help="Balance rare binary actions, or use their raw recorded frequencies.",
     )
+    parser.add_argument(
+        "--positive-action-weight", action="append", default=[], metavar="ACTION=WEIGHT",
+        help="Override one binary action's positive-class loss weight; repeat as needed (for example use=5).",
+    )
     parser.add_argument("--jump-positive-weight", type=float, default=3.0,
                         help="Override jump-positive weight as a ratio to no-jump; 3 and 5 are sweep candidates")
     parser.add_argument("--mouse-head", choices=("gaussian", "binned"), default="binned",
@@ -649,10 +692,22 @@ def main() -> None:
     parser.add_argument("--feature-gate", choices=("none", "observation"), default="none",
                         help="Optional identity-initialized final visual feature gate (binned mouse only)")
     parser.add_argument("--temporal-memory", choices=("none", "gru"), default="none")
+    parser.add_argument("--puzzle-phase-labels", type=Path,
+                        help="JSON mapping active episode names to reviewed [pickup, placement] frames or null for action-only supervision")
+    parser.add_argument("--initialize-puzzle-trunk", type=Path,
+                        help="Initialize the recurrent CNN from a compatible imitation checkpoint")
     parser.add_argument("--gru-hidden-size", type=int, default=256)
     parser.add_argument("--sequence-length", type=int, default=8)
     parser.add_argument("--burn-in", type=int, default=4)
     args = parser.parse_args()
+    try:
+        args.positive_action_weights = parse_positive_action_weights(args.positive_action_weight)
+    except ValueError as error:
+        parser.error(str(error))
+    if args.puzzle_phase_labels and args.temporal_memory != "gru":
+        parser.error("--puzzle-phase-labels requires --temporal-memory gru")
+    if args.initialize_puzzle_trunk and (args.temporal_memory != "gru" or args.resume):
+        parser.error("--initialize-puzzle-trunk requires a fresh GRU run")
     if args.gru_hidden_size < 1 or args.sequence_length < 1 or args.burn_in < 0:
         parser.error("Invalid recurrent dimensions")
     if args.temporal_memory == "gru" and (args.mouse_head != "binned" or args.sampling != "uniform" or args.start_sampling_boost != 1 or args.correction_sampling_fraction or args.correction_group_fraction):
@@ -790,6 +845,9 @@ def main() -> None:
         binary_class_weights_for_mode(positive_counts, sample_count, args.binary_class_weighting),
         args.jump_positive_weight,
     )
+    binary_class_weights = apply_positive_action_weights(
+        binary_class_weights, args.positive_action_weights,
+    )
     mouse_labels = train_dataset.mouse_deltas() if args.mouse_head == "binned" else None
     mouse_bins = MouseBins.fit(mouse_labels, args.mouse_bins) if mouse_labels is not None else None
     mouse_bin_counts = None
@@ -851,22 +909,47 @@ def main() -> None:
             f"{name}={mouse_bin_counts[name]}" for name in ("dx", "dy")
         ))
     print("jump class weights: " + str(binary_class_weights[BINARY_ACTION_COLUMNS.index("jump")].tolist()))
+    if args.positive_action_weights:
+        print("positive action weight overrides: " + json.dumps(args.positive_action_weights, sort_keys=True))
     binary_class_weights = binary_class_weights.to(device)
     mouse_scale = torch.as_tensor(mouse_scale_values, device=device)
+    labels = None
+    train_phases = validation_phases = None
+    if args.puzzle_phase_labels:
+        labels = json.loads(args.puzzle_phase_labels.read_text(encoding="utf-8"))
+        expected = {episode.name for episode in (*train_manifests, *validation_manifests)}
+        if not isinstance(labels, dict) or labels.keys() != expected:
+            raise ValueError("Phase labels must match active training and validation episodes exactly")
+        train_phases = reviewed_phase_boundaries(train_manifests, labels)
+        validation_phases = reviewed_phase_boundaries(validation_manifests, labels)
+        if not any(value is not None for value in train_phases):
+            raise ValueError("At least one training episode needs reviewed phase boundaries")
     if args.temporal_memory == "gru":
-        train_dataset = SequenceDataset(train_dataset, args.sequence_length, args.burn_in)
-        validation_dataset = SequenceDataset(validation_dataset, args.sequence_length, args.burn_in)
+        train_dataset = SequenceDataset(train_dataset, args.sequence_length, args.burn_in, train_phases)
+        validation_dataset = SequenceDataset(validation_dataset, args.sequence_length, args.burn_in, validation_phases)
     validation_loader = DataLoader(
         validation_dataset, batch_size=args.validation_batch_size, shuffle=False,
         num_workers=args.workers, pin_memory=pin_memory,
         **({"persistent_workers": True, "prefetch_factor": 2} if args.workers else {}),
     )
+    recurrent_class = PuzzleProgressPolicy if labels is not None else RecurrentBinnedPolicy
     model = (
-        RecurrentBinnedPolicy(*mouse_bins.class_counts(), args.gru_hidden_size, args.feature_gate == "observation")
+        recurrent_class(*mouse_bins.class_counts(), args.gru_hidden_size, args.feature_gate == "observation")
         if args.temporal_memory == "gru" else
         (GatedBinnedImitationPolicy if args.feature_gate == "observation" else BinnedImitationPolicy)(*mouse_bins.class_counts()) if mouse_bins is not None
         else ImitationPolicy()
     ).to(device)
+    if args.initialize_puzzle_trunk:
+        source = load_checkpoint(args.initialize_puzzle_trunk, device="cpu")
+        if source["config"].get("preprocessing") != PREPROCESSING_CONFIG:
+            raise ValueError("Puzzle trunk source preprocessing differs")
+        model.trunk.load_state_dict({
+            key.removeprefix("trunk."): tensor
+            for key, tensor in source["model_state_dict"].items()
+            if key.startswith("trunk.")
+        }, strict=True)
+        # Keep training RNG aligned across models with different extra heads.
+        torch.manual_seed(args.seed)
     if device.type == "cuda":
         model = model.to(memory_format=torch.channels_last)
     parameter_count = sum(parameter.numel() for parameter in model.parameters())
@@ -885,6 +968,11 @@ def main() -> None:
     config = checkpoint_config(
         args, binary_class_weights.cpu(), mouse_scale.cpu(), mouse_bins, mouse_bin_counts
     )
+    if args.initialize_puzzle_trunk:
+        config["training"]["initial_trunk_checkpoint"] = str(args.initialize_puzzle_trunk)
+    if labels is not None:
+        config["architecture"] = PUZZLE_PROGRESS_ARCHITECTURE
+        config["puzzle_phase_labels"] = labels
     config["training"]["training_episodes"] = [item.name for item in train_manifests]
     config["training"]["validation_episodes"] = [item.name for item in validation_manifests]
     if frozen_split is not None:
@@ -899,12 +987,14 @@ def main() -> None:
     completed_resume_epoch = 0
     if args.resume:
         restored = load_checkpoint(args.resume, model=model, optimizer=optimizer, device=device)
-        compatibility_keys = ("architecture", "preprocessing", "action_columns", "target_processing", "memory")
+        compatibility_keys = ("architecture", "preprocessing", "action_columns", "target_processing", "memory", "puzzle_phase_labels")
         if any(restored["config"].get(key) != config.get(key) for key in compatibility_keys):
             raise ValueError("Resume checkpoint model or target processing differs from this run")
         if restored["config"].get("training", {}).get("sampling", "uniform") != args.sampling:
             raise ValueError("Resume checkpoint sampling strategy differs from this run")
         restored_training = restored["config"].get("training", {})
+        if "initial_trunk_checkpoint" in restored_training:
+            config["training"]["initial_trunk_checkpoint"] = restored_training["initial_trunk_checkpoint"]
         validate_resume_group_sampling(restored_training, config["training"])
         previous_split = restored_training.get("split_id")
         current_split = config["training"].get("split_id")
@@ -922,6 +1012,7 @@ def main() -> None:
             "holdout_maps": sorted(args.holdout_maps),
             "binary_class_weighting": args.binary_class_weighting,
             "jump_positive_weight": args.jump_positive_weight,
+            "positive_action_weights": args.positive_action_weights,
             "mouse_head": args.mouse_head,
             "start_window_frames": args.start_window_frames,
             "start_sampling_boost": args.start_sampling_boost,

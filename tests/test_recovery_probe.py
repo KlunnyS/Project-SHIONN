@@ -14,7 +14,7 @@ import numpy as np
 import torch
 from torch.utils.data import Dataset, DataLoader, Subset
 
-import run_recovery_probe as probe
+import scripts.experiments.run_recovery_probe as probe
 from models.imitation.checkpoint import load_checkpoint, save_checkpoint
 from models.imitation.dataset import BehaviorCloningDataset
 

@@ -52,13 +52,26 @@ class OracleTest(unittest.TestCase):
                 p.predict_with_diagnostics(None)
                 with self.assertRaises(ReplayTimingError):p.predict_with_diagnostics(None)
 
-    def test_settings_parser_waits_for_complete_values(self):
+    def test_settings_parser_requires_unique_fresh_marked_values(self):
         from expert_action_replay import read_settings
-        c=Mock();c.read_console.side_effect=['','"sensitivity" = "1','.536"\n','','"m_yaw" = "0.022"\n','','"m_pitch" = "0.022"\n','','"m_rawinput" = "1"\n']
-        with patch('expert_action_replay.time.sleep'):
-            settings=read_settings(c)
+        outputs=['"sensitivity" = "1.536"\n','"m_yaw" = "0.022"\n','"m_pitch" = "0.022"\n','"m_rawinput" = "1"\n']
+        with patch('registered_starts.console_query',side_effect=outputs) as query:
+            settings=read_settings(Mock())
         self.assertEqual(settings['sensitivity'],1.536)
         self.assertEqual(settings['m_rawinput'],1.)
+        self.assertEqual(query.call_count,4)
+        with patch('registered_starts.console_query',return_value='"sensitivity" = "1"\n"sensitivity" = "2"\n'):
+            with self.assertRaisesRegex(RuntimeError,'ambiguous'):read_settings(Mock())
+
+    def test_pose_query_ignores_unmarked_stale_pose(self):
+        from expert_action_replay import read_pose
+        from types import SimpleNamespace
+        controller=Mock()
+        controller.read_console.return_value=('setpos 999 999 999;setang 0 0 0\n'
+            'SHIONN_START_fixed_BEGIN\nsetpos 1 2 3;setang 0 90 0\nSHIONN_START_fixed_END\n')
+        with patch('registered_starts.uuid.uuid4',return_value=SimpleNamespace(hex='fixed')):
+            result=read_pose(controller)
+        self.assertEqual(result['position'],[1.,2.,3.])
 
     def test_source_preflight_reload_and_stop_before_capture(self):
         from expert_action_replay import source_metadata
@@ -91,7 +104,7 @@ class OracleTest(unittest.TestCase):
         source=self.source();ref=root/'best.pt';ref.write_bytes(b'checkpoint')
         side=ref.with_suffix('.json');side.write_text(json.dumps({'config':{'target_processing':{'mouse_bins':source['metadata']['oracle']['mouse_bins']}}}))
         mapfile=root/'dataset_test1.bsp';mapfile.write_bytes(b'map');ep=root/'episode';ep.mkdir()
-        meta={'source':KIND,'map':'dataset_test1','action_owner':'human','training_approved':False,
+        meta={'capture_valid':True,'capture_status':'complete','capture_outcome':'goal_reached','capture_failure_reason':None,'source':KIND,'map':'dataset_test1','action_owner':'human','training_approved':False,
               'oracle':{'fps':24,'port':8020,'map':'dataset_test1','map_file':str(mapfile),'map_sha256':digest(mapfile),
                         'initial_pose':{'position':[0,0,0],'angles':[0,90,0]},'capture':{'width':1920,'height':1080,'output':'test-output'},'game_settings':{'sensitivity':1.,'m_yaw':.022,'m_pitch':.022,'m_rawinput':1.},'initial_idle_required_seconds':3.,'mouse_preflight':'passed','chamber_timeout_disabled':True,'checkpoint':str(ref),'checkpoint_sha256':digest(ref),
                         'sidecar_sha256':digest(side),'mouse_bins':source['metadata']['oracle']['mouse_bins']}}
@@ -150,3 +163,15 @@ class OracleTest(unittest.TestCase):
                 w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
             (ep/'oracle_source.json').unlink();finalize_source(ep,'goal_reached')
             with self.assertRaisesRegex(ValueError,'discontinuous'):self.load(ep)
+
+    def test_invalid_or_unknown_capture_is_rejected_even_with_fresh_hashes(self):
+        for update in ({'capture_valid': False}, {'capture_status': 'in_progress'},
+                       {'capture_outcome': 'timeout'}, {'capture_failure_reason': 'camera gap'},
+                       {'capture_valid': None}):
+            with self.subTest(update=update), tempfile.TemporaryDirectory() as tmp:
+                ep=self.fixture(Path(tmp))
+                meta=json.loads((ep/'metadata.json').read_text());meta.update(update)
+                (ep/'metadata.json').write_text(json.dumps(meta))
+                (ep/'oracle_source.json').unlink();finalize_source(ep,'goal_reached')
+                with self.assertRaisesRegex(ValueError,'valid completed capture'):
+                    self.load(ep)

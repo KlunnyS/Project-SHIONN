@@ -7,13 +7,17 @@ import argparse
 from contextlib import nullcontext
 import json
 import shlex
-import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
 # Project runner: read the completed model attempt's structured stop reason.
-from run_model_sequence import inspect_attempt
+from run_model_sequence import (
+    attempt_menu_cleanup,
+    ensure_menu_on_batch_exit,
+    inspect_attempt,
+)
+from gameplay_cleanup import gameplay_signal_scope, return_game_to_main_menu, run_gameplay_child
 
 
 ROOT = Path(__file__).resolve().parent
@@ -134,7 +138,12 @@ def main(argv: list[str] | None = None) -> int:
     print("P is read from the physical keyboard and may also reach Portal 2; ensure it is unbound there. R is temporarily unbound in-game.")
     if args.manual_focus:
         print("Manual focus: after takeover, check confinement and re-align the view; press P again to start the recovery clip.")
-    with manifest_path.open("w", encoding="utf-8", buffering=1) as manifest:
+    cleanup_state = {
+        "attempt_active": False, "menu_verified": True, "cleanup_verified": True,
+    }
+    with gameplay_signal_scope() as session_signals, \
+            ensure_menu_on_batch_exit(args.port, manifest_path, cleanup_state, session_signals), \
+            manifest_path.open("w", encoding="utf-8", buffering=1) as manifest:
         manifest.write(json.dumps({
             "type": "session", "time_utc": datetime.now(timezone.utc).isoformat(),
             "checkpoint": str(args.checkpoint.resolve()), "maps": args.maps,
@@ -146,6 +155,9 @@ def main(argv: list[str] | None = None) -> int:
         }) + "\n")
         try:
             for number in range(1, args.max_model_attempts + 1):
+                cleanup_state["attempt_active"] = True
+                cleanup_state["menu_verified"] = False
+                cleanup_state["cleanup_verified"] = False
                 map_name = args.maps[map_index]
                 attempt_dir = session_dir / f"{number:03d}_{map_name}"
                 with observation_context(args, attempt_dir, map_name) as context:
@@ -154,21 +166,27 @@ def main(argv: list[str] | None = None) -> int:
                     print(shlex.join(command), flush=True)
                     if context is not None:
                         context.mark("model_subprocess_starting", map=map_name, checkpoint=str(args.checkpoint.resolve()))
-                    result = subprocess.run(command, cwd=ROOT, check=False)
+                    returncode = run_gameplay_child(command, cwd=ROOT)
                     if context is not None:
                         context.ensure_healthy()
                     reason, log_path, video_path = inspect_attempt(attempt_dir)
+                    child_cleanup = attempt_menu_cleanup(attempt_dir)
+                    child_menu = child_cleanup.get("main_menu_cleanup") if child_cleanup else None
+                    if child_menu and child_menu.get("status") == "verified":
+                        cleanup_state["menu_verified"] = True
+                        cleanup_state["cleanup_verified"] = child_cleanup.get("cleanup_status") != "failed"
                     if context is not None:
                         context.mark("model_subprocess_returned", attempt_log=str(log_path) if log_path else None, outcome=reason)
                     manifest.write(json.dumps({
                         "type": "model_attempt", "number": number, "map": map_name,
-                        "stop_reason": reason, "returncode": result.returncode,
+                        "stop_reason": reason, "returncode": returncode,
                         "log": str(log_path) if log_path else None, "video": video_path,
+                        "runner_cleanup": child_cleanup,
                         **({"observation_context": str(context.directory)} if context is not None else {}),
                     }) + "\n")
-                    if result.returncode != 0 or reason in ("escape_key", "keyboard_interrupt", "cancelled", "incomplete", "session_stop"):
-                        print(f"Session stopped after model attempt: {reason} (exit {result.returncode}).")
-                        return 1 if result.returncode != 0 else 0 if reason == "session_stop" else 130
+                    if returncode != 0 or reason in ("escape_key", "keyboard_interrupt", "cancelled", "incomplete", "session_stop"):
+                        print(f"Session stopped after model attempt: {reason} (exit {returncode}).")
+                        return 1 if returncode != 0 else 0 if reason == "session_stop" else 130
                     if reason in ("restart_requested", "time_limit", "goal_reached"):
                         print(f"Model {reason}; retrying {map_name} from the beginning.")
                         continue
@@ -181,13 +199,38 @@ def main(argv: list[str] | None = None) -> int:
                         print(shlex.join(command), flush=True)
                         if context is not None:
                             context.mark("human_recorder_starting", source_attempt=str(log_path))
-                        recovery = subprocess.run(command, cwd=ROOT, check=False)
+                        recovery_returncode = run_gameplay_child(command, cwd=ROOT)
                         if context is not None:
                             context.ensure_healthy()
-                        if recovery.returncode != 0 or not result_file.is_file():
+                        if recovery_returncode != 0 or not result_file.is_file():
                             print("Recovery did not finish cleanly; session stopped without advancing.")
                             return 1
                         data = json.loads(result_file.read_text(encoding="utf-8"))
+                        recovery_cleanup = data.get("main_menu_cleanup", {})
+                        cleanup_state["menu_verified"] = recovery_cleanup.get("status") == "verified"
+                        cleanup_state["cleanup_verified"] = (
+                            cleanup_state["menu_verified"]
+                            and recovery_cleanup.get("cleanup_status") != "failed"
+                        )
+                        if not cleanup_state["cleanup_verified"]:
+                            # A recorder can exit before writing its cleanup
+                            # result (for example, after a hard interruption).
+                            # Make one parent-owned menu attempt before failing.
+                            fallback = return_game_to_main_menu(args.port)
+                            manifest.write(json.dumps({
+                                "type": "batch_cleanup", "number": number,
+                                "reason": "recovery_cleanup_unverified",
+                                "recorder_cleanup": recovery_cleanup,
+                                "main_menu_cleanup": fallback,
+                            }) + "\n")
+                            cleanup_state["menu_verified"] = fallback.get("status") == "verified"
+                            cleanup_state["cleanup_verified"] = (
+                                cleanup_state["menu_verified"]
+                                and fallback.get("cleanup_status") != "failed"
+                            )
+                            if not cleanup_state["cleanup_verified"]:
+                                print(f"Recovery cleanup failed: {recovery_cleanup}; fallback: {fallback}")
+                                return 1
                         if context is not None:
                             context.mark("human_recorder_returned", episode=data.get("episode"), outcome=data["outcome"])
                             context.close()  # Finalize successfully before counting a correction.

@@ -11,7 +11,7 @@ import numpy as np
 import torch
 from torch import nn
 
-import run_ordered_gru_comparison as runner
+import scripts.experiments.run_ordered_gru_comparison as runner
 from models.imitation.checkpoint import load_checkpoint, save_checkpoint
 from models.imitation.dataset import BINARY_ACTION_COLUMNS
 from models.imitation.network import BinnedImitationPolicy

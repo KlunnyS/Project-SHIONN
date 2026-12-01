@@ -23,6 +23,9 @@ class Portal2Controller:
         self.port = port
         self.sock = None
         self.ui = None
+        self.policy_keyboard = None
+        self.policy_virtual_keys = {}
+        self._policy_actions_stopped = False
         self.recorder = None
         self.log_file = log_file
         self.event_buffer = []  # Stores recent console lines for I/O checking
@@ -303,8 +306,46 @@ class Portal2Controller:
         cmd = "+use" if state else "-use"
         self.send_command(cmd)
 
+    def init_virtual_policy_input(self):
+        """Route policy actions through uinput devices with standard Portal bindings."""
+        from evdev import UInput, ecodes as e
+
+        if self.ui is None and not self.init_virtual_mouse():
+            raise RuntimeError("Could not initialize the policy virtual mouse")
+        keyboard_codes = {
+            "move_w": e.KEY_W, "move_a": e.KEY_A, "move_s": e.KEY_S,
+            "move_d": e.KEY_D, "jump": e.KEY_SPACE, "use": e.KEY_E,
+        }
+        self.policy_keyboard = UInput(
+            # Advertise the standard key block so desktop input classifiers
+            # recognize this as a keyboard. Emit only the policy keys above.
+            {e.EV_KEY: list(range(e.KEY_ESC, e.KEY_SPACE + 1))},
+            name="portal2-wrapper-keyboard",
+        )
+        self.policy_virtual_keys = {
+            name: (self.policy_keyboard, code) for name, code in keyboard_codes.items()
+        }
+        self.policy_virtual_keys.update({
+            "fire_left": (self.ui, e.BTN_LEFT), "fire_right": (self.ui, e.BTN_RIGHT),
+        })
+
+    def _submit_policy_transition(self, name, command, state):
+        if not self.policy_virtual_keys:
+            return self.send_command(("+" if state else "-") + command)
+        from evdev import ecodes
+
+        device, code = self.policy_virtual_keys[name]
+        try:
+            device.write(ecodes.EV_KEY, code, state)
+            device.syn()
+        except OSError:
+            return False
+        return True
+
     def apply_action(self, action):
         """Apply one factored policy action, emitting key commands only on transitions."""
+        if self._policy_actions_stopped:
+            return False
         if not hasattr(self, "_policy_action_state"):
             self._policy_action_state = {
                 "move_w": 0, "move_a": 0, "move_s": 0, "move_d": 0,
@@ -320,7 +361,7 @@ class Portal2Controller:
         for name, command in commands.items():
             next_state = int(bool(action.get(name, 0)))
             if next_state != self._policy_action_state[name]:
-                sent = self.send_command(("+" if next_state else "-") + command)
+                sent = self._submit_policy_transition(name, command, next_state)
                 key_results[name] = sent
                 if sent:
                     self._policy_action_state[name] = next_state
@@ -338,7 +379,70 @@ class Portal2Controller:
 
     def release_policy_actions(self):
         """Release all held inference keys at an episode boundary or shutdown."""
-        self.apply_action({})
+        commands = {
+            "move_w": "forward", "move_a": "moveleft", "move_s": "back",
+            "move_d": "moveright", "jump": "jump", "use": "use",
+            "fire_left": "attack", "fire_right": "attack2",
+        }
+        state = getattr(self, "_policy_action_state", {})
+        results = {}
+        for name, command in commands.items():
+            if state.get(name, 0):
+                results[name] = self._submit_policy_transition(name, command, 0)
+                if results[name]:
+                    state[name] = 0
+        self.last_policy_release = results
+        return all(results.values())
+
+    def stop_policy_actions(self):
+        """Prevent any later policy action from reaching Portal 2."""
+        self._policy_actions_stopped = True
+
+    def clear_replay_inputs(self):
+        """Explicit replay boundary release, including state unknown to this instance.
+
+        Results prove submission only; engine queues/velocity remain unobserved.
+        Ordinary policy transition semantics are unchanged.
+        """
+        commands = {
+            "move_w": "forward", "move_a": "moveleft", "move_s": "back",
+            "move_d": "moveright", "jump": "jump", "use": "use",
+            "fire_left": "attack", "fire_right": "attack2",
+        }
+        results = {name: bool(self.send_command("-" + command))
+                   for name, command in commands.items()}
+        results["crouch"] = bool(self.send_command("-duck"))
+        if not hasattr(self, "_policy_action_state"):
+            self._policy_action_state = dict.fromkeys(commands, 0)
+        for name in commands:
+            if results[name]:
+                self._policy_action_state[name] = 0
+        buttons = {}
+        keyboard = {}
+        if self.policy_keyboard is not None or self.ui is not None:
+            from evdev import ecodes as e
+        if self.policy_keyboard is not None:
+            for name, (device, code) in self.policy_virtual_keys.items():
+                if device is not self.policy_keyboard:
+                    continue
+                try:
+                    device.write(e.EV_KEY, code, 0)
+                    device.syn()
+                    keyboard[name] = True
+                except OSError:
+                    keyboard[name] = False
+        if self.ui is not None:
+            for code in (e.BTN_LEFT, e.BTN_RIGHT, e.BTN_MIDDLE, e.BTN_SIDE):
+                try:
+                    self.ui.write(e.EV_KEY, code, 0)
+                    self.ui.syn()
+                    buttons[str(code)] = True
+                except OSError:
+                    buttons[str(code)] = False
+        self.last_replay_release = {"commands": results, "virtual_keys": keyboard,
+                                    "virtual_buttons": buttons,
+                                    "game_consumed": None, "engine_queue_drained": None}
+        return all(results.values()) and all(keyboard.values()) and all(buttons.values())
 
     def play_csv(self, csv_path, fps=24, mouse_scale=1.0, countdown=3):
         import csv
@@ -462,13 +566,46 @@ class Portal2Controller:
         if self.recorder:
             self.recorder.stop_recording(outcome=outcome)
 
+    def close_virtual_input_devices(self, *, preserve_mouse=False):
+        """Release device handles before menu cleanup; optionally retain sequence-owned mouse."""
+        failures = []
+        mouse = self.ui
+        keyboard = self.policy_keyboard
+        self.ui = None
+        self.policy_keyboard = None
+        self.policy_virtual_keys.clear()
+        if mouse is not None and not preserve_mouse:
+            try:
+                mouse.close()
+            except BaseException as error:
+                failures.append(("mouse", error))
+        if keyboard is not None:
+            try:
+                keyboard.close()
+            except BaseException as error:
+                failures.append(("keyboard", error))
+        if failures:
+            details = "; ".join(f"{name}: {type(error).__name__}: {error}" for name, error in failures)
+            raise RuntimeError("could not close virtual input device(s): " + details)
+        return {"mouse": "preserved_by_sequence" if preserve_mouse and mouse is not None else "closed",
+                "keyboard": "closed" if keyboard is not None else "not_created"}
+
     def disconnect(self):
+        failures = []
+        try:
+            self.close_virtual_input_devices()
+        except BaseException as error:
+            failures.append(error)
         if self.sock:
-            self.sock.close()
-            self.sock = None
-        if self.ui:
-            self.ui.close()
-            self.ui = None
+            try:
+                self.sock.close()
+            except BaseException as error:
+                failures.append(error)
+            finally:
+                self.sock = None
+        if failures:
+            details = "; ".join(f"{type(error).__name__}: {error}" for error in failures)
+            raise RuntimeError("controller disconnect had cleanup errors: " + details)
 
 
 def is_game_running():
@@ -481,21 +618,33 @@ def is_game_running():
         return False
 
 
-def launch_game(port=8020):
-    """Launches Portal 2 via Steam with the netconport parameter."""
+def netconsole_available(port=8020, timeout=0.25):
+    """Return whether the configured local Source netconsole port accepts TCP."""
+    try:
+        with socket.create_connection(("127.0.0.1", port), timeout=timeout):
+            return True
+    except OSError:
+        return False
+
+
+def launch_game(port=8020, startup_timeout=90.0):
+    """Launch Portal 2 and wait for its requested netconsole listener."""
     print("Game not detected. Launching Portal 2...")
     # App ID 620 is Portal 2
     subprocess.Popen(["steam", "-applaunch", "620", "-netconport", str(port)])
-    
-    print("Waiting for game to start...")
-    for i in range(60):
-        if is_game_running():
-            print("Process detected! Giving the engine time to initialize the network port...")
-            time.sleep(10) # Give the engine extra time to open the port after process starts
+
+    print(f"Waiting for Portal 2 netconsole on port {port}...")
+    deadline = time.monotonic() + startup_timeout
+    while time.monotonic() < deadline:
+        if netconsole_available(port):
+            print(f"Portal 2 netconsole is accepting connections on port {port}.")
             return True
         time.sleep(1)
-    
-    print("Timeout waiting for game to launch.")
+
+    print(
+        f"Timed out waiting for Portal 2 netconsole on port {port}; "
+        "check the game process and its -netconport launch option."
+    )
     return False
 
 

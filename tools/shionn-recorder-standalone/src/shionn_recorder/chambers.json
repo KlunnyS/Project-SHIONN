@@ -1,0 +1,602 @@
+{
+  "schema": 1,
+  "chambers": [
+    {
+      "id": "dataset_test1",
+      "version": 1,
+      "description": "Historical navigation test 1",
+      "tasks": [
+        "demonstration",
+        "recovery"
+      ],
+      "events": [
+        "chamber_ready",
+        "goal_reached",
+        "episode_failed"
+      ],
+      "spawn": "Engine default; optional verified registered pose",
+      "duration_seconds": 30,
+      "dependencies": [
+        "Portal 2",
+        "instrumented BSP",
+        "netconsole"
+      ],
+      "source_map": null,
+      "assets": [
+        {
+          "path": "maps/dataset_test1.bsp",
+          "sha256": "1109884600ebb6a6491bb4e1a9253cb8592655c2228adb917248d8710f513ece",
+          "source": "user-supplied",
+          "checksum_evidence": "Inspected workstation BSP entity lump and SHA-256"
+        },
+        {
+          "path": "scripts/vscripts/shionn_events.nut",
+          "sha256": "7aca386b0a3ce0539879d608999b712f2b6246921f82b753878f716da0a06588",
+          "source": "bundled",
+          "resource": "shionn_events.nut",
+          "compatible_sha256": [
+            "b44ebf93fc7c3ca33330b96635568c43235c5b81d5a800b0c58168e93b43701a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dataset_test2",
+      "version": 1,
+      "description": "Historical navigation test 2",
+      "tasks": [
+        "demonstration",
+        "recovery"
+      ],
+      "events": [
+        "chamber_ready",
+        "goal_reached",
+        "episode_failed"
+      ],
+      "spawn": "Engine default; optional verified registered pose",
+      "duration_seconds": 30,
+      "dependencies": [
+        "Portal 2",
+        "instrumented BSP",
+        "netconsole"
+      ],
+      "source_map": null,
+      "assets": [
+        {
+          "path": "maps/dataset_test2.bsp",
+          "sha256": "68f90b69234e5b8dfe3dbf24b6b1e2f2fdc88c5cefe2207a8c8f4f3ceff31dc5",
+          "source": "user-supplied",
+          "checksum_evidence": "Inspected workstation BSP entity lump and SHA-256"
+        },
+        {
+          "path": "scripts/vscripts/shionn_events.nut",
+          "sha256": "7aca386b0a3ce0539879d608999b712f2b6246921f82b753878f716da0a06588",
+          "source": "bundled",
+          "resource": "shionn_events.nut",
+          "compatible_sha256": [
+            "b44ebf93fc7c3ca33330b96635568c43235c5b81d5a800b0c58168e93b43701a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dataset_test3",
+      "version": 1,
+      "description": "Historical navigation test 3",
+      "tasks": [
+        "demonstration",
+        "recovery"
+      ],
+      "events": [
+        "chamber_ready",
+        "goal_reached",
+        "episode_failed"
+      ],
+      "spawn": "Engine default; optional verified registered pose",
+      "duration_seconds": 30,
+      "dependencies": [
+        "Portal 2",
+        "instrumented BSP",
+        "netconsole"
+      ],
+      "source_map": null,
+      "assets": [
+        {
+          "path": "maps/dataset_test3.bsp",
+          "sha256": "8eafce141f05750762e1695bda51e2623f18b4e8a319b7788c8103fbd41f6cde",
+          "source": "user-supplied",
+          "checksum_evidence": "Inspected workstation BSP entity lump and SHA-256"
+        },
+        {
+          "path": "scripts/vscripts/shionn_events.nut",
+          "sha256": "7aca386b0a3ce0539879d608999b712f2b6246921f82b753878f716da0a06588",
+          "source": "bundled",
+          "resource": "shionn_events.nut",
+          "compatible_sha256": [
+            "b44ebf93fc7c3ca33330b96635568c43235c5b81d5a800b0c58168e93b43701a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dataset_test4",
+      "version": 1,
+      "description": "Historical navigation test 4",
+      "tasks": [
+        "demonstration",
+        "recovery"
+      ],
+      "events": [
+        "chamber_ready",
+        "goal_reached",
+        "episode_failed"
+      ],
+      "spawn": "Engine default; optional verified registered pose",
+      "duration_seconds": 30,
+      "dependencies": [
+        "Portal 2",
+        "instrumented BSP",
+        "netconsole"
+      ],
+      "source_map": null,
+      "assets": [
+        {
+          "path": "maps/dataset_test4.bsp",
+          "sha256": "029201c51f6a0619690764a5ab3b3c9dc95316c62aea90d590b3e4d6bfc05d13",
+          "source": "user-supplied",
+          "checksum_evidence": "Inspected workstation BSP entity lump and SHA-256"
+        },
+        {
+          "path": "scripts/vscripts/shionn_events.nut",
+          "sha256": "7aca386b0a3ce0539879d608999b712f2b6246921f82b753878f716da0a06588",
+          "source": "bundled",
+          "resource": "shionn_events.nut",
+          "compatible_sha256": [
+            "b44ebf93fc7c3ca33330b96635568c43235c5b81d5a800b0c58168e93b43701a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dataset_test5",
+      "version": 1,
+      "description": "Historical navigation test 5",
+      "tasks": [
+        "demonstration",
+        "recovery"
+      ],
+      "events": [
+        "chamber_ready",
+        "goal_reached",
+        "episode_failed"
+      ],
+      "spawn": "Engine default; optional verified registered pose",
+      "duration_seconds": 30,
+      "dependencies": [
+        "Portal 2",
+        "instrumented BSP",
+        "netconsole"
+      ],
+      "source_map": null,
+      "assets": [
+        {
+          "path": "maps/dataset_test5.bsp",
+          "sha256": "80482a052b73320ea406d48a2f480476797f62aafdf09f33dc2b2ba92fd2757c",
+          "source": "user-supplied",
+          "checksum_evidence": "Inspected workstation BSP entity lump and SHA-256"
+        },
+        {
+          "path": "scripts/vscripts/shionn_events.nut",
+          "sha256": "7aca386b0a3ce0539879d608999b712f2b6246921f82b753878f716da0a06588",
+          "source": "bundled",
+          "resource": "shionn_events.nut",
+          "compatible_sha256": [
+            "b44ebf93fc7c3ca33330b96635568c43235c5b81d5a800b0c58168e93b43701a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dataset_test6",
+      "version": 1,
+      "description": "Historical navigation test 6",
+      "tasks": [
+        "demonstration",
+        "recovery"
+      ],
+      "events": [
+        "chamber_ready",
+        "goal_reached",
+        "episode_failed"
+      ],
+      "spawn": "Engine default; optional verified registered pose",
+      "duration_seconds": 30,
+      "dependencies": [
+        "Portal 2",
+        "instrumented BSP",
+        "netconsole"
+      ],
+      "source_map": null,
+      "assets": [
+        {
+          "path": "maps/dataset_test6.bsp",
+          "sha256": "76d189bf6842c6167b6163b80276b4d362a5e598371afbbacdc7092a49adae88",
+          "source": "user-supplied",
+          "checksum_evidence": "Inspected workstation BSP entity lump and SHA-256"
+        },
+        {
+          "path": "scripts/vscripts/shionn_events.nut",
+          "sha256": "7aca386b0a3ce0539879d608999b712f2b6246921f82b753878f716da0a06588",
+          "source": "bundled",
+          "resource": "shionn_events.nut",
+          "compatible_sha256": [
+            "b44ebf93fc7c3ca33330b96635568c43235c5b81d5a800b0c58168e93b43701a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dataset_test7",
+      "version": 1,
+      "description": "Historical navigation test 7",
+      "tasks": [
+        "demonstration",
+        "recovery"
+      ],
+      "events": [
+        "chamber_ready",
+        "goal_reached",
+        "episode_failed"
+      ],
+      "spawn": "Engine default; optional verified registered pose",
+      "duration_seconds": 30,
+      "dependencies": [
+        "Portal 2",
+        "instrumented BSP",
+        "netconsole"
+      ],
+      "source_map": null,
+      "assets": [
+        {
+          "path": "maps/dataset_test7.bsp",
+          "sha256": "27477a07d5cc0d786eccb5356cb68b112c00297dfe3c530ccd9028432146134e",
+          "source": "user-supplied",
+          "checksum_evidence": "Inspected workstation BSP entity lump and SHA-256"
+        },
+        {
+          "path": "scripts/vscripts/shionn_events.nut",
+          "sha256": "7aca386b0a3ce0539879d608999b712f2b6246921f82b753878f716da0a06588",
+          "source": "bundled",
+          "resource": "shionn_events.nut",
+          "compatible_sha256": [
+            "b44ebf93fc7c3ca33330b96635568c43235c5b81d5a800b0c58168e93b43701a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dataset_test8",
+      "version": 1,
+      "description": "Historical navigation test 8",
+      "tasks": [
+        "demonstration",
+        "recovery"
+      ],
+      "events": [
+        "chamber_ready",
+        "goal_reached",
+        "episode_failed"
+      ],
+      "spawn": "Engine default; optional verified registered pose",
+      "duration_seconds": 30,
+      "dependencies": [
+        "Portal 2",
+        "instrumented BSP",
+        "netconsole"
+      ],
+      "source_map": null,
+      "assets": [
+        {
+          "path": "maps/dataset_test8.bsp",
+          "sha256": "e7478dc0d5b5e757d225a5ac6cb28868fef8e1dae891b468dd1585c7fb8db6f1",
+          "source": "user-supplied",
+          "checksum_evidence": "Inspected workstation BSP entity lump and SHA-256"
+        },
+        {
+          "path": "scripts/vscripts/shionn_events.nut",
+          "sha256": "7aca386b0a3ce0539879d608999b712f2b6246921f82b753878f716da0a06588",
+          "source": "bundled",
+          "resource": "shionn_events.nut",
+          "compatible_sha256": [
+            "b44ebf93fc7c3ca33330b96635568c43235c5b81d5a800b0c58168e93b43701a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dataset_test9",
+      "version": 1,
+      "description": "Historical navigation test 9",
+      "tasks": [
+        "demonstration",
+        "recovery"
+      ],
+      "events": [
+        "chamber_ready",
+        "goal_reached",
+        "episode_failed"
+      ],
+      "spawn": "Engine default; optional verified registered pose",
+      "duration_seconds": 30,
+      "dependencies": [
+        "Portal 2",
+        "instrumented BSP",
+        "netconsole"
+      ],
+      "source_map": null,
+      "assets": [
+        {
+          "path": "maps/dataset_test9.bsp",
+          "sha256": "d47b350b9b05e1805e7b4f66fb88635377e494013bb1e3d06d0c3d9ca6bd5375",
+          "source": "user-supplied",
+          "checksum_evidence": "Inspected workstation BSP entity lump and SHA-256"
+        },
+        {
+          "path": "scripts/vscripts/shionn_events.nut",
+          "sha256": "7aca386b0a3ce0539879d608999b712f2b6246921f82b753878f716da0a06588",
+          "source": "bundled",
+          "resource": "shionn_events.nut",
+          "compatible_sha256": [
+            "b44ebf93fc7c3ca33330b96635568c43235c5b81d5a800b0c58168e93b43701a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dataset_test10",
+      "version": 1,
+      "description": "Historical navigation test 10",
+      "tasks": [
+        "demonstration",
+        "recovery"
+      ],
+      "events": [
+        "chamber_ready",
+        "goal_reached",
+        "episode_failed"
+      ],
+      "spawn": "Engine default; optional verified registered pose",
+      "duration_seconds": 30,
+      "dependencies": [
+        "Portal 2",
+        "instrumented BSP",
+        "netconsole"
+      ],
+      "source_map": null,
+      "assets": [
+        {
+          "path": "maps/dataset_test10.bsp",
+          "sha256": "94bed88198e578d13f6c7bc7b45607021ad96ce526dadfe74f5c727a949b4f90",
+          "source": "user-supplied",
+          "checksum_evidence": "Inspected workstation BSP entity lump and SHA-256"
+        },
+        {
+          "path": "scripts/vscripts/shionn_events.nut",
+          "sha256": "7aca386b0a3ce0539879d608999b712f2b6246921f82b753878f716da0a06588",
+          "source": "bundled",
+          "resource": "shionn_events.nut",
+          "compatible_sha256": [
+            "b44ebf93fc7c3ca33330b96635568c43235c5b81d5a800b0c58168e93b43701a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dataset_test11",
+      "version": 1,
+      "description": "Historical navigation test 11",
+      "tasks": [
+        "demonstration",
+        "recovery"
+      ],
+      "events": [
+        "chamber_ready",
+        "goal_reached",
+        "episode_failed"
+      ],
+      "spawn": "Engine default; optional verified registered pose",
+      "duration_seconds": 30,
+      "dependencies": [
+        "Portal 2",
+        "instrumented BSP",
+        "netconsole"
+      ],
+      "source_map": null,
+      "assets": [
+        {
+          "path": "maps/dataset_test11.bsp",
+          "sha256": "6054f533ef483be95c9212409bf4deb269ab9b315fb6bca60f3478f5e60f179c",
+          "source": "user-supplied",
+          "checksum_evidence": "Inspected workstation BSP entity lump and SHA-256"
+        },
+        {
+          "path": "scripts/vscripts/shionn_events.nut",
+          "sha256": "7aca386b0a3ce0539879d608999b712f2b6246921f82b753878f716da0a06588",
+          "source": "bundled",
+          "resource": "shionn_events.nut",
+          "compatible_sha256": [
+            "b44ebf93fc7c3ca33330b96635568c43235c5b81d5a800b0c58168e93b43701a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dataset_test12",
+      "version": 1,
+      "description": "Historical navigation test 12",
+      "tasks": [
+        "demonstration",
+        "recovery"
+      ],
+      "events": [
+        "chamber_ready",
+        "goal_reached",
+        "episode_failed"
+      ],
+      "spawn": "Engine default; optional verified registered pose",
+      "duration_seconds": 30,
+      "dependencies": [
+        "Portal 2",
+        "instrumented BSP",
+        "netconsole"
+      ],
+      "source_map": null,
+      "assets": [
+        {
+          "path": "maps/dataset_test12.bsp",
+          "sha256": "98fa534295d92b2f62e7d49050153e3aa5c3412c17249d8e2ad3e3d3c3ebb09c",
+          "source": "user-supplied",
+          "checksum_evidence": "Inspected workstation BSP entity lump and SHA-256"
+        },
+        {
+          "path": "scripts/vscripts/shionn_events.nut",
+          "sha256": "7aca386b0a3ce0539879d608999b712f2b6246921f82b753878f716da0a06588",
+          "source": "bundled",
+          "resource": "shionn_events.nut",
+          "compatible_sha256": [
+            "b44ebf93fc7c3ca33330b96635568c43235c5b81d5a800b0c58168e93b43701a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dataset_test13",
+      "version": 1,
+      "description": "Historical navigation test 13",
+      "tasks": [
+        "demonstration",
+        "recovery"
+      ],
+      "events": [
+        "chamber_ready",
+        "goal_reached",
+        "episode_failed"
+      ],
+      "spawn": "Engine default; optional verified registered pose",
+      "duration_seconds": 30,
+      "dependencies": [
+        "Portal 2",
+        "instrumented BSP",
+        "netconsole"
+      ],
+      "source_map": null,
+      "assets": [
+        {
+          "path": "maps/dataset_test13.bsp",
+          "sha256": null,
+          "source": "user-supplied"
+        },
+        {
+          "path": "scripts/vscripts/shionn_events.nut",
+          "sha256": "7aca386b0a3ce0539879d608999b712f2b6246921f82b753878f716da0a06588",
+          "source": "bundled",
+          "resource": "shionn_events.nut",
+          "compatible_sha256": [
+            "b44ebf93fc7c3ca33330b96635568c43235c5b81d5a800b0c58168e93b43701a"
+          ]
+        }
+      ],
+      "inventory_status": "Authoring example; compiled map and source unavailable"
+    },
+    {
+      "id": "goal_choice_v1",
+      "version": 1,
+      "description": "Two-waypoint goal-choice chamber",
+      "tasks": [
+        "goal"
+      ],
+      "events": [
+        "chamber_ready",
+        "goal_reached",
+        "episode_failed",
+        "waypoint_reached"
+      ],
+      "spawn": "Engine default; optional verified registered pose",
+      "duration_seconds": 30,
+      "dependencies": [
+        "Portal 2",
+        "instrumented BSP",
+        "netconsole"
+      ],
+      "source_map": {
+        "name": "goal_choice_v1.vmf",
+        "source": "user-supplied",
+        "sha256": "7fc3a6879eb6d7419ada779d7f9e4f5648936ff70b9e9c3a91edfa3677f5b670"
+      },
+      "assets": [
+        {
+          "path": "maps/goal_choice_v1.bsp",
+          "sha256": "a12c512aa009e3e9765998fba1c9248f0553540e883f3290b8c1ecde3fee32a7",
+          "source": "user-supplied",
+          "checksum_evidence": "Inspected workstation BSP entity lump and SHA-256"
+        },
+        {
+          "path": "scripts/vscripts/shionn_events.nut",
+          "sha256": "7aca386b0a3ce0539879d608999b712f2b6246921f82b753878f716da0a06588",
+          "source": "bundled",
+          "resource": "shionn_events.nut",
+          "compatible_sha256": [
+            "b44ebf93fc7c3ca33330b96635568c43235c5b81d5a800b0c58168e93b43701a"
+          ]
+        },
+        {
+          "path": "scripts/vscripts/shionn_waypoints.nut",
+          "sha256": "745f2b889c3aabfd33131b1df0827065b28db67537db632988a573efde78d129",
+          "source": "bundled",
+          "resource": "shionn_waypoints.nut"
+        }
+      ]
+    },
+    {
+      "id": "shionn_cube_button_v1",
+      "version": 1,
+      "description": "Weighted cube, cube-only button and exit",
+      "tasks": [
+        "demonstration",
+        "puzzle"
+      ],
+      "events": [
+        "chamber_ready",
+        "goal_reached",
+        "episode_failed",
+        "puzzle_progress"
+      ],
+      "spawn": "Engine default; optional verified registered pose",
+      "duration_seconds": 60,
+      "dependencies": [
+        "Portal 2",
+        "instrumented BSP",
+        "netconsole"
+      ],
+      "source_map": {
+        "name": "shionn_cube_button_v1.vmf",
+        "source": "user-supplied",
+        "sha256": "57ec86eec5f25812c9620f54da02c58028d1d4d16e34f94ceba28cd332d3ac5a"
+      },
+      "assets": [
+        {
+          "path": "maps/shionn_cube_button_v1.bsp",
+          "sha256": "d60fee0165612e5d38d10e06430e591aaa4fcbfe13c014a5ca72da5e724f7360",
+          "source": "user-supplied",
+          "checksum_evidence": "Inspected workstation BSP entity lump and SHA-256"
+        },
+        {
+          "path": "scripts/vscripts/shionn_puzzle.nut",
+          "sha256": "7aca386b0a3ce0539879d608999b712f2b6246921f82b753878f716da0a06588",
+          "source": "bundled",
+          "resource": "shionn_events.nut"
+        }
+      ]
+    }
+  ]
+}

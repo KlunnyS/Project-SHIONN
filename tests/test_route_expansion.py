@@ -9,8 +9,8 @@ from unittest.mock import patch
 import numpy as np
 import torch
 from torch import nn
-import run_route_expansion as runner
-from run_recovery_fit_probe import file_hash
+import scripts.experiments.run_route_expansion as runner
+from scripts.experiments.run_recovery_fit_probe import file_hash
 from models.imitation.checkpoint import save_checkpoint
 
 

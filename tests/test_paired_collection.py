@@ -251,7 +251,7 @@ class PairIntegrityTests(unittest.TestCase):
     def run_review(self, **kwargs):
         import numpy as np
 
-        from review_paired_goal_capture import review_pair
+        from scripts.review.review_paired_goal_capture import review_pair
         from tests.test_visual_targets import FakeCapture
 
         frames = [np.zeros((180, 320, 3), np.uint8) for _ in range(3)]

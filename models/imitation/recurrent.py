@@ -96,6 +96,13 @@ class GoalConditionedRecurrentPolicy(nn.Module):
             nn.init.zeros_(head.weight)
             nn.init.zeros_(head.bias)
 
+    def train(self, mode=True):
+        """Keep a frozen warm-start backbone deterministic, including dropout."""
+        super().train(mode)
+        if not any(parameter.requires_grad for parameter in self.base.parameters()):
+            self.base.eval()
+        return self
+
     def encode_goal(self, goals):
         if goals.ndim != 3 or goals.shape[-1] != 4:
             raise ValueError('Expected goals shaped [B,T,4]')
@@ -142,6 +149,7 @@ def initialize_goal_policy_from_recurrent(goal_policy, source_state_dict):
     """Warm-start and freeze the nested baseline; leave goal weights untouched."""
     goal_policy.base.load_state_dict(source_state_dict, strict=True)
     goal_policy.base.requires_grad_(False)
+    goal_policy.train(goal_policy.training)
 
 
 class SequenceDataset:
@@ -151,14 +159,17 @@ class SequenceDataset:
     comes from that same episode. Left burn-in and right tail padding are masked.
     Hidden state starts at zero per chunk; burn-in is context, never a loss target.
     """
-    def __init__(self, base, sequence_length=8, burn_in=4):
+    def __init__(self, base, sequence_length=8, burn_in=4, phase_boundaries=None):
         if sequence_length < 1 or burn_in < 0:
             raise ValueError('Invalid sequence length or burn-in')
         self.base, self.sequence_length, self.burn_in = base, sequence_length, burn_in
         self.chunks = []
+        self.phase_boundaries = {} if phase_boundaries is not None else None
         offset = 0
         for ep, (frames, _) in enumerate(base.episodes):
             first = base.first_action_frames[ep]
+            if self.phase_boundaries is not None and first < len(frames):
+                self.phase_boundaries[offset] = phase_boundaries[ep]
             for start in range(first, len(frames), sequence_length):
                 self.chunks.append((offset, first, start, len(frames)))
             offset += len(frames) - first
@@ -177,7 +188,18 @@ class SequenceDataset:
             if first <= frame < end:
                 frames[i], targets[i] = self.base[offset + frame - first]
                 valid[i] = True
-        return frames, targets, valid
+        if self.phase_boundaries is None:
+            return frames, targets, valid
+        boundaries = self.phase_boundaries[offset]
+        frame_indices = np.arange(start - self.burn_in, start + self.sequence_length)
+        if boundaries is None:
+            phases = np.zeros(total, dtype=np.int64)
+            phase_labeled = np.zeros(total, dtype=bool)
+        else:
+            pickup, placement = boundaries
+            phases = np.searchsorted([pickup, placement], frame_indices, side="right")
+            phase_labeled = np.ones(total, dtype=bool)
+        return frames, targets, valid, phases, phase_labeled
 
 
 def run_recurrent_epoch(model, loader, optimizer, scaler, device, train,
@@ -187,9 +209,11 @@ def run_recurrent_epoch(model, loader, optimizer, scaler, device, train,
                         label_smoothing=0., max_grad_norm=0.):
     from .train_bc import behavior_cloning_loss, augment_batch
     model.train(train)
-    totals, count = {}, 0
+    totals, metric_counts = {}, {}
+    phase_correct = phase_count = 0
+    phase_confusion = None
     burn = loader.dataset.burn_in
-    for batch_index, (frames, targets, valid) in enumerate(loader):
+    for batch_index, (frames, targets, valid, *phase_targets) in enumerate(loader):
         if batch_index < skip_batches:
             continue
         frames = frames.to(device=device, dtype=torch.float32).div_(255.)
@@ -221,6 +245,31 @@ def run_recurrent_epoch(model, loader, optimizer, scaler, device, train,
             selected = {k: v[mask] for k, v in output.items()}
             loss, parts = behavior_cloning_loss(selected, targets[:, burn:][mask],
                 binary_class_weights, mouse_scale, mouse_bins, label_smoothing)
+            phase_n = 0
+            if phase_targets:
+                phases_all = phase_targets[0].to(device)[:, burn:]
+                phase_mask = mask
+                if len(phase_targets) > 1:
+                    phase_mask = phase_mask & phase_targets[1].to(device)[:, burn:].bool()
+                phase_n = int(phase_mask.sum())
+                if phase_n:
+                    phases = phases_all[phase_mask]
+                    phase_logits = output["progress_logits"][phase_mask]
+                    phase_loss_sum = nn.functional.cross_entropy(
+                        phase_logits, phases, reduction="sum",
+                    )
+                    loss = loss + phase_loss_sum / n
+                    parts["progress"] = phase_loss_sum / phase_n
+                    phase_prediction = phase_logits.argmax(dim=-1)
+                    class_count = phase_logits.shape[-1]
+                    if phase_confusion is None:
+                        phase_confusion = torch.zeros(class_count, class_count, dtype=torch.long)
+                    encoded = phases * class_count + phase_prediction
+                    phase_confusion += torch.bincount(
+                        encoded.detach().cpu(), minlength=class_count * class_count,
+                    ).reshape(class_count, class_count)
+                    phase_correct += int((phase_prediction == phases).sum())
+                    phase_count += phase_n
         if not torch.isfinite(loss):
             raise FloatingPointError('Non-finite recurrent loss')
         if train:
@@ -234,6 +283,11 @@ def run_recurrent_epoch(model, loader, optimizer, scaler, device, train,
             if on_step:
                 on_step(global_step, batch_index + 1)
         for k,v in {'total': loss, **parts}.items():
-            totals[k] = totals.get(k, 0.) + float(v.detach()) * n
-        count += n
-    return {k: v / max(1, count) for k,v in totals.items()}, global_step
+            weight = phase_n if k == "progress" else n
+            totals[k] = totals.get(k, 0.) + float(v.detach()) * weight
+            metric_counts[k] = metric_counts.get(k, 0) + weight
+    metrics = {k: v / max(1, metric_counts[k]) for k,v in totals.items()}
+    if phase_confusion is not None:
+        metrics["progress_accuracy"] = phase_correct / max(1, phase_count)
+        metrics["progress_confusion"] = phase_confusion.tolist()
+    return metrics, global_step

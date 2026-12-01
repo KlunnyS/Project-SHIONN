@@ -18,8 +18,8 @@ from models.imitation.network import BINNED_ARCHITECTURE_VERSION, BinnedImitatio
 from models.imitation.preprocess import PREPROCESSING_CONFIG
 from models.imitation.train_bc import behavior_cloning_loss, with_jump_positive_weight
 # Project benchmark helpers at the repository root.
-from benchmark_expert import score_checkpoint
-from analyze_mouse_validation import analyze_validation
+from scripts.benchmarking.benchmark_expert import score_checkpoint
+from scripts.analysis.analyze_mouse_validation import analyze_validation
 
 
 class MouseBinsTest(unittest.TestCase):

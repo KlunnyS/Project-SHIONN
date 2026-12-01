@@ -31,6 +31,18 @@ function SignalGoalReached()
     SHIONNEmitEvent("goal_reached", 1);
 }
 
+function SignalPuzzleProgress(milestone)
+{
+    if (SHIONNEpisodeActive && !SHIONNEpisodeFinished)
+    {
+        SHIONNEmitEvent("puzzle_progress", milestone);
+    }
+}
+
+function SignalCubePickedUp() { SignalPuzzleProgress("cube_picked_up"); }
+function SignalButtonActivated() { SignalPuzzleProgress("button_activated"); }
+function SignalButtonReleased() { SignalPuzzleProgress("button_released"); }
+
 function SignalEpisodeFailed(reason)
 {
     if (!SHIONNEpisodeActive || SHIONNEpisodeFinished)

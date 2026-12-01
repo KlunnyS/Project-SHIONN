@@ -78,3 +78,28 @@ class WorkflowTest(unittest.TestCase):
             self.assertTrue(wait.call_args.kwargs['require_focus']);self.assertTrue(wait.call_args.kwargs['reject_new_chamber'])
             args.episodes=2
             with self.assertRaises(ValueError):record.validate_args(args)
+
+    def test_existing_session_collision_stops_before_input_access(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            existing=Path(tmp)/'oracle_fixed';existing.mkdir()
+            sentinel=existing/'report.json';sentinel.write_text('existing report')
+            with patch.object(replay,'load_source',return_value=self.source()), \
+                 patch.object(replay,'datetime') as clock, \
+                 patch('run_model_sequence.persistent_virtual_mouse') as mouse:
+                clock.now.return_value.strftime.return_value='oracle_fixed'
+                with self.assertRaises(FileExistsError):
+                    replay.main(['--episode','/unused','--execute','--recording-root',tmp])
+                mouse.assert_not_called()
+            self.assertEqual(sentinel.read_text(),'existing report')
+
+    def test_commands_preserve_source_and_only_vary_codec_and_output(self):
+        source=self.source()
+        raw=replay.command(source,'raw',Path('/output/raw'))
+        binned=replay.command(source,'binned',Path('/output/binned'))
+        differences=[(a,b) for a,b in zip(raw,binned) if a!=b]
+        self.assertEqual(differences,[('raw','binned'),('/output/raw','/output/binned')])
+        self.assertEqual(raw[raw.index('--fps')+1],'24')
+        self.assertEqual(raw[raw.index('--model-fps')+1],'24')
+        self.assertEqual(raw[raw.index('--expert-replay')+1],source['directory'])
+        self.assertIn('--record-video',raw)
+        self.assertIn('--log-actions',raw)

@@ -30,6 +30,7 @@ from .network import (
     V4BinnedImitationPolicy,
 )
 from .preprocess import PREPROCESSING_CONFIG, preprocess_bgr_frame
+from .puzzle_progress import PUZZLE_PHASES, PUZZLE_PROGRESS_ARCHITECTURE, PuzzleProgressPolicy
 from .recurrent import (
     GOAL_CONDITIONED_ARCHITECTURE_VERSION,
     RECURRENT_ARCHITECTURE_VERSION,
@@ -139,6 +140,7 @@ class PolicyInference:
         config = checkpoint["config"]
         architecture = config.get("architecture")
         if architecture not in (
+            PUZZLE_PROGRESS_ARCHITECTURE,
             RECURRENT_ARCHITECTURE_VERSION,
             VISUAL_GOAL_ARCHITECTURE_VERSION,
             GOAL_CONDITIONED_ARCHITECTURE_VERSION,
@@ -163,6 +165,7 @@ class PolicyInference:
             MouseBins(target_processing["mouse_bins"])
             if architecture
             in (
+                PUZZLE_PROGRESS_ARCHITECTURE,
                 RECURRENT_ARCHITECTURE_VERSION,
                 GOAL_CONDITIONED_ARCHITECTURE_VERSION,
                 VISUAL_GOAL_ARCHITECTURE_VERSION,
@@ -185,13 +188,18 @@ class PolicyInference:
                 if architecture == BINNED_ARCHITECTURE_VERSION
                 else V4BinnedImitationPolicy
             )
-            if architecture == RECURRENT_ARCHITECTURE_VERSION:
+            if architecture in (RECURRENT_ARCHITECTURE_VERSION, PUZZLE_PROGRESS_ARCHITECTURE):
                 memory = config["memory"]
                 if memory.get("type") != "gru" or not isinstance(
                     memory.get("feature_gate"), bool
                 ):
                     raise ValueError("Invalid recurrent checkpoint configuration")
-                self.policy = RecurrentBinnedPolicy(
+                recurrent_class = (
+                    PuzzleProgressPolicy
+                    if architecture == PUZZLE_PROGRESS_ARCHITECTURE
+                    else RecurrentBinnedPolicy
+                )
+                self.policy = recurrent_class(
                     *self.mouse_bins.class_counts(),
                     memory["hidden_size"],
                     memory["feature_gate"],
@@ -392,6 +400,10 @@ class PolicyInference:
             if history_frames is None
             else history_frames,
         }
+        if isinstance(self.policy, PuzzleProgressPolicy):
+            diagnostics["puzzle_phase_probabilities"] = dict(zip(
+                PUZZLE_PHASES, output["progress_logits"][0].softmax(dim=-1).tolist()
+            ))
         if isinstance(self.policy, VisualGoalRecurrentPolicy):
             diagnostics["visual_goal"] = {
                 "goal_id": self.visual_goal_id,

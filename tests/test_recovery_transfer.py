@@ -8,7 +8,7 @@ import numpy as np
 import torch
 from models.imitation import recovery_transfer as rt
 from models.imitation.mouse_bins import MouseBins
-from benchmark_recovery_transfer import decode_actions
+from scripts.benchmarking.benchmark_recovery_transfer import decode_actions
 
 
 class RecoveryTransferTests(unittest.TestCase):

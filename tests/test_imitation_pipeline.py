@@ -25,10 +25,10 @@ from models.imitation.inference import PolicyInference
 from models.imitation.network import ARCHITECTURE_VERSION, ImitationPolicy
 from models.imitation.preprocess import PREPROCESSING_CONFIG
 from models.imitation.preprocess import ACTION_COLUMNS, cache_episode, discover_episodes
-from models.imitation.train_bc import EarlyStopping, augment_batch, binary_class_weights_for_mode, consecutive_unimproved_epochs, format_duration, make_binary_class_weights, make_training_loader, partition_frozen_training, run_epoch, select_maps, split_training_manifests, training_sampling_weights
+from models.imitation.train_bc import EarlyStopping, apply_positive_action_weights, augment_batch, binary_class_weights_for_mode, consecutive_unimproved_epochs, format_duration, make_binary_class_weights, make_training_loader, parse_positive_action_weights, partition_frozen_training, run_epoch, select_maps, split_training_manifests, training_sampling_weights
 # Project entry points and capture/controller modules at the repository root.
 from recorder import FFmpegVideoWriter
-from run_imitation import AttemptLog, EscapeKeyMonitor, RuntimeDiagnosticTracker, action_label, activate_portal_input, apply_predicted_action, classify_episode_events, classify_terminal_events, click_to_capture_portal_input, collect_console_events, collect_handoff_console_events, desktop_input_snapshot, disable_chamber_timeout, focus_portal_window, frame_change, fullscreen_portal_window, hyprland_instance_candidates, is_portal_window, limit_mouse_action, load_recovery_map, make_attempt_recording_path, parse_args, prepare_portal_visual_state, prepare_recovery_model_start, read_player_angles
+from run_imitation import AttemptLog, EscapeKeyMonitor, RuntimeDiagnosticTracker, action_label, activate_portal_input, apply_predicted_action, classify_episode_events, classify_terminal_events, click_to_capture_portal_input, collect_console_events, collect_handoff_console_events, desktop_input_snapshot, disable_chamber_timeout, focus_portal_window, frame_change, fullscreen_portal_window, hyprland_instance_candidates, is_portal_window, limit_mouse_action, load_recovery_map, make_attempt_recording_path, mouse_delta_label, parse_args, prepare_portal_visual_state, prepare_recovery_model_start, read_player_angles
 from record_dataset import EpisodeEventStream
 from wrapper import Portal2Controller
 
@@ -112,6 +112,18 @@ class ImitationPipelineTest(unittest.TestCase):
 
         self.assertTrue(torch.equal(weights, torch.ones((8, 2))))
         self.assertGreater(binary_class_weights_for_mode(counts, 100, "balanced")[0, 0], 1)
+
+    def test_positive_action_weight_override_changes_only_named_positive_class(self):
+        base = torch.tensor([[0.5, 2.0]] * 8)
+        overrides = parse_positive_action_weights(["use=5"])
+        result = apply_positive_action_weights(base, overrides)
+        self.assertEqual(result[5].tolist(), [0.5, 5.0])
+        for index in (0, 1, 2, 3, 4, 6, 7):
+            self.assertEqual(result[index].tolist(), base[index].tolist())
+        with self.assertRaisesRegex(ValueError, "binary action name"):
+            parse_positive_action_weights(["not_an_action=5"])
+        with self.assertRaisesRegex(ValueError, "greater than zero"):
+            parse_positive_action_weights(["use=0"])
 
     def test_early_stopping_preserves_best_loss_and_counts_unimproved_epochs(self):
         stopping = EarlyStopping(patience=3)
@@ -743,6 +755,10 @@ class ImitationPipelineTest(unittest.TestCase):
         change, _ = frame_change(sample, second)
         self.assertEqual(change, 16.0)
         self.assertEqual(action_label({"move_w": 1, "jump": 1}), "move_w+jump")
+
+    def test_mouse_delta_label_accepts_sparse_probe_actions(self):
+        self.assertEqual(mouse_delta_label({"mouse_dx": 32}), "mouse=(32,0)")
+        self.assertEqual(mouse_delta_label({"mouse_dy": -8}), "mouse=(0,-8)")
 
     def test_mouse_limit_preserves_raw_action_and_caps_both_axes(self):
         raw = {"move_w": 1, "mouse_dx": 147, "mouse_dy": -74}

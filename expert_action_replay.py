@@ -16,7 +16,7 @@ class ReplayResetError(RuntimeError):pass
 
 KEYS=('move_w','move_a','move_s','move_d','jump','use','fire_left','fire_right')
 NUMBER=r'[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?'
-POSE=re.compile(r'setpos(?:_exact)?\s+('+NUMBER+r')\s+('+NUMBER+r')\s+('+NUMBER+r').*?setang\s+('+NUMBER+r')\s+('+NUMBER+r')\s+('+NUMBER+r')(?=\s|;)',re.S)
+POSE=re.compile(r'setpos(?:_exact)?\s+('+NUMBER+r')\s+('+NUMBER+r')\s+('+NUMBER+r').*?setang\s+('+NUMBER+r')\s+('+NUMBER+r')\s+('+NUMBER+r')(?=\s|;|$)',re.S)
 
 
 def digest(path):
@@ -32,14 +32,12 @@ def parse_pose(text):
 
 
 def read_pose(controller,timeout=2.):
-    controller.read_console(print_to_terminal=False)
-    started=time.monotonic();controller.send_command('getpos');output=''
-    while time.monotonic()-started<timeout:
-        output+=controller.read_console(print_to_terminal=False)
-        try:pose=parse_pose(output)
-        except ValueError:time.sleep(.01);continue
-        return {**pose,'query_started_monotonic':started,'query_finished_monotonic':time.monotonic()}
-    raise RuntimeError('Complete getpos pose unavailable')
+    from registered_starts import console_query
+    started=time.monotonic()
+    body=console_query(controller,'getpos',timeout)
+    if len(list(POSE.finditer(body)))!=1:raise RuntimeError('Missing or ambiguous fresh pose telemetry')
+    pose=parse_pose(body)
+    return {**pose,'query_started_monotonic':started,'query_finished_monotonic':time.monotonic()}
 
 
 def verify_pose(expected,actual):
@@ -53,20 +51,16 @@ def verify_pose(expected,actual):
 
 
 def read_settings(controller):
+    from registered_starts import console_query
     result={}
     for name in ('sensitivity','m_yaw','m_pitch','m_rawinput'):
-        controller.read_console(print_to_terminal=False);controller.send_command(name)
-        deadline=time.monotonic()+1.;output=''
-        pattern=re.compile(r'"?'+name+r'"?\s*(?:=|:)\s*"?('+NUMBER+r')(?=["\s;])')
-        while time.monotonic()<deadline:
-            output+=controller.read_console(print_to_terminal=False)
-            match=pattern.search(output)
-            if match:
-                value=float(match.group(1))
-                if not math.isfinite(value):raise ValueError('Nonfinite game setting')
-                result[name]=value;break
-            time.sleep(.01)
-        else:raise RuntimeError(f'Could not fingerprint game setting {name}')
+        output=console_query(controller,name,1.)
+        pattern=re.compile(r'"?'+name+r'"?\s*(?:=|:)\s*"?('+NUMBER+r')(?=["\s;]|$)')
+        matches=list(pattern.finditer(output))
+        if len(matches)!=1:raise RuntimeError(f'Missing or ambiguous setting {name}')
+        value=float(matches[0].group(1))
+        if not math.isfinite(value):raise ValueError('Nonfinite game setting')
+        result[name]=value
     return result
 
 
@@ -141,6 +135,8 @@ def load_source(directory):
     for name in ('metadata.json','actions.csv','video.mp4'):
         if digest(directory/name)!=manifest['hashes'].get(name):raise ValueError('Oracle raw source changed')
     meta=json.loads((directory/'metadata.json').read_text());oracle=meta['oracle']
+    if meta.get('capture_valid') is not True or meta.get('capture_status')!='complete' or meta.get('capture_outcome')!='goal_reached' or meta.get('capture_failure_reason'):
+        raise ValueError('Oracle source requires an explicitly valid completed capture')
     if meta.get('source')!=KIND or meta.get('action_owner')!='human' or meta.get('training_approved') is not False:
         raise ValueError('Oracle ownership mismatch')
     verify_pose(oracle['initial_pose'],oracle['initial_pose'])
@@ -185,35 +181,56 @@ def load_source(directory):
             'metadata':meta,'actions':actions}
 
 
+def verify_reference_start(controller, source):
+    """Setup-only reference check, shared by oracle and explicit neural comparison."""
+    o=source['metadata']['oracle']
+    if digest(o['map_file'])!=o['map_sha256']:raise RuntimeError('Map changed before control')
+    a=read_pose(controller);time.sleep(.1);b=read_pose(controller)
+    verify_pose(a,b);comparison=verify_pose(o['initial_pose'],b)
+    if read_settings(controller)!=o['game_settings']:raise RuntimeError('Game camera settings changed')
+    return {'expected_pose':o['initial_pose'],'actual_pose':b,'comparison':comparison,
+            'stationarity_samples':[a,b], 'engine_velocity_verified':False}
+
+
 class ExpertReplay:
     """Actions are observed human labels; replay media never becomes expert data."""
-    def __init__(self,directory,encoding):
+    def __init__(self,directory,encoding,decoder_manifest=None,decoder_id=None,terminal_hold_ticks=0):
         from models.imitation.mouse_bins import MouseBins
         self.source=load_source(directory);self.encoding=encoding
+        if type(terminal_hold_ticks) is not int or terminal_hold_ticks not in (0,3):
+            raise ValueError('Terminal-hold diagnostic supports only0or3ticks')
+        self.terminal_hold_ticks=terminal_hold_ticks
         if encoding not in ('raw','binned'):raise ValueError('Unknown replay encoding')
         self.mouse_bins=MouseBins(self.source['metadata']['oracle']['mouse_bins'])
         self.device='expert_replay';self.started=False;self.terminal=False;self.index=0;self.first_tick=None;self.last_tick=None
+        self.decoder_metadata=None
+        if (decoder_manifest is None)!=(decoder_id is None) or (decoder_manifest is not None and encoding!='binned'):
+            raise ValueError('Experimental decoder requires binned replay and manifest/id together')
         self.actions=[dict(a) for a in self.source['actions']]
         if encoding=='binned':
             import torch
             classes=self.mouse_bins.encode(torch.tensor([[a['mouse_dx'],a['mouse_dy']] for a in self.actions],dtype=torch.float32))
             for i,a in enumerate(self.actions):
                 a['mouse_dx']=self.mouse_bins.decode(0,int(classes[0][i]));a['mouse_dy']=self.mouse_bins.decode(1,int(classes[1][i]))
+            if decoder_manifest is not None:
+                from experimental_mouse_decoder import load_candidate
+                import numpy as np
+                decoder,self.decoder_metadata=load_candidate(decoder_manifest,decoder_id,self.source)
+                decoded,state=decoder.sequence(np.column_stack([v.numpy() for v in classes]))
+                self.decoder_metadata['residual_summary']=state
+                for action,counts in zip(self.actions,decoded):
+                    action['mouse_dx'],action['mouse_dy']=map(int,counts)
     @property
-    def exhausted(self):return self.index>=len(self.actions)+12
+    def exhausted(self):return self.index>=len(self.actions)+getattr(self,'terminal_hold_ticks',0)+12
     def reset(self):
         if self.started and not self.terminal:raise ReplayResetError('Replay reset during execution; aborting rather than restarting labels')
         self.index=0;self.first_tick=None;self.last_tick=None
     def finish(self):self.terminal=True
     def begin(self,controller):
         if self.started:raise ReplayResetError('Replay already started')
-        o=self.source['metadata']['oracle']
-        if digest(o['map_file'])!=o['map_sha256']:raise RuntimeError('Map changed before replay')
-        a=read_pose(controller);time.sleep(.1);b=read_pose(controller)
-        verify_pose(a,b);comparison=verify_pose(o['initial_pose'],b)
-        if read_settings(controller)!=o['game_settings']:raise RuntimeError('Game camera settings changed')
+        comparison=verify_reference_start(controller,self.source)
         self.started=True
-        return {'expected_pose':o['initial_pose'],'actual_pose':b,'comparison':comparison}
+        return comparison
     def predict_with_diagnostics(self,frame=None):
         if not self.started or self.terminal or self.exhausted:raise RuntimeError('Replay not armed or exhausted')
         now=time.monotonic()
@@ -221,11 +238,18 @@ class ExpertReplay:
         if self.first_tick is None:self.first_tick=now
         drift=(now-self.first_tick)-self.index/24
         if abs(drift)>.125:raise ReplayTimingError(f'Replay timing drift {drift:+.3f}s; result invalid')
-        tail=self.index>=len(self.actions)
-        action={k:0 for k in (*KEYS,'mouse_dx','mouse_dy')} if tail else dict(self.actions[self.index])
-        info={'expert_replay':{'encoding':self.encoding,'source_frame':None if tail else self.index,'phase':'release_tail' if tail else 'source','timing_drift_seconds':drift,'source_raw_action':None if tail else dict(self.source['actions'][self.index]),'expert_targets':False}}
+        after_source=self.index>=len(self.actions)
+        hold=after_source and self.index<len(self.actions)+getattr(self,'terminal_hold_ticks',0)
+        action={k:0 for k in (*KEYS,'mouse_dx','mouse_dy')} if after_source else dict(self.actions[self.index])
+        if hold:
+            # Synthetic sensitivity probe: preserve movement only, never repeat
+            # mouse deltas, jump, interaction or fire. Not an expert target.
+            for key in ('move_w','move_a','move_s','move_d'):
+                action[key]=self.actions[-1][key]
+        info={'expert_replay':{'encoding':self.encoding,'source_frame':None if after_source else self.index,'phase':'terminal_hold' if hold else ('release_tail' if after_source else 'source'),'timing_drift_seconds':drift,'source_raw_action':None if after_source else dict(self.source['actions'][self.index]),'expert_targets':False}}
         self.last_tick=now;self.index+=1
         return action,info
     def describe(self):
         return {'encoding':self.encoding,'source':self.source['directory'],'source_manifest_sha256':self.source['manifest_sha256'],
-                'bin_reference_checkpoint':self.source['metadata']['oracle']['checkpoint'],'neural_policy_used':False,'expert_targets':False,'training_approved':False,'release_tail_ticks':12}
+                'bin_reference_checkpoint':self.source['metadata']['oracle']['checkpoint'],'neural_policy_used':False,'expert_targets':False,'training_approved':False,'release_tail_ticks':12,'experimental_decoder':self.decoder_metadata,
+                'terminal_hold_ticks':getattr(self,'terminal_hold_ticks',0),'synthetic_terminal_extension':bool(getattr(self,'terminal_hold_ticks',0))}

@@ -5,6 +5,7 @@ from __future__ import annotations
 # Python standard library: CLI paths and recording timing.
 import argparse
 import json
+import sys
 import time
 from pathlib import Path
 
@@ -17,6 +18,7 @@ from record_dataset import (
     wait_for_terminal_event,
 )
 from recorder import EpisodeRecorder
+from gameplay_cleanup import GameplaySignalHandlers, cleanup_live_controller, run_cleanup_steps
 from registered_starts import (
     SetupEventGuard,
     load_start,
@@ -39,6 +41,10 @@ from wrapper import Portal2Controller, is_game_running
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--input-timing-trace", type=Path,
+        help="Opt-in bounded diagnostic event/reset sidecar; no training labels changed",
+    )
     parser.add_argument("--first-pair-review", type=Path)
     parser.add_argument("--collection-plan", type=Path)
     parser.add_argument("--collection-group")
@@ -49,7 +55,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--map-file",
         type=Path,
-        help="Actual installed BSP, hashed for collection provenance",
+        help="Actual installed BSP, hashed for named-start pin checks and provenance",
     )
     parser.add_argument(
         "--registered-start", help="Named setup-only pose; implies --load-map"
@@ -131,7 +137,25 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         parser.error("--manual-focus requires --session-controls")
     if args.registered_start:
         args.load_map = True
-        load_start(args.start_config, args.registered_start, args.map)
+        start_record = load_start(args.start_config, args.registered_start, args.map)
+        if args.map_file is not None:
+            if (
+                not args.map_file.is_file()
+                or args.map_file.stem != args.map
+                or args.map_file.suffix.lower() != ".bsp"
+            ):
+                parser.error("--map-file must be the installed BSP matching --map")
+            from models.imitation.visual_targets import sha256
+
+            args.map_sha256 = sha256(args.map_file)
+            args.map_file_resolved = str(args.map_file.resolve())
+            if (
+                start_record.get("map_bsp_sha256") is not None
+                and start_record["map_bsp_sha256"] != args.map_sha256
+            ):
+                parser.error("Registered start BSP fingerprint does not match --map-file")
+        elif start_record.get("map_bsp_sha256") is not None:
+            parser.error("A BSP-pinned registered start requires --map-file")
     if args.collection_plan:
         from paired_goal_collection import group_context
 
@@ -155,6 +179,22 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
             parser.error("Collection plan requires the actual installed --map-file BSP")
     elif args.collection_group or args.collection_session:
         parser.error("Collection group/session require --collection-plan")
+    if args.input_timing_trace:
+        if args.result_file and args.input_timing_trace.resolve() == args.result_file.resolve():
+            parser.error("Timing trace and result must be different files")
+        if any(
+            args.episodes_root.resolve().is_relative_to(root.resolve())
+            for root in (Path("episodes"), Path("data/datasets"))
+        ):
+            parser.error("Timing calibration must stay outside ordinary training roots")
+        if (
+            not args.manual_focus or not args.load_map or args.fps != 24
+            or not 0 < args.max_seconds <= 30 or args.source_attempt
+            or args.requested_waypoint or args.collection_plan or args.test_mode
+        ):
+            parser.error("Input timing trace requires a standalone manual-focus, load-map, 24Hz calibration <=30s")
+        if args.input_timing_trace.exists() or (args.result_file and args.result_file.exists()):
+            parser.error("Timing calibration trace/result must use new output files")
     return args
 
 
@@ -520,7 +560,15 @@ def main(argv: list[str] | None = None) -> None:
     tracker_started = camera_started = False
     saved_restart_binding = None
     diagnostics = None
+    input_trace = None
+    signal_handlers = GameplaySignalHandlers()
     try:
+        signal_handlers.install()
+        if args.input_timing_trace:
+            from input_timing_trace import InputTimingTrace
+            input_trace = InputTimingTrace(args.input_timing_trace)
+            recorder.tracker.timing_trace = input_trace
+            recorder.diagnostic_frame_skip_limit = 8
         connect_controller(controller)
         if args.requested_waypoint:
             controller._setup_event_guard = SetupEventGuard(
@@ -600,7 +648,11 @@ def main(argv: list[str] | None = None) -> None:
                 )
                 write_result(args.result_file, "restart_requested", None)
                 return
-        if args.manual_focus:
+        if args.manual_focus and input_trace is not None:
+            print('Timing check: focus the game, then press P after the minimum wait. '
+                  'Once recording starts, take your time: turn left and stop, turn right and stop, '
+                  'press W briefly and release, then tap W. No counting required.', flush=True)
+        elif args.manual_focus:
             print(
                 f"Portal 2 will stay on {args.map}. Check mouse focus, re-align the view, "
                 f"then press P to start recovery recording (after at least {args.focus_delay:g}s). "
@@ -714,10 +766,18 @@ def main(argv: list[str] | None = None) -> None:
             )
             write_result(args.result_file, outcome, None)
             return
+        if input_trace is not None:
+            input_trace.record("recording_begin", map=args.map)
         recorder.start_recording(
             map_name=args.map,
             metadata_extra={
-                "source": "human_waypoint"
+                **({
+                    "input_timing_trace": str(args.input_timing_trace.resolve()),
+                    "action_owner": "human", "dataset_role": "diagnostic_only",
+                    "training_approved": False,
+                } if input_trace is not None else {}),
+                "source": "human_timing_calibration" if input_trace is not None
+                else "human_waypoint"
                 if args.requested_waypoint
                 else "model_recovery",
                 **(
@@ -734,6 +794,19 @@ def main(argv: list[str] | None = None) -> None:
                 "source_attempt": str(args.source_attempt.resolve())
                 if args.source_attempt
                 else None,
+                **(
+                    {
+                        "map_file": args.map_file_resolved,
+                        "map_sha256": args.map_sha256,
+                        "registered_start_bsp_pin": registered_start.get("map_bsp_sha256"),
+                        "registered_start_bsp_pin_status": (
+                            "matched" if registered_start.get("map_bsp_sha256")
+                            else "unbound"
+                        ),
+                    }
+                    if registered_start and args.map_file is not None
+                    else {}
+                ),
                 **({"setup_events_checked": True} if args.requested_waypoint else {}),
                 **({"collection": collection_context} if collection_context else {}),
                 **(
@@ -759,19 +832,48 @@ def main(argv: list[str] | None = None) -> None:
         )
         if finalized_outcome == "invalid":
             outcome = finalized_outcome
+        if input_trace is not None:
+            from models.imitation.visual_targets import sha256
+            input_trace.record(
+                "recording_finished", episode=str(Path(recorder.ep_dir).resolve()), outcome=outcome,
+                actions_sha256=sha256(Path(recorder.ep_dir) / "actions.csv"),
+                metadata_sha256=sha256(Path(recorder.ep_dir) / "metadata.json"),
+            )
         write_result(args.result_file, outcome, str(Path(recorder.ep_dir).resolve()))
     except KeyboardInterrupt:
         print("\nStopping recovery recording.")
     finally:
-        if recorder.recording:
-            recorder.stop_recording("interrupted")
-        if tracker_started:
-            recorder.tracker.stop()
-        if camera_started:
-            recorder.camera.stop()
-        if saved_restart_binding is not None:
-            restore_portal_binding(controller, "r", saved_restart_binding)
-        controller.disconnect()
+        signal_handlers.begin_cleanup()
+        cleanup = run_cleanup_steps([
+            ("finalize_recording", lambda: recorder.stop_recording("interrupted") if recorder.recording else None),
+            ("stop_tracker", recorder.tracker.stop if tracker_started else lambda: None),
+            ("stop_camera", recorder.camera.stop if camera_started else lambda: None),
+            ("restore_restart_binding", (lambda: restore_portal_binding(controller, "r", saved_restart_binding)) if saved_restart_binding is not None else lambda: None),
+            ("close_input_trace", (lambda: (setattr(recorder.tracker, "timing_trace", None), input_trace.close())) if input_trace is not None else lambda: None),
+            ("release_and_return_to_menu", lambda: cleanup_live_controller(controller)),
+            ("restore_signal_handlers", signal_handlers.restore),
+        ])
+        controller_cleanup = cleanup.get("release_and_return_to_menu", {}).get("result", {})
+        if args.result_file is not None and args.result_file.is_file():
+            try:
+                result_data = json.loads(args.result_file.read_text(encoding="utf-8"))
+                result_data["main_menu_cleanup"] = {
+                    "status": controller_cleanup.get("main_menu", {}).get("status", "failed"),
+                    "cleanup_status": controller_cleanup.get("status", "failed"),
+                    # Keep this durable result JSON-safe and stable across
+                    # controller implementations and test doubles.
+                    "failure_steps": sorted(controller_cleanup.get("failures", {}).keys()),
+                }
+                args.result_file.write_text(json.dumps(result_data, indent=2) + "\n")
+            except (OSError, ValueError) as error:
+                print(f"Could not record recovery cleanup status: {error}", file=sys.stderr)
+        for name, result in cleanup.items():
+            nested = result.get("result")
+            if result["status"] == "failed" or (
+                isinstance(nested, dict) and nested.get("status") == "failed"
+            ):
+                print(f"Recovery cleanup failed at {name}: {result}", file=sys.stderr, flush=True)
+
 
 
 if __name__ == "__main__":

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 # Python standard library: CLI, processes, threads, timing, and attempt logs.
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -25,6 +26,12 @@ from wrapper import Portal2Controller, is_game_running, launch_game
 from episode_events import EpisodeEvent, EpisodeEventStream
 from live_input_telemetry import CameraTelemetry, DesktopTelemetry, angle_delta
 from focus_guard import FOCUS_GUARD_EXIT_CODE, FocusGuardViolation, HyprlandFocusGuard
+from gameplay_cleanup import (
+    GameplaySignalHandlers,
+    request_main_menu,
+    run_cleanup_steps,
+    write_cleanup_record,
+)
 
 
 PORTAL_WINDOW_CLASS = "steam_app_620"
@@ -99,13 +106,14 @@ class EscapeKeyMonitor:
     """Watch physical keyboards for emergency stop and session controls."""
 
     def __init__(self, handoff_key: int | None = None, restart_key: int | None = None,
-                 session_stop_key: int | None = None) -> None:
+                 session_stop_key: int | None = None, *, watch_after_handoff=False) -> None:
         self._stop_requested = threading.Event()
         self._handoff_requested = threading.Event()
         self._restart_requested = threading.Event()
         self._session_stop_requested = threading.Event()
         self._stopping = threading.Event()
         self.handoff_key = handoff_key
+        self.watch_after_handoff = watch_after_handoff
         self.restart_key = restart_key
         self.session_stop_key = session_stop_key
         self._devices: list[evdev.InputDevice] = []
@@ -127,6 +135,9 @@ class EscapeKeyMonitor:
     def session_stop_requested(self) -> bool:
         return self._session_stop_requested.is_set()
 
+    def clear_handoff(self) -> None:
+        self._handoff_requested.clear()
+
     def wait(self, timeout: float) -> bool:
         return self._stop_requested.wait(timeout)
 
@@ -147,7 +158,8 @@ class EscapeKeyMonitor:
                         return
                     if event.code == self.handoff_key:
                         self._handoff_requested.set()
-                        return
+                        if not self.watch_after_handoff:
+                            return
         except OSError:
             if not self._stopping.is_set():
                 print(f"Warning: Escape-key monitor lost {device.path} ({device.name})")
@@ -201,7 +213,10 @@ class EscapeKeyMonitor:
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Run a trained imitation checkpoint in Portal 2.")
+    parser = argparse.ArgumentParser(
+        description="Run a trained imitation checkpoint in Portal 2.",
+        allow_abbrev=False,
+    )
     parser.add_argument("--checkpoint", type=Path, default=Path("models/imitation/checkpoints/best.pt"))
     parser.add_argument("--device", choices=("auto", "cuda", "cpu"), default="auto")
     parser.add_argument("--jump-threshold", type=float,
@@ -220,6 +235,16 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--fps", type=float, default=24.0)
     parser.add_argument('--expert-replay',type=Path,help='Diagnostic oracle episode; no neural policy is used')
     parser.add_argument('--replay-encoding',choices=('raw','binned'),default='raw')
+    parser.add_argument('--replay-decoder-manifest',type=Path)
+    parser.add_argument('--replay-decoder-id')
+    parser.add_argument('--replay-terminal-hold-ticks',type=int,choices=(0,3),default=0,
+                        help='Synthetic diagnostic only: hold final movement for3ticks, never repeat mouse')
+    parser.add_argument('--replay-clear-inputs', action='store_true',
+                        help='Opt-in unconditional command/button release before final replay reload')
+    parser.add_argument('--replay-input-guard','--input-ownership-guard',dest='replay_input_guard',action='store_true')
+    parser.add_argument('--verify-start-source',type=Path)
+    parser.add_argument('--experimental-mouse-decoder-manifest',type=Path)
+    parser.add_argument('--experimental-mouse-decoder-id')
     parser.add_argument("--model-fps", type=float, default=None,
                         help="Decision rate; defaults to --fps and must divide it evenly. Capture/input stay at --fps")
     parser.add_argument("--width", type=int, default=1920)
@@ -234,6 +259,56 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
                         help="Require the installed SHIONN VScript to acknowledge timeout suppression")
     parser.add_argument("--dry-run", action="store_true", help="Print predictions without sending actions to Portal 2")
     parser.add_argument("--no-launch", action="store_true", help="Fail instead of launching Portal 2 when it is not running")
+    parser.add_argument("--cube-approach", type=Path, help="Development-only cube extent detector")
+    parser.add_argument("--cube-guarded-pulse", action="store_true",
+                        help="Limit cube approach to one brief forward pulse without a pickup-range claim")
+    parser.add_argument("--cube-sustained", action="store_true",
+                        help="Run the bounded repeated-pulse cube approach pilot")
+    parser.add_argument("--cube-pickup-aim", action="store_true",
+                        help="Align the crosshair after the sustained approach stop cue")
+    parser.add_argument("--cube-pickup-vertical-deadband", type=float, default=0.035,
+                        help="Vertical normalized-error deadband for pickup aiming (default: 0.035)")
+    parser.add_argument("--cube-autonomous-pickup", action="store_true",
+                        help="Attempt one stationary use and log screenshot confirmation")
+    parser.add_argument("--cube-minimum-pickup-area", type=int, default=900,
+                        help="Screenshot pixel-area gate for pickup approach (default: 900)")
+    parser.add_argument("--cube-pickup-local-aim", action="store_true",
+                        help="Use a stable local blue cue for vertical pickup aim when the extent peak drifts")
+    parser.add_argument("--cube-carry", action="store_true",
+                        help="Continue visually confirmed pickup into a carry pilot")
+    parser.add_argument("--cube-visual-memory", action="store_true",
+                        help="Use experimental screenshot-memory cube/button reacquisition with --cube-carry")
+    parser.add_argument("--cube-button-loss-probe", action="store_true",
+                        help="Induce bounded screenshot-confirmed button loss for matched carry reacquisition tests")
+    parser.add_argument("--cube-target-loss-probe", action="store_true",
+                        help="Induce bounded screenshot-confirmed cube loss before pickup and score controller reacquisition")
+    parser.add_argument("--cube-verify-exit", type=Path,
+                        help="After placement, turn in place to verify the exit looks open")
+    parser.add_argument("--cube-traverse-exit", action="store_true",
+                        help="Walk toward the verified open aperture using screenshot feedback")
+    parser.add_argument("--cube-place", action="store_true",
+                        help="Release once at the visual placement candidate")
+    parser.add_argument("--cube-early-floor-tracking", action="store_true",
+                        help="Restrict cube peaks during the first 16 forward updates")
+    parser.add_argument("--cube-spawn-floor-search", action="store_true",
+                        help="Ignore upper-screen cube peaks before first forward motion from spawn")
+    parser.add_argument("--cube-direct-placement", action="store_true",
+                        help="Use direct visual placement alignment without the repositioning maneuver")
+    parser.add_argument("--cube-reject-edge-contact", action="store_true",
+                        help="Keep aligning when held contact is with a clearly off-center pad")
+    parser.add_argument("--cube-coordinated-carry-start", action="store_true",
+                        help="Try one held-cube turn paired with a right strafe just after pickup")
+    parser.add_argument("--cube-early-carry-correction", action="store_true",
+                        help="Try one exposed-pad turn and lateral correction before close placement")
+    parser.add_argument("--cube-carry-centered", action="store_true",
+                        help="Use the smaller approach offset for the cube placement trial")
+    parser.add_argument("--cube-staged-contact", action="store_true",
+                        help="After preflight, wait for P at a manually staged held contact")
+    parser.add_argument("--cube-close-in", action="store_true",
+                        help="Allow up to three short centered advance pulses before the pickup probe")
+    parser.add_argument("--cube-door-start", action="store_true", help="Restore the registered approach evaluation pose")
+    parser.add_argument("--virtual-policy-input", action="store_true",
+                        help="Send policy keyboard and mouse events via uinput using standard bindings")
     parser.add_argument("--continue-after-event", action="store_true", help="Keep running after goal/failure events")
     parser.add_argument("--recovery-handoff", action="store_true",
                         help="Enable P to stop the policy at its current position for a recovery recording")
@@ -262,6 +337,57 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         if not np.isfinite(args.post_preflight_settle) or args.post_preflight_settle < 0:
             parser.error("--post-preflight-settle must be finite and nonnegative")
     return args
+
+
+def validate_cube_minimum_pickup_area(area: int, autonomous_pickup: bool) -> None:
+    """Keep experimental pickup thresholds bounded and explicitly opted in."""
+    if not 1 <= area <= 20000:
+        raise ValueError("--cube-minimum-pickup-area must be between 1 and 20000")
+    if area != 900 and not autonomous_pickup:
+        raise ValueError("A non-default pickup-area gate requires --cube-autonomous-pickup")
+
+
+def validate_cube_pickup_local_aim(enabled: bool, autonomous_pickup: bool, pickup_aim: bool) -> None:
+    """Require local pickup aim fallback to be an explicit pickup-aim experiment."""
+    if enabled and (not autonomous_pickup or not pickup_aim):
+        raise ValueError("--cube-pickup-local-aim requires --cube-autonomous-pickup and --cube-pickup-aim")
+
+
+def validate_cube_pickup_vertical_deadband(value: float, pickup_aim: bool) -> None:
+    """Bound vertical pickup-aim deadband and require its explicit mode."""
+    if not 0.005 <= value <= 0.20:
+        raise ValueError("--cube-pickup-vertical-deadband must be between 0.005 and 0.20")
+    if value != 0.035 and not pickup_aim:
+        raise ValueError("A non-default pickup vertical deadband requires --cube-pickup-aim")
+
+
+def validate_cube_pickup_start_scope(args, registered_start_authorized=False) -> None:
+    """Keep registered-start pickup behind the validated adapter and bounded mode."""
+    if registered_start_authorized and not args.cube_door_start:
+        raise ValueError("Registered-start pickup requires the registered-start adapter")
+    if registered_start_authorized and not (
+        args.cube_close_in and args.cube_sustained and args.cube_pickup_aim
+        and args.cube_autonomous_pickup
+    ):
+        raise ValueError(
+            "Registered-start pickup requires close-in, sustained approach, and pickup aim"
+        )
+    if registered_start_authorized and (
+        args.cube_place or args.cube_staged_contact or args.cube_button_loss_probe
+        or args.cube_target_loss_probe or args.cube_verify_exit is not None
+        or args.cube_traverse_exit
+    ):
+        raise ValueError(
+            "Registered-start pickup is limited to approach/pickup/carry verification"
+        )
+    if args.cube_autonomous_pickup and (
+        not args.cube_close_in
+        or (args.cube_door_start and not registered_start_authorized)
+    ):
+        raise ValueError(
+            "--cube-autonomous-pickup requires close-in mode and the original spawn; "
+            "registered starts require the explicit adapter opt-in"
+        )
 
 
 def wait_post_preflight(monitor, seconds, log):
@@ -306,6 +432,43 @@ class AttemptLog:
 
     def close(self) -> None:
         self._handle.close()
+
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def cube_policy_source_fingerprints(
+    *, visual_memory: bool, button_loss_probe: bool = False,
+    cube_target_loss_probe: bool = False,
+) -> dict[str, str]:
+    """Fingerprint the runner and local code used by cube approach/carry modes."""
+    root = Path(__file__).resolve().parent
+    paths = [
+        root / "run_imitation.py",
+        root / "models/imitation/cube_approach.py",
+        root / "models/imitation/cube_pickup.py",
+        root / "models/imitation/cube_carry.py",
+        root / "models/imitation/cube_heatmap.py",
+        root / "models/imitation/puzzle_landmarks.py",
+    ]
+    if visual_memory:
+        paths.extend((
+            root / "models/imitation/memory_aware_carry.py",
+            root / "models/imitation/visual_memory.py",
+        ))
+    if button_loss_probe:
+        paths.append(root / "models/imitation/button_loss_probe.py")
+    if cube_target_loss_probe:
+        paths.append(root / "models/imitation/cube_loss_probe.py")
+    return {
+        str(path.relative_to(root)): sha256_file(path)
+        for path in paths
+    }
 
 
 def hyprland_instance_candidates(instance: str = "auto") -> list[str]:
@@ -820,6 +983,11 @@ def action_label(action: dict[str, int]) -> str:
     return "+".join(active) if active else "idle"
 
 
+def mouse_delta_label(action: dict[str, int]) -> str:
+    """Format sparse action dictionaries without assuming both axes exist."""
+    return f"mouse=({action.get('mouse_dx', 0)},{action.get('mouse_dy', 0)})"
+
+
 def limit_mouse_action(
     action: dict[str, int], max_abs: int | None
 ) -> dict[str, int]:
@@ -1076,6 +1244,10 @@ class MouseCaptureError(RuntimeError):
     """A benchmark must not proceed after an unverified mouse check."""
 
 
+class WeakMouseResponse(MouseCaptureError):
+    """Input was submitted while focused but produced insufficient yaw."""
+
+
 def mouse_capture_preflight(controller, instance, stop_monitor, log):
     """Check two small opposing yaw responses; caller must reload before policy use."""
     controller.release_policy_actions()
@@ -1113,6 +1285,8 @@ def mouse_capture_preflight(controller, instance, stop_monitor, log):
                   before_angles=before, after_angles=after, yaw_delta=yaw,
                   pitch_delta=pitch, passed=passed, window=focus)
         if not passed:
+            if (focus or {}).get("portal_focused") is True and abs(yaw) < 0.25 and abs(pitch) <= 2:
+                raise WeakMouseResponse(f"Weak {direction} camera response ({yaw:+.2f}°)")
             raise MouseCaptureError(f"Weak, excessive, or unfocused {direction} camera response ({yaw:+.2f}°)")
         responses.append(yaw)
     if responses[0] * responses[1] >= 0:
@@ -1120,7 +1294,12 @@ def mouse_capture_preflight(controller, instance, stop_monitor, log):
     log.write("mouse_preflight", phase="verified", yaw_deltas=responses)
 
 
-def main(argv: list[str] | None = None, *, virtual_mouse=None) -> None:
+def main(
+    argv: list[str] | None = None,
+    *,
+    virtual_mouse=None,
+    registered_start_pickup_authorized=False,
+) -> None:
     args = parse_args(argv)
     print("Preparing inference libraries...", flush=True)
     startup_started = time.monotonic()
@@ -1130,7 +1309,15 @@ def main(argv: list[str] | None = None, *, virtual_mouse=None) -> None:
 
     from policy_decision_rate import DecisionRatePolicy, decision_interval
     model_interval = decision_interval(args.fps, args.model_fps)
+    if (args.replay_decoder_manifest is None)!=(args.replay_decoder_id is None):raise ValueError('Replay decoder manifest/id must be supplied together')
+    if args.expert_replay is None and (args.replay_decoder_manifest is not None or (args.replay_input_guard and args.verify_start_source is None)):raise ValueError('Replay options require --expert-replay')
+    if (args.experimental_mouse_decoder_manifest is None)!=(args.experimental_mouse_decoder_id is None):raise ValueError('Experimental policy decoder manifest/id required together')
+    if args.experimental_mouse_decoder_manifest is not None and (args.expert_replay is not None or args.mouse_decode!='argmax' or args.fps!=24 or model_interval!=1 or args.mouse_max_abs is not None):raise ValueError('Experimental policy decoder requires unchanged 24Hz argmax stream without mouse cap')
     if args.expert_replay is None and args.replay_encoding!='raw':raise ValueError('--replay-encoding requires --expert-replay')
+    if args.replay_clear_inputs and args.expert_replay is None:
+        raise ValueError('--replay-clear-inputs requires --expert-replay')
+    if args.replay_terminal_hold_ticks and (args.expert_replay is None or not args.replay_input_guard):
+        raise ValueError('Terminal-hold diagnostic requires guarded expert replay')
     if args.fps <= 0:
         raise ValueError("--fps must be greater than zero")
     if args.max_seconds < 0:
@@ -1165,7 +1352,154 @@ def main(argv: list[str] | None = None, *, virtual_mouse=None) -> None:
     if not args.checkpoint.is_file():
         raise FileNotFoundError(f"Checkpoint not found: {args.checkpoint}")
 
-    if args.expert_replay is not None:
+    start_reference=None
+    if args.verify_start_source is not None:
+        from expert_action_replay import load_source
+        if (args.expert_replay is not None or args.fps!=24 or model_interval!=1 or not args.no_launch
+            or not args.keep_focused or not args.mouse_preflight or not args.hyprland_focus_guard
+            or not args.hyprland_confine_pointer or not args.replay_input_guard or args.post_preflight_settle!=3.):
+            raise ValueError('Neural start reference requires the fixed guarded 24Hz comparison profile')
+        start_reference=load_source(args.verify_start_source)
+        reference=start_reference['metadata'];capture=reference['oracle']['capture']
+        if (args.checkpoint.resolve()!=Path(reference['oracle']['checkpoint']).resolve() or args.map_name!=reference['map']
+            or args.port!=reference['oracle']['port'] or args.width!=capture['width'] or args.height!=capture['height'] or args.output!=capture['output']):
+            raise ValueError('Neural start reference checkpoint/map/capture mismatch')
+
+    if args.cube_early_floor_tracking and not args.cube_spawn_floor_search:
+        raise ValueError("Early floor tracking requires floor-limited spawn search")
+    if args.cube_spawn_floor_search and (
+        not args.cube_sustained or args.cube_staged_contact or args.cube_door_start
+    ):
+        raise ValueError("Floor-limited search requires sustained approach from spawn")
+    if args.cube_direct_placement and (not args.cube_place or args.cube_staged_contact):
+        raise ValueError("Direct placement requires unstaged cube placement")
+    if args.cube_reject_edge_contact and (not args.cube_place or args.cube_staged_contact):
+        raise ValueError("Edge-contact rejection requires unstaged cube placement")
+    if args.cube_coordinated_carry_start and (
+        not args.cube_place or args.cube_carry_centered or args.cube_staged_contact
+    ):
+        raise ValueError("Coordinated carry requires unstaged placement with the baseline offset")
+    if args.cube_early_carry_correction and (
+        not args.cube_place or args.cube_staged_contact or args.cube_carry_centered
+    ):
+        raise ValueError("Early carry correction requires unstaged placement with the baseline offset")
+    if args.cube_carry_centered and (not args.cube_place or args.cube_staged_contact):
+        raise ValueError("Centered carry requires unstaged cube placement")
+    if args.cube_staged_contact and (
+        args.cube_approach is None or not args.cube_place or args.cube_verify_exit is not None
+        or args.recovery_handoff or args.cube_door_start or not 0 < args.max_seconds <= 8
+    ):
+        raise ValueError("Staged contact requires cube placement, no exit phase and at most eight seconds")
+    if args.cube_traverse_exit and args.cube_verify_exit is None:
+        raise ValueError("--cube-traverse-exit requires --cube-verify-exit")
+    if args.cube_verify_exit is not None and not args.cube_place:
+        raise ValueError("--cube-verify-exit requires --cube-place")
+    if args.cube_place and not args.cube_carry:
+        raise ValueError("--cube-place requires --cube-carry")
+    if args.cube_carry and not args.cube_autonomous_pickup:
+        raise ValueError("--cube-carry requires --cube-autonomous-pickup")
+    if args.cube_visual_memory and not args.cube_carry:
+        raise ValueError("--cube-visual-memory requires --cube-carry")
+    if args.cube_button_loss_probe and (
+        not args.cube_carry or not args.cube_autonomous_pickup
+        or args.cube_place or args.cube_staged_contact
+    ):
+        raise ValueError(
+            "--cube-button-loss-probe requires autonomous pickup and carry, "
+            "with placement and staged contact disabled"
+        )
+    if args.cube_target_loss_probe and (
+        not args.cube_carry or not args.cube_autonomous_pickup
+        or args.cube_place or args.cube_staged_contact
+        or args.cube_button_loss_probe
+    ):
+        raise ValueError(
+            "--cube-target-loss-probe requires autonomous carry with placement "
+            "disabled and cannot be combined with the button-loss probe"
+        )
+    validate_cube_pickup_start_scope(args, registered_start_pickup_authorized)
+    validate_cube_minimum_pickup_area(
+        args.cube_minimum_pickup_area, args.cube_autonomous_pickup
+    )
+    validate_cube_pickup_local_aim(
+        args.cube_pickup_local_aim, args.cube_autonomous_pickup, args.cube_pickup_aim
+    )
+    validate_cube_pickup_vertical_deadband(
+        args.cube_pickup_vertical_deadband, args.cube_pickup_aim
+    )
+    if args.cube_close_in and not args.cube_pickup_aim:
+        raise ValueError("--cube-close-in requires --cube-pickup-aim")
+    if args.cube_pickup_aim and not args.cube_sustained:
+        raise ValueError("--cube-pickup-aim requires --cube-sustained")
+    if (args.cube_door_start or args.cube_guarded_pulse or args.cube_sustained) and args.cube_approach is None:
+        raise ValueError("Cube start and guarded pulse flags require --cube-approach")
+    if args.cube_guarded_pulse and args.cube_sustained:
+        raise ValueError("Select one cube approach mode")
+    button_loss_probe = None
+    cube_target_loss_probe = None
+    if args.cube_approach is not None:
+        cube_time_limit = 45 if args.cube_carry else (25 if args.cube_sustained else 15)
+        if (args.map_name != "shionn_cube_button_v1" or not args.no_launch
+                or not args.virtual_policy_input or not args.mouse_preflight or not args.keep_focused
+                or not args.hyprland_focus_guard or args.log_file is None
+                or not args.record_video or not 0 < args.max_seconds <= cube_time_limit
+                or args.expert_replay is not None or args.experimental_mouse_decoder_manifest is not None
+                or args.fps != 24 or model_interval != 1 or args.continue_after_event):
+            raise ValueError("Cube approach requires the pilot chamber, uinput, preflight, focus guard, logs, video and a bounded duration")
+        from models.imitation.cube_approach import CubeApproach, SustainedCubeApproach
+        approach_class = SustainedCubeApproach if args.cube_sustained else CubeApproach
+        if args.cube_autonomous_pickup:
+            from models.imitation.cube_pickup import CubePickup
+            approach_class = CubePickup
+        if args.cube_carry:
+            if args.cube_visual_memory:
+                from models.imitation.memory_aware_carry import MemoryAwareCubeCarry
+                approach_class = MemoryAwareCubeCarry
+            else:
+                from models.imitation.cube_carry import CubeCarry
+                approach_class = CubeCarry
+        policy = approach_class(args.cube_approach, guarded_pulse=args.cube_guarded_pulse)
+        if args.cube_button_loss_probe:
+            from models.imitation.button_loss_probe import ButtonTargetLossProbe
+
+            button_loss_probe = ButtonTargetLossProbe()
+            # Match the visual cue threshold across baseline and memory runs;
+            # otherwise the probe would compare both memory and perception gates.
+            policy.minimum_button_confidence = button_loss_probe.minimum_confidence
+        if args.cube_target_loss_probe:
+            from models.imitation.cube_loss_probe import CubeTargetLossProbe
+
+            cube_target_loss_probe = CubeTargetLossProbe()
+        if args.cube_autonomous_pickup:
+            policy.minimum_pickup_area = args.cube_minimum_pickup_area
+            policy.pickup_local_aim_enabled = args.cube_pickup_local_aim
+        if args.cube_pickup_aim:
+            policy.pickup_aim_vertical_deadband = args.cube_pickup_vertical_deadband
+        if args.cube_carry:
+            policy.place_cube = args.cube_place
+            policy.direct_placement = args.cube_direct_placement
+            policy.reject_edge_contact = args.cube_reject_edge_contact or (
+                args.cube_place and not args.cube_staged_contact
+            )
+            policy.coordinated_carry_start = args.cube_coordinated_carry_start
+            policy.early_carry_correction = args.cube_early_carry_correction
+            if args.cube_carry_centered:
+                policy.carry_side_offset = 0.08
+        if args.cube_verify_exit is not None:
+            from models.imitation.puzzle_landmarks import ExitAperture
+
+            with np.load(args.cube_verify_exit, allow_pickle=False) as crops:
+                policy.exit_detector = ExitAperture(
+                    [crops[name] for name in crops.files if name.startswith("open_")],
+                    [crops[name] for name in crops.files if name.startswith("closed_")],
+                )
+            policy.traverse_exit = args.cube_traverse_exit
+        if args.cube_sustained:
+            policy.spawn_floor_search = args.cube_spawn_floor_search
+            policy.early_floor_tracking = args.cube_early_floor_tracking
+            policy.pickup_aim = args.cube_pickup_aim
+            policy.close_in = args.cube_close_in
+    elif args.expert_replay is not None:
         from expert_action_replay import ExpertReplay
         if (args.fps!=24 or model_interval!=1 or not args.no_launch or not args.keep_focused
                 or not args.mouse_preflight or not args.hyprland_focus_guard or not args.hyprland_confine_pointer
@@ -1174,7 +1508,8 @@ def main(argv: list[str] | None = None, *, virtual_mouse=None) -> None:
                 or args.continue_after_event or args.recovery_handoff or args.dry_run or args.post_preflight_settle!=3.
                 or not args.disable_chamber_timeout or not 0<args.max_seconds<=65 or not 0<=args.countdown<=5):
             raise ValueError('Oracle replay requires24Hz,3s settle, all focus/preflight safeguards, no launch or action overrides')
-        policy=ExpertReplay(args.expert_replay,args.replay_encoding)
+        policy=ExpertReplay(args.expert_replay,args.replay_encoding, args.replay_decoder_manifest,args.replay_decoder_id,
+                           terminal_hold_ticks=args.replay_terminal_hold_ticks)
         source=policy.source['metadata'];capture=source['oracle']['capture']
         if args.port!=source['oracle']['port'] or args.map_name!=source['map'] or args.checkpoint.resolve()!=Path(source['oracle']['checkpoint']).resolve():raise ValueError('Oracle map/bin reference mismatch')
         if args.width!=capture['width'] or args.height!=capture['height'] or args.output!=capture['output']:raise ValueError('Oracle capture geometry/output mismatch')
@@ -1186,6 +1521,10 @@ def main(argv: list[str] | None = None, *, virtual_mouse=None) -> None:
             move_w_threshold=args.move_w_threshold, mouse_decode=args.mouse_decode,
             mouse_move_threshold=args.mouse_move_threshold,
         )
+
+    if args.experimental_mouse_decoder_manifest is not None:
+        from experimental_mouse_decoder import ExperimentalPolicyDecoder
+        policy=ExperimentalPolicyDecoder(policy,args.checkpoint,args.experimental_mouse_decoder_manifest,args.experimental_mouse_decoder_id)
 
     if model_interval > 1:
         policy = DecisionRatePolicy(policy, model_interval)
@@ -1212,15 +1551,18 @@ def main(argv: list[str] | None = None, *, virtual_mouse=None) -> None:
     )
     console_event_stream = EpisodeEventStream()
     escape_monitor = EscapeKeyMonitor(
-        evdev.ecodes.KEY_P if args.recovery_handoff else None,
+        evdev.ecodes.KEY_P if args.recovery_handoff or args.cube_staged_contact else None,
         evdev.ecodes.KEY_R if args.recovery_handoff else None,
         evdev.ecodes.KEY_K if args.recovery_handoff else None,
+        watch_after_handoff=args.cube_staged_contact,
     )
     video_writer = None
     video_path = None
     attempt_log = None
     desktop_telemetry = None
     camera_telemetry = None
+    replay_ownership = None
+    replay_ready_monotonic = None
     preflight_status = "not_requested"
     injection_failures = 0
     log_path = None
@@ -1236,25 +1578,34 @@ def main(argv: list[str] | None = None, *, virtual_mouse=None) -> None:
     stop_reason = "time_limit"
     diagnostic_tracker = RuntimeDiagnosticTracker()
     focus_guard = HyprlandFocusGuard(confine_pointer=args.hyprland_confine_pointer) if args.hyprland_focus_guard else None
-    previous_sigterm_handler = None
-
-    def stop_on_sigterm(_signum, _frame):
-        raise KeyboardInterrupt
+    signal_handlers = GameplaySignalHandlers()
+    interruption_signal = None
+    gameplay_started = not args.map_name and not args.dry_run
+    cleanup_results: dict[str, object] = {}
 
     try:
-        if focus_guard is not None:
-            previous_sigterm_handler = signal.signal(signal.SIGTERM, stop_on_sigterm)
+        signal_handlers.install()
+        if args.virtual_policy_input:
+            if args.expert_replay is not None:
+                raise ValueError("--virtual-policy-input is for neural policy attempts")
+            controller.init_virtual_policy_input()
         if args.recovery_handoff:
             saved_restart_binding = read_portal_binding(controller, "r")
             controller.send_command("unbind r")
         escape_monitor.start()
+        if args.replay_input_guard:
+            from replay_input_guard import ReplayInputGuard
+            replay_ownership=ReplayInputGuard()
+            replay_ownership.start()
         if args.recovery_handoff:
+            gameplay_started = True
             visual_state = prepare_recovery_model_start(
                 controller, args.map_name, args.hyprland_instance,
                 args.disable_chamber_timeout,
             )
             input_ready = True
         elif args.map_name:
+            gameplay_started = True
             controller.load_map(args.map_name, wait_for_load=True)
             if args.disable_chamber_timeout:
                 disable_chamber_timeout(controller)
@@ -1313,12 +1664,66 @@ def main(argv: list[str] | None = None, *, virtual_mouse=None) -> None:
             ).with_suffix(".jsonl")
         if log_path is not None:
             attempt_log = AttemptLog(log_path)
+            checkpoint_path = (
+                args.cube_approach if args.cube_approach is not None
+                else None if args.expert_replay is not None else args.checkpoint
+            )
+            checkpoint_sha256 = (
+                sha256_file(Path(checkpoint_path))
+                if checkpoint_path is not None and Path(checkpoint_path).is_file()
+                else None
+            )
             attempt_log.write(
                 "metadata",
-                checkpoint=None if args.expert_replay is not None else str(args.checkpoint),
-                **({'policy_kind':'expert_replay','expert_replay':policy.describe(),'expert_targets':False} if args.expert_replay is not None else {}),
+                checkpoint=str(checkpoint_path) if checkpoint_path is not None else None,
+                checkpoint_sha256=checkpoint_sha256,
+                **({"policy_kind": "cube_approach", "guarded_pulse": args.cube_guarded_pulse,
+                    "sustained": args.cube_sustained, "pickup_aim": args.cube_pickup_aim,
+                    "close_in": args.cube_close_in, "autonomous_pickup": args.cube_autonomous_pickup,
+                    "registered_start_pickup": registered_start_pickup_authorized,
+                    "minimum_pickup_area": policy.minimum_pickup_area if args.cube_autonomous_pickup else None,
+                    "pickup_local_aim": args.cube_pickup_local_aim,
+                    "pickup_aim_vertical_deadband": policy.pickup_aim_vertical_deadband if args.cube_pickup_aim else None,
+                    "carry": args.cube_carry,
+                    "cube_visual_memory": args.cube_visual_memory,
+                    "cube_button_loss_probe": args.cube_button_loss_probe,
+                    "cube_target_loss_probe": args.cube_target_loss_probe,
+                    "controller_class": type(policy).__name__,
+                    "policy_source_sha256": cube_policy_source_fingerprints(
+                        visual_memory=args.cube_visual_memory,
+                        button_loss_probe=args.cube_button_loss_probe,
+                        cube_target_loss_probe=args.cube_target_loss_probe,
+                    ),
+                    "button_loss_probe_config": (
+                        button_loss_probe.configuration()
+                        if button_loss_probe is not None else None
+                    ),
+                    "cube_target_loss_probe_config": (
+                        cube_target_loss_probe.configuration()
+                        if cube_target_loss_probe is not None else None
+                    ),
+                    "button_confidence_floor": (
+                        policy.minimum_button_confidence
+                        if args.cube_button_loss_probe else None
+                    ),
+                    "place": args.cube_place,
+                    "staged_contact": args.cube_staged_contact,
+                    "coordinated_carry_start": args.cube_coordinated_carry_start,
+                    "early_carry_correction": policy.early_carry_correction,
+                    "reject_edge_contact": policy.reject_edge_contact,
+                    "direct_placement": args.cube_direct_placement,
+                    "spawn_floor_search": args.cube_spawn_floor_search,
+                    "early_floor_tracking": args.cube_early_floor_tracking,
+                    "carry_side_offset": policy.carry_side_offset if args.cube_carry else None,
+                    "exit_crops": str(args.cube_verify_exit) if args.cube_verify_exit else None,
+                    "traverse_exit": args.cube_traverse_exit}
+                   if args.cube_approach is not None else {}),
+                **({'experimental_mouse_decoder':policy.identity} if args.experimental_mouse_decoder_manifest is not None else {}),
+                **({'start_reference_manifest_sha256':start_reference['manifest_sha256'],'physical_input_guard_requested':args.replay_input_guard} if start_reference is not None else {}),
+                **({'policy_kind':'expert_replay','expert_replay':policy.describe(),'expert_targets':False,'replay_input_guard_requested':args.replay_input_guard} if args.expert_replay is not None else {}),
                 runner_pid=os.getpid(),
                 shared_virtual_mouse=virtual_mouse is not None,
+                policy_input_transport="uinput" if args.virtual_policy_input else "netconsole_keys",
                 device=str(policy.device),
                 map=args.map_name,
                 capture={
@@ -1358,7 +1763,7 @@ def main(argv: list[str] | None = None, *, virtual_mouse=None) -> None:
                     "turn_loop_mouse_min_abs": diagnostic_tracker.turn_mouse_min_abs,
                 },
             )
-            print(f"Writing attempt diagnostics to: {log_path}")
+            print(f"\n=== ATTEMPT LOG ===\n{log_path}\n", flush=True)
 
         focus_status = query_hyprland_active_window(args.hyprland_instance)
         if args.recovery_handoff:
@@ -1378,11 +1783,44 @@ def main(argv: list[str] | None = None, *, virtual_mouse=None) -> None:
             )
         if args.mouse_preflight:
             preflight_status = "failed"
-            print("Mouse preflight: leave keyboard and mouse untouched until 'Policy control started'.", flush=True)
-            mouse_capture_preflight(controller, args.hyprland_instance, escape_monitor, attempt_log)
+            if args.cube_staged_contact:
+                print("Mouse preflight: leave controls untouched until STAGING READY.", flush=True)
+            else:
+                print("Mouse preflight: leave keyboard and mouse untouched until 'Policy control started'.", flush=True)
+            try:
+                mouse_capture_preflight(controller, args.hyprland_instance, escape_monitor, attempt_log)
+            except WeakMouseResponse:
+                if (
+                    args.cube_approach is None
+                    or focus_status.get("class") != GAMESCOPE_WINDOW_CLASS
+                    or focus_status.get("window_manager") != "hyprland"
+                ):
+                    raise
+                attempt_log.write("mouse_preflight", phase="retry", reason="weak_yaw_response")
+                focus_status = activate_portal_input(
+                    controller, args.hyprland_instance, force_recenter=True,
+                )
+                if not (focus_status or {}).get("portal_focused"):
+                    raise MouseCaptureError("Could not refresh Gamescope capture")
+                mouse_capture_preflight(controller, args.hyprland_instance, escape_monitor, attempt_log)
             # The check changes view angles: reload the chamber, never save the
             # pulses as model frames or use their state as a benchmark start.
+            if args.expert_replay is not None and args.replay_clear_inputs:
+                release_started = time.monotonic()
+                released = controller.clear_replay_inputs()
+                attempt_log.write('replay_reset', phase='input_release',
+                                  started_monotonic=release_started,
+                                  finished_monotonic=time.monotonic(), submitted=released,
+                                  details=controller.last_replay_release)
+                if not released:
+                    from expert_action_replay import ReplayResetError
+                    raise ReplayResetError('Replay input release submission failed')
+            if args.expert_replay is not None:
+                attempt_log.write('replay_reset', phase='map_command', map=args.map_name)
             load_recovery_map(controller, args.map_name)
+            if args.expert_replay is not None:
+                replay_ready_monotonic = time.monotonic()
+                attempt_log.write('replay_reset', phase='chamber_ready', map=args.map_name)
             if args.disable_chamber_timeout:
                 disable_chamber_timeout(controller)
             visual_state = prepare_portal_visual_state(controller, args.hyprland_instance)
@@ -1411,6 +1849,25 @@ def main(argv: list[str] | None = None, *, virtual_mouse=None) -> None:
             }
             focus_guard.check(guard_snapshot)
             attempt_log.write("focus_guard", event="enabled", **focus_guard.describe())
+        if args.cube_staged_contact:
+            escape_monitor.clear_handoff()
+            print("\n=== STAGING READY ===\nHold the cube against the button until it is steadily yellow. "
+                  "Release movement keys, keep the cube held, then press P. Esc cancels.", flush=True)
+            deadline = time.monotonic() + 60
+            while not escape_monitor.handoff_requested:
+                if escape_monitor.wait(0.05) or time.monotonic() >= deadline:
+                    stop_reason = "staged_setup_cancelled"
+                    return
+            focus_status = query_hyprland_active_window(args.hyprland_instance)
+            guard_snapshot = desktop_input_snapshot(focus_status, args.hyprland_instance)
+            focus_guard.check(guard_snapshot)
+            attempt_log.write("staged_contact_handoff", setup="human", diagnostic_only=True)
+        if args.cube_door_start:
+            from registered_starts import load_start, restore_start
+            registered = load_start(
+                Path("configs/cube_approach_starts_v1.json"), "cube_closed_door_v2", args.map_name
+            )
+            attempt_log.write("approach_start", **restore_start(controller, registered))
         if video_path is not None:
             video_writer = FFmpegVideoWriter(
                 str(video_path), args.width, args.height, max(1, round(args.fps))
@@ -1438,6 +1895,19 @@ def main(argv: list[str] | None = None, *, virtual_mouse=None) -> None:
                 game_window = active
             return desktop_input_snapshot(active, args.hyprland_instance, game_window)
 
+        if args.cube_approach is not None:
+            # Warm CPU inference and the encoder before freshness gates begin.
+            warm = camera.get_next_frame_sample(None, timeout=0.1)
+            if warm.frame is None:
+                raise RuntimeError("No captured frame available to warm up cube approach")
+            warm_started = time.monotonic()
+            policy.predict_with_diagnostics(warm.frame)
+            policy.reset()
+            if args.cube_staged_contact:
+                policy.carrying = policy.near_button = policy.contact_only = True
+            video_writer.write(warm.frame)
+            attempt_log.write("approach_warmup", elapsed_seconds=time.monotonic() - warm_started,
+                              video_preroll_frames=1, frame_id=warm.frame_id)
         if attempt_log is not None:
             desktop_telemetry = DesktopTelemetry(sample_desktop, attempt_log, args.telemetry_hz)
             desktop_telemetry.collect()
@@ -1447,7 +1917,18 @@ def main(argv: list[str] | None = None, *, virtual_mouse=None) -> None:
         if args.expert_replay is not None:
             pose_check=policy.begin(controller)
             if attempt_log is not None:attempt_log.write('expert_replay_start_verified',**pose_check)
+        elif start_reference is not None:
+            from expert_action_replay import verify_reference_start
+            pose_check=verify_reference_start(controller,start_reference)
+            attempt_log.write('neural_start_reference_verified',**pose_check)
+        if replay_ownership is not None:
+            replay_ownership.arm()
+            attempt_log.write('replay_input_ownership',status='armed_physical_controls_released',devices=replay_ownership.describe())
         started = time.monotonic()
+        if args.expert_replay is not None:
+            attempt_log.write('replay_scheduler', phase='initialized',
+                              started_monotonic=started, source_index=policy.index,
+                              first_tick=policy.first_tick, last_tick=policy.last_tick)
         next_tick = started
         next_status = started
         next_focus_check = started
@@ -1512,6 +1993,10 @@ def main(argv: list[str] | None = None, *, virtual_mouse=None) -> None:
                 controller.release_policy_actions()
                 policy.reset_memory()
                 diagnostic_tracker.reset()
+                if button_loss_probe is not None:
+                    button_loss_probe.reset()
+                if cube_target_loss_probe is not None:
+                    cube_target_loss_probe.reset()
                 input_ready = False
                 # Unknown/stale IPC is not counted as measured focus loss and
                 # cannot authorize input. Retry observations without injecting.
@@ -1528,7 +2013,13 @@ def main(argv: list[str] | None = None, *, virtual_mouse=None) -> None:
                                       telemetry=desktop_state, tick=tick_count)
             elif focused is True:
                 input_ready = not args.dry_run
+            if replay_ownership is not None:
+                replay_ownership.check()
             capture_sample = camera.get_latest_frame_sample()
+            if (args.cube_approach is not None and previous_capture_id is not None
+                    and capture_sample.frame_id == previous_capture_id):
+                controller.release_policy_actions()
+                capture_sample = camera.get_next_frame_sample(previous_capture_id, timeout=0.08)
             frame_sampled = time.monotonic()
             frame = capture_sample.frame
             frame_timing = {
@@ -1547,12 +2038,21 @@ def main(argv: list[str] | None = None, *, virtual_mouse=None) -> None:
             action_applied = False
             diagnostics = None
             change = None
+            if args.cube_approach is not None and (
+                frame is None or capture_sample.received_monotonic is None
+                or time.monotonic() - capture_sample.received_monotonic > 0.10
+                or capture_sample.frame_id == previous_capture_id
+            ):
+                controller.release_policy_actions()
+                stop_reason = "approach_stale_capture"
+                attempt_log.write("stop", reason=stop_reason)
+                break
             if frame is not None:
                 change, previous_frame_sample = frame_change(previous_frame_sample, frame)
                 if change is not None:
                     visual_change_total += change
                     visual_change_samples += 1
-                if video_writer is not None:
+                if video_writer is not None and args.cube_approach is None:
                     video_writer.write(frame)
                 frame_timing["inference_started_monotonic"] = time.monotonic()
                 frame_timing["age_at_inference_seconds"] = frame_timing["inference_started_monotonic"] - capture_sample.received_monotonic \
@@ -1580,6 +2080,73 @@ def main(argv: list[str] | None = None, *, virtual_mouse=None) -> None:
                         frame_timing["age_at_inference_seconds"] = None
                 previous_capture_id = capture_sample.frame_id
                 action = limit_mouse_action(raw_action, args.mouse_max_abs)
+                if button_loss_probe is not None and diagnostics is not None:
+                    carry_diagnostics = diagnostics.get("carry", {})
+                    candidate = carry_diagnostics.get("button")
+                    if (
+                        getattr(policy, "stop", None) == "placement_pose_candidate"
+                        and getattr(policy, "carrying", False)
+                        and getattr(policy, "release_age", None) is None
+                    ):
+                        # Keep the carry-only policy alive long enough to run
+                        # the controlled loss and score reacquisition.
+                        policy.stop = None
+                        if diagnostics.get("approach_stop") == "placement_pose_candidate":
+                            diagnostics["approach_stop"] = None
+                    probe_step = button_loss_probe.step(
+                        candidate,
+                        carrying=bool(getattr(policy, "carrying", False)),
+                        release_pending=getattr(policy, "release_age", None) is not None,
+                        controller_stopped=bool(getattr(policy, "stop", None)),
+                    )
+                    probe_info = probe_step.diagnostics
+                    probe_info["policy_action"] = dict(action)
+                    if probe_step.action is not None:
+                        action = limit_mouse_action(
+                            probe_step.action, args.mouse_max_abs,
+                        )
+                        if hasattr(policy, "last_policy_action"):
+                            policy.last_policy_action = dict(action)
+                    diagnostics["button_loss_probe"] = probe_info
+                if cube_target_loss_probe is not None and diagnostics is not None:
+                    candidate = diagnostics.get("cube")
+                    visual_memory = diagnostics.get("visual_memory", {})
+                    recovery_count = diagnostics.get("recovery_count", 0)
+                    probe_step = cube_target_loss_probe.step(
+                        candidate,
+                        acquired=bool(getattr(policy, "acquired", False)),
+                        carrying=bool(getattr(policy, "carrying", False)),
+                        pickup_window_active=(
+                            not bool(getattr(policy, "carrying", False))
+                            and (
+                                getattr(policy, "near_frames", 0) > 0
+                                or getattr(policy, "pickup_wait", None) is not None
+                            )
+                        ),
+                        controller_stopped=bool(getattr(policy, "stop", None)),
+                        controller_searching=(
+                            bool(visual_memory.get("cube_reacquisition_active"))
+                            or (bool(recovery_count) and not bool(getattr(policy, "acquired", False)))
+                        ),
+                    )
+                    probe_info = probe_step.diagnostics
+                    probe_info["policy_action"] = dict(action or {})
+                    if probe_step.action is not None:
+                        action = limit_mouse_action(
+                            probe_step.action, args.mouse_max_abs,
+                        )
+                        if hasattr(policy, "last_policy_action"):
+                            policy.last_policy_action = dict(action)
+                    if probe_info["phase"] in ("reacquired", "complete", "not_triggered"):
+                        # End on the probe outcome without allowing further
+                        # approach or pickup actions after the observation.
+                        action = {}
+                        diagnostics["approach_stop"] = (
+                            "cube_target_reacquired_after_loss"
+                            if probe_info["reacquired_after_loss"]
+                            else "cube_target_loss_probe_" + str(probe_info["stop_reason"])
+                        )
+                    diagnostics["cube_target_loss_probe"] = probe_info
                 # Inference may take longer than a telemetry interval. Recheck
                 # immediately before submission rather than trust pre-GPU focus.
                 if desktop_telemetry is not None:
@@ -1593,10 +2160,33 @@ def main(argv: list[str] | None = None, *, virtual_mouse=None) -> None:
                     controller.release_policy_actions()
                     policy.reset_memory()
                     diagnostic_tracker.reset()
+                    if button_loss_probe is not None:
+                        button_loss_probe.reset()
+                    if cube_target_loss_probe is not None:
+                        cube_target_loss_probe.reset()
                     input_ready = False
                 action_started = time.monotonic()
                 frame_timing["age_at_action_seconds"] = action_started - capture_sample.received_monotonic \
                     if capture_sample.received_monotonic is not None else None
+                if args.expert_replay is not None and tick_count == 0:
+                    received = capture_sample.received_monotonic
+                    if (received is None or replay_ready_monotonic is None
+                            or received < replay_ready_monotonic
+                            or not 0 <= action_started - received <= 0.25):
+                        from expert_action_replay import ReplayResetError
+                        raise ReplayResetError('Replay first observation is stale or predates final chamber ready')
+                    attempt_log.write('replay_start_frame', frame_id=capture_sample.frame_id,
+                                      received_monotonic=received,
+                                      ready_monotonic=replay_ready_monotonic,
+                                      age_seconds=action_started-received)
+                if (args.cube_approach is not None
+                        and frame_timing["age_at_action_seconds"] > 0.10):
+                    controller.release_policy_actions()
+                    stop_reason = "approach_stale_action"
+                    attempt_log.write("stop", reason=stop_reason, frame_timing=frame_timing)
+                    if video_writer is not None:
+                        video_writer.write(frame)
+                    break
                 if not args.keep_focused or focused is True:
                     action_applied = apply_predicted_action(
                         controller, action, dry_run=args.dry_run, verbose=args.verbose,
@@ -1609,9 +2199,21 @@ def main(argv: list[str] | None = None, *, virtual_mouse=None) -> None:
                         raise RuntimeError("Policy action submission failed; stopping benchmark")
                 action_finished = time.monotonic()
                 tick_count += 1
+                # Keep synchronous encoder writes out of the observation-to-action
+                # path for the freshness-guarded cube pilots.
+                if video_writer is not None and args.cube_approach is not None:
+                    video_writer.write(frame)
 
             console_output = controller.read_console(print_to_terminal=False)
             parsed_events = collect_console_events(console_event_stream, console_output)
+            if attempt_log is not None:
+                for event in parsed_events:
+                    if event.name == "puzzle_progress":
+                        attempt_log.write(
+                            "puzzle_progress", tick=tick_count,
+                            elapsed_seconds=time.monotonic() - started,
+                            milestone=event.value,
+                        )
             if camera_telemetry is not None:
                 camera_telemetry.consume(console_output, tick_count)
             console_events = [
@@ -1636,11 +2238,18 @@ def main(argv: list[str] | None = None, *, virtual_mouse=None) -> None:
                     desktop_sample=desktop_state, input_ready=input_ready,
                     console_events=console_events,
                 )
+            if args.cube_approach is not None and diagnostics and diagnostics.get("approach_stop"):
+                stop_reason = diagnostics["approach_stop"]
+                break
             if args.expert_replay is not None and terminal_received:
                 policy.finish()
             if any(event.name == "chamber_ready" for event in parsed_events):
                 policy.reset()
                 diagnostic_tracker.reset()
+                if button_loss_probe is not None:
+                    button_loss_probe.reset()
+                if cube_target_loss_probe is not None:
+                    cube_target_loss_probe.reset()
                 controller.release_policy_actions()
             if ignored_chamber_timeout:
                 print(
@@ -1683,7 +2292,7 @@ def main(argv: list[str] | None = None, *, virtual_mouse=None) -> None:
                         f"focus={focus_text} input={'ready' if input_ready else 'n/a'} "
                         f"visual_delta={change or 0.0:.3f} "
                         f"action={action_label(action)} "
-                        f"mouse=({action['mouse_dx']},{action['mouse_dy']})"
+                        f"{mouse_delta_label(action)}"
                         f" cursor={desktop_state.get('cursor')}"
                         f" cursor_in_window={desktop_state.get('cursor_inside_game_window')}"
                         f" workspace={desktop_state.get('active_workspace')}"
@@ -1729,6 +2338,10 @@ def main(argv: list[str] | None = None, *, virtual_mouse=None) -> None:
                 time.sleep(sleep_time)
             else:
                 next_tick = time.monotonic()
+        if replay_ownership is not None and replay_ownership.armed:
+            replay_ownership.check()
+            if attempt_log is not None:
+                attempt_log.write('replay_input_ownership',status='verified_until_control_end')
     except FocusGuardViolation as error:
         stop_reason = "focus_guard_violation"
         if attempt_log is not None:
@@ -1736,11 +2349,12 @@ def main(argv: list[str] | None = None, *, virtual_mouse=None) -> None:
                               telemetry=desktop_state if desktop_telemetry else None)
         print(f"Focus guard stopped the attempt: {error}")
         raise
-    except KeyboardInterrupt:
+    except KeyboardInterrupt as interrupt:
         print("\nEmergency stop requested.")
         stop_reason = "keyboard_interrupt"
+        interruption_signal = getattr(interrupt, "signum", None)
         if attempt_log is not None:
-            attempt_log.write("stop", reason="keyboard_interrupt")
+            attempt_log.write("stop", reason=stop_reason)
     except InterruptedError:
         stop_reason = "escape_key"
         if attempt_log is not None:
@@ -1753,60 +2367,205 @@ def main(argv: list[str] | None = None, *, virtual_mouse=None) -> None:
     except Exception as error:
         stop_reason = "mouse_capture_failed" if preflight_status == "failed" else "error"
         if args.expert_replay is not None:
-            stop_reason={'ReplayPoseError':'expert_replay_pose_mismatch','ReplayTimingError':'expert_replay_timing_invalid','ReplayResetError':'expert_replay_reset_invalid'}.get(type(error).__name__,'expert_replay_error')
+            stop_reason={'ReplayPoseError':'expert_replay_pose_mismatch','ReplayTimingError':'expert_replay_timing_invalid','ReplayResetError':'expert_replay_reset_invalid','ReplayInputOwnershipError':'expert_replay_input_interference'}.get(type(error).__name__,'expert_replay_error')
         if attempt_log is not None:
             attempt_log.write("error", error_type=type(error).__name__, message=str(error))
         raise
     finally:
-        controller.release_policy_actions()
-        if desktop_telemetry is not None:
-            desktop_telemetry.stop()
-        if camera_telemetry is not None:
-            camera_telemetry.close(tick_count)
-        if focus_guard is not None:
+        signal_handlers.begin_cleanup()
+
+        def restore_focus_guard():
+            if focus_guard is None:
+                return None
             restoration = focus_guard.restore()
             if attempt_log is not None:
                 attempt_log.write("focus_guard", event="cleanup", **restoration)
             if restoration["status"] == "failed":
-                stop_reason = "focus_guard_restore_failed"
-        if previous_sigterm_handler is not None:
-            signal.signal(signal.SIGTERM, previous_sigterm_handler)
-        escape_monitor.stop()
-        if saved_restart_binding is not None:
-            restore_portal_binding(controller, "r", saved_restart_binding)
-        if video_writer is not None:
-            try:
-                video_writer.release()
-                print(f"Model attempt saved to: {video_path}")
-            except Exception as error:
-                print(f"Warning: could not finalize model attempt video: {error}")
-        if attempt_log is not None:
-            attempt_log.write(
-                "summary",
-                ticks=tick_count,
-                focus_losses=desktop_telemetry.focus_losses if desktop_telemetry else focus_loss_count,
-                telemetry=desktop_telemetry.summary() if desktop_telemetry else None,
-                camera_telemetry=camera_telemetry.summary() if camera_telemetry else None,
-                mouse_preflight=preflight_status,
-                focus_guard_cleanup=focus_guard.restore_result if focus_guard else None,
-                injection_failures=injection_failures,
-                input_ready=input_ready,
-                mean_visual_delta=(
-                    visual_change_total / visual_change_samples
-                    if visual_change_samples else None
-                ),
-                stop_reason=stop_reason,
-                diagnostic_counts=diagnostic_tracker.counts,
+                raise FocusGuardViolation(
+                    "Could not restore Hyprland guard settings; see the cleanup commands"
+                )
+            return restoration
+
+        def finalize_video():
+            if video_writer is None:
+                return None
+            video_writer.release()
+            print(f"Model attempt saved to: {video_path}")
+            return str(video_path)
+
+        def release_inputs():
+            policy_release = controller.release_policy_actions()
+            explicit_release = controller.clear_replay_inputs()
+            result = {
+                "policy_release_submitted": policy_release,
+                "explicit_release_submitted": explicit_release,
+            }
+            if not policy_release or not explicit_release:
+                raise RuntimeError(f"one or more key/button releases were rejected: {result}")
+            return result
+
+        def return_to_menu():
+            if args.recovery_handoff and stop_reason == "recovery_handoff":
+                return {
+                    "status": "deferred",
+                    "reason": "the parent recovery session continues human control in this chamber",
+                }
+            if not gameplay_started:
+                return {"status": "skipped", "reason": "no live gameplay was started"}
+            return request_main_menu(controller)
+
+        def detach_virtual_inputs():
+            return controller.close_virtual_input_devices(
+                preserve_mouse=virtual_mouse is not None,
             )
-            attempt_log.close()
-            print(f"Attempt diagnostics saved to: {log_path}")
-        camera.stop()
-        if virtual_mouse is not None:
-            controller.ui = None  # Only its sequence owner may destroy it.
-        controller.disconnect()
+
+        # Finish gameplay media/logs and detach attempt-owned input before the
+        # menu transition. The verified menu result is written to a sidecar.
+        cleanup_steps = [
+            ("stop_policy", controller.stop_policy_actions),
+            ("stop_desktop_telemetry", desktop_telemetry.stop if desktop_telemetry else lambda: None),
+            ("close_camera_telemetry", (lambda: camera_telemetry.close(tick_count)) if camera_telemetry else lambda: None),
+            ("restore_focus_guard", restore_focus_guard),
+            ("stop_replay_ownership", replay_ownership.stop if replay_ownership else lambda: None),
+            ("stop_escape_monitor", escape_monitor.stop),
+            ("restore_restart_binding", (lambda: restore_portal_binding(controller, "r", saved_restart_binding)) if saved_restart_binding is not None else lambda: None),
+            ("stop_camera", camera.stop),
+            ("release_inputs", release_inputs),
+            ("detach_virtual_input_devices", detach_virtual_inputs),
+            ("finalize_video", finalize_video),
+        ]
+        cleanup_results = run_cleanup_steps(cleanup_steps)
+        for name, result in cleanup_results.items():
+            if result["status"] == "failed":
+                print(f"Gameplay cleanup failed at {name}: {result.get('error')}", flush=True)
+        recovery_handoff_continues = (
+            args.recovery_handoff and stop_reason == "recovery_handoff"
+        )
+        cleanup_failures = {
+            name: result for name, result in cleanup_results.items()
+            if result["status"] == "failed"
+        }
+        if attempt_log is not None:
+            log_result = run_cleanup_steps([
+                ("write_summary", lambda: attempt_log.write(
+                    "summary",
+                    ticks=tick_count,
+                    focus_losses=desktop_telemetry.focus_losses if desktop_telemetry else focus_loss_count,
+                    telemetry=desktop_telemetry.summary() if desktop_telemetry else None,
+                    camera_telemetry=camera_telemetry.summary() if camera_telemetry else None,
+                    mouse_preflight=preflight_status,
+                    focus_guard_cleanup=focus_guard.restore_result if focus_guard else None,
+                    injection_failures=injection_failures,
+                    input_ready=input_ready,
+                    mean_visual_delta=(
+                        visual_change_total / visual_change_samples
+                        if visual_change_samples else None
+                    ),
+                    stop_reason=stop_reason,
+                    interruption_signal=interruption_signal,
+                    diagnostic_counts=diagnostic_tracker.counts,
+                    cleanup=cleanup_results,
+                    main_menu_cleanup={
+                        "status": "deferred" if recovery_handoff_continues else "pending",
+                        "reason": "cleanup outcome is recorded separately after menu handling",
+                    },
+                    cleanup_record="cleanup.json",
+                    cleanup_status=(
+                        "deferred_handoff" if recovery_handoff_continues
+                        else "pending_menu_return"
+                    ),
+                    cleanup_failures=cleanup_failures,
+                )),
+                ("close_attempt_log", attempt_log.close),
+            ])
+            cleanup_results.update(log_result)
+            print(f"\n=== ATTEMPT LOG SAVED ===\n{log_path}\n", flush=True)
+
+        menu_steps = run_cleanup_steps([("return_to_main_menu", return_to_menu)])
+        cleanup_results.update(menu_steps)
+        menu_result = menu_steps["return_to_main_menu"].get("result", {})
+        menu_cleanup_verified = not gameplay_started or (
+            isinstance(menu_result, dict) and menu_result.get("status") == "verified"
+        ) or recovery_handoff_continues
+        if gameplay_started and not menu_cleanup_verified:
+            menu_steps["return_to_main_menu"] = {
+                "status": "failed",
+                "error": menu_result.get("error", "menu return was not verified"),
+                "result": menu_result,
+            }
+            cleanup_results["return_to_main_menu"] = menu_steps["return_to_main_menu"]
+
+        disconnect_results = run_cleanup_steps([("disconnect_controller", controller.disconnect)])
+        cleanup_results.update(disconnect_results)
+        cleanup_results.update(run_cleanup_steps([
+            ("restore_signal_handlers", signal_handlers.restore),
+        ]))
+        cleanup_failures = {
+            name: result for name, result in cleanup_results.items()
+            if result["status"] == "failed"
+        }
+        cleanup_status = (
+            "deferred_handoff" if recovery_handoff_continues
+            else "verified" if menu_cleanup_verified and not cleanup_failures
+            else "failed"
+        )
+        artifact_directory = (
+            Path(args.recording_dir) if args.recording_dir is not None
+            else Path(video_path).parent if video_path is not None
+            else Path(log_path).parent if log_path is not None
+            else None
+        )
+        if artifact_directory is not None:
+            cleanup_record = {
+                "schema": "shionn_gameplay_cleanup_v1",
+                "status": cleanup_status,
+                "stop_reason": stop_reason,
+                "pre_menu_cleanup": {
+                    name: result for name, result in cleanup_results.items()
+                    if name not in ("return_to_main_menu", "disconnect_controller", "restore_signal_handlers")
+                },
+                "main_menu_cleanup": menu_result,
+                "post_menu_cleanup": {
+                    name: cleanup_results[name]
+                    for name in ("disconnect_controller", "restore_signal_handlers")
+                    if name in cleanup_results
+                },
+                "cleanup_failures": cleanup_failures,
+            }
+            try:
+                cleanup_record_path = write_cleanup_record(artifact_directory, cleanup_record)
+                print(f"Gameplay cleanup record: {cleanup_record_path}", flush=True)
+            except Exception as error:
+                cleanup_status = "failed"
+                cleanup_failures["write_cleanup_record"] = {
+                    "status": "failed", "error_type": type(error).__name__, "error": str(error),
+                }
+                print(f"Gameplay cleanup record failed: {type(error).__name__}: {error}", flush=True)
         print("Policy stopped and held actions released.")
-        if stop_reason == "focus_guard_restore_failed":
-            raise FocusGuardViolation("Could not restore Hyprland guard settings; see the cleanup commands")
+        if args.cube_approach is not None:
+            print(f"\n=== CUBE APPROACH STOPPED ({stop_reason}) ===", flush=True)
+            if stop_reason == "pickup_probe_ready":
+                print(
+                    "PICKUP PROBE READY. Press E once in Portal 2 without moving or aiming.",
+                    flush=True,
+                )
+            elif args.cube_carry:
+                print("CUBE CARRY TRIAL ENDED. Leave the cube untouched and share the run folder.", flush=True)
+            elif args.cube_autonomous_pickup:
+                print("AUTONOMOUS PICKUP TRIAL ENDED. Leave the game state unchanged and share the run folder.", flush=True)
+            elif args.cube_pickup_aim:
+                print("NO PICKUP PROBE. Enter no_probe if the shell prompts for a result.", flush=True)
+        if not menu_cleanup_verified:
+            raise RuntimeError(
+                "Portal 2 main-menu cleanup failed: "
+                + str(menu_result.get("error", menu_result))
+            )
+        if cleanup_results.get("restore_focus_guard", {}).get("error_type") == "FocusGuardViolation":
+            raise FocusGuardViolation(
+                "Could not restore Hyprland guard settings; see the cleanup commands"
+            )
+        if cleanup_failures:
+            raise RuntimeError(f"Portal 2 cleanup failed: {cleanup_failures}")
 
 
 if __name__ == "__main__":

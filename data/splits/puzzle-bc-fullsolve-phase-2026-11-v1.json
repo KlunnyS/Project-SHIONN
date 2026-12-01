@@ -1,0 +1,112 @@
+{
+  "version": 2,
+  "split_id": "puzzle-bc-fullsolve-phase-2026-11-v1",
+  "created_at": "2026-11-29",
+  "map_roles": {},
+  "episodes": [
+    {
+      "id": "episode_20261128_122854_606432",
+      "map": "shionn_cube_layout_dev01",
+      "role": "train",
+      "recorded_at": "2026-11-28",
+      "cache_group": "base",
+      "session_id": "human_layout_validation_v1_user_confirmed_session_2026-11-28"
+    },
+    {
+      "id": "episode_20261128_122912_334924",
+      "map": "shionn_cube_layout_dev02",
+      "role": "train",
+      "recorded_at": "2026-11-28",
+      "cache_group": "base",
+      "session_id": "human_layout_validation_v1_user_confirmed_session_2026-11-28"
+    },
+    {
+      "id": "episode_20261128_122930_668387",
+      "map": "shionn_cube_layout_dev03",
+      "role": "train",
+      "recorded_at": "2026-11-28",
+      "cache_group": "base",
+      "session_id": "human_layout_validation_v1_user_confirmed_session_2026-11-28"
+    },
+    {
+      "id": "episode_20261128_122949_081027",
+      "map": "shionn_cube_layout_dev04",
+      "role": "train",
+      "recorded_at": "2026-11-28",
+      "cache_group": "base",
+      "session_id": "human_layout_validation_v1_user_confirmed_session_2026-11-28"
+    },
+    {
+      "id": "cube_carry.spawn.k3mUjQ",
+      "map": "shionn_cube_button_v1",
+      "role": "train",
+      "recorded_at": "2026-11-21",
+      "cache_group": "base",
+      "session_id": "legacy-november-development"
+    },
+    {
+      "id": "cube_full.direct_floor.6yhhf7",
+      "map": "shionn_cube_button_v1",
+      "role": "train",
+      "recorded_at": "2026-11-23",
+      "cache_group": "base",
+      "session_id": "fingerprinted-date-config-group-2026-11-23-f2490761fd71"
+    },
+    {
+      "id": "cube_full.direct_floor.XkX9HS",
+      "map": "shionn_cube_button_v1",
+      "role": "train",
+      "recorded_at": "2026-11-23",
+      "cache_group": "base",
+      "session_id": "fingerprinted-date-config-group-2026-11-23-f2490761fd71"
+    },
+    {
+      "id": "cube_full.early_floor.Js4HWF",
+      "map": "shionn_cube_button_v1",
+      "role": "validation",
+      "recorded_at": "2026-11-24",
+      "cache_group": "base",
+      "session_id": "fingerprinted-teacher-Nov24-Js4HWF"
+    },
+    {
+      "id": "cube_repeat.1.e7NkiH",
+      "map": "shionn_cube_button_v1",
+      "role": "train",
+      "recorded_at": "2026-11-21",
+      "cache_group": "base",
+      "session_id": "legacy-november-development"
+    },
+    {
+      "id": "cube_repeat.1.qOFzgs",
+      "map": "shionn_cube_button_v1",
+      "role": "train",
+      "recorded_at": "2026-11-21",
+      "cache_group": "base",
+      "session_id": "legacy-november-development"
+    },
+    {
+      "id": "cube_repeat.3.flvFUy",
+      "map": "shionn_cube_button_v1",
+      "role": "train",
+      "recorded_at": "2026-11-21",
+      "cache_group": "base",
+      "session_id": "legacy-november-development"
+    },
+    {
+      "id": "cube_repeat.3.lSDuT4",
+      "map": "shionn_cube_button_v1",
+      "role": "train",
+      "recorded_at": "2026-11-21",
+      "cache_group": "base",
+      "session_id": "legacy-november-development"
+    },
+    {
+      "id": "cube_repeat.4.LQUARR",
+      "map": "shionn_cube_button_v1",
+      "role": "train",
+      "recorded_at": "2026-11-21",
+      "cache_group": "base",
+      "session_id": "legacy-november-development"
+    }
+  ]
+}

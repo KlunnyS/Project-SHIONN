@@ -145,7 +145,7 @@ def group_context(
     }
 
 
-def register_pose(plan_path, base, output, group_id, pose_text):
+def register_pose(plan_path, base, output, group_id, pose_text, map_file=None):
     plan = load_plan(plan_path)
     group = next(g for g in plan["groups"] if g["id"] == group_id)
     match = POSE.fullmatch(pose_text.strip())
@@ -156,6 +156,16 @@ def register_pose(plan_path, base, output, group_id, pose_text):
     values = list(map(float, match.groups()))
     if not all(math.isfinite(v) for v in values):
         raise ValueError("Nonfinite registered pose")
+    map_bsp_sha256 = None
+    if map_file is not None:
+        map_file = Path(map_file)
+        if (
+            not map_file.is_file()
+            or map_file.suffix.lower() != ".bsp"
+            or map_file.stem != plan["map"]
+        ):
+            raise ValueError("--map-file must be an existing BSP matching the plan map")
+        map_bsp_sha256 = sha256(map_file)
     config = (
         {"schema": "shionn_registered_starts_v1", "starts": []}
         if base is None
@@ -170,10 +180,17 @@ def register_pose(plan_path, base, output, group_id, pose_text):
         "map": plan["map"],
         "position": values[:3],
         "angles": values[3:],
-        "provenance": "user-provided getpos; no automatic live validation",
+        "provenance": (
+            "user-provided getpos; installed BSP fingerprint pinned; "
+            "no automatic live validation"
+            if map_bsp_sha256 is not None
+            else "user-provided getpos; BSP not pinned; no automatic live validation"
+        ),
         "eligibility": "development_pending",
         "collection_intent": group["intent"],
     }
+    if map_bsp_sha256 is not None:
+        entry["map_bsp_sha256"] = map_bsp_sha256
     config["starts"].append(entry)
     # Validate planned geometry against exposed and already registered poses
     # before publishing; caller still must hand-check visibility and collision.
@@ -265,6 +282,8 @@ def main():
     sub = p.add_subparsers(dest="action", required=True)
     reg = sub.add_parser("register")
     reg.add_argument("--pose", required=True)
+    reg.add_argument("--map-file", type=Path, required=True,
+                     help="Installed BSP for this registered start; its hash is pinned")
     reg.add_argument("--base", type=Path)
     reg.add_argument("--output", type=Path, required=True)
     cmd = sub.add_parser("commands")
@@ -284,7 +303,10 @@ def main():
     if args.action == "register":
         print(
             json.dumps(
-                register_pose(args.plan, args.base, args.output, args.group, args.pose),
+                register_pose(
+                    args.plan, args.base, args.output, args.group, args.pose,
+                    args.map_file,
+                ),
                 indent=2,
             )
         )

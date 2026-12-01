@@ -9,7 +9,6 @@ import json
 import os
 import re
 import shlex
-import subprocess
 import sys
 import time
 from dataclasses import dataclass
@@ -20,6 +19,12 @@ from contextlib import contextmanager
 # Project benchmark module at the repository root.
 from benchmark_sequence import main as write_benchmark_summary
 from focus_guard import FOCUS_GUARD_EXIT_CODE, FocusGuardViolation
+from gameplay_cleanup import (
+    gameplay_signal_scope,
+    read_cleanup_record,
+    return_game_to_main_menu,
+    run_gameplay_child,
+)
 
 
 ROOT = Path(__file__).resolve().parent
@@ -185,6 +190,70 @@ def inspect_attempt(run_dir: Path) -> tuple[str, Path | None, str | None]:
     return stop_reason, logs[0], video
 
 
+def attempt_menu_cleanup(run_dir: Path) -> dict | None:
+    """Return the child runner's recorded menu cleanup result, if available."""
+    cleanup_record = read_cleanup_record(run_dir)
+    if cleanup_record is not None:
+        menu = cleanup_record.get("main_menu_cleanup")
+        if not isinstance(menu, dict):
+            return None
+        return {
+            "main_menu_cleanup": menu,
+            "cleanup_status": cleanup_record.get("status"),
+            "cleanup_failures": cleanup_record.get("cleanup_failures", {}),
+        }
+    logs = sorted(run_dir.glob("attempt_*.jsonl"))
+    if len(logs) != 1:
+        return None
+    try:
+        with logs[0].open(encoding="utf-8") as handle:
+            summaries = [
+                json.loads(line) for line in handle
+                if line.strip() and json.loads(line).get("type") == "summary"
+            ]
+    except (OSError, json.JSONDecodeError):
+        return None
+    if not summaries:
+        return None
+    summary = summaries[-1]
+    result = summary.get("main_menu_cleanup")
+    if not isinstance(result, dict):
+        return None
+    return {
+        "main_menu_cleanup": result,
+        "cleanup_status": summary.get("cleanup_status"),
+        "cleanup_failures": summary.get("cleanup_failures", {}),
+    }
+
+
+@contextmanager
+def ensure_menu_on_batch_exit(
+    port: int,
+    manifest_path: Path,
+    state: dict[str, bool],
+    signal_handlers=None,
+):
+    """Fallback cleanup if a batch exits while its active child was unverified."""
+    try:
+        yield
+    finally:
+        if state["attempt_active"] and not state["cleanup_verified"]:
+            if signal_handlers is not None:
+                signal_handlers.begin_cleanup()
+            result = return_game_to_main_menu(port)
+            state["menu_verified"] = result.get("status") == "verified"
+            state["cleanup_verified"] = (
+                state["menu_verified"] and result.get("cleanup_status") != "failed"
+            )
+            with manifest_path.open("a", encoding="utf-8", buffering=1) as manifest:
+                manifest.write(json.dumps({
+                    "type": "batch_cleanup", "reason": "batch_exit_fallback",
+                    "main_menu_cleanup": result,
+                }) + "\n")
+            if not state["cleanup_verified"]:
+                raise RuntimeError(f"Portal 2 menu cleanup failed at batch exit: {result}")
+
+
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Run each checkpoint on each chamber, with separate attempt logs."
@@ -307,13 +376,22 @@ def main(argv: list[str] | None = None) -> int:
     manifest_path = sequence_dir / "sequence.jsonl"
     print(f"Sequence results: {sequence_dir}")
     had_error = False
-    with manifest_path.open("w", encoding="utf-8", buffering=1) as manifest, persistent_virtual_mouse(args.persistent_mouse) as mouse:
+    batch_cleanup_state = {
+        "attempt_active": False, "menu_verified": True, "cleanup_verified": True,
+    }
+    with gameplay_signal_scope() as batch_signals, \
+            ensure_menu_on_batch_exit(args.port, manifest_path, batch_cleanup_state, batch_signals), \
+            manifest_path.open("w", encoding="utf-8", buffering=1) as manifest, \
+            persistent_virtual_mouse(args.persistent_mouse) as mouse:
         manifest.write(json.dumps({
             "type": "sequence", "time_utc": datetime.now(timezone.utc).isoformat(),
             "jobs": len(jobs), "order": args.order,
             "execution_mode": "persistent_mouse_in_process" if args.persistent_mouse else "subprocess_per_attempt",
         }) + "\n")
         for index, job in enumerate(jobs):
+            batch_cleanup_state["attempt_active"] = True
+            batch_cleanup_state["menu_verified"] = False
+            batch_cleanup_state["cleanup_verified"] = False
             run_dir = job_directory(sequence_dir, job)
             command = runner_command(job, run_dir, args)
             print(f"\n[{job.number}/{len(jobs)}] {job.model.label} on {job.map_name} (repeat {job.repeat})", flush=True)
@@ -324,15 +402,61 @@ def main(argv: list[str] | None = None) -> int:
                     print("Running in-process with the sequence's persistent virtual mouse.", flush=True)
                     returncode = run_persistent_attempt(command, mouse)
                 else:
-                    returncode = subprocess.run(command, cwd=ROOT, check=False).returncode
+                    returncode = run_gameplay_child(command, cwd=ROOT)
             except KeyboardInterrupt:
                 print("\nSequence interrupted; remaining jobs were skipped.")
+                fallback = return_game_to_main_menu(args.port)
+                manifest.write(json.dumps({
+                    "type": "batch_cleanup", "reason": "keyboard_interrupt",
+                    "main_menu_cleanup": fallback,
+                }) + "\n")
+                batch_cleanup_state["menu_verified"] = fallback.get("status") == "verified"
+                batch_cleanup_state["cleanup_verified"] = (
+                    batch_cleanup_state["menu_verified"]
+                    and fallback.get("cleanup_status") != "failed"
+                )
+                if not batch_cleanup_state["cleanup_verified"]:
+                    print(f"Portal 2 menu cleanup failed: {fallback}", file=sys.stderr)
+                batch_cleanup_state["attempt_active"] = False
                 return 130
             stop_reason, log_path, video_path = inspect_attempt(run_dir)
+            child_cleanup = attempt_menu_cleanup(run_dir)
+            fallback_cleanup = None
+            child_menu_cleanup = (
+                child_cleanup.get("main_menu_cleanup") if child_cleanup else None
+            )
+            if child_menu_cleanup and child_menu_cleanup.get("status") == "verified":
+                batch_cleanup_state["menu_verified"] = True
+            if (
+                not batch_cleanup_state["menu_verified"]
+                or not child_cleanup
+                or child_cleanup.get("cleanup_status") == "failed"
+            ):
+                fallback = return_game_to_main_menu(args.port)
+                fallback_cleanup = fallback
+                manifest.write(json.dumps({
+                    "type": "batch_cleanup", "job": job.number,
+                    "child_cleanup": child_cleanup,
+                    "main_menu_cleanup": fallback,
+                }) + "\n")
+                batch_cleanup_state["menu_verified"] = fallback.get("status") == "verified"
+                batch_cleanup_state["cleanup_verified"] = (
+                    batch_cleanup_state["menu_verified"]
+                    and fallback.get("cleanup_status") != "failed"
+                )
+                if not batch_cleanup_state["cleanup_verified"]:
+                    had_error = True
+                    print(f"Portal 2 menu cleanup failed: {fallback}", file=sys.stderr)
+            else:
+                batch_cleanup_state["cleanup_verified"] = True
+            batch_cleanup_state["attempt_active"] = False
             if returncode != 0:
                 if returncode == FOCUS_GUARD_EXIT_CODE and stop_reason not in ("focus_guard_violation", "focus_guard_restore_failed"):
                     stop_reason = "focus_guard_violation"
-                elif stop_reason not in ("mouse_capture_failed", "focus_guard_violation", "focus_guard_restore_failed"):
+                elif not (
+                    child_cleanup
+                    and child_cleanup.get("cleanup_status") == "failed"
+                ) and stop_reason not in ("mouse_capture_failed", "focus_guard_violation", "focus_guard_restore_failed"):
                     stop_reason = "runner_error"
                 had_error = True
             record = {
@@ -342,11 +466,22 @@ def main(argv: list[str] | None = None) -> int:
                 "returncode": returncode,
                 "elapsed_seconds": round(time.monotonic() - started, 2),
                 "log": str(log_path) if log_path else None, "video": video_path,
+                "runner_menu_cleanup": child_cleanup,
+                "batch_menu_cleanup_fallback": fallback_cleanup,
+                "cleanup_status": (
+                    "verified" if child_menu_cleanup and child_menu_cleanup.get("status") == "verified"
+                    and child_cleanup and child_cleanup.get("cleanup_status") != "failed"
+                    else "recovered" if batch_cleanup_state["cleanup_verified"]
+                    else "failed"
+                ),
             }
             manifest.write(json.dumps(record) + "\n")
             print(f"Result: {stop_reason}; log: {log_path or 'none'}")
             if stop_reason in ("mouse_capture_failed", "focus_guard_violation", "focus_guard_restore_failed"):
                 print(f"Input/focus check failed ({stop_reason}); remaining jobs were skipped.")
+                return 1
+            if not batch_cleanup_state["cleanup_verified"]:
+                print("Gameplay cleanup did not verify; remaining jobs were skipped.", file=sys.stderr)
                 return 1
             if stop_reason in ("escape_key", "keyboard_interrupt", "cancelled", "incomplete"):
                 print("Sequence stopped; remaining jobs were skipped.")

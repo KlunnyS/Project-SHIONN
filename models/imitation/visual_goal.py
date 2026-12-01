@@ -68,6 +68,14 @@ class VisualGoalRecurrentPolicy(nn.Module):
     def initialize_from_recurrent(self, source_state_dict, *, freeze_base=True):
         self.base.load_state_dict(source_state_dict, strict=True)
         self.base.requires_grad_(not freeze_base)
+        self.train(self.training)
+
+    def train(self, mode=True):
+        """Frozen visual/recurrent features must not regain stochastic dropout."""
+        super().train(mode)
+        if not any(parameter.requires_grad for parameter in self.base.parameters()):
+            self.base.eval()
+        return self
 
     def encode_goal(self, crop):
         if crop.ndim != 4 or crop.shape[1:] != (3, 96, 96):

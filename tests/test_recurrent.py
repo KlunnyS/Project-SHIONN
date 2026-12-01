@@ -14,6 +14,7 @@ from models.imitation.checkpoint import save_checkpoint
 from models.imitation.inference import PolicyInference
 from models.imitation.preprocess import PREPROCESSING_CONFIG
 from models.imitation.mouse_bins import MouseBins
+from models.imitation.puzzle_progress import PuzzleProgressPolicy
 
 BINS = {k: {'magnitude_edges': [], 'representatives': [-3., 0., 3.]} for k in ('dx', 'dy')}
 
@@ -43,6 +44,36 @@ class RecurrentTest(unittest.TestCase):
             self.assertEqual(f[:4,9,0,0].tolist(),[1,2,3,4])
             f,a,v=data[2];self.assertEqual(f[2,0,0,0],20)
             self.assertEqual(v.tolist(),[False,False,True,True,True])
+
+    def test_mixed_phase_supervision_masks_unlabeled_burn_and_tail(self):
+        from unittest.mock import patch
+        from models.imitation.train_bc import behavior_cloning_loss
+
+        class Data:
+            burn_in = 1
+            def __len__(self): return 2
+            def __getitem__(self, index):
+                frames = torch.ones(4, 12, 8, 8)
+                targets = torch.zeros(4, 10)
+                targets[:, 0] = 1
+                valid = torch.tensor([True, True, True, False])
+                phases = torch.tensor([0, 1, 2, 2])
+                phase_labeled = torch.tensor([True, True, True, True]) if index == 0 else torch.zeros(4, dtype=torch.bool)
+                return frames, targets, valid, phases, phase_labeled
+
+        model = PuzzleProgressPolicy(3, 3, hidden_size=7)
+        model.trunk = nn.Sequential(nn.AdaptiveAvgPool2d(1), nn.Flatten(), nn.Linear(12, 512))
+        observed_action_frames = []
+        def capture_loss(prediction, targets, *args, **kwargs):
+            observed_action_frames.append(len(targets))
+            return behavior_cloning_loss(prediction, targets, *args, **kwargs)
+        with patch('models.imitation.train_bc.behavior_cloning_loss', side_effect=capture_loss):
+            metrics, _ = run_recurrent_epoch(model, DataLoader(Data(), batch_size=2), None,
+                torch.amp.GradScaler('cpu', enabled=False), torch.device('cpu'), False,
+                torch.ones(8, 2), torch.ones(2), mouse_bins=MouseBins(BINS))
+        self.assertEqual(observed_action_frames, [4])
+        self.assertIn('progress_accuracy', metrics)
+        self.assertEqual(sum(map(sum, metrics['progress_confusion'])), 2)
 
     def test_step_sequence_and_masked_state(self):
         for gated in (False,True):
@@ -115,6 +146,7 @@ class RecurrentTest(unittest.TestCase):
             dest=Path(tmp)/'model'
             cmd=[sys.executable,'-m','models.imitation.train_bc','--cache-dir',str(cache),'--unfrozen-split',
                 '--checkpoint-dir',str(dest),'--temporal-memory','gru','--feature-gate','observation',
+                '--positive-action-weight','use=5',
                 '--sampling','uniform','--gru-hidden-size','7','--sequence-length','2','--burn-in','1',
                 '--mouse-bins','3','--batch-size','1','--validation-batch-size','1','--epochs','1','--device','cpu']
             r=subprocess.run(cmd,capture_output=True,text=True)
@@ -123,6 +155,8 @@ class RecurrentTest(unittest.TestCase):
             self.assertEqual(policy.config['architecture'],RECURRENT_ARCHITECTURE_VERSION)
             self.assertEqual(policy.config['memory']['hidden_size'],7)
             self.assertTrue(policy.config['memory']['feature_gate'])
+            self.assertEqual(policy.config['training']['positive_action_weights'], {'use': 5.0})
+            self.assertEqual(policy.config['target_processing']['binary_class_weights'][5], [1.0, 5.0])
             r=subprocess.run(cmd+['--resume',str(dest/'last.pt'),'--sequence-length','3'],capture_output=True,text=True)
             self.assertNotEqual(r.returncode,0)
             self.assertIn('model or target processing differs',r.stderr)

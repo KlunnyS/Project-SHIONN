@@ -11,8 +11,8 @@ from unittest.mock import patch
 import numpy as np
 import torch
 
-import run_recovery_history_probe as history
-import run_recovery_probe as base
+import scripts.experiments.run_recovery_history_probe as history
+import scripts.experiments.run_recovery_probe as base
 from models.imitation.checkpoint import save_checkpoint
 from test_recovery_probe import TinyDataset, TinyPolicy, config
 

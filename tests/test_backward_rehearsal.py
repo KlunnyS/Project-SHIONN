@@ -8,7 +8,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 import numpy as np
 import torch
-import run_backward_rehearsal as runner
+import scripts.experiments.run_backward_rehearsal as runner
 
 
 class BackwardRehearsalTest(unittest.TestCase):

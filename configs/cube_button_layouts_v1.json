@@ -1,0 +1,37 @@
+{
+  "schema": "shionn_cube_button_layouts_v1",
+  "source_sha256": "7fc3a6879eb6d7419ada779d7f9e4f5648936ff70b9e9c3a91edfa3677f5b670",
+  "note": "Candidate object placements derived from goal_choice_v1.vmf; generated files remain unvalidated until compiled and hand-checked.",
+  "layouts": [
+    {
+      "map_name": "shionn_cube_layout_dev01",
+      "role": "development",
+      "cube_xy": [192, 448],
+      "button_xy": [448, 448]
+    },
+    {
+      "map_name": "shionn_cube_layout_dev02",
+      "role": "development",
+      "cube_xy": [448, 448],
+      "button_xy": [192, 448]
+    },
+    {
+      "map_name": "shionn_cube_layout_dev03",
+      "role": "development",
+      "cube_xy": [192, 320],
+      "button_xy": [448, 576]
+    },
+    {
+      "map_name": "shionn_cube_layout_dev04",
+      "role": "development",
+      "cube_xy": [448, 576],
+      "button_xy": [192, 320]
+    },
+    {
+      "map_name": "shionn_cube_layout_eval01",
+      "role": "heldout_reserved",
+      "cube_xy": [192, 576],
+      "button_xy": [448, 320]
+    }
+  ]
+}

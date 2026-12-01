@@ -1,0 +1,53 @@
+{
+  "schema": "shionn_registered_starts_v1",
+  "starts": [
+    {
+      "id": "cube_closed_door_v1",
+      "map": "shionn_cube_button_v1",
+      "position": [
+        317.38501,
+        759.203979,
+        64.03125
+      ],
+      "angles": [
+        0.007995,
+        90.0,
+        0.0
+      ],
+      "provenance": "Phase GRU live run camera_response after tick 1434, recorded at the closed door",
+      "eligibility": "development_pending"
+    },
+    {
+      "id": "cube_closed_door_v2",
+      "map": "shionn_cube_button_v1",
+      "position": [
+        320.0,
+        697.778564,
+        64.03125
+      ],
+      "angles": [
+        0.001048,
+        90.0,
+        0.0
+      ],
+      "provenance": "Phase GRU live run camera_response after tick 112. Sampled in the room before contacting the closed door.",
+      "eligibility": "development_pending"
+    },
+    {
+      "id": "cube_closed_door_v2_yaw0",
+      "map": "shionn_cube_button_v1",
+      "position": [
+        320.0,
+        697.778564,
+        64.03125
+      ],
+      "angles": [
+        0.001048,
+        0.0,
+        0.0
+      ],
+      "provenance": "Controlled development orientation variant of cube_closed_door_v2; same verified floor position, yaw set to 0 degrees for restore-only validation.",
+      "eligibility": "development_pending"
+    }
+  ]
+}

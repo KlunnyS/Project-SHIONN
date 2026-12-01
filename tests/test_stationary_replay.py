@@ -13,7 +13,7 @@ import numpy as np
 import torch
 from torch.utils.data import DataLoader
 
-import run_stationary_replay as replay
+import scripts.experiments.run_stationary_replay as replay
 from models.imitation.checkpoint import load_checkpoint, save_checkpoint
 from test_recovery_probe import TinyDataset, TinyPolicy, config
 

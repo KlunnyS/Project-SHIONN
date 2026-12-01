@@ -12,7 +12,7 @@ from unittest.mock import Mock,patch
 import numpy as np
 import torch
 from torch.utils.data import DataLoader
-import run_turn_onset_comparison as turn
+import scripts.experiments.run_turn_onset_comparison as turn
 from models.imitation.dataset import ACTION_COLUMNS
 from models.imitation.checkpoint import save_checkpoint,load_checkpoint
 from test_recovery_probe import TinyDataset,TinyPolicy,config

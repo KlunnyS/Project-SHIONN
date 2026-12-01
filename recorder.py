@@ -176,6 +176,7 @@ class InputTracker:
         self.control_keys_down = set()
         self.last_control_press = {}
         
+        self.timing_trace = None  # Optional bounded diagnostics; default has no trace IO.
         self.running = True
         self.threads = []
         for kbd in self.kbds:
@@ -208,7 +209,7 @@ class InputTracker:
                         self._track_control_key(kbd, event)
                     if event.code in key_map:
                         self._update_physical_key(
-                            key_map[event.code], kbd, event.code, event.value
+                            key_map[event.code], kbd, event.code, event.value, event=event
                         )
             if self.running:
                 self._record_device_error("keyboard", kbd, "read loop ended unexpectedly")
@@ -228,7 +229,14 @@ class InputTracker:
         with self._health_lock:
             return tuple(self._device_errors)
 
-    def _update_physical_key(self, action, device, code, value):
+    def _trace_input(self, kind, device=None, event=None, **fields):
+        sink = getattr(self, 'timing_trace', None)
+        if sink is not None:
+            sink.record(kind, device=getattr(device, 'path', None),
+                        kernel_sec=getattr(event, 'sec', None),
+                        kernel_usec=getattr(event, 'usec', None), **fields)
+
+    def _update_physical_key(self, action, device, code, value, *, event=None):
         """Update one logical action from a specific physical key source."""
         source = (getattr(device, "path", id(device)), code)
         with self.key_lock:
@@ -239,6 +247,7 @@ class InputTracker:
             elif value == 0:
                 down.discard(source)
             self.keys_held[action] = bool(down)
+            self._trace_input('key_event', device, event, action=action, code=code, value=value, held=bool(down))
 
     def _track_control_key(self, kbd, event):
         """Queue one action per physical press, ignoring repeats and duplicate interfaces."""
@@ -281,6 +290,7 @@ class InputTracker:
                 if not self.running: break
                 if event.type == evdev.ecodes.EV_REL:
                     with self.mouse_lock:
+                        self._trace_input('mouse_event', mouse, event, event_type=event.type, code=event.code, value=event.value)
                         if event.code == evdev.ecodes.REL_X:
                             self.mouse_dx += event.value
                             if event.value < 0:
@@ -297,6 +307,7 @@ class InputTracker:
                             self.mouse_event_counts[mouse.path] += 1
                 elif event.type == evdev.ecodes.EV_ABS:
                     with self.mouse_lock:
+                        self._trace_input('mouse_event', mouse, event, event_type=event.type, code=event.code, value=event.value)
                         if event.code == evdev.ecodes.ABS_X:
                             if last_abs_x is not None:
                                 delta = event.value - last_abs_x
@@ -324,11 +335,11 @@ class InputTracker:
                         last_abs_y = None
                     if event.code in (evdev.ecodes.BTN_LEFT, evdev.ecodes.BTN_TOUCH):
                         self._update_physical_key(
-                            'BTN_LEFT', mouse, event.code, event.value
+                            'BTN_LEFT', mouse, event.code, event.value, event=event
                         )
                     elif event.code == evdev.ecodes.BTN_RIGHT:
                         self._update_physical_key(
-                            'BTN_RIGHT', mouse, event.code, event.value
+                            'BTN_RIGHT', mouse, event.code, event.value, event=event
                         )
             if self.running:
                 self._record_device_error("mouse", mouse, "read loop ended unexpectedly")
@@ -337,10 +348,12 @@ class InputTracker:
 
     def get_mouse_delta_and_reset(self):
         with self.mouse_lock:
+            reset_started = time.monotonic() if getattr(self, "timing_trace", None) is not None else None
             dx = self.mouse_dx
             dy = self.mouse_dy
             self.mouse_dx = 0
             self.mouse_dy = 0
+            self._trace_input("mouse_reset", mouse_dx=dx, mouse_dy=dy, reset_started_monotonic=reset_started, reset_finished_monotonic=time.monotonic() if reset_started is not None else None)
         return dx, dy
 
     def mouse_counters_snapshot(self):
@@ -364,7 +377,11 @@ class InputTracker:
                 self.keys_pressed_this_tick[k] = False # clear the latch
                 return active
 
+            trace_active = getattr(self, 'timing_trace', None) is not None
+            pressed = self.keys_pressed_this_tick.copy() if trace_active else None
             keys = {key: is_active(key) for key in self.keys_held}
+            if trace_active:
+                self._trace_input("key_snapshot", keys=keys.copy(), held=self.keys_held.copy(), pressed=pressed)
             
         return {
             'move_w': int(keys['W']),
@@ -411,6 +428,8 @@ class WaylandCamera:
         self.frame_size = width * height * 3 
         self.latest_frame = None
         self._frame_lock = threading.Lock()
+        self._frame_ready = threading.Condition(self._frame_lock)
+        self._ordered_frames = deque(maxlen=4)
         self._latest_sample = FrameSample(None, None, None)
         self._next_frame_id = 0
         self.running = False
@@ -498,6 +517,8 @@ class WaylandCamera:
                         self._next_frame_id += 1
                         self._latest_sample = FrameSample(frame, self._next_frame_id, received)
                         self.latest_frame = frame
+                        self._ordered_frames.append(self._latest_sample)
+                        self._frame_ready.notify_all()
                 else:
                     with self._state_lock:
                         requested_stop = self._stop_requested
@@ -522,6 +543,22 @@ class WaylandCamera:
         """Read coherent image/id/time without waiting for a new frame."""
         with self._frame_lock:
             return self._latest_sample
+
+    def get_next_frame_sample(self, previous_id, timeout):
+        """Wait for the next complete frame, preserving short producer bursts."""
+        with self._frame_ready:
+            self._frame_ready.wait_for(
+                lambda: self._latest_sample.frame_id is not None and (
+                    previous_id is None or self._latest_sample.frame_id > previous_id
+                ),
+                timeout=timeout,
+            )
+            if previous_id is None:
+                return self._latest_sample
+            return next(
+                (sample for sample in self._ordered_frames if sample.frame_id > previous_id),
+                FrameSample(None, None, None),
+            )
 
     def stop(self):
         state_lock = getattr(self, "_state_lock", None)
@@ -652,19 +689,34 @@ class EpisodeRecorder:
             os.makedirs(self.in_progress_root, exist_ok=True)
         
     def start_recording(self, map_name=None, metadata_extra=None):
+        skip_limit = getattr(self, 'diagnostic_frame_skip_limit', 0)
+        if skip_limit and not (
+            metadata_extra and metadata_extra.get('source') == 'human_timing_calibration'
+            and metadata_extra.get('dataset_role') == 'diagnostic_only'
+            and metadata_extra.get('training_approved') is False
+        ):
+            raise ValueError('Frame skip tolerance is restricted to diagnostic timing captures')
+        self._diagnostic_skipped_ids = 0
         print("\n--- STARTING RECORDING ---")
         # Include microseconds so rapid automatic map resets cannot reuse an
         # episode directory created earlier in the same second.
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
         self.episode_name = f"episode_{timestamp}"
         self.ep_dir = os.path.join(self.in_progress_root, self.episode_name)
-        os.makedirs(self.ep_dir, exist_ok=True)
+        os.makedirs(self.ep_dir, exist_ok=False)
         self._capture_metadata = {"map": map_name, **(metadata_extra or {}), "frame_timing": {
                 "version": 1, "clock": "time.monotonic",
                 "frame_timestamp": "complete_raw_frame_received_in_python",
                 "input_timestamp": "snapshot_call_brackets_not_individual_event_times",
             }, "capture_status": "in_progress", "capture_valid": None,
             "capture_failure_reason": None}
+        if skip_limit:
+            self._capture_metadata['diagnostic_frame_skip_policy'] = {
+                'version': 1, 'max_skipped_ids_per_transition': 1,
+                'max_skipped_ids_total': skip_limit,
+                'purpose': 'diagnostic latest-frame sampling; not training approval',
+            }
+            self._capture_metadata['frame_sampling_warnings'] = []
         self._write_capture_metadata()
         
         # Open CSV
@@ -841,6 +893,7 @@ class EpisodeRecorder:
         tick_duration = 1.0 / self.fps
         next_tick = time.monotonic()
         previous_frame_id = None
+        ordered_frames = getattr(self, "ordered_camera_frames", False)
         try:
             while self.recording:
                 with self.sync_lock:
@@ -860,11 +913,18 @@ class EpisodeRecorder:
                         # Drop menu input and reset the tick clock; no catch-up frames.
                         self._discard_pending_input()
                         next_tick = time.monotonic()
+                        if ordered_frames:
+                            previous_frame_id = None
                     else:
+                        if ordered_frames:
+                            sample = self.camera.get_next_frame_sample(
+                                previous_frame_id, timeout=max(0.1, 2.5 / self.fps)
+                            )
                         input_started = time.monotonic()
                         actions = self.tracker.get_snapshot_and_reset()
                         input_finished = time.monotonic()
-                        sample = self.camera.get_latest_frame_sample()
+                        if not ordered_frames:
+                            sample = self.camera.get_latest_frame_sample()
                         sampled = time.monotonic()
                         frame = sample.frame
                         if frame is None or sample.frame_id is None or sample.received_monotonic is None:
@@ -878,10 +938,22 @@ class EpisodeRecorder:
                             )
                             break
                         if previous_frame_id is not None and sample.frame_id > previous_frame_id + 1:
-                            self._mark_capture_failure(
-                                f"camera frame gap detected ({previous_frame_id} to {sample.frame_id})"
-                            )
-                            break
+                            skipped = sample.frame_id - previous_frame_id - 1
+                            total = getattr(self, '_diagnostic_skipped_ids', 0) + skipped
+                            limit = getattr(self, 'diagnostic_frame_skip_limit', 0)
+                            if skipped > 1 or total > limit:
+                                self._mark_capture_failure(
+                                    f"camera frame gap detected ({previous_frame_id} to {sample.frame_id})"
+                                )
+                                break
+                            self._diagnostic_skipped_ids = total
+                            warning = dict(frame_idx=self.frame_idx, previous_id=previous_frame_id,
+                                           current_id=sample.frame_id, skipped_ids=skipped,
+                                           total_skipped_ids=total)
+                            self._capture_metadata['frame_sampling_warnings'].append(warning)
+                            sink = getattr(self.tracker, 'timing_trace', None)
+                            if sink is not None:
+                                sink.record('camera_sampling_gap', **warning)
                         if previous_frame_id is not None and sample.frame_id < previous_frame_id:
                             self._mark_capture_failure("camera frame ID moved backwards")
                             break

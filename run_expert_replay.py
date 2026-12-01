@@ -34,7 +34,11 @@ def main(argv=None):
     commands=[command(source,encoding,session/encoding) for encoding in ('raw','binned')]
     if not args.execute:
         print(json.dumps({'mode':'plan_only_no_gameplay','source':source['directory'],
-            'source_manifest_sha256':source['manifest_sha256'],'commands':[shlex.join(c) for c in commands]},indent=2));return 0
+            'source_manifest_sha256':source['manifest_sha256'],
+            'source_action_frames':len(source['actions']),
+            'maximum_action_seconds_per_attempt':len(source['actions'])/24+1.5,
+            'attempts':2,'raw_success_required_before_binned':True,
+            'output_session':str(session),'commands':[shlex.join(c) for c in commands]},indent=2));return 0
     from run_model_sequence import persistent_virtual_mouse,run_persistent_attempt,inspect_attempt
     session.mkdir(parents=True,exist_ok=False)
     report={'kind':'expert_action_replay_diagnostic','training_approved':False,'neural_policy_used':False,

@@ -11,6 +11,8 @@ import time
 import uuid
 
 
+POSITION = re.compile(r"setpos\s+(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)")
+
 ANGLES = re.compile(r"setang\s+(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)")
 
 
@@ -161,20 +163,24 @@ class CameraTelemetry:
         if begin in lines and end in lines and lines.index(end) > lines.index(begin):
             body = "\n".join(lines[lines.index(begin) + 1:lines.index(end)])
             match = ANGLES.search(body)
+            position_match = POSITION.search(body)
             self._finish(tuple(map(float, match.groups())) if match else None,
-                         None if match else "missing_angles", tick)
+                         None if match else "missing_angles", tick,
+                         position=tuple(map(float, position_match.groups())) if position_match else None)
         elif time.monotonic() - self.pending["requested_monotonic"] >= self.timeout:
             self._finish(None, "timeout", tick)
 
-    def _finish(self, angles, error, tick):
+    def _finish(self, angles, error, tick, position=None):
         now = time.monotonic()
         pending = self.pending
         if angles is not None and now - pending["requested_monotonic"] > self.timeout:
-            angles, error = None, "late_reply"
+            angles, position, error = None, None, "late_reply"
         delta = None
         if angles is not None and self.previous is not None:
             delta = [angle_delta(value, old) for value, old in zip(angles, self.previous["angles"])]
-        record = dict(pending, received_monotonic=now, received_after_tick=tick,
+        if angles is None:
+            position = None
+        record = dict(pending, position=position, received_monotonic=now, received_after_tick=tick,
                       angles=angles, delta_degrees=delta, error=error,
                       previous_request_monotonic=(self.previous or {}).get("requested_monotonic"))
         self.log.write("camera_response", **record)

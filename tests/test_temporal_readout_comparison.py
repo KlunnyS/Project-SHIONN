@@ -9,7 +9,7 @@ from unittest.mock import patch
 import numpy as np
 import torch
 from torch import nn
-import run_temporal_readout_comparison as pilot
+import scripts.experiments.run_temporal_readout_comparison as pilot
 from models.imitation.network import BinnedImitationPolicy
 from models.imitation.recurrent import RecurrentBinnedPolicy,SequenceDataset
 from models.imitation.checkpoint import save_checkpoint,load_checkpoint

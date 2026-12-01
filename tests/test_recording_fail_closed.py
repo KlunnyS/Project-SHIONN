@@ -40,6 +40,18 @@ class _StoppedThread:
 
 
 class RecordingFailClosedTests(unittest.TestCase):
+    def test_existing_episode_directory_is_never_reused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            existing=Path(tmp)/'episode_fixed';existing.mkdir()
+            sentinel=existing/'actions.csv';sentinel.write_text('original actions')
+            recorder=EpisodeRecorder.__new__(EpisodeRecorder)
+            recorder.in_progress_root=tmp
+            with patch('recorder.datetime') as clock:
+                clock.now.return_value.strftime.return_value='fixed'
+                with self.assertRaises(FileExistsError):
+                    recorder.start_recording()
+            self.assertEqual(sentinel.read_text(),'original actions')
+
     def test_input_read_failure_is_recorded_with_device_identity(self):
         keyboard = SimpleNamespace(
             path="/dev/input/event17",
@@ -73,6 +85,16 @@ class RecordingFailClosedTests(unittest.TestCase):
         camera.running = True
         camera._update()
         self.assertEqual(camera.get_latest_frame_sample().frame_id, 1)
+
+    def test_ordered_camera_can_read_frame_before_latest(self):
+        camera = WaylandCamera(2, 1)
+        camera.proc = SimpleNamespace(stdout=io.BytesIO(bytes(18)))
+        camera.running = True
+        camera._update()
+        self.assertEqual(camera.get_latest_frame_sample().frame_id, 3)
+        self.assertEqual(camera.get_next_frame_sample(1, 0).frame_id, 2)
+        self.assertEqual(camera.get_next_frame_sample(2, 0).frame_id, 3)
+        self.assertIsNone(camera.get_next_frame_sample(3, 0).frame_id)
 
     def test_stale_frame_invalidates_tick_without_writing_black_frame(self):
         recorder = self._sync_recorder(
@@ -241,6 +263,49 @@ class RecordingFailClosedTests(unittest.TestCase):
         for thread in threads:
             thread.join()
         self.assertEqual(tracker.get_snapshot_and_reset()["move_w"], 0)
+
+
+    def test_diagnostic_timing_skip_is_logged_but_normal_policy_stays_strict(self):
+        recorder=self._sync_recorder(None)
+        recorder.diagnostic_frame_skip_limit=8
+        recorder._capture_metadata={'frame_sampling_warnings':[]}
+        samples=iter((FrameSample(np.ones((1,1,3),dtype=np.uint8),1,10.),
+                      FrameSample(np.ones((1,1,3),dtype=np.uint8),3,10.)))
+        recorder.camera.get_latest_frame_sample.side_effect=lambda:next(samples)
+        def written(_):
+            if recorder.video_writer.write.call_count==2:recorder.recording=False
+        recorder.video_writer.write.side_effect=written
+        with patch('recorder.time.monotonic',return_value=10.),patch('recorder.time.sleep'):
+            recorder._sync_loop()
+        self.assertIsNone(recorder.capture_failure_reason)
+        self.assertEqual(recorder._diagnostic_skipped_ids,1)
+        self.assertEqual(recorder._capture_metadata['frame_sampling_warnings'][0]['current_id'],3)
+        self.assertEqual(recorder.csv_writer.writerow.call_count,2)
+
+    def test_diagnostic_skip_policy_rejects_large_gaps_and_non_diagnostic_use(self):
+        recorder=self._sync_recorder(None)
+        recorder.diagnostic_frame_skip_limit=8
+        samples=iter((FrameSample(np.ones((1,1,3),dtype=np.uint8),1,10.),
+                      FrameSample(np.ones((1,1,3),dtype=np.uint8),4,10.)))
+        recorder.camera.get_latest_frame_sample.side_effect=lambda:next(samples)
+        with patch('recorder.time.monotonic',return_value=10.),patch('recorder.time.sleep'):
+            recorder._sync_loop()
+        self.assertIn('frame gap',recorder.capture_failure_reason)
+        with self.assertRaisesRegex(ValueError,'restricted'):
+            recorder.start_recording(metadata_extra={'source':'human_waypoint'})
+
+
+    def test_diagnostic_skip_budget_rejects_ninth_skipped_id(self):
+        recorder=self._sync_recorder(None)
+        recorder.diagnostic_frame_skip_limit=8
+        recorder._capture_metadata={'frame_sampling_warnings':[]}
+        samples=iter(FrameSample(np.ones((1,1,3),dtype=np.uint8),i,10.) for i in range(1,20,2))
+        recorder.camera.get_latest_frame_sample.side_effect=lambda:next(samples)
+        with patch('recorder.time.monotonic',return_value=10.),patch('recorder.time.sleep'):
+            recorder._sync_loop()
+        self.assertIn('frame gap',recorder.capture_failure_reason)
+        self.assertEqual(recorder._diagnostic_skipped_ids,8)
+        self.assertEqual(len(recorder._capture_metadata['frame_sampling_warnings']),8)
 
 
 class GoalConditioningTests(unittest.TestCase):

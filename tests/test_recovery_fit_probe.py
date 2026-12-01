@@ -12,7 +12,7 @@ from unittest.mock import Mock, patch
 import numpy as np
 import torch
 
-import run_recovery_fit_probe as fit
+import scripts.experiments.run_recovery_fit_probe as fit
 from models.imitation.checkpoint import save_checkpoint
 from models.imitation.mouse_bins import MouseBins
 from test_recovery_probe import TinyDataset, TinyPolicy, config

@@ -40,6 +40,36 @@ def tiny(gate=False):
 
 
 class VisualGoalModelTests(unittest.TestCase):
+    def test_coordinate_goal_warm_start_also_preserves_frozen_eval_mode(self):
+        from models.imitation.recurrent import GoalConditionedRecurrentPolicy, initialize_goal_policy_from_recurrent
+        model = GoalConditionedRecurrentPolicy(3, 3, 7)
+        initialize_goal_policy_from_recurrent(model, model.base.state_dict())
+        model.train()
+        self.assertFalse(model.base.training)
+        dropout = [m for m in model.base.modules() if isinstance(m, (nn.Dropout, nn.Dropout2d))]
+        self.assertTrue(dropout)
+        self.assertTrue(all(not m.training for m in dropout))
+        self.assertTrue(model.goal_adapter.training)
+
+    def test_frozen_backbone_stays_deterministic_in_training_mode(self):
+        model = tiny()
+        model.base.trunk.add_module("dropout_probe", nn.Dropout(0.8))
+        model.initialize_from_recurrent(model.base.state_dict(), freeze_base=True)
+        model.train()
+        self.assertTrue(model.training)
+        self.assertTrue(model.goal_projection.training)
+        self.assertFalse(model.base.training)
+        self.assertFalse(model.base.trunk.dropout_probe.training)
+        crop = torch.rand(1, 3, 96, 96)
+        first = model.encode_goal(crop)
+        second = model.encode_goal(crop)
+        torch.testing.assert_close(first, second, rtol=0, atol=0)
+        first.square().sum().backward()
+        self.assertTrue(all(p.grad is None for p in model.base.parameters()))
+        model.base.requires_grad_(True)
+        model.train()
+        self.assertTrue(model.base.trunk.dropout_probe.training)
+
     def test_zero_adapter_baseline_equivalence_and_recurrent_consistency(self):
         for gate in [False, True]:
             model = tiny(gate).eval()
@@ -383,7 +413,7 @@ class VisualGoalDataTests(unittest.TestCase):
 
 class VisualGoalPreparationTests(unittest.TestCase):
     def test_preparation_rejects_development_before_loading_source(self):
-        from prepare_visual_goal_pilot import prepare
+        from scripts.preparation.prepare_visual_goal_pilot import prepare
 
         manifest = {
             "schema": "shionn_goal_annotations_v1",

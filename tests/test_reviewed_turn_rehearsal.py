@@ -8,7 +8,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 import numpy as np
 import torch
-import run_reviewed_turn_rehearsal as runner
+import scripts.experiments.run_reviewed_turn_rehearsal as runner
 import tests.test_reviewed_recovery_pair as fixtures
 import tests.test_route_expansion as tiny
 
