@@ -591,8 +591,84 @@
     "exact_pickup_event_count": null,
     "exact_failed_placement_event_count": null,
     "exact_successful_placement_event_count": null,
-    "video_review": "Targeted frames around all eight session01 use spans were inspected. The excerpts show changing cube/pad views, but do not establish exact event-to-action timing or count all interactions.",
-    "explanation": "A positive action tick is one recorded frame with use active; adjacent positive ticks are grouped into a contiguous press span. One span may not equal one semantic pickup or placement event. Four goal_reached episode outcomes establish completed puzzles at episode level; exact interaction event counts remain unknown."
+    "video_review": "Targeted frame windows around all eight session01 use spans were inspected. In each episode the cube visibly transitions from a grounded view into the held-cube view, and later appears seated on the pressure button with its amber active cue. These observations support at least one visually apparent pickup and one final active-button placement state per episode, but do not establish exact event-to-action timing or count all interactions. The dev03 user-reported failed seating and realignment is not independently resolved in the sampled event windows.",
+    "explanation": "A positive action tick is one recorded frame with use active; adjacent positive ticks are grouped into a contiguous press span. One span may not equal one semantic pickup or placement event. Visual review now supports at least one apparent pickup and one final active-button placement state in each episode, while episode-level goal_reached metadata establishes completed puzzles. The precise number and timing of semantic interactions remain unknown.",
+    "visual_episode_level_evidence": {
+      "method": "Decoded source videos at their native resolution; action-indexed windows were assembled into contact sheets (320x180 tiles), with a 960x540 detail review for dev03 placement frames. Action/video frame counts are 1:1, but this is visual review rather than engine event logging or exact action-to-render causality.",
+      "visually_apparent_cube_pickup_episodes": 4,
+      "visually_apparent_cube_on_active_button_episodes": 4,
+      "per_episode": [
+        {
+          "episode_id": "episode_20261201_170116_393995",
+          "map": "shionn_cube_layout_dev01",
+          "pickup_window_frames": [
+            135,
+            151
+          ],
+          "corresponding_use_span": [
+            229,
+            231
+          ],
+          "active_button_window_frames": [
+            221,
+            238
+          ]
+        },
+        {
+          "episode_id": "episode_20261201_170134_777535",
+          "map": "shionn_cube_layout_dev02",
+          "pickup_window_frames": [
+            109,
+            126
+          ],
+          "corresponding_use_span": [
+            188,
+            189
+          ],
+          "active_button_window_frames": [
+            180,
+            196
+          ]
+        },
+        {
+          "episode_id": "episode_20261201_170151_030679",
+          "map": "shionn_cube_layout_dev03",
+          "pickup_window_frames": [
+            98,
+            115
+          ],
+          "corresponding_use_span": [
+            226,
+            228
+          ],
+          "active_button_window_frames": [
+            218,
+            236
+          ]
+        },
+        {
+          "episode_id": "episode_20261201_170208_226532",
+          "map": "shionn_cube_layout_dev04",
+          "pickup_window_frames": [
+            128,
+            145
+          ],
+          "corresponding_use_span": [
+            216,
+            218
+          ],
+          "active_button_window_frames": [
+            208,
+            225
+          ]
+        }
+      ],
+      "semantic_limits": [
+        "A press span adjacent to the visual transition is not proof that the press caused the transition.",
+        "The user-reported dev03 initial missed placement and corrective pickup remain user-reported only; a separate failed placement is not visually/frame-event verified by this review.",
+        "Exact pickup, failed-placement, and successful-placement event counts remain unknown."
+      ]
+    }
   },
   "spatial_summary": {
     "maps_with_train_data": [
@@ -641,7 +717,7 @@
     },
     "configuration_metadata": "8/29 v3 train episodes have a configuration fingerprint, representing four distinct fingerprints, all on shionn_cube_button_v1. The other 21 have none.",
     "start_and_map_hash_metadata": "0/29 train episodes have a start_id or map_sha256 in cached metadata.",
-    "new_session01": "One ordinary map start on each of dev01\u2013dev04; no within-layout start variation or capture-time BSP hashes.",
+    "new_session01": "One ordinary map start on each of dev01–dev04; no within-layout start variation or capture-time BSP hashes.",
     "independent_evaluation": 0
   },
   "action_distribution_semantics": "Binary action counts are positive ticks after leading-idle trimming. Mouse summaries report per-axis nonzero ticks, signed direction, observed label range, quantiles and frequent values; these are action labels, not semantic events.",

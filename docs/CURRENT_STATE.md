@@ -44,7 +44,11 @@ Repository stabilization baseline: checkout branched from `df9bceff3f173f5343c18
   contiguous frame indices/source IDs, strictly increasing timestamps, no
   reused frames, and zero input discards. Eight evenly spaced frames per clip
   visually show approach/pickup, carry, cube-on-button, and exit/goal
-  progression; this is a sampled review, not per-frame event annotation.
+  progression. Targeted review around all eight use spans now supports at least
+  one visually apparent pickup and one final cube-on-active-button state in
+  each episode; exact event counts/timing and the reported dev03 failed-seat
+  correction remain unverified. See the per-episode frame windows in
+  `docs/reviews/puzzle_bc_dataset_statistics_20261201.json`.
   About 15–16 near-black startup frames occur at the beginning of each clip;
   the same 15–16-frame lead-in appears in each of the four Nov. 28 human
   training-candidate videos, so it is a consistent recorder startup fade. No
