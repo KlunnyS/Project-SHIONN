@@ -113,6 +113,7 @@ annotation-driven tuning:
   --map shionn_cube_layout_dev01 --map shionn_cube_layout_dev02 \
   --map shionn_cube_layout_dev03 --map shionn_cube_layout_dev04 \
   --episodes 1 --max-attempts 12 --duration 180 --ordered-camera-frames \
+  --log-puzzle-progress \
   --collection-session-id human-complete-devval-s02 \
   --episodes-root model_attempts/human_complete_campaign_v1/session02
 ```
@@ -124,7 +125,15 @@ are train-only in the current split contract; do not pass these held-out clips a
 `--train-extra-cache-dir`. This creates session-held-out development validation
 on known layouts, not independent configuration evaluation. The four-map command
 was revalidated offline on 2026-12-01; validation proves argument compatibility
-only, not live capture or cleanup.
+only, not live capture or cleanup. The four installed development BSPs and their `shionn_layout_events.nut`
+script match the hashes in `docs/local/learned-puzzle-development/layout-family-v1-install.json`.
+Their manifests still say `compiled_installed_pending_live_validation`, so
+milestone emission has not been confirmed in a live human capture. When present,
+`--log-puzzle-progress` records pickup/button activation/release events with a
+`time.monotonic()` receive time that shares the action CSV's monotonic clock;
+use these as candidate frame-boundary cues for visual review, not as policy
+inputs or automatic semantic labels. Missing events do not invalidate an
+otherwise valid recording.
 
 #### Assignment A session 1 capture review — 2026-12-01
 
@@ -181,7 +190,7 @@ for skill in approach_pickup carry_place interaction_recovery; do
     printf 'Recording %s on %s\n' "$skill" "$map"
     .venv/bin/python record_dataset.py \
       --map "$map" --episodes 0 --max-attempts 1 \
-      --duration "$duration" --ordered-camera-frames \
+      --duration "$duration" --ordered-camera-frames --log-puzzle-progress \
       --skill-focus "$skill" --collection-session-id "$session" \
       --episodes-root "model_attempts/human_skill_campaign_v1/$skill/$map"
   done

@@ -56,8 +56,14 @@ Repository stabilization baseline: checkout branched from `df9bceff3f173f5343c18
   as a distinct train-only group in immutable split
   `data/splits/puzzle-bc-dev-2026-12-v3.json`. Split validation resolves 29
   train episodes, one reused teacher validation episode, and no evaluation
-  episodes. No model has been retrained. Their capture-time BSP hashes are
-  unavailable. The `cleanup.json` timestamp (15:51:17Z) predates the episode
+  episodes. No model has been retrained. A sequential teacher-forced replay of
+  the current v2 checkpoint on these future-train clips predicted 0/22 positive
+  `use` ticks at the default decision; its `use` ROC AUC was 0.895, showing rank
+  separation but not a usable operating point without many false positives at
+  lower thresholds. This is diagnostic evidence only and must not be used to
+  tune a threshold. See
+  `docs/reviews/puzzle_bc_v2_on_human_session01_20261201.json`. Their
+  capture-time BSP hashes are unavailable. The `cleanup.json` timestamp (15:51:17Z) predates the episode
   metadata timestamps (16:01:30Z–16:02:21Z), so that sidecar is not evidence
   for this batch. The post-capture retry at 16:04:44Z submitted input release,
   but Source gave no disconnect acknowledgement; a status query at 16:09:36Z
