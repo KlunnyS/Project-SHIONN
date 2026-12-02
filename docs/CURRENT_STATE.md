@@ -119,8 +119,9 @@ Repository stabilization branched from `df9bceff3f173f5343c1830d5dd0e96209091cad
   v5 verifies 37 train, five validation, and zero evaluation episodes. The
   v5-aligned phase-label map preserves every reviewed v4 boundary and adds
   null action-only entries for all eight approved clips; no phase boundaries
-  were inferred for the skill-focused footage. The trainer's exact-key
-  requirement is therefore prepared without changing the model or split.
+  were inferred for the skill-focused footage. It passed the trainer's frozen
+  cache-group, membership, exact-key, and phase-boundary validation for all 37
+  training and five validation episodes without changing the model or split.
   four `interaction_recovery`-intent clips show useful ordinary manipulation
   progression, but no clear failed interaction and correction; they are not
   recovery demonstrations and are not yet approved for training. A focused
