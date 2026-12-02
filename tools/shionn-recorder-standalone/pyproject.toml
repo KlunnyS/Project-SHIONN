@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "shionn-recorder"
-version = "0.1.0"
+version = "0.2.0"
 description = "Standalone Portal 2 demonstration recorder"
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.24,<3", "evdev>=1.6,<2; platform_system == 'Linux'"]
@@ -15,4 +15,4 @@ license = {file = "LICENSE"}
 shionn-recorder = "shionn_recorder.cli:main"
 
 [tool.setuptools.package-data]
-shionn_recorder = ["chambers.json", "assets/*.nut"]
+shionn_recorder = ["chambers.json", "assets/*.nut", "assets/maps/*.bsp"]

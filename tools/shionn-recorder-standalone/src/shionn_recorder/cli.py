@@ -64,6 +64,10 @@ def parser_for(names):
     record.add_argument("--width", type=int, default=1920)
     record.add_argument("--height", type=int, default=1080)
     record.add_argument("--sessions-root", type=Path)
+    record.add_argument("--collection-session-id",
+                        help="Reuse one ID across map recordings from the same physical sitting")
+    record.add_argument("--skill-focus",
+                        help="Optional collection-intent tag; it is not a frame-level label")
     record.add_argument("--camera-sampling", choices=("latest", "ordered"), default="latest")
     record.add_argument("--input-timing", action="store_true")
     record.add_argument("--start", help="Optional registered start ID")
@@ -137,8 +141,10 @@ def chamber_command(args, known):
             asset["status"] != "verified" for assets in report.values() for asset in assets.values()
         ))
     if command == "install":
-        if args.source is None:
-            raise ValueError("Supply --source pointing to legally obtained BSPs under maps/")
+        needs_source = any(asset.get("source") != "bundled"
+                           for chamber in selected for asset in chamber["assets"])
+        if args.source is None and needs_source:
+            raise ValueError("Selected chambers include user-provided assets; supply --source containing maps/ and scripts/vscripts/")
         display(install(game, selected, args.source, pins_from(args.pins), confirm=confirm_install))
     else:
         def confirm_remove(paths):

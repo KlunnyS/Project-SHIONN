@@ -26,17 +26,20 @@ def registry() -> dict:
         if name in result or not re.fullmatch(r"[a-z0-9_]+", name):
             raise ValueError(f"Invalid or duplicate chamber ID {name}")
         assets = chamber["assets"]
-        script = "shionn_puzzle.nut" if name == "shionn_cube_button_v1" else "shionn_events.nut"
-        expected = {f"maps/{name}.bsp", f"scripts/vscripts/{script}"}
-        if name == "goal_choice_v1":
+        paths = {asset["path"] for asset in assets}
+        scripts = {path for path in paths if path.endswith(".nut")}
+        expected = {f"maps/{name}.bsp", *scripts}
+        if "waypoint_reached" in chamber.get("events", []):
             expected.add("scripts/vscripts/shionn_waypoints.nut")
-        if len(assets) != len(expected) or {asset["path"] for asset in assets} != expected:
+        if not scripts or len(assets) != len(expected) or paths != expected:
             raise ValueError(f"Invalid asset list for {name}")
         for asset in assets:
             if any(not HASH.fullmatch(value) for value in (
                 *([asset["sha256"]] if asset["sha256"] is not None else []), *asset.get("compatible_sha256", [])
             )):
                 raise ValueError(f"Invalid checksum for {asset['path']}")
+            if asset.get("source") == "bundled" and not asset.get("resource"):
+                raise ValueError(f"Bundled asset has no package resource: {asset['path']}")
         result[name] = chamber
     return result
 
@@ -122,9 +125,10 @@ def copy_verified(source: Path, target: Path, checksum: str) -> None:
             temporary.unlink(missing_ok=True)
 
 
-def install(game: Path, selected: list[dict], source: Path, pins: dict, *, confirm) -> dict:
+def install(game: Path, selected: list[dict], source: Path | None, pins: dict, *, confirm) -> dict:
     with ExitStack() as stack:
-        return _install(game, selected, source.expanduser().resolve(), pins, confirm, stack)
+        source_root = source.expanduser().resolve() if source is not None else None
+        return _install(game, selected, source_root, pins, confirm, stack)
 
 
 def _install(game, selected, source, pins, confirm, stack):
@@ -133,12 +137,14 @@ def _install(game, selected, source, pins, confirm, stack):
     if set(pins) - {name for name in assets if name.endswith(".bsp")}:
         raise ValueError("Only selected map BSPs may have user-supplied pins")
     for relative, asset in assets.items():
-        origin = safe_path(source, relative)
-        if not origin.is_file() and asset.get("source") == "bundled":
-            resource = files(__package__).joinpath("assets", asset["resource"])
+        origin = safe_path(source, relative) if source is not None else None
+        if (origin is None or not origin.is_file()) and asset.get("source") == "bundled":
+            resource_parts = Path(asset["resource"]).parts
+            resource = files(__package__).joinpath("assets", *resource_parts)
             origin = stack.enter_context(as_file(resource))
-        if not origin.is_file():
-            raise ValueError(f"Missing source asset {origin}")
+        if origin is None or not origin.is_file():
+            source_hint = f" under {source}" if source is not None else ""
+            raise ValueError(f"Missing source asset {relative}{source_hint}; supply --source for user-provided maps")
         expected = pins.get(relative, asset["sha256"])
         if not isinstance(expected, str) or not HASH.fullmatch(expected):
             raise ValueError(f"Supply a trusted SHA-256 for {relative}")

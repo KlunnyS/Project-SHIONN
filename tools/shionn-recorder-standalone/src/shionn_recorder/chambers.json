@@ -509,6 +509,158 @@
       "inventory_status": "Authoring example; compiled map and source unavailable"
     },
     {
+      "id": "shionn_cube_layout_dev01",
+      "version": 1,
+      "description": "Development cube-button layout 1; human demonstration and puzzle recording",
+      "tasks": [
+        "demonstration",
+        "puzzle"
+      ],
+      "events": [
+        "chamber_ready",
+        "goal_reached",
+        "episode_failed",
+        "puzzle_progress"
+      ],
+      "spawn": "Map default spawn; human input only",
+      "duration_seconds": 60,
+      "dependencies": [
+        "Portal 2",
+        "instrumented BSP",
+        "netconsole"
+      ],
+      "role": "development",
+      "assets": [
+        {
+          "path": "maps/shionn_cube_layout_dev01.bsp",
+          "sha256": "f8c260ceff236abf3cbd5deb42fc3b147f4d2895daed22c61641672b6b8673ae",
+          "source": "bundled",
+          "resource": "maps/shionn_cube_layout_dev01.bsp",
+          "checksum_evidence": "Bundled, SHA-256 verified against the development layout inventory"
+        },
+        {
+          "path": "scripts/vscripts/shionn_layout_events.nut",
+          "sha256": "7aca386b0a3ce0539879d608999b712f2b6246921f82b753878f716da0a06588",
+          "source": "bundled",
+          "resource": "shionn_layout_events.nut"
+        }
+      ]
+    },
+    {
+      "id": "shionn_cube_layout_dev02",
+      "version": 1,
+      "description": "Development cube-button layout 2; human demonstration and puzzle recording",
+      "tasks": [
+        "demonstration",
+        "puzzle"
+      ],
+      "events": [
+        "chamber_ready",
+        "goal_reached",
+        "episode_failed",
+        "puzzle_progress"
+      ],
+      "spawn": "Map default spawn; human input only",
+      "duration_seconds": 60,
+      "dependencies": [
+        "Portal 2",
+        "instrumented BSP",
+        "netconsole"
+      ],
+      "role": "development",
+      "assets": [
+        {
+          "path": "maps/shionn_cube_layout_dev02.bsp",
+          "sha256": "25f637afbe2bed7a4aea541d08ce781eac269f1d2346b131d723d374b0ac8a7a",
+          "source": "bundled",
+          "resource": "maps/shionn_cube_layout_dev02.bsp",
+          "checksum_evidence": "Bundled, SHA-256 verified against the development layout inventory"
+        },
+        {
+          "path": "scripts/vscripts/shionn_layout_events.nut",
+          "sha256": "7aca386b0a3ce0539879d608999b712f2b6246921f82b753878f716da0a06588",
+          "source": "bundled",
+          "resource": "shionn_layout_events.nut"
+        }
+      ]
+    },
+    {
+      "id": "shionn_cube_layout_dev03",
+      "version": 1,
+      "description": "Development cube-button layout 3; human demonstration and puzzle recording",
+      "tasks": [
+        "demonstration",
+        "puzzle"
+      ],
+      "events": [
+        "chamber_ready",
+        "goal_reached",
+        "episode_failed",
+        "puzzle_progress"
+      ],
+      "spawn": "Map default spawn; human input only",
+      "duration_seconds": 60,
+      "dependencies": [
+        "Portal 2",
+        "instrumented BSP",
+        "netconsole"
+      ],
+      "role": "development",
+      "assets": [
+        {
+          "path": "maps/shionn_cube_layout_dev03.bsp",
+          "sha256": "363b81db4c9f71dda0b871ca98918405bbd619cd1b16c6d89165b0d94bfc75f4",
+          "source": "bundled",
+          "resource": "maps/shionn_cube_layout_dev03.bsp",
+          "checksum_evidence": "Bundled, SHA-256 verified against the development layout inventory"
+        },
+        {
+          "path": "scripts/vscripts/shionn_layout_events.nut",
+          "sha256": "7aca386b0a3ce0539879d608999b712f2b6246921f82b753878f716da0a06588",
+          "source": "bundled",
+          "resource": "shionn_layout_events.nut"
+        }
+      ]
+    },
+    {
+      "id": "shionn_cube_layout_dev04",
+      "version": 1,
+      "description": "Development cube-button layout 4; human demonstration and puzzle recording",
+      "tasks": [
+        "demonstration",
+        "puzzle"
+      ],
+      "events": [
+        "chamber_ready",
+        "goal_reached",
+        "episode_failed",
+        "puzzle_progress"
+      ],
+      "spawn": "Map default spawn; human input only",
+      "duration_seconds": 60,
+      "dependencies": [
+        "Portal 2",
+        "instrumented BSP",
+        "netconsole"
+      ],
+      "role": "development",
+      "assets": [
+        {
+          "path": "maps/shionn_cube_layout_dev04.bsp",
+          "sha256": "7e4dfa8f9ad94be0bdbdfabe2426a9ebaddaad73db1d205dd2693e05a82ac78f",
+          "source": "bundled",
+          "resource": "maps/shionn_cube_layout_dev04.bsp",
+          "checksum_evidence": "Bundled, SHA-256 verified against the development layout inventory"
+        },
+        {
+          "path": "scripts/vscripts/shionn_layout_events.nut",
+          "sha256": "7aca386b0a3ce0539879d608999b712f2b6246921f82b753878f716da0a06588",
+          "source": "bundled",
+          "resource": "shionn_layout_events.nut"
+        }
+      ]
+    },
+    {
       "id": "goal_choice_v1",
       "version": 1,
       "description": "Two-waypoint goal-choice chamber",
@@ -587,8 +739,9 @@
         {
           "path": "maps/shionn_cube_button_v1.bsp",
           "sha256": "d60fee0165612e5d38d10e06430e591aaa4fcbfe13c014a5ca72da5e724f7360",
-          "source": "user-supplied",
-          "checksum_evidence": "Inspected workstation BSP entity lump and SHA-256"
+          "source": "bundled",
+          "checksum_evidence": "Bundled, SHA-256 verified against the development BSP inventory",
+          "resource": "maps/shionn_cube_button_v1.bsp"
         },
         {
           "path": "scripts/vscripts/shionn_puzzle.nut",

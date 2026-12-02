@@ -222,6 +222,9 @@ def validate_session(session: Path) -> dict:
         manifest = json.loads((session / "session.json").read_text())
         if manifest["schema"] != "shionn_recorder_session_v1" or not manifest.get("session_id"):
             raise ValueError("Invalid session manifest")
+        session_maps = manifest.get("maps", [manifest.get("map")])
+        if not isinstance(session_maps, list) or not all(isinstance(name, str) for name in session_maps):
+            raise ValueError("Invalid session map list")
         reports = {}
         for episode in sorted(session.glob("*/episode_*")):
             if not episode.is_dir():
@@ -229,8 +232,13 @@ def validate_session(session: Path) -> dict:
             report = validate(episode)
             try:
                 meta = json.loads((episode / "metadata.json").read_text())
-                if any(meta.get(key) != manifest.get(key) for key in ("session_id", "map", "recording_mode", "recorder_version")):
+                if any(meta.get(key) != manifest.get(key) for key in ("session_id", "recording_mode", "recorder_version")):
                     raise ValueError("Episode belongs to another session")
+                if meta.get("map") not in session_maps:
+                    raise ValueError("Episode map is not registered in this session")
+                if (manifest.get("collection_session_id") is not None
+                        and meta.get("collection_session_id") != manifest["collection_session_id"]):
+                    raise ValueError("Episode collection session ID differs from session manifest")
                 if episode.parent.name in (".in_progress", "invalid"):
                     raise ValueError("Episode is in progress or quarantined")
             except (OSError, ValueError, AttributeError) as error:

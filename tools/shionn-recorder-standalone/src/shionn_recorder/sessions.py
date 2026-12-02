@@ -78,12 +78,33 @@ def record(args):
     start = load_start(args.start_config, args.start, args.map) if args.start else None
     backend, camera = camera_for(args.backend, args.output, args.display, args.pipewire_node, args.width, args.height)
     controller = Portal2Controller(args.port, log_file=None)
-    session_id = uuid.uuid4().hex
+    session_id = args.collection_session_id or uuid.uuid4().hex
+    if not re.fullmatch(r"[A-Za-z0-9._-]{1,128}", session_id):
+        raise ValueError("Collection session ID must use 1–128 letters, digits, dot, underscore or hyphen")
     session = (args.sessions_root or data_root() / "sessions").expanduser().resolve() / session_id
-    session.mkdir(parents=True, exist_ok=False)
-    manifest = {"schema": "shionn_recorder_session_v1", "session_id": session_id, "map": args.map,
-                "recording_mode": args.task, "recorder_version": __version__, "created_utc": utc_now()}
-    write_json(session / "session.json", manifest)
+    session.mkdir(parents=True, exist_ok=True)
+    manifest_path = session / "session.json"
+    if manifest_path.exists():
+        manifest = json.loads(manifest_path.read_text())
+        if (manifest.get("schema") != "shionn_recorder_session_v1"
+                or manifest.get("session_id") != session_id
+                or manifest.get("recorder_version") != __version__
+                or manifest.get("recording_mode") != args.task):
+            raise ValueError("Collection session ID already belongs to an incompatible session; use a new ID")
+        maps = manifest.get("maps", [manifest.get("map")])
+        if not isinstance(maps, list) or not all(isinstance(item, str) for item in maps):
+            raise ValueError("Collection session map list is malformed")
+    else:
+        maps = []
+        manifest = {"schema": "shionn_recorder_session_v1", "session_id": session_id,
+                    "collection_session_id": session_id, "map": args.map,
+                    "recording_mode": args.task, "recorder_version": __version__,
+                    "created_utc": utc_now(), "maps": maps}
+    if args.map not in maps:
+        maps.append(args.map)
+    manifest["maps"] = maps
+    manifest["last_updated_utc"] = utc_now()
+    write_json(manifest_path, manifest)
 
     with ExitStack() as cleanup:
         cleanup.callback(controller.disconnect)
@@ -143,7 +164,10 @@ def record(args):
 def capture_episode(args, recorder, stream, events, session, manifest, installed, pose, backend, duration):
     meta = {
         **{key: value for key, value in manifest.items() if key != "schema"},
+        "map": args.map,
         "schema": "shionn_recorder_episode_v1",
+        "collection_session_id": manifest["session_id"],
+        "skill_focus": args.skill_focus,
         "capture_config": {"backend": backend, "source": recorder.camera.output_name,
                            "width": recorder.width, "height": recorder.height,
                            "fps": recorder.fps, "crf": recorder.video_crf, "duration_limit_seconds": duration},
