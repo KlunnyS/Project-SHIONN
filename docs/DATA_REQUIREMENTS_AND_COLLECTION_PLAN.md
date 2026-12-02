@@ -341,11 +341,27 @@ status are in [`puzzle_bc_dataset_statistics_20261201.json`](reviews/puzzle_bc_d
 
 #### Assignment B.2 — interaction-recovery correction clips (4 clips)
 
-This follow-up targets the missing failure-and-correction behavior. In one new
-physical sitting, record four clips: one each on `dev01`–`dev04`. Use the same
-session ID for all four. Target missed pickups on `dev01` and `dev02`, then
-missed seating on `dev03` and `dev04`. If a planned miss is not safe or clear,
-record a naturally occurring failure instead.
+**Status (2026-12-02): recorded, reviewed, and proposed for train-only approval.**
+The batch contains one clip each on `dev01`–`dev04` from physical session
+`interaction-recovery-20261202-s02`. The review found visible missed-pickup
+corrections on `dev01` and `dev02`, and missed-seating corrections on `dev03`
+and `dev04`. The exact hashes and event-frame brackets are in
+[`puzzle_bc_human_recovery_session02_train_proposal_20261202.json`](proposals/puzzle_bc_human_recovery_session02_train_proposal_20261202.json).
+No training membership is granted until the user approves that exact proposal.
+
+An earlier dev01 attempt, `episode_20261202_204505_187729`, is excluded: FFmpeg
+failed to finalize the video (exit 255). Preserve it under `invalid/` for
+provenance; do not cache it. All four accepted capture files are structurally
+valid, with 1,725 aligned frame/action rows total, contiguous frame indices
+and ordered frame IDs, increasing sample times, no reused frames, and no input
+discards. Cleanup released input and detached devices on all four completed
+attempts. Menu return was verified on three; dev02 did not receive a Source
+disconnect acknowledgement before timeout. The final dev04 cleanup separately
+verified return to the menu.
+
+For future batches, target missed pickups on `dev01` and `dev02`, then missed
+seating on `dev03` and `dev04`. If a planned miss is not safe or clear, record
+a naturally occurring failure instead.
 
 **What counts as a recovery example:** show the initial attempt and enough
 context to see why it failed, then show a changed corrective action and the
@@ -362,32 +378,14 @@ Keep 5–10 seconds before the failed attempt and 5–10 seconds after the
 correction/outcome. Press `K` after the result is visible. A clip qualifies for
 recovery review only when video and action history show the failure, changed
 correction, and outcome; a successful puzzle outcome or `--skill-focus` tag
-alone is insufficient. Allow about 20–30 minutes. The command structure and
-focused recorder behavior were validated offline; this does not launch a game
-until you run it.
+alone is insufficient. Allow about 20–30 minutes. The completed command used
+one process per map, `--episodes 0 --max-attempts 1`, a shared collection
+session ID, and a distinct per-map `--episodes-root`.
 
-```fish
-set session human-skills-2026-12-recovery-s02
-set maps shionn_cube_layout_dev01 shionn_cube_layout_dev02 shionn_cube_layout_dev03 shionn_cube_layout_dev04
-for map in $maps
-    printf 'Recording interaction recovery on %s\n' $map
-    .venv/bin/python record_dataset.py \
-        --map $map --episodes 0 --max-attempts 1 \
-        --duration 120 --ordered-camera-frames --log-puzzle-progress \
-        --skill-focus interaction_recovery --collection-session-id $session \
-        --episodes-root model_attempts/human_skill_campaign_v1/interaction_recovery_recovery_v1/$map
-    or break
-end
-```
-
-This command uses Fish syntax and can be pasted directly at the Fish prompt.
-
-This is a candidate collection request, not training authorization. Preserve
-successful, failed, and incomplete captures for review; do not treat focus
-metadata as an automatic label. Acceptance also requires aligned contiguous
-frames/actions, monotonic sample times, zero reused frames/input discards, and
-the source video/action/metadata hashes. After review, a separate exact-hash
-proposal will request train-only membership for qualifying recovery clips.
+The proposal is a candidate train cohort, not training authorization. If
+approved, cache these four episodes as one session group and include them in
+the next immutable puzzle data version. Do not assign them to validation or
+evaluation.
 
 #### Targeted-clip path into training
 

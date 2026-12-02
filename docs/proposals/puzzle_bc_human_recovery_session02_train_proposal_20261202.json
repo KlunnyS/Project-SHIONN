@@ -1,0 +1,391 @@
+{
+  "schema": "shionn_puzzle_bc_recovery_train_proposal_v1",
+  "proposal_id": "puzzle-bc-human-recovery-session02-train-2026-12-02-v1",
+  "created_at": "2026-12-02",
+  "status": "pending_user_approval",
+  "not_a_training_manifest": true,
+  "purpose": "Propose four exact hash-pinned human episodes for train-only behavior cloning after reviewing capture integrity and interaction-recovery behavior.",
+  "authorization_basis": "The user requested that the new recovery batch be validated and its exact training membership approved before the next controlled training cycle. No training approval is implied by the collection-focus tag or this proposal.",
+  "scope": {
+    "role": "train",
+    "training": "behavior_cloning_only",
+    "annotation_tuning": false,
+    "validation": false,
+    "independent_evaluation": false,
+    "promotion": false,
+    "live_deployment": false,
+    "eval01": false,
+    "sealed_data": false,
+    "collection_session_id": "interaction-recovery-20261202-s02",
+    "cache_group": "human_recovery_session02",
+    "base_training_proposal": "docs/proposals/puzzle_bc_human_skill_batch_session01_train_proposal_20261201.json"
+  },
+  "review": {
+    "episodes_reviewed": 4,
+    "capture_valid": 4,
+    "goal_reached": 4,
+    "action_rows": 1725,
+    "video_frames": 1725,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "fps": "24/1",
+    "frame_action_pairs_match": true,
+    "frame_indices_contiguous": true,
+    "ordered_frame_ids_contiguous": true,
+    "ordered_frame_times_strictly_increasing": true,
+    "reused_frames": 0,
+    "input_discards": 0,
+    "use_ticks": 41,
+    "use_spans": 16,
+    "visual_review": "Reviewed sparse whole-clip contact sheets and targeted full-resolution frames around failed/repeated interaction actions and puzzle event times. In each proposed episode, footage and action/event timing support a failed pickup or seating attempt followed by a corrective re-aim/re-grasp/reposition and successful interaction. This is a focused behavior-presence review, not exact event-boundary annotation.",
+    "event_timing": "Puzzle event receipts are bracketed by adjacent sampled frames; the event receipt is not exact action-to-render causality.",
+    "cleanup": {
+      "inputs_released_and_devices_detached": "Verified for all four completed attempts.",
+      "main_menu_return": {
+        "verified": 3,
+        "unverified": 1,
+        "unverified_map": "shionn_cube_layout_dev02",
+        "reason": "No Source disconnect acknowledgement before timeout; cleanup.json records menu verification failure."
+      }
+    },
+    "limitations": [
+      "All four episodes came from one physical sitting and ordinary starts on the same four known development layouts.",
+      "The collection_focus metadata records intent and is not used as the recovery label; inclusion is based on reviewed footage and aligned interaction evidence.",
+      "These clips are training candidates only and do not provide independent validation or unseen-configuration evidence.",
+      "One earlier dev01 attempt is excluded because FFmpeg failed to finalize its video (exit 255); it is retained under invalid/."
+    ]
+  },
+  "proposed_train_episodes": [
+    {
+      "episode_id": "episode_20261202_204555_310780",
+      "map": "shionn_cube_layout_dev01",
+      "collection_session_id": "interaction-recovery-20261202-s02",
+      "collection_focus": "interaction_recovery",
+      "role": "train",
+      "cache_group": "human_recovery_session02",
+      "capture_valid": true,
+      "outcome": "goal_reached",
+      "action_rows": 386,
+      "video_frames": 386,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "fps": "24/1",
+      "use_ticks": 6,
+      "puzzle_events": [
+        {
+          "milestone": "cube_picked_up",
+          "received_monotonic": 52607.511308015
+        },
+        {
+          "milestone": "button_activated",
+          "received_monotonic": 52611.086233265
+        }
+      ],
+      "candidate_event_frames": [
+        {
+          "milestone": "cube_picked_up",
+          "last_frame_before_receipt": 237,
+          "first_frame_at_or_after_receipt": 238
+        },
+        {
+          "milestone": "button_activated",
+          "last_frame_before_receipt": 323,
+          "first_frame_at_or_after_receipt": 324
+        }
+      ],
+      "recovery_review": "A use press at 7.00 s has no pickup event while the cube is visibly off the reticle. The player makes a substantial camera correction (1634 horizontal and -788 vertical mouse counts over the interval) and small lateral repositioning; a second use at 9.875 s is followed by cube_picked_up at 9.914 s.",
+      "source": "model_attempts/human_skill_campaign_v1/interaction_recovery_session02/shionn_cube_layout_dev01/goal_reached/episode_20261202_204555_310780",
+      "sha256": {
+        "video.mp4": "5e7fec06335ecc6c0abac1c175d25e17be15aad927f132d34b84f0f6521b856e",
+        "actions.csv": "a68a360ccb96371f8b671746f828f48bb31824a2f53ab80ce23c824d2868fcc3",
+        "metadata.json": "cf434d2dabdeecd4f5c72c9df45eb3fa31777cca70615ee8a6c225f96ab865b3"
+      },
+      "training_approved": false,
+      "use_span_count": 3,
+      "use_span_ranges": [
+        [
+          168,
+          170
+        ],
+        [
+          237,
+          238
+        ],
+        [
+          322,
+          322
+        ]
+      ]
+    },
+    {
+      "episode_id": "episode_20261202_204622_157145",
+      "map": "shionn_cube_layout_dev02",
+      "collection_session_id": "interaction-recovery-20261202-s02",
+      "collection_focus": "interaction_recovery",
+      "role": "train",
+      "cache_group": "human_recovery_session02",
+      "capture_valid": true,
+      "outcome": "goal_reached",
+      "action_rows": 443,
+      "video_frames": 443,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "fps": "24/1",
+      "use_ticks": 12,
+      "puzzle_events": [
+        {
+          "milestone": "cube_picked_up",
+          "received_monotonic": 52633.453735551
+        },
+        {
+          "milestone": "cube_picked_up",
+          "received_monotonic": 52635.373257977
+        },
+        {
+          "milestone": "button_activated",
+          "received_monotonic": 52639.303238493
+        }
+      ],
+      "candidate_event_frames": [
+        {
+          "milestone": "cube_picked_up",
+          "last_frame_before_receipt": 216,
+          "first_frame_at_or_after_receipt": 217
+        },
+        {
+          "milestone": "cube_picked_up",
+          "last_frame_before_receipt": 262,
+          "first_frame_at_or_after_receipt": 263
+        },
+        {
+          "milestone": "button_activated",
+          "last_frame_before_receipt": 356,
+          "first_frame_at_or_after_receipt": 357
+        }
+      ],
+      "recovery_review": "A use press at 7.25 s has no pickup event while aimed at the wall. The player re-aims (729 horizontal mouse counts) and a use at 9.00 s is followed by cube_picked_up at 9.013 s. The clip also records another pickup event after a release/retry before button activation.",
+      "source": "model_attempts/human_skill_campaign_v1/interaction_recovery_session02/shionn_cube_layout_dev02/goal_reached/episode_20261202_204622_157145",
+      "sha256": {
+        "video.mp4": "ab6ffc21006f2021d219c0476c34fb156d9bfca940ec709ba39b316e48c80193",
+        "actions.csv": "3fd0cf2a637c05207b8a18bd55e1552882a21c7d08666abd697a4f6576552e33",
+        "metadata.json": "d121d6d70ddbfc8a68670aeb5d39ab6903f720e05751f16912014df52ad9ebf9"
+      },
+      "training_approved": false,
+      "use_span_count": 5,
+      "use_span_ranges": [
+        [
+          174,
+          175
+        ],
+        [
+          216,
+          218
+        ],
+        [
+          255,
+          256
+        ],
+        [
+          262,
+          264
+        ],
+        [
+          375,
+          376
+        ]
+      ]
+    },
+    {
+      "episode_id": "episode_20261202_204651_520286",
+      "map": "shionn_cube_layout_dev03",
+      "collection_session_id": "interaction-recovery-20261202-s02",
+      "collection_focus": "interaction_recovery",
+      "role": "train",
+      "cache_group": "human_recovery_session02",
+      "capture_valid": true,
+      "outcome": "goal_reached",
+      "action_rows": 380,
+      "video_frames": 380,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "fps": "24/1",
+      "use_ticks": 12,
+      "puzzle_events": [
+        {
+          "milestone": "cube_picked_up",
+          "received_monotonic": 52658.542832562
+        },
+        {
+          "milestone": "cube_picked_up",
+          "received_monotonic": 52664.383051552
+        },
+        {
+          "milestone": "button_activated",
+          "received_monotonic": 52666.899367529
+        }
+      ],
+      "candidate_event_frames": [
+        {
+          "milestone": "cube_picked_up",
+          "last_frame_before_receipt": 113,
+          "first_frame_at_or_after_receipt": 114
+        },
+        {
+          "milestone": "cube_picked_up",
+          "last_frame_before_receipt": 253,
+          "first_frame_at_or_after_receipt": 254
+        },
+        {
+          "milestone": "button_activated",
+          "last_frame_before_receipt": 314,
+          "first_frame_at_or_after_receipt": 315
+        }
+      ],
+      "recovery_review": "After the first pickup, the cube is set down beside rather than on the pressure button; the button remains inactive. A later use/re-grasp at 10.542 s is followed by a second cube_picked_up event at 10.579 s, then button_activated at 13.096 s.",
+      "source": "model_attempts/human_skill_campaign_v1/interaction_recovery_session02/shionn_cube_layout_dev03/goal_reached/episode_20261202_204651_520286",
+      "sha256": {
+        "video.mp4": "468bc27e271c4b8d4fc71d8df15908ca3ce90169e06508b88dab862239d101b8",
+        "actions.csv": "4684a7277307fb033909ff484c1a204729cd87a00d6d61b7812f967fc70361dd",
+        "metadata.json": "dadad794ec7bb7b1aabeffe173057d3e9b161423dca3e6b5559cb3fbab17da88"
+      },
+      "training_approved": false,
+      "use_span_count": 4,
+      "use_span_ranges": [
+        [
+          113,
+          116
+        ],
+        [
+          200,
+          202
+        ],
+        [
+          253,
+          255
+        ],
+        [
+          326,
+          327
+        ]
+      ]
+    },
+    {
+      "episode_id": "episode_20261202_204718_180698",
+      "map": "shionn_cube_layout_dev04",
+      "collection_session_id": "interaction-recovery-20261202-s02",
+      "collection_focus": "interaction_recovery",
+      "role": "train",
+      "cache_group": "human_recovery_session02",
+      "capture_valid": true,
+      "outcome": "goal_reached",
+      "action_rows": 516,
+      "video_frames": 516,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "fps": "24/1",
+      "use_ticks": 11,
+      "puzzle_events": [
+        {
+          "milestone": "cube_picked_up",
+          "received_monotonic": 52686.210927294
+        },
+        {
+          "milestone": "button_activated",
+          "received_monotonic": 52691.4952071
+        },
+        {
+          "milestone": "button_released",
+          "received_monotonic": 52691.746236392
+        },
+        {
+          "milestone": "cube_picked_up",
+          "received_monotonic": 52693.105999437
+        },
+        {
+          "milestone": "button_activated",
+          "received_monotonic": 52697.538180822
+        }
+      ],
+      "candidate_event_frames": [
+        {
+          "milestone": "cube_picked_up",
+          "last_frame_before_receipt": 137,
+          "first_frame_at_or_after_receipt": 138
+        },
+        {
+          "milestone": "button_activated",
+          "last_frame_before_receipt": 264,
+          "first_frame_at_or_after_receipt": 265
+        },
+        {
+          "milestone": "button_released",
+          "last_frame_before_receipt": 270,
+          "first_frame_at_or_after_receipt": 271
+        },
+        {
+          "milestone": "cube_picked_up",
+          "last_frame_before_receipt": 303,
+          "first_frame_at_or_after_receipt": 304
+        },
+        {
+          "milestone": "button_activated",
+          "last_frame_before_receipt": 409,
+          "first_frame_at_or_after_receipt": 410
+        }
+      ],
+      "recovery_review": "The button activates at 11.030 s, releases at 11.281 s, and the cube is picked up again at 12.641 s before button_activated at 17.073 s. The footage visibly shows the unsuccessful seating followed by retrieval and corrected placement.",
+      "source": "model_attempts/human_skill_campaign_v1/interaction_recovery_session02/shionn_cube_layout_dev04/goal_reached/episode_20261202_204718_180698",
+      "sha256": {
+        "video.mp4": "231c569059c1b12877dd8fa19f4448d8ea2b859c4f9cec66d40e2b2ce115658c",
+        "actions.csv": "f45be2ecd4a976aa101b50e60a98a0bb60daa63bea2b6db560c8dfefb3bfe80f",
+        "metadata.json": "c19259be6823e0471758340a1bb9b5057cbc06c931bb54f96ad95e4de666ecc6"
+      },
+      "training_approved": false,
+      "use_span_count": 4,
+      "use_span_ranges": [
+        [
+          138,
+          140
+        ],
+        [
+          259,
+          260
+        ],
+        [
+          303,
+          305
+        ],
+        [
+          425,
+          427
+        ]
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "episode_id": "episode_20261202_204505_187729",
+      "map": "shionn_cube_layout_dev01",
+      "source": "model_attempts/human_skill_campaign_v1/interaction_recovery_session02/shionn_cube_layout_dev01/invalid/episode_20261202_204505_187729",
+      "reason": "video writer failed to finalize: ffmpeg failed while finalizing model_attempts/human_skill_campaign_v1/interaction_recovery_session02/shionn_cube_layout_dev01/.in_progress/episode_20261202_204505_187729/video.mp4 (exit 255)",
+      "capture_valid": false,
+      "sha256": {
+        "video.mp4": "cd5d645ce339b17e2f5bb2b413cc68fb2611161683d98ff98c9f8feecd62d65e",
+        "actions.csv": "5238eb977c46b1229c240148160c0bcc984585a473baf717a5205342b120e472",
+        "metadata.json": "22510c4cac7f019681f907fc132a1bdf4c455aa63a104588bba4208bfc5241b9"
+      }
+    }
+  ],
+  "approval_request": "Approve these four exact episodes for development behavior-cloning training only. They must remain out of validation, independent evaluation, promotion, deployment, eval01, sealed data, and annotation-driven tuning. If approved, add them as one session-grouped cache group and run the planned controlled comparison against the existing approved eight-clip cohort.",
+  "approval": null
+}
