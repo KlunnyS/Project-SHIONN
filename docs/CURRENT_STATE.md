@@ -1,13 +1,13 @@
 # Current state
 
-Evidence reviewed through 2026-12-01. The historical capability table below
+Evidence reviewed through 2026-12-02. The historical capability table below
 summarizes verified evidence through 2026-11-29; active planning and worktree
 changes are updated here separately. SHIONN's objective is to learn reusable
 visual puzzle-solving capabilities across simple cube-button environments.
 The fixed chamber `shionn_cube_button_v1` is the current teacher testbed, not
 the complete March submission objective. See the [revised delivery objective](MARCH_2027_DELIVERY.md).
 
-## Active development state — 2026-12-01
+## Active development state — 2026-12-02
 
 Repository stabilization branched from `df9bceff3f173f5343c1830d5dd0e96209091cad` without reset or stash. The 47-commit `codex/shionn-data-first-20261130` branch was merged into `KlunnyS/Project-SHIONN` `main` through PR #1 (`0f411d46`); the same topic branch is pushed to the organization repository. A follow-up cleanup branch now separates generated datasets and review images, which remain local, from source and documentation awaiting review. Existing user changes remain preserved. Generated checkpoints and gameplay recordings under `model_attempts/` remain outside Git.
 
@@ -112,11 +112,17 @@ Repository stabilization branched from `df9bceff3f173f5343c1830d5dd0e96209091cad
   layouts and three intended focus categories), with 3,061 aligned action rows.
   Integrity checks found matching video/action frame counts, contiguous frame
   and source IDs, increasing sample times, and no frame reuse or input discards.
-  Visual review supports eight approach/pickup and carry/place clips as
-  train-only candidates; their exact-hash proposal awaits approval. The four
-  `interaction_recovery`-intent clips show successful runs but no clear failed
-  interaction and correction, so they are excluded from the proposal pending a
-  genuine recovery batch. Input release succeeded in all runs; menu return was
+  The user approved the eight exact hash-pinned approach/pickup and carry/place
+  clips train-only on 2026-12-02. Their verified cache is
+  `model_attempts/puzzle_bc_human_skill_batch_session01_20261202/cache`; new
+  immutable split v5 preserves v4 and registers them in a separate group.
+  v5 verifies 37 train, five validation, and zero evaluation episodes. The
+  four `interaction_recovery`-intent clips show useful ordinary manipulation
+  progression, but no clear failed interaction and correction; they are not
+  recovery demonstrations and are not yet approved for training. A focused
+  1-fps contact-sheet review also supports their pickup/button/exit progression;
+  it does not establish exact action causality. Input release succeeded in all
+  runs; menu return was
   verified in 10/12, while the first two Source acknowledgement timeouts remain
   unverified. A bounded offline code/artifact review found that cleanup sends
   `disconnect`, then polls the nonblocking netconsole for two seconds for a
@@ -128,10 +134,12 @@ Repository stabilization branched from `df9bceff3f173f5343c1830d5dd0e96209091cad
   disconnects changed the rendered screen. No reproducible cause supports
   changing the timeout or cleanup code, and no new live run was made. Treat
   these two menu returns as unverified, but not a blocker to offline work.
-  No training was run. See
+  No training was run. The next recovery assignment is prepared below in the
+  data plan. See
   `docs/proposals/puzzle_bc_human_skill_batch_session01_train_proposal_20261201.json`
-  and the `human_skill_batch_session01` section of
-  `docs/reviews/puzzle_bc_dataset_statistics_20261201.json`.
+  and `docs/reviews/puzzle_bc_assignment_b_membership_20261202.json`.
+  The separate ordinary-manipulation versus recovery classification is in
+  `docs/reviews/puzzle_bc_assignment_b_recovery_review_20261202.json`.
   The existing v2 CNN/GRU checkpoint was then replayed once on the four untouched
   session02 validation clips using action labels only, with no phase annotations
   or threshold tuning. On 776 usable frames it predicted zero positive `use`
@@ -145,8 +153,16 @@ Repository stabilization branched from `df9bceff3f173f5343c1830d5dd0e96209091cad
   prevalence), but positive and negative scores overlap and the unchanged 0.5
   threshold still predicts 0/19 positive ticks. This is action-tick ranking on
   one small development-validation session, not semantic event recall or
-  calibrated gameplay evidence; no threshold was searched or tuned. Full
-  artifact: `docs/reviews/puzzle_bc_v2_on_human_session02_20261201.json`.
+  calibrated gameplay evidence; no threshold was searched or tuned. A repeat
+  fixed-checkpoint audit measured action-span event recall 0/8, undefined event
+  precision, raw Brier 0.0282 and fixed-bin ECE 0.0622. A non-selected inverse
+  positive-weight transform had Brier 0.0228/ECE 0.0089 on the same small
+  cohort; this is descriptive only. Candidate pickup receipts fell 0–2 frames
+  after first use-span starts; activation receipts preceded second use-span
+  starts by 4–10 frames, which is not causal alignment. The repeat ranking
+  metrics were 0.8925/0.1201 versus the prior 0.89265/0.12019; the cause of the
+  small difference is unverified. Full audit:
+  `docs/reviews/puzzle_bc_v2_interaction_score_audit_20261202.json`.
 - The 150-frame button feasibility proposal has completed visibility triage;
   all source hashes, frame counts, and selected-frame decoding were verified.
   The user approved the exact 11-train/4-evaluation video roles. A source-pixel
@@ -177,21 +193,29 @@ Repository stabilization branched from `df9bceff3f173f5343c1830d5dd0e96209091cad
 - The existing CNN/GRU remains the learned baseline. Historical v2-checkpoint
   evidence on the former one-episode validation set remains 1/2 encoded
   interaction events after targeted weighting. No model has yet been trained
-  or selected using the new v4 validation cohort, and no learned manipulation
+  or selected using the v4 development-validation cohort after Assignment B
+  approval, and no learned manipulation
   success in gameplay is established.
   Split v2 has 25 train episodes and 12,647 usable action rows, with 76 `use`
-  positive ticks (0.60%) across 52 spans. Current split v4 has 29 train
-  episodes and 13,572 usable rows, with 98 `use` positive ticks (0.72%) across
-  60 contiguous action spans: 38 one-tick, 8 two-tick, 12 three-tick, and 2
+  positive ticks (0.60%) across 52 spans. Split v4 has 29 train episodes and
+  13,572 usable rows. Current split v5 has 37 train episodes and 15,227 usable
+  rows, with 137 `use` positive ticks (0.90%) across
+  76 contiguous action spans: 40 one-tick, 13 two-tick, 21 three-tick, and 2
   four-tick spans. These are button-action bursts, not independently verified
-  interaction outcomes. All four session01 episodes have `goal_reached` metadata.
+  interaction outcomes. The eight new Assignment B episodes add 1,655 usable
+  rows and 39 positive `use` ticks; they remain one physical session on known
+  ordinary starts. All four session01 episodes have `goal_reached` metadata.
   The user reports that the dev03 recording includes a failed placement,
   corrective pickup/realignment, and later completion; exact event timing/counts
   are not event-logged. Validation now consists of the reused teacher episode
-  and four session02 human episodes; v4 has no evaluation episodes. Do not fit
-  another variant yet. Session02 adds held-out scoring data but no training
-  examples. Review the targeted mini-batch for actual pickup, carry/place, and
-  recovery coverage, then decide whether a bounded CNN/GRU cycle is justified.
+  and four session02 human episodes; v5 has no evaluation episodes. The next
+  fit is gated on a reviewed, exact-hash-approved recovery batch. Then compare a
+  v4-cohort baseline against the expanded cohort using the same CNN/GRU
+  architecture, initialization, seed, training recipe, and v4 validation; no
+  architecture change or threshold search is planned. Session02 remains
+  development validation, not independent evaluation. The 0.893 ROC-AUC and
+  0.120 average precision describe action-tick ranking only; semantic event
+  recall and output calibration remain to be measured in the controlled cycle.
   Assignment A session01 remains approved, cached, and train-only; session02 is
   validation-only and excluded from training and annotation tuning. The four
   session01 clips add one

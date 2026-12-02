@@ -1,0 +1,148 @@
+{
+  "schema": "shionn_assignment_b_recovery_clip_review_v1",
+  "review_id": "assignment-b-recovery-intent-ordinary-manipulation-review-2026-12-02",
+  "date": "2026-12-02",
+  "source_proposal": "docs/proposals/puzzle_bc_human_skill_batch_session01_train_proposal_20261201.json",
+  "review_scope": "Classify the four interaction_recovery-intent clips as either behavioral recovery examples or ordinary manipulation candidates. No training membership was changed for these clips.",
+  "method": {
+    "video_sampling": "ffmpeg at approximately 1 frame per second, resized to 384x216, tiled as a per-episode contact sheet",
+    "other_evidence": "Existing source-hash-pinned proposal event windows, action counts, capture integrity, and goal outcomes."
+  },
+  "aggregate": {
+    "episodes": 4,
+    "capture_valid": 4,
+    "goal_reached": 4,
+    "raw_action_rows": 965,
+    "video_frames": 965,
+    "positive_use_ticks": 20,
+    "use_spans": 8,
+    "move_a_ticks": 152,
+    "move_a_fraction": 0.15751295336787566,
+    "move_d_ticks": 63,
+    "session_id": "human-skills-2026-12-session01"
+  },
+  "conclusion": {
+    "genuine_recovery_examples": 0,
+    "ordinary_manipulation_candidates": 4,
+    "reason": "All four show successful ordinary puzzle progression in the sampled video and event records, but no reviewed evidence shows a failed interaction followed by a changed corrective action. They may contribute ordinary manipulation/turning data if separately approved; the focus tag cannot justify recovery labels."
+  },
+  "episodes": [
+    {
+      "episode_id": "episode_20261201_204608_451448",
+      "map": "shionn_cube_layout_dev01",
+      "source": "model_attempts/human_skill_campaign_v1/interaction_recovery/shionn_cube_layout_dev01/goal_reached/episode_20261201_204608_451448",
+      "sha256": {
+        "video.mp4": "31e947953029e8ceedbd7d627d2f4f1984773b6967c3fb1458865f617390033f",
+        "actions.csv": "039ca015af2524985ba89706d5a2b120979c820df6ad0e7edf0583068171d9a9",
+        "metadata.json": "d5c87503e6f5afc9b07df16f13b390a285e159cafbcc362f814f9ef3a7a73984"
+      },
+      "action_rows": 240,
+      "action_counts": {
+        "move_w": 128,
+        "move_a": 31,
+        "move_s": 0,
+        "move_d": 4,
+        "jump": 0,
+        "crouch": 0,
+        "use": 5,
+        "fire_left": 0,
+        "fire_right": 0
+      },
+      "event_receipts": {
+        "cube_picked_up": 1,
+        "button_activated": 1
+      },
+      "visual_assessment": "sampled progression supports ordinary cube manipulation through button interaction and exit; no clear failed interaction/correction observed",
+      "training_membership": "excluded pending separate exact-hash approval"
+    },
+    {
+      "episode_id": "episode_20261201_204629_257125",
+      "map": "shionn_cube_layout_dev02",
+      "source": "model_attempts/human_skill_campaign_v1/interaction_recovery/shionn_cube_layout_dev02/goal_reached/episode_20261201_204629_257125",
+      "sha256": {
+        "video.mp4": "3933f8c5f3caebdd25dec9d9e190e8db5da6dd2625b6ddae064f76496e388919",
+        "actions.csv": "b5b5260a1598510edee469800b6080150325af16c80d2dbfadede22423156e8c",
+        "metadata.json": "c581a6571001559b4448ca8dc60c108c2881aae47c0e824f3b196d53103157f6"
+      },
+      "action_rows": 247,
+      "action_counts": {
+        "move_w": 146,
+        "move_a": 28,
+        "move_s": 0,
+        "move_d": 12,
+        "jump": 0,
+        "crouch": 0,
+        "use": 5,
+        "fire_left": 0,
+        "fire_right": 0
+      },
+      "event_receipts": {
+        "cube_picked_up": 1,
+        "button_activated": 1
+      },
+      "visual_assessment": "sampled progression supports ordinary cube manipulation through button interaction and exit; no clear failed interaction/correction observed",
+      "training_membership": "excluded pending separate exact-hash approval"
+    },
+    {
+      "episode_id": "episode_20261201_204650_449051",
+      "map": "shionn_cube_layout_dev03",
+      "source": "model_attempts/human_skill_campaign_v1/interaction_recovery/shionn_cube_layout_dev03/goal_reached/episode_20261201_204650_449051",
+      "sha256": {
+        "video.mp4": "b0d776b3081919bbd4d18d40cf187a11a3b469c7749aac80b0a24b4450f0e24b",
+        "actions.csv": "d710787d9ab42d11780f06909080457bb46e215f99d061a74e72e65bcb70e1e1",
+        "metadata.json": "bf18d89cfe0b40d66d665a2a377016a25c8e6ca5df172c616f169b4ae7185596"
+      },
+      "action_rows": 201,
+      "action_counts": {
+        "move_w": 128,
+        "move_a": 62,
+        "move_s": 0,
+        "move_d": 10,
+        "jump": 0,
+        "crouch": 0,
+        "use": 5,
+        "fire_left": 0,
+        "fire_right": 0
+      },
+      "event_receipts": {
+        "cube_picked_up": 1,
+        "button_activated": 1
+      },
+      "visual_assessment": "sampled progression supports ordinary cube manipulation through button interaction and exit; no clear failed interaction/correction observed",
+      "training_membership": "excluded pending separate exact-hash approval"
+    },
+    {
+      "episode_id": "episode_20261201_204709_590423",
+      "map": "shionn_cube_layout_dev04",
+      "source": "model_attempts/human_skill_campaign_v1/interaction_recovery/shionn_cube_layout_dev04/goal_reached/episode_20261201_204709_590423",
+      "sha256": {
+        "video.mp4": "ca98e6073b14a2eae62d46425bbce2d148fd94f0db210cf5af1ec5ca1c2157ab",
+        "actions.csv": "4b35195b3327d19adb2e87d0a8d8ad2e2a079c7cb8799bd73ebdb77339a7de94",
+        "metadata.json": "174ae036c8f38aeb3c786e1ccd76fbf8b93421fea57c9f3da55b21ef347d9204"
+      },
+      "action_rows": 277,
+      "action_counts": {
+        "move_w": 162,
+        "move_a": 31,
+        "move_s": 0,
+        "move_d": 37,
+        "jump": 0,
+        "crouch": 0,
+        "use": 5,
+        "fire_left": 0,
+        "fire_right": 0
+      },
+      "event_receipts": {
+        "cube_picked_up": 1,
+        "button_activated": 1
+      },
+      "visual_assessment": "sampled progression supports ordinary cube manipulation through button interaction and exit; no clear failed interaction/correction observed",
+      "training_membership": "excluded pending separate exact-hash approval"
+    }
+  ],
+  "limits": [
+    "Sparse review is insufficient for exact event timing or action causality.",
+    "All episodes are one sitting with ordinary starts on known layouts.",
+    "This review does not change train/validation/evaluation roles."
+  ]
+}

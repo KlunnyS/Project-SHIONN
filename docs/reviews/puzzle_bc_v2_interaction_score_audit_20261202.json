@@ -1,0 +1,369 @@
+{
+  "schema": "shionn_puzzle_bc_interaction_score_audit_v1",
+  "experiment_id": "puzzle-bc-v2-session02-interaction-score-audit-2026-12-02",
+  "date": "2026-12-02",
+  "checkpoint": "model_attempts/puzzle_phase_useweight_20261129/progress/checkpoints/best.pt",
+  "checkpoint_sha256": "0b3cfe0ca9eb35e16994a59553919aa62479ea5dae12a2bfc8fba60422f1ab9b",
+  "checkpoint_architecture": "shionn_imitation_v5_gru_puzzle_progress_binned",
+  "use_positive_loss_weight": 5.0,
+  "split": "data/splits/puzzle-bc-dev-2026-12-v4.json",
+  "split_sha256": "3615ed3cbd098efb9e7cb285a75093797207b42b6ce1994c6b75ae01c6e053ef",
+  "cache_dir": "/mnt/extra/Project-SHIONN/puzzle_bc_dev_20261201_v4/base",
+  "episodes": {
+    "episode_20261201_200952_034825": {
+      "map": "shionn_cube_layout_dev01",
+      "raw_frames": 282,
+      "usable_frames": 205,
+      "positive_ticks": 4,
+      "predicted_positive_ticks": 0,
+      "truth_use_spans": 2,
+      "predicted_use_spans": 0,
+      "matched_truth_spans": 0,
+      "positive_score_median": 0.20843932032585144,
+      "positive_score_max": 0.20871469378471375,
+      "negative_score_median": 0.058190274983644485,
+      "negative_score_max": 0.32282787561416626,
+      "span_timing": [
+        {
+          "start_frame": 145,
+          "end_frame": 146,
+          "peak_score_frame": 146,
+          "peak_score": 0.20871469378471375,
+          "decoded_at_unchanged_threshold": false
+        },
+        {
+          "start_frame": 210,
+          "end_frame": 211,
+          "peak_score_frame": 211,
+          "peak_score": 0.2086503505706787,
+          "decoded_at_unchanged_threshold": false
+        }
+      ]
+    },
+    "episode_20261201_201009_187074": {
+      "map": "shionn_cube_layout_dev02",
+      "raw_frames": 235,
+      "usable_frames": 183,
+      "positive_ticks": 5,
+      "predicted_positive_ticks": 0,
+      "truth_use_spans": 2,
+      "predicted_use_spans": 0,
+      "matched_truth_spans": 0,
+      "positive_score_median": 0.19300749897956848,
+      "positive_score_max": 0.34337419271469116,
+      "negative_score_median": 0.06940373405814171,
+      "negative_score_max": 0.4402359127998352,
+      "span_timing": [
+        {
+          "start_frame": 119,
+          "end_frame": 120,
+          "peak_score_frame": 120,
+          "peak_score": 0.34337419271469116,
+          "decoded_at_unchanged_threshold": false
+        },
+        {
+          "start_frame": 175,
+          "end_frame": 177,
+          "peak_score_frame": 177,
+          "peak_score": 0.19300749897956848,
+          "decoded_at_unchanged_threshold": false
+        }
+      ]
+    },
+    "episode_20261201_201024_368801": {
+      "map": "shionn_cube_layout_dev03",
+      "raw_frames": 221,
+      "usable_frames": 167,
+      "positive_ticks": 5,
+      "predicted_positive_ticks": 0,
+      "truth_use_spans": 2,
+      "predicted_use_spans": 0,
+      "matched_truth_spans": 0,
+      "positive_score_median": 0.10233205556869507,
+      "positive_score_max": 0.16030381619930267,
+      "negative_score_median": 0.05901801958680153,
+      "negative_score_max": 0.16235163807868958,
+      "span_timing": [
+        {
+          "start_frame": 104,
+          "end_frame": 106,
+          "peak_score_frame": 106,
+          "peak_score": 0.10233205556869507,
+          "decoded_at_unchanged_threshold": false
+        },
+        {
+          "start_frame": 179,
+          "end_frame": 180,
+          "peak_score_frame": 180,
+          "peak_score": 0.16030381619930267,
+          "decoded_at_unchanged_threshold": false
+        }
+      ]
+    },
+    "episode_20261201_201038_876663": {
+      "map": "shionn_cube_layout_dev04",
+      "raw_frames": 267,
+      "usable_frames": 221,
+      "positive_ticks": 5,
+      "predicted_positive_ticks": 0,
+      "truth_use_spans": 2,
+      "predicted_use_spans": 0,
+      "matched_truth_spans": 0,
+      "positive_score_median": 0.3004031479358673,
+      "positive_score_max": 0.3383820354938507,
+      "negative_score_median": 0.06449210271239281,
+      "negative_score_max": 0.43019726872444153,
+      "span_timing": [
+        {
+          "start_frame": 129,
+          "end_frame": 131,
+          "peak_score_frame": 129,
+          "peak_score": 0.3383820354938507,
+          "decoded_at_unchanged_threshold": false
+        },
+        {
+          "start_frame": 193,
+          "end_frame": 194,
+          "peak_score_frame": 194,
+          "peak_score": 0.22430627048015594,
+          "decoded_at_unchanged_threshold": false
+        }
+      ]
+    }
+  },
+  "aggregate": {
+    "frames": 776,
+    "positive_ticks": 19,
+    "negative_ticks": 757,
+    "positive_prevalence": 0.024484536082474227,
+    "roc_auc": 0.8925119933254536,
+    "average_precision": 0.12014533579822533,
+    "unchanged_decoder_threshold": 0.5,
+    "predicted_positive_ticks": 0,
+    "tick_tp": 0,
+    "tick_fp": 0,
+    "tick_fn": 19,
+    "tick_precision": null,
+    "tick_recall": 0.0,
+    "truth_use_spans": 8,
+    "predicted_use_spans": 0,
+    "matched_truth_spans": 0,
+    "event_precision": null,
+    "event_recall": 0.0,
+    "raw_brier_score": 0.028223534840882445,
+    "raw_ece_fixed_10_bins": 0.062244913263544054,
+    "raw_reliability_bins": [
+      {
+        "lower": 0.0,
+        "upper": 0.1,
+        "count": 578,
+        "mean_score": 0.04930722016267556,
+        "positive_rate": 0.0034602076124567475
+      },
+      {
+        "lower": 0.1,
+        "upper": 0.2,
+        "count": 123,
+        "mean_score": 0.1395362533810662,
+        "positive_rate": 0.056910569105691054
+      },
+      {
+        "lower": 0.2,
+        "upper": 0.3,
+        "count": 44,
+        "mean_score": 0.23881275985728612,
+        "positive_rate": 0.11363636363636363
+      },
+      {
+        "lower": 0.3,
+        "upper": 0.4,
+        "count": 23,
+        "mean_score": 0.3367368889891583,
+        "positive_rate": 0.21739130434782608
+      },
+      {
+        "lower": 0.4,
+        "upper": 0.5,
+        "count": 8,
+        "mean_score": 0.42335129901766777,
+        "positive_rate": 0.0
+      }
+    ],
+    "analytic_weight_inverse_brier_diagnostic": 0.02282461219756507,
+    "analytic_weight_inverse_ece_diagnostic": 0.008909960652637664,
+    "analytic_weight_inverse_reliability_bins": [
+      {
+        "lower": 0.0,
+        "upper": 0.1,
+        "count": 761,
+        "mean_score": 0.018225066598841336,
+        "positive_rate": 0.024967148488830485
+      },
+      {
+        "lower": 0.1,
+        "upper": 0.2,
+        "count": 15,
+        "mean_score": 0.11889367654433905,
+        "positive_rate": 0.0
+      }
+    ],
+    "semantic_event_precision": null,
+    "semantic_event_recall": null,
+    "semantic_event_scoring_status": "not_estimable from current labels; exact causal frame mapping for pickup and stable placement outcomes is unavailable"
+  },
+  "candidate_event_frames": [
+    {
+      "episode_id": "episode_20261201_200952_034825",
+      "milestone": "cube_picked_up",
+      "last_frame_before_receipt": 144,
+      "first_frame_at_or_after_receipt": 145,
+      "use_score_at_first_frame": 0.1883978247642517,
+      "decoded_use_at_first_frame": 0
+    },
+    {
+      "episode_id": "episode_20261201_200952_034825",
+      "milestone": "button_activated",
+      "last_frame_before_receipt": 202,
+      "first_frame_at_or_after_receipt": 203,
+      "use_score_at_first_frame": 0.12091135233640671,
+      "decoded_use_at_first_frame": 0
+    },
+    {
+      "episode_id": "episode_20261201_201009_187074",
+      "milestone": "cube_picked_up",
+      "last_frame_before_receipt": 119,
+      "first_frame_at_or_after_receipt": 120,
+      "use_score_at_first_frame": 0.34337419271469116,
+      "decoded_use_at_first_frame": 0
+    },
+    {
+      "episode_id": "episode_20261201_201009_187074",
+      "milestone": "button_activated",
+      "last_frame_before_receipt": 170,
+      "first_frame_at_or_after_receipt": 171,
+      "use_score_at_first_frame": 0.11425777524709702,
+      "decoded_use_at_first_frame": 0
+    },
+    {
+      "episode_id": "episode_20261201_201024_368801",
+      "milestone": "cube_picked_up",
+      "last_frame_before_receipt": 105,
+      "first_frame_at_or_after_receipt": 106,
+      "use_score_at_first_frame": 0.10233205556869507,
+      "decoded_use_at_first_frame": 0
+    },
+    {
+      "episode_id": "episode_20261201_201024_368801",
+      "milestone": "button_activated",
+      "last_frame_before_receipt": 170,
+      "first_frame_at_or_after_receipt": 171,
+      "use_score_at_first_frame": 0.1532939076423645,
+      "decoded_use_at_first_frame": 0
+    },
+    {
+      "episode_id": "episode_20261201_201024_368801",
+      "milestone": "button_released",
+      "last_frame_before_receipt": 170,
+      "first_frame_at_or_after_receipt": 171,
+      "use_score_at_first_frame": 0.1532939076423645,
+      "decoded_use_at_first_frame": 0
+    },
+    {
+      "episode_id": "episode_20261201_201024_368801",
+      "milestone": "button_activated",
+      "last_frame_before_receipt": 171,
+      "first_frame_at_or_after_receipt": 172,
+      "use_score_at_first_frame": 0.13943184912204742,
+      "decoded_use_at_first_frame": 0
+    },
+    {
+      "episode_id": "episode_20261201_201038_876663",
+      "milestone": "cube_picked_up",
+      "last_frame_before_receipt": 130,
+      "first_frame_at_or_after_receipt": 131,
+      "use_score_at_first_frame": 0.3004031479358673,
+      "decoded_use_at_first_frame": 0
+    },
+    {
+      "episode_id": "episode_20261201_201038_876663",
+      "milestone": "button_activated",
+      "last_frame_before_receipt": 182,
+      "first_frame_at_or_after_receipt": 183,
+      "use_score_at_first_frame": 0.08515617251396179,
+      "decoded_use_at_first_frame": 0
+    }
+  ],
+  "event_timing_scope": "Scores are reported at engine-receipt candidate frames only. Those are not exact visual onset labels and are not matched to use spans. Event precision/recall above refers to recorded contiguous positive use-action spans, not semantic pickup/placement outcomes.",
+  "method": "Sequential teacher-forced screenshot replay over complete episodes; episode-local recurrent reset; full frames warm the hidden state, metrics use rows after the first non-idle action, action decoded with existing two-class argmax and unchanged 0.5 boundary; no threshold tuning, fitting, phase labels, or gameplay.",
+  "calibration_caveat": "Raw scores are trained with positive use loss weight 5 and are not established calibrated probabilities. Analytic inverse-weight transform q -> sigmoid(logit(q)-log(5)) is reported as a fixed mathematical diagnostic only; not selected, fitted, or used to decode actions. Fixed-width reliability bins are descriptive on 19 positives from one validation session.",
+  "interpretation": "At the unchanged decoder there are no predicted use ticks or spans: event recall is 0 and event precision is undefined. The scores rank labeled action ticks above chance but do not cross 0.5. Candidate receipt-frame scores do not establish semantic event timing. Dataset-expansion effects remain unmeasured pending the recovery batch and controlled v4-versus-v6 comparison. A repeated CUDA scoring pass reproduced similar medians but slightly different ROC-AUC/AP from the earlier audit; exact cause is unverified, so the next comparison must use one fixed scoring path for every model arm.",
+  "prior_replay_comparison": {
+    "prior_report": "docs/reviews/puzzle_bc_v2_on_human_session02_20261201.json",
+    "prior_roc_auc": 0.8926510463741918,
+    "prior_average_precision": 0.12018703314028768,
+    "rerun_roc_auc": 0.8925119933254536,
+    "rerun_average_precision": 0.12014533579822533,
+    "note": "The exact checkpoint/split hashes and frame counts match. The repeated CUDA replay has very similar score distributions but a small ranking-metric difference; the cause is unverified. Keep both records and use one fixed deterministic scoring implementation for all arms in the next paired comparison."
+  },
+  "interaction_timing": {
+    "by_episode": [
+      {
+        "episode_id": "episode_20261201_200952_034825",
+        "map": "shionn_cube_layout_dev01",
+        "pickup_candidate_frame": 145,
+        "first_use_span_start": 145,
+        "pickup_candidate_minus_use_start_frames": 0,
+        "activation_candidate_frame": 203,
+        "second_use_span_start": 210,
+        "second_use_start_minus_activation_candidate_frames": 7,
+        "interpretation": "candidate timestamp comparison only; not a causal offset or relabeling instruction"
+      },
+      {
+        "episode_id": "episode_20261201_201009_187074",
+        "map": "shionn_cube_layout_dev02",
+        "pickup_candidate_frame": 120,
+        "first_use_span_start": 119,
+        "pickup_candidate_minus_use_start_frames": 1,
+        "activation_candidate_frame": 171,
+        "second_use_span_start": 175,
+        "second_use_start_minus_activation_candidate_frames": 4,
+        "interpretation": "candidate timestamp comparison only; not a causal offset or relabeling instruction"
+      },
+      {
+        "episode_id": "episode_20261201_201024_368801",
+        "map": "shionn_cube_layout_dev03",
+        "pickup_candidate_frame": 106,
+        "first_use_span_start": 104,
+        "pickup_candidate_minus_use_start_frames": 2,
+        "activation_candidate_frame": 171,
+        "second_use_span_start": 179,
+        "second_use_start_minus_activation_candidate_frames": 8,
+        "interpretation": "candidate timestamp comparison only; not a causal offset or relabeling instruction"
+      },
+      {
+        "episode_id": "episode_20261201_201038_876663",
+        "map": "shionn_cube_layout_dev04",
+        "pickup_candidate_frame": 131,
+        "first_use_span_start": 129,
+        "pickup_candidate_minus_use_start_frames": 2,
+        "activation_candidate_frame": 183,
+        "second_use_span_start": 193,
+        "second_use_start_minus_activation_candidate_frames": 10,
+        "interpretation": "candidate timestamp comparison only; not a causal offset or relabeling instruction"
+      }
+    ],
+    "aggregate_pickup_candidate_minus_use_start_frames": [
+      0,
+      1,
+      2,
+      2
+    ],
+    "aggregate_second_use_start_minus_activation_candidate_frames": [
+      7,
+      4,
+      8,
+      10
+    ],
+    "limitations": "Puzzle event receipt candidates and sampled frame indices are not action-event causality. Do not shift action labels from these differences."
+  }
+}

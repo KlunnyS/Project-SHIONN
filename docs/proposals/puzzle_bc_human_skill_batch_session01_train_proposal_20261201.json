@@ -2,9 +2,9 @@
   "schema": "shionn_puzzle_bc_skill_train_proposal_v1",
   "proposal_id": "puzzle-bc-human-skill-batch-session01-train-2026-12-01-v1",
   "created_at": "2026-12-01",
-  "status": "awaiting_user_approval",
+  "status": "approved_train_only",
   "purpose": "Propose the eight Assignment B clips whose visual review shows approach/pickup or carry/place behavior for train-only behavior cloning.",
-  "authorization_basis": "The user authorized the human recording assignment, but did not yet approve these exact clips for training membership.",
+  "authorization_basis": "User explicitly approved the eight exact hash-pinned Assignment B recordings for train-only use on 2026-12-02.",
   "scope": {
     "role": "train",
     "training": "behavior_cloning_only",
@@ -390,7 +390,9 @@
         "actions.csv": "039ca015af2524985ba89706d5a2b120979c820df6ad0e7edf0583068171d9a9",
         "metadata.json": "d5c87503e6f5afc9b07df16f13b390a285e159cafbcc362f814f9ef3a7a73984"
       },
-      "source": "model_attempts/human_skill_campaign_v1/interaction_recovery/shionn_cube_layout_dev01/goal_reached/episode_20261201_204608_451448"
+      "source": "model_attempts/human_skill_campaign_v1/interaction_recovery/shionn_cube_layout_dev01/goal_reached/episode_20261201_204608_451448",
+      "recovery_classification": "not demonstrated; no clear failed interaction followed by corrective behavior in reviewed evidence.",
+      "ordinary_manipulation_assessment": "candidate ordinary successful puzzle demonstration only; not approved for training."
     },
     {
       "episode_id": "episode_20261201_204629_257125",
@@ -401,7 +403,9 @@
         "actions.csv": "b5b5260a1598510edee469800b6080150325af16c80d2dbfadede22423156e8c",
         "metadata.json": "c581a6571001559b4448ca8dc60c108c2881aae47c0e824f3b196d53103157f6"
       },
-      "source": "model_attempts/human_skill_campaign_v1/interaction_recovery/shionn_cube_layout_dev02/goal_reached/episode_20261201_204629_257125"
+      "source": "model_attempts/human_skill_campaign_v1/interaction_recovery/shionn_cube_layout_dev02/goal_reached/episode_20261201_204629_257125",
+      "recovery_classification": "not demonstrated; no clear failed interaction followed by corrective behavior in reviewed evidence.",
+      "ordinary_manipulation_assessment": "candidate ordinary successful puzzle demonstration only; not approved for training."
     },
     {
       "episode_id": "episode_20261201_204650_449051",
@@ -412,7 +416,9 @@
         "actions.csv": "d710787d9ab42d11780f06909080457bb46e215f99d061a74e72e65bcb70e1e1",
         "metadata.json": "bf18d89cfe0b40d66d665a2a377016a25c8e6ca5df172c616f169b4ae7185596"
       },
-      "source": "model_attempts/human_skill_campaign_v1/interaction_recovery/shionn_cube_layout_dev03/goal_reached/episode_20261201_204650_449051"
+      "source": "model_attempts/human_skill_campaign_v1/interaction_recovery/shionn_cube_layout_dev03/goal_reached/episode_20261201_204650_449051",
+      "recovery_classification": "not demonstrated; no clear failed interaction followed by corrective behavior in reviewed evidence.",
+      "ordinary_manipulation_assessment": "candidate ordinary successful puzzle demonstration only; not approved for training."
     },
     {
       "episode_id": "episode_20261201_204709_590423",
@@ -423,8 +429,38 @@
         "actions.csv": "4b35195b3327d19adb2e87d0a8d8ad2e2a079c7cb8799bd73ebdb77339a7de94",
         "metadata.json": "174ae036c8f38aeb3c786e1ccd76fbf8b93421fea57c9f3da55b21ef347d9204"
       },
-      "source": "model_attempts/human_skill_campaign_v1/interaction_recovery/shionn_cube_layout_dev04/goal_reached/episode_20261201_204709_590423"
+      "source": "model_attempts/human_skill_campaign_v1/interaction_recovery/shionn_cube_layout_dev04/goal_reached/episode_20261201_204709_590423",
+      "recovery_classification": "not demonstrated; no clear failed interaction followed by corrective behavior in reviewed evidence.",
+      "ordinary_manipulation_assessment": "candidate ordinary successful puzzle demonstration only; not approved for training."
     }
   ],
-  "training_requirements": "Keep training_approved=false in source metadata until approval. If approved, preprocess to a dedicated skill cache, add the exact IDs/hashes and session as a train-only non-base group in a new immutable frozen split, preserve v4, then perform a bounded offline comparison. Do not fit before approval."
+  "training_requirements": "Eight exact-hash-pinned clips are approved train-only, cached with hash-bound review decisions, and registered in immutable v5. Keep the four recovery-intent clips out of recovery labels. Review the new recovery batch and obtain its exact-hash train-only approval before creating v6 and running the paired controlled model cycle.",
+  "approval": {
+    "reviewer": "user",
+    "approved_at": "2026-12-02",
+    "scope": "exact eight proposed episodes; development behavior-cloning training only",
+    "excluded_uses": [
+      "validation",
+      "independent_evaluation",
+      "annotation_tuning",
+      "promotion",
+      "live_deployment",
+      "eval01",
+      "sealed_data"
+    ]
+  },
+  "ordinary_manipulation_assessment": {
+    "assessment_id": "assignment-b-recovery-intent-ordinary-manipulation-review-2026-12-02",
+    "method": "Read-only sparse 1 fps contact sheets across each complete clip, combined with the existing candidate-event/action review and capture-integrity audit. This is not exhaustive frame annotation.",
+    "result": "All four clips are useful ordinary manipulation candidates: each is capture-valid and goal_reached, and sampled footage shows cube-to-button puzzle progression with successful pickup/activation and exit progression. The group supplies 965 action rows and 20 positive use ticks across eight spans; move_a has 152/965 ticks (15.8%) versus 165/2,096 (7.9%) in the eight approved clips.",
+    "recovery_classification": "not_demonstrated; no clear failed interaction followed by corrective behavior was found in the prior event-window review or the new sparse visual review.",
+    "training_membership": "not approved; keep outside v5 and any training cohort unless separately approved by exact source hashes.",
+    "limitations": [
+      "one physical sitting",
+      "ordinary starts on four known layouts",
+      "sparse visual review",
+      "event receipt frames are candidate brackets, not exact action/render causality",
+      "collection_focus is intent metadata, not a behavior label"
+    ]
+  }
 }

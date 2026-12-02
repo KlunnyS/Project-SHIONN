@@ -290,22 +290,39 @@ they show the approach/pickup and carry/button progression. These eight clips
 contain 2,096 rows, 39 positive `use` ticks, and 16 spans. Their exact-hash,
 train-only membership request is
 [`puzzle_bc_human_skill_batch_session01_train_proposal_20261201.json`](proposals/puzzle_bc_human_skill_batch_session01_train_proposal_20261201.json).
-It awaits the user's specific membership approval. Source metadata remains
-`training_approved=false`; no cache, split, or training run has been created
-from them.
+The user approved these exact eight clips for train-only behavior cloning on
+2026-12-02. Their source metadata remains unchanged; a dedicated cache stores
+the hash-bound review approval. Split
+`data/splits/puzzle-bc-dev-2026-12-v5.json` preserves v4 byte-for-byte and
+registers these eight under `human_skill_batch_session01`. The verified v5
+membership is 37 train, five validation, and zero evaluation episodes. The
+new group contributes 2,096 raw rows (1,655 after the existing leading-idle
+trim), including 39 positive `use` ticks in 16 spans. No model was trained.
 
 The four clips recorded with `interaction_recovery` intent (965 rows, 20
-positive `use` ticks, eight spans) also show successful pickup and button
-activation, but the reviewed evidence does not establish a failed interaction
-followed by corrective recovery. They are excluded from this training proposal.
+positive `use` ticks, eight spans) do **not** establish recovery: sampled
+timeline/contact-sheet review and event windows show successful pickup,
+button activation, and exit progression, without a clear failed interaction
+followed by corrective behavior. Separately, they are useful ordinary
+manipulation candidates: all four are capture-valid `goal_reached` clips, with
+visible cube-to-button puzzle progression, and their actions include 152
+left-strafe ticks (15.8% of their rows), compared with 165 left-strafe ticks
+(7.9%) in the eight approved clips. This is a coverage observation, not
+training approval. They remain outside v5 until an exact-hash ordinary
+train-only proposal is approved; do not relabel their intent as recovery.
+The focused review, per-episode hashes, action counts, and classification are
+recorded in
+[`puzzle_bc_assignment_b_recovery_review_20261202.json`](reviews/puzzle_bc_assignment_b_recovery_review_20261202.json).
+
 Collect a distinct recovery batch with one benign missed pickup or missed
-seating followed by correction on each layout; do not deliberately drop a cube
-into an unsafe location. Candidate event frames are only timestamp brackets,
-not exact action/render causality. All 12 clips come from one physical sitting
-and ordinary starts on four known layouts; each layout has one clip per
-focus category. No start IDs, configuration fingerprints, BSP hashes, or
-object/button pixel coordinates were recorded, so the campaign adds no measured
-within-map spatial coverage or independent evaluation.
+seating followed by visible correction on each layout; do not deliberately
+drop a cube into an unsafe location. Candidate event frames are timestamp
+brackets, not exact action/render causality. All 12 Assignment B clips come
+from one physical sitting and ordinary starts on four known layouts; each
+layout has one clip per focus category. No start IDs, configuration
+fingerprints, BSP hashes, or object/button pixel coordinates were recorded, so
+the campaign adds no measured within-map spatial coverage or independent
+evaluation.
 
 Input release and virtual-device detach succeeded for all 12 runs. Ten cleanup
 records verified menu return, including the final run. The first two records
@@ -317,12 +334,29 @@ status are in [`puzzle_bc_dataset_statistics_20261201.json`](reviews/puzzle_bc_d
 #### Assignment B.2 — interaction-recovery correction clips (4 clips)
 
 This follow-up targets the missing failure-and-correction behavior. In one new
-physical sitting, record one clip on each development layout. Use a mild missed
-pickup or missed seating, then show the correction or reacquisition and its
-outcome. Do not deliberately drop a cube into an unsafe location. Keep 5–10
-seconds of context before the error and press `K` after the correction/outcome.
-Allow about 20–30 minutes. The command structure and focused recorder behavior
-were already validated offline; it does not start gameplay until you run it.
+physical sitting, record four clips: one each on `dev01`–`dev04`. Use the same
+session ID for all four. Target missed pickups on `dev01` and `dev02`, then
+missed seating on `dev03` and `dev04`. If a planned miss is not safe or clear,
+record a naturally occurring failure instead.
+
+**What counts as a recovery example:** show the initial attempt and enough
+context to see why it failed, then show a changed corrective action and the
+result. For a missed pickup, the cube remains on the floor after the first
+`use` attempt; the player then changes aim or position, tries again, and the
+cube visibly attaches to the carry beam. For a missed seating, the cube is
+carried to a safe spot beside the button, the first placement leaves it off the
+pad and the button inactive, then the player picks it up, realigns it, and
+places it on the pad so activation is visible. Keep the cube on safe floor;
+never drop it into a pit or inaccessible location. A second press without a
+visible failure and corrective behavior is not a recovery demonstration.
+
+Keep 5–10 seconds before the failed attempt and 5–10 seconds after the
+correction/outcome. Press `K` after the result is visible. A clip qualifies for
+recovery review only when video and action history show the failure, changed
+correction, and outcome; a successful puzzle outcome or `--skill-focus` tag
+alone is insufficient. Allow about 20–30 minutes. The command structure and
+focused recorder behavior were validated offline; this does not launch a game
+until you run it.
 
 ```fish
 set session human-skills-2026-12-recovery-s02
@@ -342,7 +376,10 @@ This command uses Fish syntax and can be pasted directly at the Fish prompt.
 
 This is a candidate collection request, not training authorization. Preserve
 successful, failed, and incomplete captures for review; do not treat focus
-metadata as an automatic label.
+metadata as an automatic label. Acceptance also requires aligned contiguous
+frames/actions, monotonic sample times, zero reused frames/input discards, and
+the source video/action/metadata hashes. After review, a separate exact-hash
+proposal will request train-only membership for qualifying recovery clips.
 
 #### Targeted-clip path into training
 
@@ -352,7 +389,7 @@ action rows, the intended event, and the preceding context; media integrity and
 reviewed candidates into a dedicated skill cache. Preserve one stable session
 ID across that sitting's map-specific invocations. To fit any candidate, obtain
 hash-pinned training-membership approval, then create a new version of the
-puzzle split that retains v1–v4 entries and registers the skill cache under
+puzzle split that retains v1–v5 entries and registers the skill cache under
 its own non-`base` `cache_group`, with each capture assigned `train` and its
 actual session ID. Keep all existing split versions immutable and keep development-validation or
 independent-evaluation sessions out of this extra training group. The training
