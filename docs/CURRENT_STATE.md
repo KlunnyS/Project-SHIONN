@@ -117,6 +117,10 @@ Repository stabilization branched from `df9bceff3f173f5343c1830d5dd0e96209091cad
   `model_attempts/puzzle_bc_human_skill_batch_session01_20261202/cache`; new
   immutable split v5 preserves v4 and registers them in a separate group.
   v5 verifies 37 train, five validation, and zero evaluation episodes. The
+  v5-aligned phase-label map preserves every reviewed v4 boundary and adds
+  null action-only entries for all eight approved clips; no phase boundaries
+  were inferred for the skill-focused footage. The trainer's exact-key
+  requirement is therefore prepared without changing the model or split.
   four `interaction_recovery`-intent clips show useful ordinary manipulation
   progression, but no clear failed interaction and correction; they are not
   recovery demonstrations and are not yet approved for training. A focused

@@ -197,6 +197,14 @@ that gate to the training partition while permitting an explicitly assigned
 validation role. The v4 phase map carries prior reviewed train labels and keeps
 all four held-out session02 labels null.
 
+After the user approved the eight Assignment B clips train-only, immutable
+split v5 was created. Its phase-label map is
+[`puzzle_phase_boundaries_fullsplit_v5_split_aligned_20261202.json`](../data/annotations/puzzle_phase_boundaries_fullsplit_v5_split_aligned_20261202.json):
+it preserves the exact v4 entries and adds `null` for each of the eight
+action-only skill clips. This satisfies the trainer's exact active-episode key
+requirement without inventing phase boundaries. A future recovery group needs
+the same explicit action-only entries in a new map aligned to its new split.
+
 Session02 improves the validation evidence but adds no training examples; v4
 training remains at 13,572 usable action rows and 98 positive `use` ticks over
 60 spans. Review Assignment B’s targeted pickup, carry/place, and
