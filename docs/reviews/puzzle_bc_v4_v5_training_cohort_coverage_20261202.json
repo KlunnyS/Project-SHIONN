@@ -1,0 +1,163 @@
+{
+  "schema": "shionn_puzzle_bc_training_cohort_coverage_v1",
+  "date": "2026-12-02",
+  "question": "What behavior coverage and optimizer-sequence volume do the frozen v4 baseline and approved v5 cohort provide before the gated v6 fit?",
+  "method": "Loaded only the frozen train partitions and their registered train-only cache groups through the production BehaviorCloningDataset and SequenceDataset. Validation manifests were counted but their action arrays were not loaded or scored. No model was trained, no threshold was searched, and no evaluation/sealed data was accessed.",
+  "caveats": [
+    "Positive counts are recorded action ticks, not semantic outcomes.",
+    "Sequence counts are nominal seq_len=8 chunks; labels in action-only clips do not supervise the auxiliary phase head.",
+    "One collection session and four known layouts do not establish spatial generalization."
+  ],
+  "cohorts": {
+    "v4": {
+      "split": "data/splits/puzzle-bc-dev-2026-12-v4.json",
+      "split_sha256": "3615ed3cbd098efb9e7cb285a75093797207b42b6ce1994c6b75ae01c6e053ef",
+      "training_episodes": 29,
+      "validation_episodes": 5,
+      "evaluation_episodes": 0,
+      "usable_training_action_rows": 13572,
+      "gru_training_chunks_seq8_burn4": 1710,
+      "episodes_with_reviewed_phase_boundaries": 18,
+      "action_only_episodes": 11,
+      "positive_action_ticks": {
+        "move_w": 2955,
+        "move_a": 164,
+        "move_s": 5,
+        "move_d": 156,
+        "jump": 0,
+        "use": 98,
+        "fire_left": 0,
+        "fire_right": 0
+      },
+      "positive_action_tick_fraction": {
+        "move_w": 0.21772767462422635,
+        "move_a": 0.012083701738874153,
+        "move_s": 0.0003684055408193339,
+        "move_d": 0.011494252873563218,
+        "jump": 0.0,
+        "use": 0.007220748600058945,
+        "fire_left": 0.0,
+        "fire_right": 0.0
+      },
+      "nonzero_mouse_dx_ticks": 7602,
+      "nonzero_mouse_dy_ticks": 3389,
+      "extra_group_contributions": {
+        "human_reacquisition": {
+          "episodes": 2,
+          "usable_action_rows": 917,
+          "positive_action_ticks": {
+            "move_w": 258,
+            "move_a": 34,
+            "move_s": 0,
+            "move_d": 12,
+            "jump": 0,
+            "use": 13,
+            "fire_left": 0,
+            "fire_right": 0
+          },
+          "nonzero_mouse_dx_ticks": 395,
+          "nonzero_mouse_dy_ticks": 382
+        },
+        "human_complete_session01": {
+          "episodes": 4,
+          "usable_action_rows": 925,
+          "positive_action_ticks": {
+            "move_w": 572,
+            "move_a": 77,
+            "move_s": 3,
+            "move_d": 88,
+            "jump": 0,
+            "use": 22,
+            "fire_left": 0,
+            "fire_right": 0
+          },
+          "nonzero_mouse_dx_ticks": 615,
+          "nonzero_mouse_dy_ticks": 616
+        }
+      }
+    },
+    "v5": {
+      "split": "data/splits/puzzle-bc-dev-2026-12-v5.json",
+      "split_sha256": "54695996fed6d2f72259187f545cdcc39a942d6c4c0cd0662d1e9e243716ddd7",
+      "training_episodes": 37,
+      "validation_episodes": 5,
+      "evaluation_episodes": 0,
+      "usable_training_action_rows": 15227,
+      "gru_training_chunks_seq8_burn4": 1921,
+      "episodes_with_reviewed_phase_boundaries": 18,
+      "action_only_episodes": 19,
+      "positive_action_ticks": {
+        "move_w": 4049,
+        "move_a": 329,
+        "move_s": 9,
+        "move_d": 271,
+        "jump": 0,
+        "use": 137,
+        "fire_left": 0,
+        "fire_right": 0
+      },
+      "positive_action_tick_fraction": {
+        "move_w": 0.2659092401654955,
+        "move_a": 0.021606357128784396,
+        "move_s": 0.0005910553621855914,
+        "move_d": 0.01779733368358836,
+        "jump": 0.0,
+        "use": 0.008997176068825113,
+        "fire_left": 0.0,
+        "fire_right": 0.0
+      },
+      "nonzero_mouse_dx_ticks": 8677,
+      "nonzero_mouse_dy_ticks": 4477,
+      "extra_group_contributions": {
+        "human_reacquisition": {
+          "episodes": 2,
+          "usable_action_rows": 917,
+          "positive_action_ticks": {
+            "move_w": 258,
+            "move_a": 34,
+            "move_s": 0,
+            "move_d": 12,
+            "jump": 0,
+            "use": 13,
+            "fire_left": 0,
+            "fire_right": 0
+          },
+          "nonzero_mouse_dx_ticks": 395,
+          "nonzero_mouse_dy_ticks": 382
+        },
+        "human_complete_session01": {
+          "episodes": 4,
+          "usable_action_rows": 925,
+          "positive_action_ticks": {
+            "move_w": 572,
+            "move_a": 77,
+            "move_s": 3,
+            "move_d": 88,
+            "jump": 0,
+            "use": 22,
+            "fire_left": 0,
+            "fire_right": 0
+          },
+          "nonzero_mouse_dx_ticks": 615,
+          "nonzero_mouse_dy_ticks": 616
+        },
+        "human_skill_batch_session01": {
+          "episodes": 8,
+          "usable_action_rows": 1655,
+          "positive_action_ticks": {
+            "move_w": 1094,
+            "move_a": 165,
+            "move_s": 4,
+            "move_d": 115,
+            "jump": 0,
+            "use": 39,
+            "fire_left": 0,
+            "fire_right": 0
+          },
+          "nonzero_mouse_dx_ticks": 1075,
+          "nonzero_mouse_dy_ticks": 1088
+        }
+      }
+    }
+  }
+}

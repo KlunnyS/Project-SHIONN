@@ -210,6 +210,15 @@ Repository stabilization branched from `df9bceff3f173f5343c1830d5dd0e96209091cad
   interaction outcomes. The eight new Assignment B episodes add 1,655 usable
   rows and 39 positive `use` ticks; they remain one physical session on known
   ordinary starts. All four session01 episodes have `goal_reached` metadata.
+  A train-partition-only v4/v5 coverage comparison found that v5 adds 211
+  sequence-8 recurrent chunks, 165 `move_a` ticks, 115 `move_d` ticks, and 39
+  `use` ticks relative to v4; the approved Assignment B group provides those
+  165/115/39 positive ticks plus 1,094 forward ticks. Across v5, jump and both
+  fire labels remain absent. The phase-supervised episode count stays at 18;
+  all eight Assignment B clips contribute action-only supervision. These
+  counts establish broader recorded lateral/interact actions, not better
+  policy behavior. Full split/cache-verified profile:
+  `docs/reviews/puzzle_bc_v4_v5_training_cohort_coverage_20261202.json`.
   The user reports that the dev03 recording includes a failed placement,
   corrective pickup/realignment, and later completion; exact event timing/counts
   are not event-logged. Validation now consists of the reused teacher episode
