@@ -577,9 +577,126 @@
         "video_created": false
       }
     ],
-    "interpretation": "Both attempts stopped before any neural-policy tick because the guarded mouse preflight failed despite the game window focus being verified. They provide no gameplay-capability evidence. The different measured responses indicate an intermittent or inconsistent mouse-to-camera path; root cause is not established."
+    "interpretation": "The first two attempts stopped before policy control because focus did not establish reliable Gamescope relative mouse capture and the yaw response was inconsistent. The runner now performs its existing workspace-switch capture refresh on the guarded Hyprland/Gamescope path and waits for stable getpos angles before pulses. Two subsequent attempts passed bidirectional preflight at the expected +/-4.0548 degrees. This verifies the corrected path in two runs but does not isolate which safeguard corrected the earlier failures.",
+    "corrected_attempts": [
+      {
+        "attempt_id": "learned_puzzle_bc_v6_live_diag_20261204_capture_refresh",
+        "timestamp_utc": "2026-12-04T18:19:31.156447+00:00",
+        "duration_seconds": 5,
+        "checkpoint_sha256": "33e61dcee62ff66c5c52e65091b554d801feae862b20a68c835f798c44a8f2f2",
+        "runner_sha256": "2609b01bf716f2f3d162a9c923ecd82fab7a0a7975a2e1089677021b0efa9dea",
+        "preflight": {
+          "baseline_yaw_degrees": 90.0,
+          "left_delta_degrees": 4.054779,
+          "right_delta_degrees": -4.054779,
+          "passed": true,
+          "capture_refresh": "Hyprland workspace switch"
+        },
+        "policy_ticks": 113,
+        "applied_actions": 113,
+        "movement": {
+          "move_w_ticks": 40
+        },
+        "use_ticks": 0,
+        "puzzle_progress": [],
+        "summary": {
+          "stop_reason": "time_limit",
+          "focus_losses": 0,
+          "input_injection_failures": 0,
+          "cleanup_status": "verified",
+          "main_menu_status": "verified",
+          "portal_process_preserved": true
+        },
+        "artifacts": {
+          "attempt_log": "model_attempts/learned_puzzle_bc_v6_live_diag_20261204_capture_refresh/attempt.jsonl",
+          "attempt_log_sha256": "61a67bd3b888fa59a90803e3ec438e63d55a345a41606482bc2e240e5f2a0ce3",
+          "video": "model_attempts/learned_puzzle_bc_v6_live_diag_20261204_capture_refresh/attempt_20261204_191931_044995.mp4",
+          "video_sha256": "162d9466e009b0ee1078aee3b5fd5bd6250653ac910ef846aaa13e63ed3d4a92",
+          "cleanup": "model_attempts/learned_puzzle_bc_v6_live_diag_20261204_capture_refresh/cleanup.json",
+          "cleanup_sha256": "8ddd3cf7eb46fde81319cbff2b38336cd3228c347f52ce96da4bc3c218903edc"
+        }
+      },
+      {
+        "attempt_id": "learned_puzzle_bc_v6_live_diag_20261204_capture_refresh_20s",
+        "timestamp_utc": "2026-12-04T18:21:41.035294+00:00",
+        "duration_seconds": 20,
+        "checkpoint_sha256": "33e61dcee62ff66c5c52e65091b554d801feae862b20a68c835f798c44a8f2f2",
+        "runner_sha256": "2609b01bf716f2f3d162a9c923ecd82fab7a0a7975a2e1089677021b0efa9dea",
+        "preflight": {
+          "baseline_yaw_degrees": 90.0,
+          "left_delta_degrees": 4.054779,
+          "right_delta_degrees": -4.054779,
+          "passed": true,
+          "capture_refresh": "Hyprland workspace switch"
+        },
+        "policy_ticks": 473,
+        "applied_actions": 473,
+        "action_counts": {
+          "move_w_ticks_total": 47,
+          "move_a_ticks_total": 0,
+          "move_s_ticks_total": 0,
+          "move_d_ticks_total": 0,
+          "use_ticks_total": 4,
+          "mouse_dx_nonzero_ticks_total": 124,
+          "mouse_dy_nonzero_ticks_total": 49
+        },
+        "engine_evaluation_event": {
+          "milestone": "cube_picked_up",
+          "tick": 135,
+          "use_action_ticks": [
+            134,
+            135,
+            136,
+            137
+          ],
+          "policy_phase_at_event": "approach_pickup",
+          "policy_phase_from_tick": 140,
+          "policy_phase_ticks": "carry_place",
+          "carry_place_ticks": 334,
+          "movement_key_ticks_during_carry_place": {
+            "move_w": 0,
+            "move_a": 0,
+            "move_s": 0,
+            "move_d": 0
+          },
+          "button_activated": false,
+          "goal_reached": false,
+          "average_action_probabilities_during_carry_place": {
+            "move_w": 0.291,
+            "move_a": 0.005,
+            "move_s": 0.004,
+            "move_d": 0.007,
+            "use": 0.018
+          }
+        },
+        "summary": {
+          "stop_reason": "time_limit",
+          "focus_losses": 0,
+          "input_injection_failures": 0,
+          "policy_freeze_diagnostics": 1,
+          "cleanup_status": "verified",
+          "main_menu_status": "verified",
+          "portal_process_preserved": true
+        },
+        "scorer_result": {
+          "milestones": [
+            "cube_picked_up"
+          ],
+          "terminal": null,
+          "mechanic_completed": false
+        },
+        "artifacts": {
+          "attempt_log": "model_attempts/learned_puzzle_bc_v6_live_diag_20261204_capture_refresh_20s/attempt.jsonl",
+          "attempt_log_sha256": "f2dbc31de19efcfb33343245b5230b68fd814b0e66c38e7d524baa10e87670e5",
+          "video": "model_attempts/learned_puzzle_bc_v6_live_diag_20261204_capture_refresh_20s/attempt_20261204_192140_925073.mp4",
+          "video_sha256": "ccb2bb5bd9a44bf0d3a5f45e3cfa7dfbfddd7fa4ad1ed7b3ac968e4887376e1c",
+          "cleanup": "model_attempts/learned_puzzle_bc_v6_live_diag_20261204_capture_refresh_20s/cleanup.json",
+          "cleanup_sha256": "08b4889064428c4f7f5ce84d4f8a7e690069c50e24f2a5603aedca33d37d5162"
+        }
+      }
+    ]
   },
-  "decision": "The expanded v6 cohort improves fixed-threshold use selection on the same small development-validation set, specifically pickup-press imitation: 5/21 positive action ticks, with one false-positive tick, and 2/10 recorded action spans. Both predicted spans are first (pickup-aligned) spans; v6 predicts zero second (placement-aligned) spans. The two matched span onsets are 0 frames from the recorded action onset, and candidate event receipts place the first spans within 0\u20131 frames of pickup receipts; this does not prove causality. Ranking and Brier/ECE improve, but pickup recall remains 2/4 episodes and placement-action recall is 0/4. This is promising offline pickup action selection, not learned carry/placement or generalization. Do not tune threshold or promote from this result; resume live evaluation only after mouse preflight is reliable.",
+  "decision": "The expanded v6 cohort improves fixed-threshold use selection and represented movement action metrics on the same small development-validation set. In bounded gameplay, the unchanged neural policy completed one engine-confirmed cube pickup after four learned use ticks and then chose the carry_place phase. It issued no movement-key action during 334 carry_place ticks, never activated the pressure button, and did not complete the puzzle. The evidence demonstrates a first learned pickup, not reliable pickup or carrying/placement. Keep the CNN/GRU baseline and fixed decoder; next collect spatially varied carry-while-moving, button-approach, placement, and correction demonstrations and fit after exact train-only membership approval. Do not tune thresholds or select checkpoints using sealed evaluation data.",
   "artifacts": {
     "v4_checkpoint_sha256": "f623b8be7ef130d7d864a6122cee230aac773f061b5f16a767e0a0a3efb7b1d4",
     "v6_checkpoint_sha256": "33e61dcee62ff66c5c52e65091b554d801feae862b20a68c835f798c44a8f2f2",

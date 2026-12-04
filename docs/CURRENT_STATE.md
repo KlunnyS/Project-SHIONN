@@ -202,7 +202,10 @@ Repository stabilization branched from `df9bceff3f173f5343c1830d5dd0e96209091cad
   interaction events after targeted weighting. At the 2026-12-02 pre-cycle
   checkpoint, no model had yet been trained using the v4 development-validation
   cohort. The paired v4/v6 cycle is now complete, but no learned manipulation
-  success in gameplay is established.
+  success in gameplay was established at that checkpoint. A later bounded v6
+  exploratory diagnostic has since produced one engine-confirmed learned cube
+  pickup, but no button activation or puzzle completion; see the live evidence
+  below.
   Split v2 has 25 train episodes and 12,647 usable action rows, with 76 `use`
   positive ticks (0.60%) across 52 spans. Split v4 has 29 train episodes and
   13,572 usable rows. Current split v5 has 37 train episodes and 15,227 usable
@@ -295,27 +298,38 @@ Repository stabilization branched from `df9bceff3f173f5343c1830d5dd0e96209091cad
   is modest offline evidence only; it does not validate camera steering in
   gameplay. The expanded result is hash-pinned in the cycle review and its
   frame-level artifact remains outside Git.
-- Two bounded live attempts with the v6 checkpoint stopped before neural policy
-  control because the guarded mouse preflight was inconsistent. In the first,
-  three left pulses of -40 produced a measured +92.71° yaw and failed the
-  maximum 20° guard. In the same-configuration retry, the three pulses produced
-  0.00° and failed the minimum 0.25° guard. Hyprland reported Portal 2 focused
-  in both attempts, and input submission succeeded. A read-only Source query
-  after the first attempt reported sensitivity 1.535897, `m_yaw`/`m_pitch`
-  0.022, and `m_rawinput` 1. These runs delivered zero policy ticks and have no
-  gameplay score. Both cleanup sidecars verify input release, virtual-device
-  detach, focus restoration, and Source-confirmed return to the menu; Portal 2
-  remained running. The response inconsistency is established; its cause is
-  not. Do not retry or bypass the preflight until the mouse-to-camera path is
-  made reliable. This input issue does not block the next human batch. V6
-  train counts are dev01=6, dev02=6, dev03=5, dev04=5. The next reviewed
-  assignment adds four episodes on dev01/dev02 and five on dev03/dev04 to reach
-  about ten per map; it prioritizes two varied carry/place clips per map and
-  the missed pickup patterns on dev02/dev04, with search examples on dev03/04.
-  All 20 complete/skill command combinations passed recorder argument
-  validation without starting Portal 2. See
-  `docs/DATA_REQUIREMENTS_AND_COLLECTION_PLAN.md`. Attempt logs are under
-  `model_attempts/learned_puzzle_bc_v6_live_diag_20261204{,_retry1}/`.
+- The first two bounded v6 live attempts failed the guarded mouse preflight:
+  three left pulses yielded +92.71° and 0.00° despite focus being reported.
+  Inspection showed that the runner did not refresh Gamescope's relative mouse
+  grab before its response check, even though its existing recovery helper uses
+  a workspace focus transition for this known focus-versus-grab mismatch. The
+  preflight now refreshes that grab on the guarded Hyprland/Gamescope path and
+  waits for stable `getpos` angles before applying test pulses. This is a
+  targeted correction; those two earlier failures alone did not establish the
+  exact cause.
+- Two bounded live diagnostics then passed the corrected preflight twice, each
+  measuring +4.0548° and -4.0548° from a stable 90° yaw baseline. The first
+  five-second run issued 113 learned policy ticks, including 40 forward ticks,
+  but no `use` and no puzzle milestone. The follow-up 20-second run issued 473
+  ticks with the same v6 checkpoint and unchanged decoder; every action was
+  applied, with zero focus losses or input-submission failures. The external
+  puzzle-progress event stream recorded `cube_picked_up` at tick 135, following
+  four consecutive learned `use` ticks; the phase head then switched to
+  `carry_place`. It did not activate the button or complete the chamber. During
+  all 334 ticks classified as `carry_place`, it issued no movement-key action
+  (`move_w/a/s/d` all zero); mean `move_w` probability in that phase was 0.291
+  under the unchanged decoder, and it did issue some mouse turns. A policy-freeze
+  diagnostic occurred, but the run reached its 20-second limit. This is a
+  first live learned pickup demonstration, not reliable pickup or learned
+  carrying/placement. Both cleanup records verify input release, device detach,
+  focus restoration, and Source-confirmed main-menu return; the Portal 2 process
+  remained running. Logs, videos, and hashes are in the paired cycle review
+  and under `model_attempts/learned_puzzle_bc_v6_live_diag_20261204_capture_refresh{,_20s}/`.
+  The new user batch remains the next data priority: two behaviorally varied
+  carry/place demonstrations per map, especially sustained movement while
+  carrying, button approach, placement, and a visible missed-seat correction.
+  The existing per-map queue, command forms, estimated effort, and acceptance
+  criteria remain in `docs/DATA_REQUIREMENTS_AND_COLLECTION_PLAN.md`.
 - The pre-registered one-attempt learned-policy diagnostic ran on 2026-11-30
   after user approval. It used the ordinary spawn, the v2 checkpoint and split,
   and no teacher substitution. The mouse preflight passed and the policy issued
@@ -331,8 +345,8 @@ Repository stabilization branched from `df9bceff3f173f5343c1830d5dd0e96209091cad
   In response, `run_imitation.py` now has a conservative 10-second continuous-
   idle cutoff that records `policy_freeze` as the stop reason and enters the
   normal release/menu cleanup path. This code change was not tested or
-  live-verified during that November 30 attempt. A later bounded v6 diagnostic
-  was authorized on December 4 and stopped at mouse preflight; see above.
+  live-verified during that November 30 attempt. The later December 4 v6
+  diagnostics and first learned pickup are recorded above.
 - The missing named-start human recording was not found at the expected local
   root or external recording root during this continuation. No replacement is
   assigned; this does not block other data preparation.
@@ -344,11 +358,13 @@ Repository stabilization branched from `df9bceff3f173f5343c1830d5dd0e96209091cad
   staging, destructive cleanup, merge, or PR was performed. The
   configured `origin` has two push URLs, so continue to name the repository
   explicitly for pushes.
-- The December 4 live authorization covers the bounded v6 learned diagnostic
-  only. The two attempts did not reach policy control because mouse preflight
-  failed; any future run must first satisfy the existing input and cleanup
-  requirements. The November 30 attempt still establishes only an idle-policy
-  failure signature, not learned manipulation.
+- The December 4 live authorization covered bounded v6 learned diagnostics.
+  Two early attempts stopped at mouse preflight, then two attempts using the
+  guarded capture refresh passed preflight and reached policy control. The
+  longer run demonstrated a single pickup but no carry movement or placement.
+  Any future run remains subject to explicit authorization scope and the
+  existing input-release, device-detach, and menu-cleanup requirements. The
+  November 30 attempt still establishes only an idle-policy failure signature.
 
 ## Verified capabilities and limits
 

@@ -118,6 +118,24 @@ and fixed mouse-bin argmax; no thresholds or checkpoints were selected from
 sealed data. See the follow-up metrics and artifact hash in the paired cycle
 review.
 
+A bounded live v6 diagnostic now gives a more specific data target. With the
+v6 checkpoint and unchanged decoder, the policy approached the visible cube
+and the engine-side evaluation stream recorded one `cube_picked_up` milestone
+after four consecutive learned `use` ticks (tick 135). The recurrent phase
+head then classified the view as carry/place. Across the next 334 carry/place
+ticks, the policy issued zero forward, backward, or strafe key actions,
+although it produced some camera turns; mean forward probability was 0.291
+with the unchanged decoder. It never activated the button or reached the goal.
+Thus the prepared two carry/place episodes per chamber
+should explicitly include continuous movement while carrying, a visible
+button approach, stable activation, and a distinct missed-seat/realignment
+attempt. The 20-second run is one exploratory demonstration and does not
+establish repeatable pickup. Its engine event is external evaluation only,
+not a policy input. The first five-second run produced 113 applied ticks and
+movement toward the cube but ended before interaction. Both runs passed the
+mouse preflight and returned to menu. Full logs, videos, and hashes are in the
+paired v4/v6 cycle review; generated media remains outside Git.
+
 Prepare this grouped batch now; it does not depend on the automated uinput
 preflight. It brings each map to about ten training episodes and directs extra
 effort to the missing placement behavior:

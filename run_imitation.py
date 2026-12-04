@@ -1212,6 +1212,32 @@ def read_player_angles(controller: Portal2Controller, timeout: float = 2.0) -> t
     raise RuntimeError("Could not read Portal 2 camera angle with getpos")
 
 
+def wait_for_stable_player_angles(
+    controller: Portal2Controller,
+    *,
+    timeout: float = 2.0,
+    interval: float = 0.1,
+    tolerance: float = 0.1,
+    stable_samples: int = 2,
+) -> tuple[float, float, float]:
+    """Require stable Source angles before attributing a response to mouse input."""
+    previous = read_player_angles(controller)
+    consecutive = 0
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        time.sleep(interval)
+        current = read_player_angles(controller)
+        delta = tuple(angle_delta(current[index], previous[index]) for index in range(3))
+        if max(abs(value) for value in delta) <= tolerance:
+            consecutive += 1
+            if consecutive >= stable_samples:
+                return current
+        else:
+            consecutive = 0
+        previous = current
+    raise MouseCaptureError("Portal 2 camera angles did not settle before mouse preflight")
+
+
 def prepare_recovery_model_start(
     controller: Portal2Controller, map_name: str, instance: str,
     disable_timeout: bool,
@@ -1256,6 +1282,8 @@ def mouse_capture_preflight(controller, instance, stop_monitor, log):
             raise MouseCaptureError("Could not initialize virtual mouse")
         if stop_monitor.wait(0.5):
             raise InterruptedError("Emergency stop during mouse preflight")
+    settled_angles = wait_for_stable_player_angles(controller)
+    log.write("mouse_preflight", phase="stable_baseline", angles=settled_angles)
     responses = []
     for direction, dx in (("left", -40), ("right", 40)):
         before = read_player_angles(controller)
@@ -1788,6 +1816,23 @@ def main(
             else:
                 print("Mouse preflight: leave keyboard and mouse untouched until 'Policy control started'.", flush=True)
             try:
+                # Hyprland may report a focused Gamescope window after the
+                # nested game's relative-pointer grab has been lost. Refresh
+                # that grab before measuring mouse response; the preflight
+                # still has to observe a bounded, opposing yaw response.
+                if (
+                    focus_status.get("class") == GAMESCOPE_WINDOW_CLASS
+                    and focus_status.get("window_manager") == "hyprland"
+                ):
+                    refreshed_focus = activate_portal_input(
+                        controller, args.hyprland_instance, force_recenter=True,
+                    )
+                    if not (refreshed_focus or {}).get("portal_focused"):
+                        raise MouseCaptureError(
+                            "Could not refresh Gamescope relative mouse capture before preflight"
+                        )
+                    focus_status = refreshed_focus
+                    input_ready = True
                 mouse_capture_preflight(controller, args.hyprland_instance, escape_monitor, attempt_log)
             except WeakMouseResponse:
                 if (
