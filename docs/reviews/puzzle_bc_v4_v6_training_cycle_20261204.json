@@ -760,5 +760,189 @@
       }
     },
     "finding": "Both v6 predicted action spans overlap the first recorded use span on dev01 and dev03, which is within 0\u20131 frames of the cube_picked_up receipt. V6 predicts no second use span on any human validation episode; the four second spans occur 4\u201310 frames after the nearest button_activated receipt (dev03 has two close activation receipts). Thus the observed improvement is pickup-press imitation; no place/release press was predicted."
+  },
+  "all_action_followup": {
+    "artifact": "/mnt/extra/Project-SHIONN/puzzle_bc_dev_20261204_cycle/all_action_comparison_v4_v6.json",
+    "artifact_sha256": "b056832850b7d5725dbf95e67278baa8c11e6ba917c6a5ae6e10cfd7fe35398b",
+    "scorer_sha256": "35114646d71d44d0d590d6f870b4f9d48c0c4ee4cba9278034e8cd32ce45cffd",
+    "evaluation_scope": "Same five frozen v4 development-validation episodes; no sealed or independent evaluation data loaded.",
+    "decoder": "Unchanged 0.5 binary threshold and fixed mouse-bin argmax; no tuning.",
+    "summary": {
+      "v4": {
+        "binary_actions": {
+          "move_w": {
+            "positive_labels": 635,
+            "predicted_positive": 675,
+            "precision": 0.8577777777777778,
+            "recall": 0.9118110236220472,
+            "roc_auc": 0.9712449858861982,
+            "average_precision": 0.9637966684977778
+          },
+          "move_a": {
+            "positive_labels": 80,
+            "predicted_positive": 40,
+            "precision": 0.5,
+            "recall": 0.25,
+            "roc_auc": 0.900392017106201,
+            "average_precision": 0.4235855956606189
+          },
+          "move_s": {
+            "positive_labels": 0,
+            "predicted_positive": 0,
+            "precision": null,
+            "recall": null,
+            "roc_auc": null,
+            "average_precision": null
+          },
+          "move_d": {
+            "positive_labels": 57,
+            "predicted_positive": 32,
+            "precision": 0.75,
+            "recall": 0.42105263157894735,
+            "roc_auc": 0.9202898550724637,
+            "average_precision": 0.5025875527095621
+          },
+          "jump": {
+            "positive_labels": 0,
+            "predicted_positive": 0,
+            "precision": null,
+            "recall": null,
+            "roc_auc": null,
+            "average_precision": null
+          },
+          "use": {
+            "positive_labels": 21,
+            "predicted_positive": 0,
+            "precision": null,
+            "recall": 0.0,
+            "roc_auc": 0.9735522115823073,
+            "average_precision": 0.30477510431844285
+          },
+          "fire_left": {
+            "positive_labels": 0,
+            "predicted_positive": 0,
+            "precision": null,
+            "recall": null,
+            "roc_auc": null,
+            "average_precision": null
+          },
+          "fire_right": {
+            "positive_labels": 0,
+            "predicted_positive": 0,
+            "precision": null,
+            "recall": null,
+            "roc_auc": null,
+            "average_precision": null
+          }
+        },
+        "mouse_decoded_absolute_error": {
+          "mouse_dx": {
+            "mean": 18.726904922454484,
+            "median": 3.0,
+            "exact_match_fraction": 0.38435603506405935
+          },
+          "mouse_dy": {
+            "mean": 7.6979096426163185,
+            "median": 0.0,
+            "exact_match_fraction": 0.5421443020903574
+          }
+        },
+        "use_event_counts": {
+          "truth_spans": 10,
+          "predicted_spans": 0,
+          "matched_spans": 0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "v6": {
+        "binary_actions": {
+          "move_w": {
+            "positive_labels": 635,
+            "predicted_positive": 642,
+            "precision": 0.9127725856697819,
+            "recall": 0.9228346456692913,
+            "roc_auc": 0.9824580300103997,
+            "average_precision": 0.9765061140856031
+          },
+          "move_a": {
+            "positive_labels": 80,
+            "predicted_positive": 62,
+            "precision": 0.532258064516129,
+            "recall": 0.4125,
+            "roc_auc": 0.9025659301496792,
+            "average_precision": 0.5214453763557294
+          },
+          "move_s": {
+            "positive_labels": 0,
+            "predicted_positive": 0,
+            "precision": null,
+            "recall": null,
+            "roc_auc": null,
+            "average_precision": null
+          },
+          "move_d": {
+            "positive_labels": 57,
+            "predicted_positive": 38,
+            "precision": 0.7631578947368421,
+            "recall": 0.5087719298245614,
+            "roc_auc": 0.9313132058758397,
+            "average_precision": 0.5758662391389876
+          },
+          "jump": {
+            "positive_labels": 0,
+            "predicted_positive": 0,
+            "precision": null,
+            "recall": null,
+            "roc_auc": null,
+            "average_precision": null
+          },
+          "use": {
+            "positive_labels": 21,
+            "predicted_positive": 6,
+            "precision": 0.8333333333333334,
+            "recall": 0.23809523809523808,
+            "roc_auc": 0.9844635528630057,
+            "average_precision": 0.5279130978410015
+          },
+          "fire_left": {
+            "positive_labels": 0,
+            "predicted_positive": 0,
+            "precision": null,
+            "recall": null,
+            "roc_auc": null,
+            "average_precision": null
+          },
+          "fire_right": {
+            "positive_labels": 0,
+            "predicted_positive": 0,
+            "precision": null,
+            "recall": null,
+            "roc_auc": null,
+            "average_precision": null
+          }
+        },
+        "mouse_decoded_absolute_error": {
+          "mouse_dx": {
+            "mean": 15.885367498314228,
+            "median": 2.0,
+            "exact_match_fraction": 0.40323668240053945
+          },
+          "mouse_dy": {
+            "mean": 6.834794335805799,
+            "median": 0.0,
+            "exact_match_fraction": 0.5482130815913688
+          }
+        },
+        "use_event_counts": {
+          "truth_spans": 10,
+          "predicted_spans": 2,
+          "matched_spans": 2,
+          "precision": 1.0,
+          "recall": 0.2
+        }
+      }
+    },
+    "interpretation": "V6 improves represented movement action metrics and modestly reduces decoded mouse-bin error on this small reused validation set. Backward, jump, fire-left, and fire-right have no positive labels and cannot be evaluated. No live camera steering or navigation gain is established. Use event spans are recorded action-label spans, not semantic interaction outcomes."
   }
 }

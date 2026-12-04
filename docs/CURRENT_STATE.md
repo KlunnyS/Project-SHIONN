@@ -286,6 +286,15 @@ Repository stabilization branched from `df9bceff3f173f5343c1830d5dd0e96209091cad
   `docs/reviews/puzzle_bc_v4_v6_training_cycle_20261204.json`; checkpoints and
   full per-frame replay remain outside Git under
   `/mnt/extra/Project-SHIONN/puzzle_bc_dev_20261204_cycle/`.
+  A subsequent fixed-decoder audit of all outputs on the same five episodes
+  found movement F1 improved v4→v6 for forward (0.884→0.918), strafe-left
+  (0.333→0.465), and strafe-right (0.539→0.611). Backward, jump, and portal
+  fire have no positive labels in this validation set, so they cannot be
+  assessed. Mouse decoded MAE improved 18.73→15.89 horizontal bins and
+  7.70→6.83 vertical bins; median errors are 3→2 and 0→0 respectively. This
+  is modest offline evidence only; it does not validate camera steering in
+  gameplay. The expanded result is hash-pinned in the cycle review and its
+  frame-level artifact remains outside Git.
 - Two bounded live attempts with the v6 checkpoint stopped before neural policy
   control because the guarded mouse preflight was inconsistent. In the first,
   three left pulses of -40 produced a measured +92.71° yaw and failed the

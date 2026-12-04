@@ -15,7 +15,11 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from models.imitation.dataset import BehaviorCloningDataset, discover_cached_episodes
+from models.imitation.dataset import (
+    BINARY_ACTION_COLUMNS,
+    BehaviorCloningDataset,
+    discover_cached_episodes,
+)
 from models.imitation.frozen_split import load_frozen_split
 from models.imitation.inference import PolicyInference
 
@@ -177,12 +181,18 @@ def evaluate_checkpoint(
     inference = PolicyInference(checkpoint, device=device)
     all_labels: list[bool] = []
     all_scores: list[float] = []
+    action_labels: dict[str, list[bool]] = {name: [] for name in BINARY_ACTION_COLUMNS}
+    action_scores: dict[str, list[float]] = {name: [] for name in BINARY_ACTION_COLUMNS}
+    mouse_abs_errors: dict[str, list[float]] = {"mouse_dx": [], "mouse_dy": []}
     episode_results = {}
     for episode_index, manifest in enumerate(validation):
         inference.reset()
         frame_ids: list[int] = []
         labels: list[bool] = []
         scores: list[float] = []
+        episode_action_labels: dict[str, list[bool]] = {name: [] for name in BINARY_ACTION_COLUMNS}
+        episode_action_scores: dict[str, list[float]] = {name: [] for name in BINARY_ACTION_COLUMNS}
+        episode_mouse_abs_errors: dict[str, list[float]] = {"mouse_dx": [], "mouse_dy": []}
         for sample_index, (sample_episode, frame_index) in enumerate(dataset.index):
             if sample_episode != episode_index:
                 continue
@@ -195,6 +205,17 @@ def evaluate_checkpoint(
             frame_ids.append(int(frame_index))
             labels.append(label)
             scores.append(score)
+            for action_index, action_name in enumerate(BINARY_ACTION_COLUMNS):
+                action_label = bool(target[action_index] != 0)
+                action_score = float(diagnostics["binary_probabilities"][action_name])
+                if prediction[action_name] != int(action_score >= USE_THRESHOLD):
+                    raise AssertionError(f"PolicyInference decoder differs for {action_name}")
+                episode_action_labels[action_name].append(action_label)
+                episode_action_scores[action_name].append(action_score)
+            for axis_index, axis_name in enumerate(("mouse_dx", "mouse_dy"), start=8):
+                episode_mouse_abs_errors[axis_name].append(
+                    abs(float(prediction[axis_name]) - float(target[axis_index]))
+                )
         frame_array = np.asarray(frame_ids, dtype=np.int64)
         label_array = np.asarray(labels, dtype=bool)
         score_array = np.asarray(scores, dtype=np.float64)
@@ -216,11 +237,37 @@ def evaluate_checkpoint(
             "event_recall": matched_truth / len(truth_spans) if truth_spans else None,
             "matched_span_onset_offsets_frames": offsets,
             "score_metrics": ranking_metrics(label_array, score_array),
+            "binary_actions": {
+                name: {
+                    "tick_metrics": binary_counts(
+                        np.asarray(episode_action_labels[name], dtype=bool),
+                        np.asarray(episode_action_scores[name], dtype=np.float64) >= USE_THRESHOLD,
+                    ),
+                    "score_metrics": ranking_metrics(
+                        np.asarray(episode_action_labels[name], dtype=bool),
+                        np.asarray(episode_action_scores[name], dtype=np.float64),
+                    ),
+                }
+                for name in BINARY_ACTION_COLUMNS
+            },
+            "mouse_decoded_absolute_error": {
+                name: {
+                    "mean": float(np.mean(values)) if values else None,
+                    "median": float(np.median(values)) if values else None,
+                    "exact_match_fraction": float(np.mean(np.asarray(values) == 0)) if values else None,
+                }
+                for name, values in episode_mouse_abs_errors.items()
+            },
             "truth_spans_frames": truth_spans,
             "predicted_spans_frames": predicted_spans,
         }
         all_labels.extend(labels)
         all_scores.extend(scores)
+        for action_name in BINARY_ACTION_COLUMNS:
+            action_labels[action_name].extend(episode_action_labels[action_name])
+            action_scores[action_name].extend(episode_action_scores[action_name])
+        for axis_name in mouse_abs_errors:
+            mouse_abs_errors[axis_name].extend(episode_mouse_abs_errors[axis_name])
     y = np.asarray(all_labels, dtype=bool)
     scores = np.asarray(all_scores, dtype=np.float64)
     pred = scores >= USE_THRESHOLD
@@ -242,6 +289,27 @@ def evaluate_checkpoint(
             "event_recall": total_matched / total_truth_spans if total_truth_spans else None,
             "matched_span_onset_offsets_frames": offsets,
             "score_metrics": ranking_metrics(y, scores),
+            "binary_actions": {
+                name: {
+                    "tick_metrics": binary_counts(
+                        np.asarray(action_labels[name], dtype=bool),
+                        np.asarray(action_scores[name], dtype=np.float64) >= USE_THRESHOLD,
+                    ),
+                    "score_metrics": ranking_metrics(
+                        np.asarray(action_labels[name], dtype=bool),
+                        np.asarray(action_scores[name], dtype=np.float64),
+                    ),
+                }
+                for name in BINARY_ACTION_COLUMNS
+            },
+            "mouse_decoded_absolute_error": {
+                name: {
+                    "mean": float(np.mean(values)) if values else None,
+                    "median": float(np.median(values)) if values else None,
+                    "exact_match_fraction": float(np.mean(np.asarray(values) == 0)) if values else None,
+                }
+                for name, values in mouse_abs_errors.items()
+            },
         },
         "episodes": episode_results,
     }
@@ -273,8 +341,8 @@ def evaluate(args: argparse.Namespace) -> dict:
     torch.backends.cudnn.benchmark = False
     torch.backends.cudnn.deterministic = True
     return {
-        "schema": "shionn_puzzle_bc_paired_interaction_comparison_v1",
-        "experiment_id": "puzzle-bc-v4-v6-fixed-use-decoder-2026-12-04",
+        "schema": "shionn_puzzle_bc_paired_action_comparison_v2",
+        "experiment_id": "puzzle-bc-v4-v6-fixed-all-action-decoder-2026-12-04",
         "evaluation_scope": "Frozen v4 development-validation episodes only; no evaluation or sealed data loaded.",
         "interpretation_limit": "Labels and contiguous use spans are recorded button-action ticks, not semantic interaction events or proof of pickup/stable placement. Onset offsets are action-span timing only.",
         "split": str(args.split_manifest),

@@ -105,6 +105,19 @@ solutions and one each of approach/pickup, carry/place, and recovery; dev01 and
 dev02 also have one earlier reacquisition clip, while dev03 and dev04 have
 none.
 
+A fixed-decoder follow-up scored the other policy outputs on those same five
+clips. V6 movement F1 rose against v4 for forward (0.884→0.918), left
+(0.333→0.465), and right (0.539→0.611). There are no backward, jump, or portal
+fire positives in this small validation sample, so those actions remain
+unassessed. Decoded mouse-bin MAE improved modestly (horizontal 18.73→15.89,
+vertical 7.70→6.83 bins). Keep the planned placement/corrective examples as
+the priority; preserve spatially varied turning and search examples where
+coverage is absent, and do not infer general navigation improvement from this
+reused action-label split. The scorer uses the unchanged 0.5 binary decoder
+and fixed mouse-bin argmax; no thresholds or checkpoints were selected from
+sealed data. See the follow-up metrics and artifact hash in the paired cycle
+review.
+
 Prepare this grouped batch now; it does not depend on the automated uinput
 preflight. It brings each map to about ten training episodes and directs extra
 effort to the missing placement behavior:
