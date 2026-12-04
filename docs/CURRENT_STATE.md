@@ -199,9 +199,9 @@ Repository stabilization branched from `df9bceff3f173f5343c1830d5dd0e96209091cad
   `eval01` remains excluded.
 - The existing CNN/GRU remains the learned baseline. Historical v2-checkpoint
   evidence on the former one-episode validation set remains 1/2 encoded
-  interaction events after targeted weighting. No model has yet been trained
-  or selected using the v4 development-validation cohort after Assignment B
-  approval, and no learned manipulation
+  interaction events after targeted weighting. At the 2026-12-02 pre-cycle
+  checkpoint, no model had yet been trained using the v4 development-validation
+  cohort. The paired v4/v6 cycle is now complete, but no learned manipulation
   success in gameplay is established.
   Split v2 has 25 train episodes and 12,647 usable action rows, with 76 `use`
   positive ticks (0.60%) across 52 spans. Split v4 has 29 train episodes and
@@ -225,13 +225,14 @@ Repository stabilization branched from `df9bceff3f173f5343c1830d5dd0e96209091cad
   corrective pickup/realignment, and later completion; exact event timing/counts
   are not event-logged. Validation now consists of the reused teacher episode
   and four session02 human episodes; v5 has no evaluation episodes. The next
-  fit was gated on a reviewed, exact-hash-approved recovery batch. Then compare a
-  v4-cohort baseline against the expanded cohort using the same CNN/GRU
-  architecture, initialization, seed, training recipe, and v4 validation; no
-  architecture change or threshold search was planned. Session02 remains
-  development validation, not independent evaluation. The 0.893 ROC-AUC and
-  0.120 average precision describe action-tick ranking only; semantic event
-  recall and output calibration remain to be measured in the controlled cycle.
+  fit was gated on a reviewed, exact-hash-approved recovery batch. That
+  dependency was resolved on 2026-12-04, and the planned paired v4/v6 training
+  and fixed-decoder validation replay are now complete; see the active cycle
+  result above. Session02 remains development validation, not independent
+  evaluation. The 0.893 ROC-AUC and 0.120 average precision are the older raw
+  v2-checkpoint action-tick ranking metrics; the new paired metrics are in the
+  cycle review. Neither result establishes semantic event recall or gameplay
+  success.
   Assignment A session01 remains approved, cached, and train-only; session02 is
   validation-only and excluded from training and annotation tuning. The four
   session01 clips add one
@@ -273,11 +274,15 @@ Repository stabilization branched from `df9bceff3f173f5343c1830d5dd0e96209091cad
   epochs (best epoch 12, total 2.6493, `use` loss 0.1083). On fixed-decoder
   replay, v4 predicted 0/21 positive action ticks and 0/10 action spans; v6
   predicted 5/21 positive ticks with one false positive, and overlapped 2/10
-  recorded action spans. Both matched span onsets were at the annotated action
-  onset. V6 raw score ROC-AUC/AP were 0.984/0.528 versus 0.974/0.305; Brier
-  score/ECE were 0.0106/0.0287 versus 0.0127/0.0322. These are action-label
-  results on a small reused development set, not semantic event recall or
-  gameplay competence. Full evidence is in
+  recorded action spans. Both predicted spans are pickup-aligned: one on dev01
+  and one on dev03; no placement-aligned second span was predicted on any of the
+  four human validation maps. The first action spans fall within 0–2 frames of
+  pickup receipts, while the second recorded spans fall 4–10 frames after
+  button-activation receipts. These are candidate brackets, not causal timing.
+  V6 raw score ROC-AUC/AP were 0.984/0.528 versus 0.974/0.305; Brier score/ECE
+  were 0.0106/0.0287 versus 0.0127/0.0322. These are action-label results on a
+  small reused development set, not semantic event recall or gameplay
+  competence. Full evidence is in
   `docs/reviews/puzzle_bc_v4_v6_training_cycle_20261204.json`; checkpoints and
   full per-frame replay remain outside Git under
   `/mnt/extra/Project-SHIONN/puzzle_bc_dev_20261204_cycle/`.
@@ -293,7 +298,14 @@ Repository stabilization branched from `df9bceff3f173f5343c1830d5dd0e96209091cad
   detach, focus restoration, and Source-confirmed return to the menu; Portal 2
   remained running. The response inconsistency is established; its cause is
   not. Do not retry or bypass the preflight until the mouse-to-camera path is
-  made reliable. Attempt logs are under
+  made reliable. This input issue does not block the next human batch. V6
+  train counts are dev01=6, dev02=6, dev03=5, dev04=5. The next reviewed
+  assignment adds four episodes on dev01/dev02 and five on dev03/dev04 to reach
+  about ten per map; it prioritizes two varied carry/place clips per map and
+  the missed pickup patterns on dev02/dev04, with search examples on dev03/04.
+  All 20 complete/skill command combinations passed recorder argument
+  validation without starting Portal 2. See
+  `docs/DATA_REQUIREMENTS_AND_COLLECTION_PLAN.md`. Attempt logs are under
   `model_attempts/learned_puzzle_bc_v6_live_diag_20261204{,_retry1}/`.
 - The pre-registered one-attempt learned-policy diagnostic ran on 2026-11-30
   after user approval. It used the ordinary spawn, the v2 checkpoint and split,

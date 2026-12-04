@@ -49,8 +49,9 @@ bounded activity. These are priorities rather than quotas. Teacher reliability
 is not a prerequisite for learned experiments.
 
 - **Now:** the paired v4/v6 comparison is complete. V6 improves fixed-threshold
-  interaction action selection on the reused development-validation set, but
-  it still misses 8/10 recorded action spans. Two authorized live diagnostics
+  pickup-aligned action selection on the reused development-validation set,
+  but predicts none of the four placement-aligned spans and misses 8/10 total
+  recorded action spans. Two authorized live diagnostics
   stopped before policy control because mouse preflight measured inconsistent
   yaw. Stabilize and verify that input path, then run a bounded v6 diagnostic
   and use its failure stage to select the next diverse recording batch;

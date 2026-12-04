@@ -94,16 +94,48 @@ curves, behavior coverage, and human effort.
 
 ### Actionable next human recording batch
 
-After the current v4/v6 comparison identifies its largest behavioral gaps,
-prepare a grouped batch of up to five additional episodes per chamber: one
-complete solve and one targeted episode from each skill category. Replace
-redundant categories with the observed deficit; do not record five if fewer
-would supply new coverage. This advances chambers near the current 5–6
-training-episode range toward the approximately 10-episode checkpoint. Plan
-about 90–140 minutes for all four chambers in one sitting, or split it into two
-sessions when setup or fatigue makes that preferable. Use a new session ID for
-each physical sitting and keep every per-map invocation in that sitting on the
-same ID.
+The paired v4/v6 result identifies the next coverage gap. On the same five
+development-validation episodes, v6 predicted two of four pickup-aligned
+`use` spans and none of four placement-aligned spans; it emitted no placement
+span on any map. The two correct pickup spans were on dev01 and dev03, and
+pickup spans on dev02 and dev04 were missed. These are action labels near
+candidate receipts, not proof of causal event recognition. Current train
+episode counts are dev01=6, dev02=6, dev03=5, dev04=5. Each map has two full
+solutions and one each of approach/pickup, carry/place, and recovery; dev01 and
+dev02 also have one earlier reacquisition clip, while dev03 and dev04 have
+none.
+
+Prepare this grouped batch now; it does not depend on the automated uinput
+preflight. It brings each map to about ten training episodes and directs extra
+effort to the missing placement behavior:
+
+| Map | Add | New total | Purpose |
+|---|---:|---:|---|
+| `dev01` | 1 complete, 2 carry/place, 1 recovery | 10 | Preserve full-solve coordination; include one stable placement and one missed-seat correction. |
+| `dev02` | 1 approach/pickup, 2 carry/place, 1 recovery | 10 | Add the missed pickup pattern, stable placement, and distinct corrective behavior. |
+| `dev03` | 1 complete, 2 carry/place, 1 recovery, 1 search/reacquisition | 10 | Add placement coverage and the first search example on this map. |
+| `dev04` | 1 approach/pickup, 2 carry/place, 1 recovery, 1 search/reacquisition | 10 | Add the missed pickup pattern, placement coverage, and the first search example on this map. |
+
+For each map, make the two carry/place clips behaviorally different: one should
+show carrying through stable placement and activation; the other should show a
+missed seat followed by visible realignment and a corrected attempt. Do not
+force an unsafe failure. Recovery clips should show a separate failed pickup
+or reacquisition followed by a changed corrective action, with the original
+attempt and context retained. Search clips should show last-seen context,
+turning or scanning, loss of view, and either reacquisition or a clear failed
+search. Vary routes, camera headings after spawn, object visibility and
+interaction timing across at least two physical recording sessions. Starting
+pose variation remains unavailable until cube-layout named starts are
+validated.
+
+Plan about 120–180 minutes total across two sittings. Within a sitting, use one
+shared collection-session ID for every map and category; use a new ID at the
+next physical sitting. Review the first sitting before deciding whether the
+second needs all planned clips. Keep the 5/10/20/30 progressive training
+checkpoints; start the next fit from approved data at about ten episodes per
+map without waiting for any later quota. The full command forms below were
+validated offline for all four maps and all four skill-focus categories using
+`parse_args()` and `validate_args()`; they do not start Portal 2.
 
 For complete-solution episodes, use one command per map so failed attempts on
 one map cannot consume the next map's quota. This command shape was validated
@@ -111,8 +143,9 @@ offline with `parse_args()` and `validate_args()`; it does not start Portal 2:
 
 ```bash
 .venv/bin/python record_dataset.py \
-  --map shionn_cube_layout_dev01 --episodes 1 --max-attempts 3 \
+  --no-launch --map shionn_cube_layout_dev01 --episodes 1 --max-attempts 3 \
   --duration 180 --ordered-camera-frames --log-puzzle-progress \
+  --output DP-1 \
   --collection-session-id human-curriculum-devtrain-s03 \
   --episodes-root model_attempts/human_curriculum/session03/complete
 ```
@@ -122,19 +155,20 @@ category and session ID. For one focused skill episode on one map, use:
 
 ```bash
 .venv/bin/python record_dataset.py \
-  --map shionn_cube_layout_dev01 --episodes 0 --max-attempts 1 \
+  --no-launch --map shionn_cube_layout_dev01 --episodes 0 --max-attempts 1 \
   --duration 120 --ordered-camera-frames --log-puzzle-progress \
+  --output DP-1 \
   --skill-focus interaction_recovery \
   --collection-session-id human-curriculum-devtrain-s03 \
   --episodes-root model_attempts/human_curriculum/session03/interaction_recovery
 ```
 
-Repeat for all four maps and select `approach_pickup`, `carry_place`,
-`interaction_recovery`, or `search_reacquisition` according to the reviewed
-gap. Current tested bounds are 60 seconds for approach/pickup, 90 for
-carry/place, and 120 for recovery; choose 60–120 seconds for search from the
-specific behavior. In focused mode press `K` only after the target attempt and
-its corrective behavior (if any) have been recorded; `K` means the media
+Repeat with the map and skill category from the table. Run the carry/place
+command twice per map, using separate output subdirectories for the stable
+placement and missed-seat correction clips. Use 60 seconds for approach/pickup,
+90 for carry/place, 120 for recovery, and 60–120 seconds for search based on
+the intended behavior. In focused mode press `K` only after the target attempt
+and its corrective behavior (if any) have been recorded; `K` means the media
 segment was finalized, not that it succeeded. These commands do not vary the
 initial pose: do not use `--registered-start` until a validated cube-layout
 start is available. If commands are run in separate physical sittings, use a
@@ -148,8 +182,12 @@ for exploration; and cleanup releases input, finalizes artifacts, and verifies
 main-menu return. Retain invalid captures as excluded artifacts. After review,
 propose exact hash-pinned membership before caching/fitting; do not add these
 episodes to validation or sealed evaluation. Expected dependency: the paired
-v4/v6 offline result and a verified cube-layout named-start setup for claims
-about varied initial positions/headings.
+v4/v6 result is complete. After exact-hash train-only membership approval,
+the dependent experiment is a progressive next fit near ten episodes per map
+on the preserved validation set. This recording batch is independent of the
+automated mouse-preflight issue. A validated cube-layout named start is needed
+only before claiming reproducible initial-position or initial-heading
+variation.
 
 ### Recorder semantics
 

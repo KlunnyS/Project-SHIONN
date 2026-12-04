@@ -579,7 +579,7 @@
     ],
     "interpretation": "Both attempts stopped before any neural-policy tick because the guarded mouse preflight failed despite the game window focus being verified. They provide no gameplay-capability evidence. The different measured responses indicate an intermittent or inconsistent mouse-to-camera path; root cause is not established."
   },
-  "decision": "The expanded v6 cohort improves fixed-threshold action selection on the same small development-validation set: 5/21 positive ticks predicted at 0.5 with one false positive, and 2/10 labeled action spans overlap predictions with both predicted span onsets at the recorded onset. Ranking and Brier/ECE also improve. Recall remains low and validation is one reused session plus one teacher episode. This is a promising offline change, not learned pickup, placement, or generalization. Do not tune threshold or promote from this result; resume live evaluation only after mouse preflight is reliable.",
+  "decision": "The expanded v6 cohort improves fixed-threshold use selection on the same small development-validation set, specifically pickup-press imitation: 5/21 positive action ticks, with one false-positive tick, and 2/10 recorded action spans. Both predicted spans are first (pickup-aligned) spans; v6 predicts zero second (placement-aligned) spans. The two matched span onsets are 0 frames from the recorded action onset, and candidate event receipts place the first spans within 0\u20131 frames of pickup receipts; this does not prove causality. Ranking and Brier/ECE improve, but pickup recall remains 2/4 episodes and placement-action recall is 0/4. This is promising offline pickup action selection, not learned carry/placement or generalization. Do not tune threshold or promote from this result; resume live evaluation only after mouse preflight is reliable.",
   "artifacts": {
     "v4_checkpoint_sha256": "f623b8be7ef130d7d864a6122cee230aac773f061b5f16a767e0a0a3efb7b1d4",
     "v6_checkpoint_sha256": "33e61dcee62ff66c5c52e65091b554d801feae862b20a68c835f798c44a8f2f2",
@@ -589,5 +589,176 @@
       "model_attempts/learned_puzzle_bc_v6_live_diag_20261204/attempt.jsonl",
       "model_attempts/learned_puzzle_bc_v6_live_diag_20261204_retry1/attempt.jsonl"
     ]
+  },
+  "candidate_event_timing": {
+    "source": "For the four human session02 validation episodes only, event receipt monotonic timestamps were matched to the nearest actions.csv frame_received_monotonic value. Cached metadata source hashes were reverified before reading.",
+    "limitation": "Receipt-to-frame alignment is a candidate bracket, not exact causal action/render timing or proof that a use span caused pickup/activation. These events are external evaluation labels only; they are not policy inputs.",
+    "episodes": {
+      "episode_20261201_200952_034825": {
+        "source_metadata_sha256_verified": true,
+        "events": [
+          {
+            "milestone": "cube_picked_up",
+            "nearest_frame": 145,
+            "nearest_frame_minus_receipt_ms": -5.3
+          },
+          {
+            "milestone": "button_activated",
+            "nearest_frame": 203,
+            "nearest_frame_minus_receipt_ms": -2.1
+          }
+        ],
+        "recorded_use_spans": [
+          [
+            145,
+            146
+          ],
+          [
+            210,
+            211
+          ]
+        ],
+        "v6_predicted_use_spans_at_0_5": [
+          [
+            145,
+            146
+          ]
+        ],
+        "first_use_onset_minus_pickup_receipt_frame": 0,
+        "second_use_onset_minus_first_activation_receipt_frame": 7,
+        "second_use_onset_minus_last_activation_receipt_frame": 7,
+        "predicted_spans_match_first_use": true,
+        "predicted_spans_match_second_use": false,
+        "source_video_sha256": "0362d4598a2f5fdb24401748f22102d9cead1e5e5cd537e17cd392192a530278",
+        "source_actions_sha256": "5a4886a798d3d24363fb11b8bf4cebbd1946118e7e1cbb2470d0a17790114c95",
+        "source_metadata_sha256": "25552467dbe98dad6ec835bf41f7fdd1877b36d0203dfad26759c53a7eb1017a",
+        "source_video": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/human_complete_campaign_v1/session02/goal_reached/episode_20261201_200952_034825/video.mp4",
+        "source_actions": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/human_complete_campaign_v1/session02/goal_reached/episode_20261201_200952_034825/actions.csv"
+      },
+      "episode_20261201_201009_187074": {
+        "source_metadata_sha256_verified": true,
+        "events": [
+          {
+            "milestone": "cube_picked_up",
+            "nearest_frame": 121,
+            "nearest_frame_minus_receipt_ms": 19.3
+          },
+          {
+            "milestone": "button_activated",
+            "nearest_frame": 171,
+            "nearest_frame_minus_receipt_ms": -12.6
+          }
+        ],
+        "recorded_use_spans": [
+          [
+            119,
+            120
+          ],
+          [
+            175,
+            177
+          ]
+        ],
+        "v6_predicted_use_spans_at_0_5": [],
+        "first_use_onset_minus_pickup_receipt_frame": -2,
+        "second_use_onset_minus_first_activation_receipt_frame": 4,
+        "second_use_onset_minus_last_activation_receipt_frame": 4,
+        "predicted_spans_match_first_use": false,
+        "predicted_spans_match_second_use": false,
+        "source_video_sha256": "434d1505ad888b1a7a01f3aceee4370382a10c1fe625d412403ed774b2243d30",
+        "source_actions_sha256": "2c82a8655f6274742591bbae9f9c6201d397747fa5da3ec7fc2e005c1fcaf907",
+        "source_metadata_sha256": "3f6586269636844b61ab1ce26d6272457fc1b99f3b5583d0fbcf05561bfcd34d",
+        "source_video": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/human_complete_campaign_v1/session02/goal_reached/episode_20261201_201009_187074/video.mp4",
+        "source_actions": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/human_complete_campaign_v1/session02/goal_reached/episode_20261201_201009_187074/actions.csv"
+      },
+      "episode_20261201_201024_368801": {
+        "source_metadata_sha256_verified": true,
+        "events": [
+          {
+            "milestone": "cube_picked_up",
+            "nearest_frame": 105,
+            "nearest_frame_minus_receipt_ms": -2.8
+          },
+          {
+            "milestone": "button_activated",
+            "nearest_frame": 170,
+            "nearest_frame_minus_receipt_ms": -12.5
+          },
+          {
+            "milestone": "button_released",
+            "nearest_frame": 170,
+            "nearest_frame_minus_receipt_ms": -12.5
+          },
+          {
+            "milestone": "button_activated",
+            "nearest_frame": 172,
+            "nearest_frame_minus_receipt_ms": 19.7
+          }
+        ],
+        "recorded_use_spans": [
+          [
+            104,
+            106
+          ],
+          [
+            179,
+            180
+          ]
+        ],
+        "v6_predicted_use_spans_at_0_5": [
+          [
+            104,
+            107
+          ]
+        ],
+        "first_use_onset_minus_pickup_receipt_frame": -1,
+        "second_use_onset_minus_first_activation_receipt_frame": 9,
+        "second_use_onset_minus_last_activation_receipt_frame": 7,
+        "predicted_spans_match_first_use": true,
+        "predicted_spans_match_second_use": false,
+        "source_video_sha256": "fc185927719529737bf45b493a64cd8b532ca56edaa37caf2edf657218a0d641",
+        "source_actions_sha256": "6f6b700b8f11eeb71773d3d429307b4c01b307e7dec3398071aee6c5a68bb74d",
+        "source_metadata_sha256": "347a55c1c6187525eac441661aac7396d2751e7cda2b48d582d6f594d9de1d85",
+        "source_video": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/human_complete_campaign_v1/session02/goal_reached/episode_20261201_201024_368801/video.mp4",
+        "source_actions": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/human_complete_campaign_v1/session02/goal_reached/episode_20261201_201024_368801/actions.csv"
+      },
+      "episode_20261201_201038_876663": {
+        "source_metadata_sha256_verified": true,
+        "events": [
+          {
+            "milestone": "cube_picked_up",
+            "nearest_frame": 131,
+            "nearest_frame_minus_receipt_ms": 12.2
+          },
+          {
+            "milestone": "button_activated",
+            "nearest_frame": 183,
+            "nearest_frame_minus_receipt_ms": 16.7
+          }
+        ],
+        "recorded_use_spans": [
+          [
+            129,
+            131
+          ],
+          [
+            193,
+            194
+          ]
+        ],
+        "v6_predicted_use_spans_at_0_5": [],
+        "first_use_onset_minus_pickup_receipt_frame": -2,
+        "second_use_onset_minus_first_activation_receipt_frame": 10,
+        "second_use_onset_minus_last_activation_receipt_frame": 10,
+        "predicted_spans_match_first_use": false,
+        "predicted_spans_match_second_use": false,
+        "source_video_sha256": "a6c42a0a11f2cbb480ca0d22f87b92f4049b7e81b3fde75e605a6eb0c54a5d83",
+        "source_actions_sha256": "3227db176b138af9bbeebc3ad86effa838769752a854959d437c3edcdf352e80",
+        "source_metadata_sha256": "a89964e9bb96072f181342d0f7a4bcad6c7b75dae154b4fc2405abf5553a4e69",
+        "source_video": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/human_complete_campaign_v1/session02/goal_reached/episode_20261201_201038_876663/video.mp4",
+        "source_actions": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/human_complete_campaign_v1/session02/goal_reached/episode_20261201_201038_876663/actions.csv"
+      }
+    },
+    "finding": "Both v6 predicted action spans overlap the first recorded use span on dev01 and dev03, which is within 0\u20131 frames of the cube_picked_up receipt. V6 predicts no second use span on any human validation episode; the four second spans occur 4\u201310 frames after the nearest button_activated receipt (dev03 has two close activation receipts). Thus the observed improvement is pickup-press imitation; no place/release press was predicted."
   }
 }
