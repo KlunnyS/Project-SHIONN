@@ -2,7 +2,7 @@
   "schema": "shionn_puzzle_bc_recovery_train_proposal_v1",
   "proposal_id": "puzzle-bc-human-recovery-session02-train-2026-12-02-v1",
   "created_at": "2026-12-02",
-  "status": "pending_user_approval",
+  "status": "approved_train_only",
   "not_a_training_manifest": true,
   "purpose": "Propose four exact hash-pinned human episodes for train-only behavior cloning after reviewing capture integrity and interaction-recovery behavior.",
   "authorization_basis": "The user requested that the new recovery batch be validated and its exact training membership approved before the next controlled training cycle. No training approval is implied by the collection-focus tag or this proposal.",
@@ -387,5 +387,30 @@
     }
   ],
   "approval_request": "Approve these four exact episodes for development behavior-cloning training only. They must remain out of validation, independent evaluation, promotion, deployment, eval01, sealed data, and annotation-driven tuning. If approved, add them as one session-grouped cache group and run the planned controlled comparison against the existing approved eight-clip cohort.",
-  "approval": null
+  "approval": {
+    "reviewer": "user",
+    "approved_at": "2026-12-04",
+    "decision": "User authorized the proposed work with: \"you are clear to do whatever\" in direct response to the pending request for train-only approval of these four exact clips.",
+    "scope": {
+      "role": "train",
+      "training": "behavior_cloning_only",
+      "annotation_tuning": false,
+      "validation": false,
+      "independent_evaluation": false,
+      "promotion": false,
+      "live_deployment": false,
+      "eval01": false,
+      "sealed_data": false,
+      "collection_session_id": "interaction-recovery-20261202-s02",
+      "cache_group": "human_recovery_session02",
+      "base_training_proposal": "docs/proposals/puzzle_bc_human_skill_batch_session01_train_proposal_20261201.json"
+    },
+    "training_episodes": [
+      "episode_20261202_204555_310780",
+      "episode_20261202_204622_157145",
+      "episode_20261202_204651_520286",
+      "episode_20261202_204718_180698"
+    ],
+    "source_hashes_verified_at_approval": true
+  }
 }

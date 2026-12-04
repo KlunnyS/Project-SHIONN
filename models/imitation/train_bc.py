@@ -4,6 +4,7 @@ from __future__ import annotations
 
 # Python standard library: training CLI, run metadata, and timing.
 import argparse
+import hashlib
 import json
 import math
 import time
@@ -696,6 +697,10 @@ def main() -> None:
                         help="JSON mapping active episode names to reviewed [pickup, placement] frames or null for action-only supervision")
     parser.add_argument("--initialize-puzzle-trunk", type=Path,
                         help="Initialize the recurrent CNN from a compatible imitation checkpoint")
+    parser.add_argument("--initialize-policy-checkpoint", type=Path,
+                        help="Warm-start the complete policy from a compatible checkpoint; optimizer state is fresh")
+    parser.add_argument("--fixed-mouse-bin-config", type=Path,
+                        help="Reuse a reviewed MouseBins JSON config instead of fitting bins on this cohort")
     parser.add_argument("--gru-hidden-size", type=int, default=256)
     parser.add_argument("--sequence-length", type=int, default=8)
     parser.add_argument("--burn-in", type=int, default=4)
@@ -708,6 +713,10 @@ def main() -> None:
         parser.error("--puzzle-phase-labels requires --temporal-memory gru")
     if args.initialize_puzzle_trunk and (args.temporal_memory != "gru" or args.resume):
         parser.error("--initialize-puzzle-trunk requires a fresh GRU run")
+    if args.initialize_policy_checkpoint and (args.temporal_memory != "gru" or args.resume or args.initialize_puzzle_trunk):
+        parser.error("--initialize-policy-checkpoint requires a fresh GRU run and cannot be combined with resume or trunk initialization")
+    if args.fixed_mouse_bin_config and args.mouse_head != "binned":
+        parser.error("--fixed-mouse-bin-config requires --mouse-head binned")
     if args.gru_hidden_size < 1 or args.sequence_length < 1 or args.burn_in < 0:
         parser.error("Invalid recurrent dimensions")
     if args.temporal_memory == "gru" and (args.mouse_head != "binned" or args.sampling != "uniform" or args.start_sampling_boost != 1 or args.correction_sampling_fraction or args.correction_group_fraction):
@@ -849,7 +858,12 @@ def main() -> None:
         binary_class_weights, args.positive_action_weights,
     )
     mouse_labels = train_dataset.mouse_deltas() if args.mouse_head == "binned" else None
-    mouse_bins = MouseBins.fit(mouse_labels, args.mouse_bins) if mouse_labels is not None else None
+    fixed_mouse_bin_config = None
+    if args.fixed_mouse_bin_config:
+        fixed_mouse_bin_config = json.loads(args.fixed_mouse_bin_config.read_text())
+        mouse_bins = MouseBins(fixed_mouse_bin_config)
+    else:
+        mouse_bins = MouseBins.fit(mouse_labels, args.mouse_bins) if mouse_labels is not None else None
     mouse_bin_counts = None
     if mouse_bins is not None:
         dx_classes, dy_classes = mouse_bins.encode(torch.from_numpy(mouse_labels))
@@ -939,6 +953,29 @@ def main() -> None:
         (GatedBinnedImitationPolicy if args.feature_gate == "observation" else BinnedImitationPolicy)(*mouse_bins.class_counts()) if mouse_bins is not None
         else ImitationPolicy()
     ).to(device)
+    if args.initialize_policy_checkpoint:
+        source = load_checkpoint(args.initialize_policy_checkpoint, device="cpu")
+        source_config = source["config"]
+        expected_architecture = PUZZLE_PROGRESS_ARCHITECTURE if labels is not None else RECURRENT_ARCHITECTURE_VERSION
+        expected_memory = {
+            "type": "gru", "hidden_size": args.gru_hidden_size,
+            "feature_gate": args.feature_gate == "observation",
+            "sequence_length": args.sequence_length, "burn_in": args.burn_in,
+        }
+        if source_config.get("architecture") != expected_architecture:
+            raise ValueError("Initial policy architecture differs from this run")
+        if source_config.get("memory") != expected_memory:
+            raise ValueError("Initial policy recurrent configuration differs from this run")
+        if source_config.get("preprocessing") != PREPROCESSING_CONFIG:
+            raise ValueError("Initial policy preprocessing differs from this run")
+        source_bins = source_config.get("target_processing", {}).get("mouse_bins")
+        if mouse_bins is None or source_bins != mouse_bins.config:
+            raise ValueError("Initial policy mouse bins differ from the fixed run decoder")
+        if source_config.get("action_columns") != list(BINARY_ACTION_COLUMNS) + ["mouse_dx", "mouse_dy"]:
+            raise ValueError("Initial policy action contract differs from this run")
+        model.load_state_dict(source["model_state_dict"], strict=True)
+        # Both paired arms start from identical weights and the same augmentation RNG.
+        torch.manual_seed(args.seed)
     if args.initialize_puzzle_trunk:
         source = load_checkpoint(args.initialize_puzzle_trunk, device="cpu")
         if source["config"].get("preprocessing") != PREPROCESSING_CONFIG:
@@ -970,6 +1007,16 @@ def main() -> None:
     )
     if args.initialize_puzzle_trunk:
         config["training"]["initial_trunk_checkpoint"] = str(args.initialize_puzzle_trunk)
+    if args.initialize_policy_checkpoint:
+        config["training"]["initial_policy_checkpoint"] = str(args.initialize_policy_checkpoint)
+        config["training"]["initial_policy_checkpoint_sha256"] = hashlib.sha256(
+            args.initialize_policy_checkpoint.read_bytes()
+        ).hexdigest()
+    if args.fixed_mouse_bin_config:
+        config["training"]["fixed_mouse_bin_config"] = str(args.fixed_mouse_bin_config)
+        config["training"]["fixed_mouse_bin_config_sha256"] = hashlib.sha256(
+            args.fixed_mouse_bin_config.read_bytes()
+        ).hexdigest()
     if labels is not None:
         config["architecture"] = PUZZLE_PROGRESS_ARCHITECTURE
         config["puzzle_phase_labels"] = labels

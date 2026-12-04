@@ -1,0 +1,116 @@
+{
+  "schema": "shionn_puzzle_bc_recovery_membership_validation_v1",
+  "date": "2026-12-04",
+  "proposal": "docs/proposals/puzzle_bc_human_recovery_session02_train_proposal_20261202.json",
+  "proposal_id": "puzzle-bc-human-recovery-session02-train-2026-12-02-v1",
+  "approval": {
+    "reviewer": "user",
+    "approved_at": "2026-12-04",
+    "decision": "User authorized the proposed work with: \"you are clear to do whatever\" in direct response to the pending request for train-only approval of these four exact clips.",
+    "scope": "exact four clips, behavior-cloning train only"
+  },
+  "split": "data/splits/puzzle-bc-dev-2026-12-v6.json",
+  "split_id": "puzzle-bc-dev-2026-12-v6",
+  "parent_split": "data/splits/puzzle-bc-dev-2026-12-v5.json",
+  "parent_split_sha256": "54695996fed6d2f72259187f545cdcc39a942d6c4c0cd0662d1e9e243716ddd7",
+  "split_sha256": "341a077e11e2f5f3fc3472453e4f9c47ee5765e7e49a55e4988f896dffe9d578",
+  "phase_map": "data/annotations/puzzle_phase_boundaries_fullsplit_v6_split_aligned_20261204.json",
+  "phase_map_sha256": "94fc6b979d263c3323ce7996d18222513c3e58e1552c1bd11fe972b19309af5e",
+  "membership": {
+    "cache_group": "human_recovery_session02",
+    "episodes": 4,
+    "role": "train",
+    "raw_rows": 1725,
+    "validation_episodes": 5,
+    "evaluation_episodes": 0,
+    "training_approved": true,
+    "phase_targets": "null/action-only"
+  },
+  "excluded_uses": [
+    "validation",
+    "independent_evaluation",
+    "annotation_tuning",
+    "promotion",
+    "live_deployment",
+    "eval01",
+    "sealed_data"
+  ],
+  "per_episode": [
+    {
+      "episode_id": "episode_20261202_204555_310780",
+      "map": "shionn_cube_layout_dev01",
+      "source": "model_attempts/human_skill_campaign_v1/interaction_recovery_session02/shionn_cube_layout_dev01/goal_reached/episode_20261202_204555_310780",
+      "cache": "/mnt/extra/Project-SHIONN/puzzle_bc_dev_20261204_cycle/human_recovery_session02/episode_20261202_204555_310780",
+      "raw_rows": 386,
+      "use_ticks": 6,
+      "source_sha256": {
+        "metadata.json": "cf434d2dabdeecd4f5c72c9df45eb3fa31777cca70615ee8a6c225f96ab865b3",
+        "video.mp4": "5e7fec06335ecc6c0abac1c175d25e17be15aad927f132d34b84f0f6521b856e",
+        "actions.csv": "a68a360ccb96371f8b671746f828f48bb31824a2f53ab80ce23c824d2868fcc3"
+      },
+      "cache_sha256": {
+        ".npy": "27119d3c8f5be7cca6043d98ae40eff16a1003085e1b96ceac1e983363dcd289",
+        ".actions.npy": "04b39d9d1660c72be5ab4ac4f839448a57acd24f3b886681605290e014090422",
+        ".json": "65960c3a2b532254a22421fbf8664ee65c797c02ab24011ee0d3e01b9874dbbe"
+      }
+    },
+    {
+      "episode_id": "episode_20261202_204622_157145",
+      "map": "shionn_cube_layout_dev02",
+      "source": "model_attempts/human_skill_campaign_v1/interaction_recovery_session02/shionn_cube_layout_dev02/goal_reached/episode_20261202_204622_157145",
+      "cache": "/mnt/extra/Project-SHIONN/puzzle_bc_dev_20261204_cycle/human_recovery_session02/episode_20261202_204622_157145",
+      "raw_rows": 443,
+      "use_ticks": 12,
+      "source_sha256": {
+        "metadata.json": "d121d6d70ddbfc8a68670aeb5d39ab6903f720e05751f16912014df52ad9ebf9",
+        "video.mp4": "ab6ffc21006f2021d219c0476c34fb156d9bfca940ec709ba39b316e48c80193",
+        "actions.csv": "3fd0cf2a637c05207b8a18bd55e1552882a21c7d08666abd697a4f6576552e33"
+      },
+      "cache_sha256": {
+        ".npy": "3fe867a4b13766fbc06b5cd08e7acf04a5ec14a806d3eea4020aa715b6ed1aa1",
+        ".actions.npy": "070024c5664db2afc9c8c4cb4ccf5c83e0d1d0bffe67d2f767ec7b9b1ffff61d",
+        ".json": "951104bd24b728f92b6caa4192fbdb77bb36ff3307b904faf8300a06b3986138"
+      }
+    },
+    {
+      "episode_id": "episode_20261202_204651_520286",
+      "map": "shionn_cube_layout_dev03",
+      "source": "model_attempts/human_skill_campaign_v1/interaction_recovery_session02/shionn_cube_layout_dev03/goal_reached/episode_20261202_204651_520286",
+      "cache": "/mnt/extra/Project-SHIONN/puzzle_bc_dev_20261204_cycle/human_recovery_session02/episode_20261202_204651_520286",
+      "raw_rows": 380,
+      "use_ticks": 12,
+      "source_sha256": {
+        "metadata.json": "dadad794ec7bb7b1aabeffe173057d3e9b161423dca3e6b5559cb3fbab17da88",
+        "video.mp4": "468bc27e271c4b8d4fc71d8df15908ca3ce90169e06508b88dab862239d101b8",
+        "actions.csv": "4684a7277307fb033909ff484c1a204729cd87a00d6d61b7812f967fc70361dd"
+      },
+      "cache_sha256": {
+        ".npy": "9e1ee616656c17a669a1c2df994a11f236e161a86fb0db34023c628ec2fce8ab",
+        ".actions.npy": "4a4efeddd2b09b861dac64fddc7a675993dcb748062fa541ac3513f35b764ecf",
+        ".json": "c8484438ecac61584736db9d28f01681b3c854a013d1dbd79f4ddcab519b765b"
+      }
+    },
+    {
+      "episode_id": "episode_20261202_204718_180698",
+      "map": "shionn_cube_layout_dev04",
+      "source": "model_attempts/human_skill_campaign_v1/interaction_recovery_session02/shionn_cube_layout_dev04/goal_reached/episode_20261202_204718_180698",
+      "cache": "/mnt/extra/Project-SHIONN/puzzle_bc_dev_20261204_cycle/human_recovery_session02/episode_20261202_204718_180698",
+      "raw_rows": 516,
+      "use_ticks": 11,
+      "source_sha256": {
+        "metadata.json": "c19259be6823e0471758340a1bb9b5057cbc06c931bb54f96ad95e4de666ecc6",
+        "video.mp4": "231c569059c1b12877dd8fa19f4448d8ea2b859c4f9cec66d40e2b2ce115658c",
+        "actions.csv": "f45be2ecd4a976aa101b50e60a98a0bb60daa63bea2b6db560c8dfefb3bfe80f"
+      },
+      "cache_sha256": {
+        ".npy": "c8a593739e55152af7c82aaca3322c12d83e524691a835682bd2101868a41307",
+        ".actions.npy": "263b3ea414d467c7e439a9a3a9cb25c76f6064e3895e7c0caa532f02828a3a52",
+        ".json": "70f181821f72486a18fc53802fee6cf5ea4b633393057502e01e76cd17e17c7f"
+      }
+    }
+  ],
+  "invalid_exclusion": {
+    "episode_id": "episode_20261202_204505_187729",
+    "reason": "FFmpeg failed to finalize video (exit 255); excluded and not cached"
+  }
+}

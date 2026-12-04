@@ -1,17 +1,18 @@
 # Next actions
 
-Updated 2026-12-02 under the approved data-first development plan. This is the
+Updated 2026-12-04 under the revised per-chamber data-first development plan. This is the
 single active queue; older investigation notes remain evidence, not competing
-priorities. One user-approved exploratory learned-policy attempt was completed;
-its scope and cleanup are recorded in the linked result. Any further live run
-requires separate authorization.
+priorities. The v4/v6 training cycle and fixed-decoder comparison are complete.
+Two authorized v6 live attempts stopped at guarded mouse preflight with
+inconsistent yaw; both verified menu cleanup and neither issued policy actions.
+Do not bypass preflight or retry until the mouse-to-camera path is reliable.
 
 ## Current workstreams
 
 | Priority | Workstream | State | Next deliverable | Dependency / gate |
 |---:|---|---|---|---|
-| 1 | Human data campaign | Assignment A session01 remains train-only; session02 remains validation-only. Assignment B yielded 12 valid runs (3,061 aligned rows) across four known layouts. Eight exact approach/pickup and carry/place clips are approved train-only and registered in v5. The four Assignment B recovery-intent clips were reviewed as ordinary manipulation only; see the [classification](reviews/puzzle_bc_assignment_b_recovery_review_20261202.json). The new Assignment B.2 sitting produced four valid recovery candidates (1,725 aligned rows), visually reviewed and hash-pinned in the [session02 proposal](proposals/puzzle_bc_human_recovery_session02_train_proposal_20261202.json). One additional dev01 capture is invalid and excluded. | Obtain the user's exact-hash approval for the four B.2 clips for train-only behavior cloning. If approved, add them as one session-grouped cache group in immutable v6. | No training membership is granted by the recorder focus tag. Preserve all captures; keep all new clips out of validation, independent evaluation, promotion, deployment, `eval01`, and sealed data. One cleanup record did not verify menu return on dev02; input release and device detach succeeded, and the final dev04 cleanup verified menu return. |
-| 2 | Learned manipulation | Current approved split v5 contains 37 train, five validation, and zero evaluation episodes. The approved Assignment B group adds 1,655 usable rows after the standard idle trim, including 39 positive `use` ticks in 16 spans. The v5-aligned phase map preserves reviewed v4 boundaries and assigns null phase targets to all eight new skill clips. Exact membership is recorded in [the approval report](reviews/puzzle_bc_assignment_b_membership_20261202.json). A [train-only v4/v5 profile](reviews/puzzle_bc_v4_v5_training_cohort_coverage_20261202.json) confirms 211 additional GRU chunks, 165 more left-strafe ticks, 115 more right-strafe ticks, and 39 more use ticks; these are action labels, not learned gains. No model was trained. A fresh fixed-checkpoint replay on untouched session02 scores 0.8925 ROC-AUC / 0.1201 AP; positive-score median 0.208 (max 0.344), negative median 0.064 (max 0.440). At the unchanged 0.5 decoder it predicts 0/19 ticks and 0/8 action spans (event precision undefined, recall 0). Raw Brier/ECE are 0.0282/0.0622; a fixed inverse-class-weight diagnostic gives 0.0228/0.0089 but is not selected or deployed. These are action-label metrics, not semantic interaction or gameplay success. Full score, calibration and timing audit: [report](reviews/puzzle_bc_v2_interaction_score_audit_20261202.json). | After the four B.2 episodes receive exact train-only approval, create immutable v6 and extend the phase map with action-only null entries. Run the paired controlled comparison: same existing CNN/GRU architecture, initialization, seed, optimizer, decoder and v4 validation; v4 training cohort as baseline versus v6 expanded cohort. Report per-frame score distributions, unchanged-decoder tick and event-level precision/recall, calibration, timing, and per-episode behavior. | Do not tune a threshold or select a checkpoint on sealed independent data. Keep session02 as development validation. No training until B.2 membership is approved; do not wait for full provisional quotas after this focused batch. Prepare a bounded learned gameplay diagnostic after offline scoring and request any gameplay authorization required by the current scope. |
+| 1 | Human data campaign | Assignment A session01 remains train-only; session02 remains development validation. Assignment B has 12 valid clips. Eight approach/pickup and carry/place clips are train-only in v5; its other four are useful ordinary manipulation but not recovery. Assignment B.2 yielded four corrective-recovery clips, approved train-only in immutable v6. | Use the v6 validation misses to assign diverse pickup and placement examples across the per-chamber curriculum; prioritize behavior coverage over filling counts mechanically. | Initial target is 30 per chamber: 10 complete and 5 in each of approach/pickup, carry/place, recovery, exploration/reacquisition. Expand toward 60 only if learning evidence supports it. Keep failures and vary routes, visibility, sessions, and verified starts; registered cube-layout starts remain unvalidated. |
+| 2 | Learned manipulation | The paired v4/v6 cycle is complete: same v2 initialization, seed, optimizer/schedule, fixed mouse bins, unchanged 0.5 decoder, and the same five v4 validation episodes. V6 adds eight approved skill and four approved recovery clips (41 vs 29 train episodes; 16,732 vs 13,572 usable action rows). V6 improves aggregate validation loss, `use` loss, ranking, Brier/ECE, and fixed-threshold action hits; it catches 2/10 recorded spans with one false positive and 8/10 spans remain missed. | Resolve the guarded input preflight issue, then run one bounded v6 neural-policy diagnostic on the existing pilot. Keep teacher actions out. After live evaluation, collect examples for the dominant validated failure and update the learning curve. | Two live attempts stopped before policy control: -40 mouse pulses yielded +92.71° then 0.00° on retry, outside the 0.25°–20° preflight band. Both cleaned up to menu. Root cause is unknown; do not bypass or repeat preflight. Do not tune threshold or select checkpoints on sealed data. Full evidence: [`puzzle_bc_v4_v6_training_cycle_20261204.json`](reviews/puzzle_bc_v4_v6_training_cycle_20261204.json). |
 | 3 | Button detector feasibility | The approved 150-frame roles remain 11 train / 4 evaluation clips across 5 / 2 session groups. Visibility triage retains visible, partial, absent-from-view, and uncertain cases; 39 visible centers now have source-pixel coordinates reviewed at native video resolution. The v2 180-step feasibility fit is complete. | Retain the checkpoint as research-only. Do not repeat or tune on these same two evaluation groups. Any new detector comparison needs more diverse sessions and annotation independent of red-component localization. | v2 heatmap: 7/7 visible detected, 3/7 within 16 px at 640×360 input scale, 1/15 absent false positives, median 2D center error 24.91 px. The v1 checkpoint got 3/7 within 16 px and 0/15 false positives on the same labels (median 23.51 px). Color baseline: 4/7 detected, all four within 16 px, 0/15 false positives, median 2D error 1.205 px. The annotation aid used red appearance, so comparison is partly biased; neither result supports integration or generalization. |
 | 4 | Environmental awareness | Memory-aware button reacquisition has one replicated fixed-start success; cube reacquisition and placement remain unverified. The heatmap feasibility result is available. | Prioritize diverse search/reacquisition clips and test cube reacquisition on a fresh start when the environment is available; avoid repeating button threshold or heatmap fits on the same small holdout. | Requires new session/configuration coverage; fixed-start evidence does not establish reusable exploration. |
 | 5 | Chamber and start diversity | Four development layouts have one Nov. 28 full human solve each. `eval01` remains reserved. A targeted search of the checkout and `/mnt/extra/Project-SHIONN/local_storage/model_attempts` found no `human_named_start_validation_v1` episode; only the automated v17 approach artifact is present. | Obtain the location of the user-reported human recording and review its hashes, frame/action integrity, start provenance, and cleanup before assigning any membership role. Do not request a replacement recording. | Requires the supplied artifact path if it is outside the searched roots. The named-start pose is BSP-pinned and repeatedly restored, but interaction clearance is not established by the automated approach. |
@@ -19,20 +20,18 @@ requires separate authorization.
 
 ## Collection batch and next human session
 
-The assignments and tested recorder semantics are in
+The per-chamber curriculum, assignments, and tested recorder semantics are in
 [`DATA_REQUIREMENTS_AND_COLLECTION_PLAN.md`](DATA_REQUIREMENTS_AND_COLLECTION_PLAN.md).
-Provisional targets are 8 additional full solves; about 30 approach/pickup,
-30 carry/place, 10–15 interaction/recovery, and 15–20 search/reacquisition skill
-clips; and 6–10 independent validation demonstrations. These are adjustable
-targets, not permission to reuse evaluation data for training. Assignment A
-sessions 1 and 2 are complete. Assignment B's 12 clips are integrity-valid; its
-eight approach/pickup and carry/place examples are approved train-only in v5.
-The four Assignment B.2 recovery clips are now visually reviewed, structurally
-validated, and proposed for train-only membership in the linked session02
-proposal. Await exact-hash approval before caching them or training. Assignment
-C remains a sealed two-session validation collection to run only after
-checkpoint, decoding, and scoring are frozen. Human skill recording remains
-separate from button-detector membership.
+Targets are provisional: 30 training episodes per development chamber at first,
+with a justified option to expand to 60. Train near 5, 10, 20, and 30 episodes
+per chamber rather than waiting for the full campaign. The completed v4/v6
+comparison shows fixed-threshold `use` recall remains low; prepare the next
+human batch after a live diagnostic can proceed and its failure stage is
+observed. The four Assignment B.2 recovery clips
+are now approved train-only and recorded in immutable v6. Preserve Assignment
+A session02 as development validation. Assignment C remains a sealed
+session-independent evaluation set; never route it through training, annotation
+tuning, or checkpoint selection.
 
 ## Experiment limits and reporting
 

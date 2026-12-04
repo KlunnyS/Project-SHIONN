@@ -22,28 +22,146 @@ outside the demonstration and policy score. Record cleanup status separately
 from the gameplay outcome; attempt the menu return after success, failure,
 timeout, exception and interruption.
 
-## Approved data-first campaign and recording assignments (2026-11-30)
+## Approved data-first campaign and recording assignments (revised 2026-12-04)
 
-The human approved an initial expanded campaign. Targets are provisional and
-should be revised from actual per-action coverage, held-out learning curves,
-and review/recording time. Complete demonstrations teach capability ordering;
-targeted clips teach decisions with their preceding temporal context. The
-`collection_focus` field records only the human's intended focus and must never
-be treated as a per-frame action or phase label. The current cache loader accepts short episode files without a full-solve
-requirement; it constructs four-frame observation stacks within each episode,
-and recurrent training builds eight-step sequences with four-step burn-in while
-padding at episode edges. Thus no loader change is needed for bounded skill
-clips. The recorder tag adds no frame-level skill boundaries; event/phase
-annotations are still required for event-based scoring and selection.
+Plan for an initial **30 diverse training episodes per development chamber**,
+with a possible expansion to 60 only when learning curves or uncovered
+behaviors justify it. The provisional per-chamber mix is 10 complete solutions
+and five episodes for each targeted category: approach/pickup, carry/placement,
+recovery, and exploration/reacquisition. These are coverage targets, not gates
+that delay training. Train and evaluate progressively at roughly 5, 10, 20,
+and 30 training episodes per chamber; begin each bounded cycle with the data
+already approved and available, then update collection priorities from the
+measured weaknesses.
 
-| Batch | Initial target | Map/start and behavior | Acceptance | Effort / use |
-|---|---:|---|---|---|
-| Complete demonstrations | 8 total | Two sessions, each with one successful solve on `shionn_cube_layout_dev01` through `dev04`; standard starts for the first batch. Record approach, pickup, carry, place, wait for sustained button activation, and exit. Keep failed attempts. | Goal event and video/action counts align; contiguous camera frames; all interactions and corrective attempts visible; cleanup returns to menu. Preserve session UUIDs; split by session/configuration. | About 30–60 minutes total across both sessions. Core recurrent coordination data. |
-| Approach and pickup | About 30 clips | About 7–8 per development layout. Include cube left/right, near/far, turn-before-move, approach stopping, pickup attempt, and pickup failure/correction. | Preserve 5–10 seconds of preceding observation/action context; include positive and negative attempts; review frame/action alignment and phase boundaries. | About 30–45 minutes. Trains initial movement and interaction decisions. |
-| Carry and placement | About 30 clips | About 7–8 per layout. Vary carry angle, pad bearing, release timing, cube occlusion, stable placement and natural realignment after a missed seat. | Keep pickup and carried context where possible; mark activation/release event boundaries from video plus independent event logs. Do not infer placement from a single red cue. | About 35–50 minutes. Trains carrying, release, and corrective action. |
-| Interaction/recovery | 10–15 clips | Across layouts; include missed pickup, failed seat, premature release/press, loss of target, and recovery. Do not deliberately create unsafe drops. | Retain failure and recovery in one continuous clip; annotate the failure onset and correction separately. | About 15–25 minutes. Corrective learning and failure-state coverage. |
-| Search/reacquisition | 15–20 clips | Across layouts. Start with object visible, deliberately look away/turn it out of view, then search and reacquire; cover both turn directions and different last-seen bearings. Truly unseen-at-spawn needs a verified new start and is a later extension. | Continuous temporal history, clear last-visible and reacquisition frames, include unsuccessful searches. | About 20–30 minutes. Environmental awareness and memory. |
-| Independent session evaluation | 6–10 complete demonstrations | Two new physical sessions, one complete solve on each `dev01`–`dev04` per session. Keep both sessions sealed from fitting, annotation tuning, and checkpoint/threshold selection. These are independent sessions on known map configurations, not unseen-configuration generalization; the reported named-start capture can later provide a separate configuration evaluation if located and reviewed. | Hash-pinned source, synchronized ordered frames/actions, puzzle-event cues where emitted, goal/failure outcomes, and cleanup evidence. Preserve failed attempts. Register only as evaluation after capture review; never pass to training caches. | About 60–120 minutes across two sittings. Frozen offline evaluation on unseen human sessions; not a substitute for live learned-agent evaluation. |
+| Per-chamber category | Initial target | Required variation and use |
+|---|---:|---|
+| Complete solutions | 10 | Record approach through exit, including waits and failed attempts. Vary routes, object/button geometry, and session; teaches capability order. |
+| Approach/pickup | 5 | Cube bearing, distance, visibility, camera turn before movement, pickup timing, and missed pickup correction. |
+| Carry/placement | 5 | Carry angle, pad bearing, occlusion, release timing, failed seat followed by realignment, and verified activation. |
+| Recovery | 5 | Keep a genuine failure and changed corrective action in one continuous episode; include pickup and placement recovery. No unsafe deliberate drops. |
+| Exploration/reacquisition | 5 | Preserve last-seen context; turn/scan, lose sight, search, reacquire, or record a failed search. Vary turn direction and visible/partial/absent conditions. |
+
+The 60-episode extension is a decision, not a standing quota. Consider it only
+after a controlled train/validation cycle shows persistent undercoverage or
+overfitting that additional diverse examples could address. Prioritize new
+recovery behavior and environmental diversity over near-duplicate successful
+runs. Maintain separate complete-solution and targeted-skill cohorts, preserve
+5–10 seconds of temporal context around targeted decisions, and never treat
+`collection_focus` as a frame label.
+
+### Progressive training checkpoints
+
+| Approximate approved training episodes per chamber | Intended decision |
+|---:|---|
+| 5 | Fit the first recurrent baseline as soon as a small varied cohort is approved; find the dominant action and perception failures. |
+| 10 | Add examples targeted at those failures; compare against the same development validation and run a bounded learned diagnostic when authorized. |
+| 20 | Expand routes, starts, recovery, and object visibility where learning curves and gameplay failures show gaps. |
+| 30 | Assess the planned initial coverage target. Expand toward 60 only if the evidence identifies a specific remaining data limitation. |
+
+Do not wait for a row of this table to be completely filled if the available
+approved cohort can answer a bounded learning question. Keep independent
+validation and sealed evaluation data outside training, annotation-driven
+tuning, and threshold/checkpoint selection.
+
+For every cycle, retain the per-epoch `metrics.jsonl`, compare training and
+the same development-validation curve, and inspect action-specific results for
+pickup/place timing as well as overall loss. Attribute repeated misses to
+their relevant per-chamber behavior coverage before assigning the next clips.
+Expand only the categories and starts that the learning curve plus held-out
+review show are limiting; do not infer progress from episode count alone.
+
+### Diversity and assignment gates
+
+Spread episodes across multiple physical recording sessions. Within each
+chamber, vary the starting position and camera orientation, route, cube and
+button visibility, distance/bearing, and interaction outcome. Record map/BSP
+hash, named start ID, session ID, and capture settings when available. The
+current `record_dataset.py` can restore only registered starts; the current
+registry does not contain a validated start for the four cube-layout chambers.
+Do not claim varied initial poses from the existing default-spawn clips. A
+separate setup task must validate safe, reproducible BSP-pinned starts and
+camera headings before those are used. Until then, vary routes and viewpoints
+after capture begins and label this limitation explicitly.
+
+The active target is per chamber, not a global count across all four maps.
+Before each recording sitting, inspect per-chamber counts by category and
+select the rarest useful behavior. Keep failures for diagnosis; propose
+train-only membership only after hash, frame/action alignment, behavior, and
+session/configuration review. Split whole sessions and configurations where
+possible. All episode counts remain provisional and should follow learning
+curves, behavior coverage, and human effort.
+
+### Actionable next human recording batch
+
+After the current v4/v6 comparison identifies its largest behavioral gaps,
+prepare a grouped batch of up to five additional episodes per chamber: one
+complete solve and one targeted episode from each skill category. Replace
+redundant categories with the observed deficit; do not record five if fewer
+would supply new coverage. This advances chambers near the current 5–6
+training-episode range toward the approximately 10-episode checkpoint. Plan
+about 90–140 minutes for all four chambers in one sitting, or split it into two
+sessions when setup or fatigue makes that preferable. Use a new session ID for
+each physical sitting and keep every per-map invocation in that sitting on the
+same ID.
+
+For complete-solution episodes, use one command per map so failed attempts on
+one map cannot consume the next map's quota. This command shape was validated
+offline with `parse_args()` and `validate_args()`; it does not start Portal 2:
+
+```bash
+.venv/bin/python record_dataset.py \
+  --map shionn_cube_layout_dev01 --episodes 1 --max-attempts 3 \
+  --duration 180 --ordered-camera-frames --log-puzzle-progress \
+  --collection-session-id human-curriculum-devtrain-s03 \
+  --episodes-root model_attempts/human_curriculum/session03/complete
+```
+
+Repeat with `dev02`–`dev04`, changing `--map` and using the same output
+category and session ID. For one focused skill episode on one map, use:
+
+```bash
+.venv/bin/python record_dataset.py \
+  --map shionn_cube_layout_dev01 --episodes 0 --max-attempts 1 \
+  --duration 120 --ordered-camera-frames --log-puzzle-progress \
+  --skill-focus interaction_recovery \
+  --collection-session-id human-curriculum-devtrain-s03 \
+  --episodes-root model_attempts/human_curriculum/session03/interaction_recovery
+```
+
+Repeat for all four maps and select `approach_pickup`, `carry_place`,
+`interaction_recovery`, or `search_reacquisition` according to the reviewed
+gap. Current tested bounds are 60 seconds for approach/pickup, 90 for
+carry/place, and 120 for recovery; choose 60–120 seconds for search from the
+specific behavior. In focused mode press `K` only after the target attempt and
+its corrective behavior (if any) have been recorded; `K` means the media
+segment was finalized, not that it succeeded. These commands do not vary the
+initial pose: do not use `--registered-start` until a validated cube-layout
+start is available. If commands are run in separate physical sittings, use a
+new session ID for each sitting.
+
+**Acceptance:** video frames and action rows match; camera frames and IDs are
+ordered; hashes and session/map/start provenance are retained; target behavior
+is visible in preceding context; failure and corrective behavior are both
+present for recovery; object last-seen/search/reacquisition state is visible
+for exploration; and cleanup releases input, finalizes artifacts, and verifies
+main-menu return. Retain invalid captures as excluded artifacts. After review,
+propose exact hash-pinned membership before caching/fitting; do not add these
+episodes to validation or sealed evaluation. Expected dependency: the paired
+v4/v6 offline result and a verified cube-layout named-start setup for claims
+about varied initial positions/headings.
+
+### Recorder semantics
+
+`--episodes N` means N goal-reached episodes **per map**. Failures retry the
+same map, while `--max-attempts N` caps total finalized attempts. With
+`--skill-focus`, `K` finalizes the bounded segment as
+`skill_segment_complete`; this checks capture integrity only. Retain all
+attempts, review behavior and alignment, and obtain explicit membership approval
+before fitting. The cache loader uses four-frame observation stacks and the
+recurrent policy uses eight-step sequences with four-step burn-in, so short
+clips need no new loader behavior. Phase labels still require separate visual
+review; engine events are only candidate frame cues.
 
 ### Recorder command semantics verified from the CLI and implementation
 
@@ -341,13 +459,17 @@ status are in [`puzzle_bc_dataset_statistics_20261201.json`](reviews/puzzle_bc_d
 
 #### Assignment B.2 — interaction-recovery correction clips (4 clips)
 
-**Status (2026-12-02): recorded, reviewed, and proposed for train-only approval.**
+**Status (2026-12-04): recorded, reviewed, approved train-only, cached, and added to immutable v6.**
 The batch contains one clip each on `dev01`–`dev04` from physical session
 `interaction-recovery-20261202-s02`. The review found visible missed-pickup
 corrections on `dev01` and `dev02`, and missed-seating corrections on `dev03`
 and `dev04`. The exact hashes and event-frame brackets are in
 [`puzzle_bc_human_recovery_session02_train_proposal_20261202.json`](proposals/puzzle_bc_human_recovery_session02_train_proposal_20261202.json).
-No training membership is granted until the user approves that exact proposal.
+The user approved this exact-hash proposal for behavior-cloning training only
+on 2026-12-04. Membership and cache fingerprints are recorded in
+[`puzzle_bc_human_recovery_membership_20261204.json`](reviews/puzzle_bc_human_recovery_membership_20261204.json).
+The original v5 split remains unchanged; v6 adds the four clips to train and
+leaves the five development-validation episodes untouched.
 
 An earlier dev01 attempt, `episode_20261202_204505_187729`, is excluded: FFmpeg
 failed to finalize the video (exit 255). Preserve it under `invalid/` for
@@ -359,9 +481,10 @@ attempts. Menu return was verified on three; dev02 did not receive a Source
 disconnect acknowledgement before timeout. The final dev04 cleanup separately
 verified return to the menu.
 
-For future batches, target missed pickups on `dev01` and `dev02`, then missed
-seating on `dev03` and `dev04`. If a planned miss is not safe or clear, record
-a naturally occurring failure instead.
+Future recovery batches should use the examples below as acceptance criteria.
+Target missed pickups and failed seating across different layouts, but record
+a naturally occurring failure if a planned miss would be unsafe or visually
+ambiguous.
 
 **What counts as a recovery example:** show the initial attempt and enough
 context to see why it failed, then show a changed corrective action and the

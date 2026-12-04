@@ -1,0 +1,593 @@
+{
+  "schema": "shionn_puzzle_bc_paired_cycle_review_v1",
+  "experiment_id": "puzzle-bc-v4-v6-fixed-use-decoder-2026-12-04",
+  "date": "2026-12-04",
+  "cohorts": {
+    "v4": {
+      "split": "data/splits/puzzle-bc-dev-2026-12-v4.json",
+      "train_episodes": 29,
+      "validation_episodes": 5,
+      "usable_train_action_rows": 13572
+    },
+    "v6": {
+      "split": "data/splits/puzzle-bc-dev-2026-12-v6.json",
+      "train_episodes": 41,
+      "validation_episodes": 5,
+      "evaluation_episodes": 0,
+      "usable_train_action_rows": 16732,
+      "additional_groups": [
+        "human_skill_batch_session01 (8 approved episodes)",
+        "human_recovery_session02 (4 approved episodes)"
+      ]
+    }
+  },
+  "paired_recipe": {
+    "architecture": "same frozen CNN/GRU puzzle-progress policy; 4-frame 320x180 RGB stack, GRU sequence length 8 / burn-in 4",
+    "initial_checkpoint": "/mnt/extra/Project-SHIONN/local_storage/model_attempts/puzzle_phase_useweight_20261129/progress/checkpoints/best.pt",
+    "initial_checkpoint_sha256": "0b3cfe0ca9eb35e16994a59553919aa62479ea5dae12a2bfc8fba60422f1ab9b",
+    "seed": 20261204,
+    "fresh_optimizer": "AdamW; same optimizer settings and plateau scheduler; early-stop patience 2",
+    "fixed_mouse_decoder_sha256": "32d0257862fb42ba62a5b8a65c241b7d492da62f4bcb4636fe9d35c446cfe6eb",
+    "positive_use_loss_weight": 5.0,
+    "binary_action_decoder_threshold": 0.5,
+    "threshold_tuned": false,
+    "validation_episode_ids_identical": true,
+    "evaluation_or_sealed_data_loaded": false,
+    "caveat": "The v6 arm trained for more epochs because both arms used the same early-stopping procedure; training duration differs as a consequence of observed validation curves."
+  },
+  "validation": {
+    "manifest": "data/splits/puzzle-bc-dev-2026-12-v6.json",
+    "manifest_sha256": "341a077e11e2f5f3fc3472453e4f9c47ee5765e7e49a55e4988f896dffe9d578",
+    "validation_episode_ids": [
+      "cube_full.early_floor.Js4HWF",
+      "episode_20261201_200952_034825",
+      "episode_20261201_201009_187074",
+      "episode_20261201_201024_368801",
+      "episode_20261201_201038_876663"
+    ],
+    "scoring_artifact": "/mnt/extra/Project-SHIONN/puzzle_bc_dev_20261204_cycle/interaction_comparison_v4_v6.json",
+    "scoring_artifact_sha256": "c71dfb8240598836b238b21939f90128ccd781802163e0e2d977aceea7668f4a",
+    "scorer": "scripts/analysis/compare_puzzle_bc_interactions.py",
+    "scorer_sha256": "89930b3dfaacdc5296dd49f2eabb6fe7918f108c928429e51ec731413de5b753",
+    "fixed_decoder_threshold": 0.5,
+    "threshold_search_performed": false,
+    "label_semantics": "`use` labels and contiguous spans are recorded action ticks, not semantic pickup/placement events. Span overlap and onset offsets are action-label proxies."
+  },
+  "arms": {
+    "v4": {
+      "checkpoint": "/mnt/extra/Project-SHIONN/puzzle_bc_dev_20261204_cycle/v4/checkpoints/best.pt",
+      "checkpoint_sha256": "f623b8be7ef130d7d864a6122cee230aac773f061b5f16a767e0a0a3efb7b1d4",
+      "training": {
+        "epochs_completed": 7,
+        "best_epoch": 5,
+        "best_validation_loss": 2.9181270446635867,
+        "best_validation_use_loss": 0.13461689746468275,
+        "final_validation_loss": 2.9571837311408364,
+        "final_validation_use_loss": 0.13712931192898903,
+        "optimizer_steps": 1498,
+        "elapsed_wall_minutes": 16.08
+      },
+      "aggregate": {
+        "usable_frames": 1483,
+        "positive_use_ticks": 21,
+        "predicted_use_ticks_at_0_5": 0,
+        "tick_true_positive": 0,
+        "tick_false_positive": 0,
+        "tick_false_negative": 21,
+        "tick_precision": null,
+        "tick_recall": 0.0,
+        "true_action_spans": 10,
+        "predicted_action_spans_at_0_5": 0,
+        "matched_action_spans": 0,
+        "action_span_precision": null,
+        "action_span_recall": 0.0,
+        "matched_span_onset_offsets_frames": [],
+        "roc_auc": 0.9735522115823073,
+        "average_precision": 0.30477510431844285,
+        "positive_tick_prevalence": 0.014160485502360081,
+        "brier_score": 0.012650864904799147,
+        "ece_fixed_10_bins": 0.032241454110584454,
+        "positive_score_quantiles": {
+          "0.0": 0.06953305006027222,
+          "0.25": 0.17210789024829865,
+          "0.5": 0.23395657539367676,
+          "0.75": 0.2910374701023102,
+          "0.9": 0.4111190736293793,
+          "0.95": 0.42855748534202576,
+          "0.99": 0.4582235038280487,
+          "1.0": 0.46564000844955444
+        },
+        "negative_score_quantiles": {
+          "0.0": 0.00390934944152832,
+          "0.25": 0.019895158242434263,
+          "0.5": 0.02551702968776226,
+          "0.75": 0.0414796182885766,
+          "0.9": 0.07675198242068292,
+          "0.95": 0.1264868251979351,
+          "0.99": 0.2913800892233856,
+          "1.0": 0.46356892585754395
+        }
+      },
+      "episodes": {
+        "cube_full.early_floor.Js4HWF": {
+          "map": "shionn_cube_button_v1",
+          "usable_frames": 707,
+          "positive_use_ticks": 2,
+          "predicted_use_ticks_at_0_5": 0,
+          "truth_action_spans": 2,
+          "predicted_action_spans_at_0_5": 0,
+          "matched_action_spans": 0,
+          "matched_span_onset_offsets_frames": [],
+          "roc_auc": 0.9851063829787234,
+          "average_precision": 0.5434782608695652,
+          "brier_score": 0.0033898648325018173,
+          "ece_fixed_10_bins": 0.027007426901903567,
+          "positive_score_quantiles": {
+            "0.0": 0.06953305006027222,
+            "0.25": 0.16855978965759277,
+            "0.5": 0.26758652925491333,
+            "0.75": 0.3666132688522339,
+            "0.9": 0.4260293126106262,
+            "0.95": 0.4458346605300903,
+            "0.99": 0.46167893886566164,
+            "1.0": 0.46564000844955444
+          },
+          "negative_score_quantiles": {
+            "0.0": 0.007431654259562492,
+            "0.25": 0.019186027348041534,
+            "0.5": 0.023208530619740486,
+            "0.75": 0.030315594747662544,
+            "0.9": 0.04677329584956169,
+            "0.95": 0.058251107484102234,
+            "0.99": 0.09181320369243634,
+            "1.0": 0.46356892585754395
+          }
+        },
+        "episode_20261201_200952_034825": {
+          "map": "shionn_cube_layout_dev01",
+          "usable_frames": 205,
+          "positive_use_ticks": 4,
+          "predicted_use_ticks_at_0_5": 0,
+          "truth_action_spans": 2,
+          "predicted_action_spans_at_0_5": 0,
+          "matched_action_spans": 0,
+          "matched_span_onset_offsets_frames": [],
+          "roc_auc": 0.9875621890547264,
+          "average_precision": 0.5277777777777777,
+          "brier_score": 0.01633862661318049,
+          "ece_fixed_10_bins": 0.05036993827670813,
+          "positive_score_quantiles": {
+            "0.0": 0.2721339166164398,
+            "0.25": 0.2863115817308426,
+            "0.5": 0.3510782718658447,
+            "0.75": 0.4154786765575409,
+            "0.9": 0.4233259618282318,
+            "0.95": 0.4259417235851288,
+            "0.99": 0.42803433299064636,
+            "1.0": 0.42855748534202576
+          },
+          "negative_score_quantiles": {
+            "0.0": 0.013883905485272408,
+            "0.25": 0.023617930710315704,
+            "0.5": 0.04000212252140045,
+            "0.75": 0.07142201066017151,
+            "0.9": 0.11374551057815552,
+            "0.95": 0.18972885608673096,
+            "0.99": 0.35197457671165466,
+            "1.0": 0.45217111706733704
+          }
+        },
+        "episode_20261201_201009_187074": {
+          "map": "shionn_cube_layout_dev02",
+          "usable_frames": 183,
+          "positive_use_ticks": 5,
+          "predicted_use_ticks_at_0_5": 0,
+          "truth_action_spans": 2,
+          "predicted_action_spans_at_0_5": 0,
+          "matched_action_spans": 0,
+          "matched_span_onset_offsets_frames": [],
+          "roc_auc": 0.9426966292134832,
+          "average_precision": 0.21698412698412697,
+          "brier_score": 0.024434840294122843,
+          "ece_fixed_10_bins": 0.034814814222681394,
+          "positive_score_quantiles": {
+            "0.0": 0.13078905642032623,
+            "0.25": 0.17210789024829865,
+            "0.5": 0.19112297892570496,
+            "0.75": 0.21269069612026215,
+            "0.9": 0.2260868102312088,
+            "0.95": 0.23055218160152435,
+            "0.99": 0.2341244786977768,
+            "1.0": 0.2350175529718399
+          },
+          "negative_score_quantiles": {
+            "0.0": 0.012361258268356323,
+            "0.25": 0.02403907710686326,
+            "0.5": 0.0308894207701087,
+            "0.75": 0.05838269181549549,
+            "0.9": 0.12507067918777467,
+            "0.95": 0.19134737327694898,
+            "0.99": 0.28921554893255225,
+            "1.0": 0.3012794256210327
+          }
+        },
+        "episode_20261201_201024_368801": {
+          "map": "shionn_cube_layout_dev03",
+          "usable_frames": 167,
+          "positive_use_ticks": 5,
+          "predicted_use_ticks_at_0_5": 0,
+          "truth_action_spans": 2,
+          "predicted_action_spans_at_0_5": 0,
+          "matched_action_spans": 0,
+          "matched_span_onset_offsets_frames": [],
+          "roc_auc": 0.9753086419753086,
+          "average_precision": 0.5375757575757576,
+          "brier_score": 0.023654432980610044,
+          "ece_fixed_10_bins": 0.04182566381143239,
+          "positive_score_quantiles": {
+            "0.0": 0.13866108655929565,
+            "0.25": 0.1404522955417633,
+            "0.5": 0.14087510108947754,
+            "0.75": 0.20377744734287262,
+            "0.9": 0.2496488094329834,
+            "0.95": 0.2649392634630203,
+            "0.99": 0.27717162668704987,
+            "1.0": 0.28022971749305725
+          },
+          "negative_score_quantiles": {
+            "0.0": 0.00390934944152832,
+            "0.25": 0.019953643903136253,
+            "0.5": 0.027754717506468296,
+            "0.75": 0.050894660875201225,
+            "0.9": 0.0935720182955265,
+            "0.95": 0.13091914951801295,
+            "0.99": 0.2046014201641072,
+            "1.0": 0.2658976912498474
+          }
+        },
+        "episode_20261201_201038_876663": {
+          "map": "shionn_cube_layout_dev04",
+          "usable_frames": 221,
+          "positive_use_ticks": 5,
+          "predicted_use_ticks_at_0_5": 0,
+          "truth_action_spans": 2,
+          "predicted_action_spans_at_0_5": 0,
+          "matched_action_spans": 0,
+          "matched_span_onset_offsets_frames": [],
+          "roc_auc": 0.9574074074074074,
+          "average_precision": 0.2870760233918129,
+          "brier_score": 0.020784224796153807,
+          "ece_fixed_10_bins": 0.044815068335453574,
+          "positive_score_quantiles": {
+            "0.0": 0.22481955587863922,
+            "0.25": 0.23395657539367676,
+            "0.5": 0.2340206503868103,
+            "0.75": 0.29142966866493225,
+            "0.9": 0.3544258534908295,
+            "0.95": 0.37542458176612853,
+            "0.99": 0.3922235643863678,
+            "1.0": 0.3964233100414276
+          },
+          "negative_score_quantiles": {
+            "0.0": 0.011512608267366886,
+            "0.25": 0.01993087399750948,
+            "0.5": 0.024534238502383232,
+            "0.75": 0.04893082473427057,
+            "0.9": 0.13340996950864792,
+            "0.95": 0.2397799827158451,
+            "0.99": 0.3870744526386261,
+            "1.0": 0.4063481092453003
+          }
+        }
+      }
+    },
+    "v6": {
+      "checkpoint": "/mnt/extra/Project-SHIONN/puzzle_bc_dev_20261204_cycle/v6/checkpoints/best.pt",
+      "checkpoint_sha256": "33e61dcee62ff66c5c52e65091b554d801feae862b20a68c835f798c44a8f2f2",
+      "training": {
+        "epochs_completed": 14,
+        "best_epoch": 12,
+        "best_validation_loss": 2.649323049302207,
+        "best_validation_use_loss": 0.10830146660092548,
+        "final_validation_loss": 2.6578350052669575,
+        "final_validation_use_loss": 0.11182656495838815,
+        "optimizer_steps": 3696,
+        "elapsed_wall_minutes": 36.9
+      },
+      "aggregate": {
+        "usable_frames": 1483,
+        "positive_use_ticks": 21,
+        "predicted_use_ticks_at_0_5": 6,
+        "tick_true_positive": 5,
+        "tick_false_positive": 1,
+        "tick_false_negative": 16,
+        "tick_precision": 0.8333333333333334,
+        "tick_recall": 0.23809523809523808,
+        "true_action_spans": 10,
+        "predicted_action_spans_at_0_5": 2,
+        "matched_action_spans": 2,
+        "action_span_precision": 1.0,
+        "action_span_recall": 0.2,
+        "matched_span_onset_offsets_frames": [
+          0,
+          0
+        ],
+        "roc_auc": 0.9844635528630057,
+        "average_precision": 0.5279130978410015,
+        "positive_tick_prevalence": 0.014160485502360081,
+        "brier_score": 0.0106056364956777,
+        "ece_fixed_10_bins": 0.02871559710987289,
+        "positive_score_quantiles": {
+          "0.0": 0.07204487919807434,
+          "0.25": 0.21547114849090576,
+          "0.5": 0.3792620897293091,
+          "0.75": 0.45928603410720825,
+          "0.9": 0.5984801650047302,
+          "0.95": 0.7236133217811584,
+          "0.99": 0.7719267010688782,
+          "1.0": 0.7840050458908081
+        },
+        "negative_score_quantiles": {
+          "0.0": 0.006624313537031412,
+          "0.25": 0.01773614389821887,
+          "0.5": 0.023429252207279205,
+          "0.75": 0.03253653831779957,
+          "0.9": 0.050985422730445866,
+          "0.95": 0.08949587456882006,
+          "0.99": 0.35143088668584865,
+          "1.0": 0.594831109046936
+        }
+      },
+      "episodes": {
+        "cube_full.early_floor.Js4HWF": {
+          "map": "shionn_cube_button_v1",
+          "usable_frames": 707,
+          "positive_use_ticks": 2,
+          "predicted_use_ticks_at_0_5": 0,
+          "truth_action_spans": 2,
+          "predicted_action_spans_at_0_5": 0,
+          "matched_action_spans": 0,
+          "matched_span_onset_offsets_frames": [],
+          "roc_auc": 0.9964539007092199,
+          "average_precision": 0.6428571428571428,
+          "brier_score": 0.0030430167906599546,
+          "ece_fixed_10_bins": 0.023860726981058906,
+          "positive_score_quantiles": {
+            "0.0": 0.07204487919807434,
+            "0.25": 0.16742731630802155,
+            "0.5": 0.26280975341796875,
+            "0.75": 0.35819219052791595,
+            "0.9": 0.41542165279388427,
+            "0.95": 0.4344981402158737,
+            "0.99": 0.44975933015346525,
+            "1.0": 0.45357462763786316
+          },
+          "negative_score_quantiles": {
+            "0.0": 0.007388857193291187,
+            "0.25": 0.01760777086019516,
+            "0.5": 0.02228051796555519,
+            "0.75": 0.02797889895737171,
+            "0.9": 0.038552864640951166,
+            "0.95": 0.04588252305984494,
+            "0.99": 0.06248345360159876,
+            "1.0": 0.4444233775138855
+          }
+        },
+        "episode_20261201_200952_034825": {
+          "map": "shionn_cube_layout_dev01",
+          "usable_frames": 205,
+          "positive_use_ticks": 4,
+          "predicted_use_ticks_at_0_5": 2,
+          "truth_action_spans": 2,
+          "predicted_action_spans_at_0_5": 1,
+          "matched_action_spans": 1,
+          "matched_span_onset_offsets_frames": [
+            0
+          ],
+          "roc_auc": 0.9937810945273632,
+          "average_precision": 0.8125,
+          "brier_score": 0.013596467205304524,
+          "ece_fixed_10_bins": 0.050946576207331035,
+          "positive_score_quantiles": {
+            "0.0": 0.38185927271842957,
+            "0.25": 0.4399293437600136,
+            "0.5": 0.4977432191371918,
+            "0.75": 0.551770344376564,
+            "0.9": 0.5797962367534637,
+            "0.95": 0.589138200879097,
+            "0.99": 0.5966117721796036,
+            "1.0": 0.5984801650047302
+          },
+          "negative_score_quantiles": {
+            "0.0": 0.011067040264606476,
+            "0.25": 0.0205166507512331,
+            "0.5": 0.02663867548108101,
+            "0.75": 0.04899797961115837,
+            "0.9": 0.09860848635435104,
+            "0.95": 0.18953010439872742,
+            "0.99": 0.4318329989910126,
+            "1.0": 0.4729952812194824
+          }
+        },
+        "episode_20261201_201009_187074": {
+          "map": "shionn_cube_layout_dev02",
+          "usable_frames": 183,
+          "positive_use_ticks": 5,
+          "predicted_use_ticks_at_0_5": 0,
+          "truth_action_spans": 2,
+          "predicted_action_spans_at_0_5": 0,
+          "matched_action_spans": 0,
+          "matched_span_onset_offsets_frames": [],
+          "roc_auc": 0.9573033707865168,
+          "average_precision": 0.29929824561403506,
+          "brier_score": 0.023008756547760658,
+          "ece_fixed_10_bins": 0.03265166443981271,
+          "positive_score_quantiles": {
+            "0.0": 0.14542430639266968,
+            "0.25": 0.20785938203334808,
+            "0.5": 0.3555436432361603,
+            "0.75": 0.3828018307685852,
+            "0.9": 0.3989562213420868,
+            "0.95": 0.40434101819992063,
+            "0.99": 0.40864885568618775,
+            "1.0": 0.4097258150577545
+          },
+          "negative_score_quantiles": {
+            "0.0": 0.006757914554327726,
+            "0.25": 0.016092559322714806,
+            "0.5": 0.022873791866004467,
+            "0.75": 0.03393128514289856,
+            "0.9": 0.07536532804369926,
+            "0.95": 0.2812786087393763,
+            "0.99": 0.42121422916650747,
+            "1.0": 0.4398173391819
+          }
+        },
+        "episode_20261201_201024_368801": {
+          "map": "shionn_cube_layout_dev03",
+          "usable_frames": 167,
+          "positive_use_ticks": 5,
+          "predicted_use_ticks_at_0_5": 4,
+          "truth_action_spans": 2,
+          "predicted_action_spans_at_0_5": 1,
+          "matched_action_spans": 1,
+          "matched_span_onset_offsets_frames": [
+            0
+          ],
+          "roc_auc": 0.9888888888888889,
+          "average_precision": 0.7611111111111111,
+          "brier_score": 0.013949694833943403,
+          "ece_fixed_10_bins": 0.03835757741213827,
+          "positive_score_quantiles": {
+            "0.0": 0.2547043561935425,
+            "0.25": 0.2703751027584076,
+            "0.5": 0.5209720730781555,
+            "0.75": 0.7236133217811584,
+            "0.9": 0.7598483562469482,
+            "0.95": 0.7719267010688782,
+            "0.99": 0.7815893769264222,
+            "1.0": 0.7840050458908081
+          },
+          "negative_score_quantiles": {
+            "0.0": 0.006624313537031412,
+            "0.25": 0.01641065999865532,
+            "0.5": 0.02356103155761957,
+            "0.75": 0.030476052314043045,
+            "0.9": 0.05913928709924221,
+            "0.95": 0.08415380492806414,
+            "0.99": 0.33704024225473367,
+            "1.0": 0.594831109046936
+          }
+        },
+        "episode_20261201_201038_876663": {
+          "map": "shionn_cube_layout_dev04",
+          "usable_frames": 221,
+          "positive_use_ticks": 5,
+          "predicted_use_ticks_at_0_5": 0,
+          "truth_action_spans": 2,
+          "predicted_action_spans_at_0_5": 0,
+          "matched_action_spans": 0,
+          "matched_span_onset_offsets_frames": [],
+          "roc_auc": 0.9564814814814815,
+          "average_precision": 0.3906565656565656,
+          "brier_score": 0.019227460585960483,
+          "ece_fixed_10_bins": 0.027928622013876612,
+          "positive_score_quantiles": {
+            "0.0": 0.11654104292392731,
+            "0.25": 0.128265842795372,
+            "0.5": 0.21547114849090576,
+            "0.75": 0.2699925899505615,
+            "0.9": 0.33555428981781005,
+            "0.95": 0.35740818977355954,
+            "0.99": 0.37489130973815915,
+            "1.0": 0.3792620897293091
+          },
+          "negative_score_quantiles": {
+            "0.0": 0.007712860591709614,
+            "0.25": 0.016558575443923473,
+            "0.5": 0.02616478782147169,
+            "0.75": 0.039096524938941,
+            "0.9": 0.08806752413511276,
+            "0.95": 0.14235082268714905,
+            "0.99": 0.32544544786214813,
+            "1.0": 0.3498866558074951
+          }
+        }
+      }
+    }
+  },
+  "live_diagnostic": {
+    "purpose": "early bounded learned-policy diagnostic on the existing pilot chamber; no teacher substitution",
+    "attempts": [
+      {
+        "attempt_id": "learned_puzzle_bc_v6_live_diag_20261204",
+        "timestamp_utc": "2026-12-04T17:45:41.317537+00:00",
+        "checkpoint_sha256": "33e61dcee62ff66c5c52e65091b554d801feae862b20a68c835f798c44a8f2f2",
+        "map": "shionn_cube_button_v1",
+        "policy_ticks": 0,
+        "stop_reason": "mouse_capture_failed",
+        "mouse_preflight_responses": [
+          {
+            "direction": "left",
+            "yaw_delta_degrees": 92.70601699999997,
+            "focus_verified": true,
+            "passed": false
+          }
+        ],
+        "settings_after_first_attempt": {
+          "sensitivity": 1.535897,
+          "m_yaw": 0.022,
+          "m_pitch": 0.022,
+          "m_rawinput": 1.0
+        },
+        "cleanup_status": "verified",
+        "input_release": "ok",
+        "devices_detached": {
+          "mouse": "closed",
+          "keyboard": "closed"
+        },
+        "main_menu_status": "verified",
+        "portal_process_preserved": true,
+        "video_created": false
+      },
+      {
+        "attempt_id": "learned_puzzle_bc_v6_live_diag_20261204_retry1",
+        "timestamp_utc": "2026-12-04T17:48:07.078627+00:00",
+        "checkpoint_sha256": "33e61dcee62ff66c5c52e65091b554d801feae862b20a68c835f798c44a8f2f2",
+        "map": "shionn_cube_button_v1",
+        "policy_ticks": 0,
+        "stop_reason": "mouse_capture_failed",
+        "mouse_preflight_responses": [
+          {
+            "direction": "left",
+            "yaw_delta_degrees": 0.0,
+            "focus_verified": true,
+            "passed": false
+          }
+        ],
+        "settings_after_first_attempt": null,
+        "cleanup_status": "verified",
+        "input_release": "ok",
+        "devices_detached": {
+          "mouse": "closed",
+          "keyboard": "closed"
+        },
+        "main_menu_status": "verified",
+        "portal_process_preserved": true,
+        "video_created": false
+      }
+    ],
+    "interpretation": "Both attempts stopped before any neural-policy tick because the guarded mouse preflight failed despite the game window focus being verified. They provide no gameplay-capability evidence. The different measured responses indicate an intermittent or inconsistent mouse-to-camera path; root cause is not established."
+  },
+  "decision": "The expanded v6 cohort improves fixed-threshold action selection on the same small development-validation set: 5/21 positive ticks predicted at 0.5 with one false positive, and 2/10 labeled action spans overlap predictions with both predicted span onsets at the recorded onset. Ranking and Brier/ECE also improve. Recall remains low and validation is one reused session plus one teacher episode. This is a promising offline change, not learned pickup, placement, or generalization. Do not tune threshold or promote from this result; resume live evaluation only after mouse preflight is reliable.",
+  "artifacts": {
+    "v4_checkpoint_sha256": "f623b8be7ef130d7d864a6122cee230aac773f061b5f16a767e0a0a3efb7b1d4",
+    "v6_checkpoint_sha256": "33e61dcee62ff66c5c52e65091b554d801feae862b20a68c835f798c44a8f2f2",
+    "v4_metrics": "/mnt/extra/Project-SHIONN/puzzle_bc_dev_20261204_cycle/v4/checkpoints/metrics.jsonl",
+    "v6_metrics": "/mnt/extra/Project-SHIONN/puzzle_bc_dev_20261204_cycle/v6/checkpoints/metrics.jsonl",
+    "live_attempt_logs": [
+      "model_attempts/learned_puzzle_bc_v6_live_diag_20261204/attempt.jsonl",
+      "model_attempts/learned_puzzle_bc_v6_live_diag_20261204_retry1/attempt.jsonl"
+    ]
+  }
+}

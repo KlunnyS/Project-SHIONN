@@ -48,10 +48,13 @@ maintenance/infrastructure. Repository stabilization is a separate, short,
 bounded activity. These are priorities rather than quotas. Teacher reliability
 is not a prerequisite for learned experiments.
 
-- **Now:** complete the bounded checkout baseline, prepare the first diversified
-  human campaign, annotate the approved button-feasibility subset, and establish
-  independent evaluation sessions. Preserve the frozen teacher and begin a
-  bounded learned action-selection cycle in parallel.
+- **Now:** the paired v4/v6 comparison is complete. V6 improves fixed-threshold
+  interaction action selection on the reused development-validation set, but
+  it still misses 8/10 recorded action spans. Two authorized live diagnostics
+  stopped before policy control because mouse preflight measured inconsistent
+  yaw. Stabilize and verify that input path, then run a bounded v6 diagnostic
+  and use its failure stage to select the next diverse recording batch;
+  preserve the frozen teacher.
 - **December:** measure reusable object discovery, approach, pickup, carry and
   placement across varied starts and object positions. Collect complete and
   targeted skill demonstrations with full provenance.
@@ -67,12 +70,14 @@ results. Use [current state](CURRENT_STATE.md), [next actions](NEXT_ACTIONS.md),
 and the [data plan](DATA_REQUIREMENTS_AND_COLLECTION_PLAN.md) for the active
 queue and evidence.
 
-The initial collection campaign targets 8 additional full demonstrations,
-about 30 approach/pickup clips, 30 carry/place clips, 10–15 interaction/recovery
-clips, 15–20 search/reacquisition clips, and 6–10 independent validation
-demonstrations. These are provisional; revise them using actual coverage,
-learning curves, and recording effort. See the data plan for commands and
-acceptance criteria.
+The current provisional campaign targets 30 training episodes per development
+chamber initially: 10 complete solutions and five each for approach/pickup,
+carry/placement, recovery, and exploration/reacquisition. Train progressively
+at approximately 5, 10, 20, and 30 episodes per chamber; consider expanding to
+60 only when learning curves identify a data need. These counts do not gate
+training. Keep independent validation and sealed evaluation data separate.
+The [data plan](DATA_REQUIREMENTS_AND_COLLECTION_PLAN.md) provides the active
+assignments, command forms, effort estimates, and acceptance criteria.
 
 ## Preserved teacher
 

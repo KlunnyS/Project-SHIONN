@@ -1,21 +1,23 @@
 # Current state
 
-Evidence reviewed through 2026-12-02. The historical capability table below
+Evidence reviewed through 2026-12-04. The historical capability table below
 summarizes verified evidence through 2026-11-29; active planning and worktree
 changes are updated here separately. SHIONN's objective is to learn reusable
 visual puzzle-solving capabilities across simple cube-button environments.
 The fixed chamber `shionn_cube_button_v1` is the current teacher testbed, not
 the complete March submission objective. See the [revised delivery objective](MARCH_2027_DELIVERY.md).
 
-## Active development state — 2026-12-02
+## Active development state — 2026-12-04
 
 Repository stabilization branched from `df9bceff3f173f5343c1830d5dd0e96209091cad` without reset or stash. The 47-commit `codex/shionn-data-first-20261130` branch was merged into `KlunnyS/Project-SHIONN` `main` through PR #1 (`0f411d46`); the same topic branch is pushed to the organization repository. A follow-up cleanup branch now separates generated datasets and review images, which remain local, from source and documentation awaiting review. Existing user changes remain preserved. Generated checkpoints and gameplay recordings under `model_attempts/` remain outside Git.
 
-- The user approved the data-first priorities and the provisional campaign:
-  8 full demonstrations; about 30 approach/pickup; 30 carry/place; 10–15
-  interaction/recovery; 15–20 search/reacquisition; and 6–10 independent
-  validation demonstrations. See the collection plan for assignments and
-  review gates. Counts will be revised from measured coverage and effort.
+- The user revised the data campaign on 2026-12-04: initially target 30
+  training episodes per development chamber (10 complete solutions and five
+  each of approach/pickup, carry/place, recovery, and exploration/reacquisition),
+  expandable to 60 only when learning evidence justifies it. Train progressively
+  at approximately 5, 10, 20, and 30 episodes per chamber. These are adjustable
+  targets, not prerequisites for training. Preserve independent validation and
+  sealed evaluation boundaries; see the active [data plan](DATA_REQUIREMENTS_AND_COLLECTION_PLAN.md).
 - `record_dataset.py` supports `--max-attempts`, the non-label `--skill-focus`
   intent tag, and `--collection-session-id`. With a skill focus, `K` now ends
   and finalizes only the current bounded segment as `skill_segment_complete`;
@@ -79,7 +81,7 @@ Repository stabilization branched from `df9bceff3f173f5343c1830d5dd0e96209091cad
   for the four added clips were offline-validated against cache frame counts
   and the trainer contract.
   Commit `cbd5ee0` is pushed to the explicit organization topic branch.
-  No training was run. Session02 and Assignment B are now recorded separately;
+  At the 2026-12-02 state checkpoint no new training had been run. Session02 and Assignment B are now recorded separately;
   the next-cycle decision is summarized in the active queue and below.
   Capture-time BSP hashes for these four clips are unavailable. The
   `cleanup.json` timestamp (15:51:17Z) predates the episode
@@ -223,10 +225,10 @@ Repository stabilization branched from `df9bceff3f173f5343c1830d5dd0e96209091cad
   corrective pickup/realignment, and later completion; exact event timing/counts
   are not event-logged. Validation now consists of the reused teacher episode
   and four session02 human episodes; v5 has no evaluation episodes. The next
-  fit is gated on a reviewed, exact-hash-approved recovery batch. Then compare a
+  fit was gated on a reviewed, exact-hash-approved recovery batch. Then compare a
   v4-cohort baseline against the expanded cohort using the same CNN/GRU
   architecture, initialization, seed, training recipe, and v4 validation; no
-  architecture change or threshold search is planned. Session02 remains
+  architecture change or threshold search was planned. Session02 remains
   development validation, not independent evaluation. The 0.893 ROC-AUC and
   0.120 average precision describe action-tick ranking only; semantic event
   recall and output calibration remain to be measured in the controlled cycle.
@@ -249,6 +251,50 @@ Repository stabilization branched from `df9bceff3f173f5343c1830d5dd0e96209091cad
   or map hash. The four new clips have no capture-time BSP hash. Mouse action
   distribution and per-map coverage are recorded in
   `docs/reviews/puzzle_bc_dataset_statistics_20261201.json`.
+- On 2026-12-04, the four Assignment B.2 recovery clips were approved for
+  behavior-cloning train-only membership after exact source hashes were
+  reverified. Their isolated cache group is
+  `/mnt/extra/Project-SHIONN/puzzle_bc_dev_20261204_cycle/human_recovery_session02`;
+  invalid dev01 capture remains excluded. Immutable split v6 preserves v5 and
+  contains 41 train, five validation, and zero evaluation episodes. It has
+  16,732 usable training rows; the v4 comparison cohort has 13,572. The
+  v6-aligned phase map leaves the four new clips action-only. Membership and
+  hashes are in `docs/reviews/puzzle_bc_human_recovery_membership_20261204.json`.
+  The previously approved reacquisition cache was missing from external storage;
+  its two hash-approved originals were reprocessed into the isolated cycle
+  directory without changing v4/v5 artifacts.
+- The controlled v4/v6 cycle completed on 2026-12-04 from the same frozen v2
+  CNN/GRU/progress checkpoint, seed 20261204, fresh optimizer, schedule, fixed
+  mouse bins, and unchanged 0.5 binary decoder. V4 used 29 training episodes;
+  v6 used 41, adding eight approved skill episodes and four approved recovery
+  episodes. Both used the same five v4 development-validation episodes; no
+  evaluation or sealed data were loaded. V4 stopped after 7 epochs (best epoch
+  5, total validation loss 2.9181, `use` loss 0.1346); v6 stopped after 14
+  epochs (best epoch 12, total 2.6493, `use` loss 0.1083). On fixed-decoder
+  replay, v4 predicted 0/21 positive action ticks and 0/10 action spans; v6
+  predicted 5/21 positive ticks with one false positive, and overlapped 2/10
+  recorded action spans. Both matched span onsets were at the annotated action
+  onset. V6 raw score ROC-AUC/AP were 0.984/0.528 versus 0.974/0.305; Brier
+  score/ECE were 0.0106/0.0287 versus 0.0127/0.0322. These are action-label
+  results on a small reused development set, not semantic event recall or
+  gameplay competence. Full evidence is in
+  `docs/reviews/puzzle_bc_v4_v6_training_cycle_20261204.json`; checkpoints and
+  full per-frame replay remain outside Git under
+  `/mnt/extra/Project-SHIONN/puzzle_bc_dev_20261204_cycle/`.
+- Two bounded live attempts with the v6 checkpoint stopped before neural policy
+  control because the guarded mouse preflight was inconsistent. In the first,
+  three left pulses of -40 produced a measured +92.71° yaw and failed the
+  maximum 20° guard. In the same-configuration retry, the three pulses produced
+  0.00° and failed the minimum 0.25° guard. Hyprland reported Portal 2 focused
+  in both attempts, and input submission succeeded. A read-only Source query
+  after the first attempt reported sensitivity 1.535897, `m_yaw`/`m_pitch`
+  0.022, and `m_rawinput` 1. These runs delivered zero policy ticks and have no
+  gameplay score. Both cleanup sidecars verify input release, virtual-device
+  detach, focus restoration, and Source-confirmed return to the menu; Portal 2
+  remained running. The response inconsistency is established; its cause is
+  not. Do not retry or bypass the preflight until the mouse-to-camera path is
+  made reliable. Attempt logs are under
+  `model_attempts/learned_puzzle_bc_v6_live_diag_20261204{,_retry1}/`.
 - The pre-registered one-attempt learned-policy diagnostic ran on 2026-11-30
   after user approval. It used the ordinary spawn, the v2 checkpoint and split,
   and no teacher substitution. The mouse preflight passed and the policy issued
@@ -263,8 +309,9 @@ Repository stabilization branched from `df9bceff3f173f5343c1830d5dd0e96209091cad
   hash-pinned media under `model_attempts/learned_puzzle_bc_v2_live_diagnostic_20261130/`.
   In response, `run_imitation.py` now has a conservative 10-second continuous-
   idle cutoff that records `policy_freeze` as the stop reason and enters the
-  normal release/menu cleanup path. This code change has not yet been tested or
-  live-verified; no further gameplay run is authorized by the prior approval.
+  normal release/menu cleanup path. This code change was not tested or
+  live-verified during that November 30 attempt. A later bounded v6 diagnostic
+  was authorized on December 4 and stopped at mouse preflight; see above.
 - The missing named-start human recording was not found at the expected local
   root or external recording root during this continuation. No replacement is
   assigned; this does not block other data preparation.
@@ -276,10 +323,11 @@ Repository stabilization branched from `df9bceff3f173f5343c1830d5dd0e96209091cad
   staging, destructive cleanup, merge, or PR was performed. The
   configured `origin` has two push URLs, so continue to name the repository
   explicitly for pushes.
-- The one approved live attempt is complete. Any further live run needs its own
-  authorization; the previous approval was limited to this diagnostic. The
-  result establishes an idle-policy failure signature, not learned
-  manipulation.
+- The December 4 live authorization covers the bounded v6 learned diagnostic
+  only. The two attempts did not reach policy control because mouse preflight
+  failed; any future run must first satisfy the existing input and cleanup
+  requirements. The November 30 attempt still establishes only an idle-policy
+  failure signature, not learned manipulation.
 
 ## Verified capabilities and limits
 
