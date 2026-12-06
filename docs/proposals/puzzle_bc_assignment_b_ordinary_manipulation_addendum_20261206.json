@@ -1,0 +1,109 @@
+{
+  "schema": "shionn_puzzle_bc_human_train_membership_addendum_v1",
+  "proposal_id": "puzzle-bc-assignment-b-ordinary-manipulation-2026-12-06-v1",
+  "created_at": "2026-12-06",
+  "status": "awaiting_user_approval",
+  "purpose": "Request development train-only behavior-cloning membership for four Assignment B clips as ordinary successful manipulation demonstrations. These are not recovery demonstrations.",
+  "authorization_basis": "The prior user approval covered eight exact-hash Assignment B recordings only. This addendum requests separate approval for four additional exact-hash recordings.",
+  "scope": {
+    "role": "train",
+    "training": "behavior_cloning_only",
+    "behavior_classification": "ordinary_manipulation; not recovery",
+    "annotation_tuning": false,
+    "validation": false,
+    "independent_evaluation": false,
+    "promotion": false,
+    "live_deployment": false,
+    "eval01": false,
+    "sealed_data": false,
+    "session_id": "human-skills-2026-12-session01",
+    "proposed_cache_group": "human_skill_batch_session01_ordinary_manipulation_addendum",
+    "source_cache_group": "human_skill_batch_session01",
+    "split_policy": "If approved, preserve v7 unchanged and add these IDs to a new immutable development split version. Keep the existing validation episodes and all independent/sealed roles unchanged."
+  },
+  "review": {
+    "source_review": "docs/reviews/puzzle_bc_assignment_b_recovery_review_20261202.json",
+    "method": "Prior sparse approximately 1-fps video contact sheets plus capture-integrity records, action counts, and event-window evidence; not exhaustive frame annotation.",
+    "episodes_reviewed": 4,
+    "capture_valid": 4,
+    "goal_reached": 4,
+    "action_rows": 965,
+    "video_frames": 965,
+    "frame_action_pairs_match": true,
+    "positive_use_ticks": 20,
+    "use_spans": 8,
+    "move_a_ticks": 152,
+    "move_a_fraction": 0.15751295336787566,
+    "behavior_evidence": "Sampled footage and recorded milestones show successful ordinary cube-to-button puzzle progression. The group contains more left-strafe action ticks than the eight approved Assignment B clips (15.8% versus 7.9% of rows), which may add useful movement coverage.",
+    "recovery_evidence": "No reviewed clip demonstrates a failed interaction followed by a changed corrective action. Do not assign recovery labels based on the original skill-focus tag.",
+    "limitations": [
+      "All four clips come from one physical sitting.",
+      "They use ordinary starts on four already known development layouts; they do not establish within-map spatial diversity.",
+      "Visual review is sparse and does not establish exact action-to-event causality.",
+      "Their additional movement and interaction coverage is a training hypothesis, not a measured model improvement."
+    ]
+  },
+  "proposed_train_episodes": [
+    {
+      "episode_id": "episode_20261201_204608_451448",
+      "map": "shionn_cube_layout_dev01",
+      "session_id": "human-skills-2026-12-session01",
+      "capture_valid": true,
+      "outcome": "goal_reached",
+      "action_rows": 240,
+      "video_frames": 240,
+      "source": "model_attempts/human_skill_campaign_v1/interaction_recovery/shionn_cube_layout_dev01/goal_reached/episode_20261201_204608_451448",
+      "sha256": {
+        "video.mp4": "31e947953029e8ceedbd7d627d2f4f1984773b6967c3fb1458865f617390033f",
+        "actions.csv": "039ca015af2524985ba89706d5a2b120979c820df6ad0e7edf0583068171d9a9",
+        "metadata.json": "d5c87503e6f5afc9b07df16f13b390a285e159cafbcc362f814f9ef3a7a73984"
+      }
+    },
+    {
+      "episode_id": "episode_20261201_204629_257125",
+      "map": "shionn_cube_layout_dev02",
+      "session_id": "human-skills-2026-12-session01",
+      "capture_valid": true,
+      "outcome": "goal_reached",
+      "action_rows": 247,
+      "video_frames": 247,
+      "source": "model_attempts/human_skill_campaign_v1/interaction_recovery/shionn_cube_layout_dev02/goal_reached/episode_20261201_204629_257125",
+      "sha256": {
+        "video.mp4": "3933f8c5f3caebdd25dec9d9e190e8db5da6dd2625b6ddae064f76496e388919",
+        "actions.csv": "b5b5260a1598510edee469800b6080150325af16c80d2dbfadede22423156e8c",
+        "metadata.json": "c581a6571001559b4448ca8dc60c108c2881aae47c0e824f3b196d53103157f6"
+      }
+    },
+    {
+      "episode_id": "episode_20261201_204650_449051",
+      "map": "shionn_cube_layout_dev03",
+      "session_id": "human-skills-2026-12-session01",
+      "capture_valid": true,
+      "outcome": "goal_reached",
+      "action_rows": 201,
+      "video_frames": 201,
+      "source": "model_attempts/human_skill_campaign_v1/interaction_recovery/shionn_cube_layout_dev03/goal_reached/episode_20261201_204650_449051",
+      "sha256": {
+        "video.mp4": "b0d776b3081919bbd4d18d40cf187a11a3b469c7749aac80b0a24b4450f0e24b",
+        "actions.csv": "d710787d9ab42d11780f06909080457bb46e215f99d061a74e72e65bcb70e1e1",
+        "metadata.json": "bf18d89cfe0b40d66d665a2a377016a25c8e6ca5df172c616f169b4ae7185596"
+      }
+    },
+    {
+      "episode_id": "episode_20261201_204709_590423",
+      "map": "shionn_cube_layout_dev04",
+      "session_id": "human-skills-2026-12-session01",
+      "capture_valid": true,
+      "outcome": "goal_reached",
+      "action_rows": 277,
+      "video_frames": 277,
+      "source": "model_attempts/human_skill_campaign_v1/interaction_recovery/shionn_cube_layout_dev04/goal_reached/episode_20261201_204709_590423",
+      "sha256": {
+        "video.mp4": "ca98e6073b14a2eae62d46425bbce2d148fd94f0db210cf5af1ec5ca1c2157ab",
+        "actions.csv": "4b35195b3327d19adb2e87d0a8d8ad2e2a079c7cb8799bd73ebdb77339a7de94",
+        "metadata.json": "174ae036c8f38aeb3c786e1ccd76fbf8b93421fea57c9f3da55b21ef347d9204"
+      }
+    }
+  ],
+  "approval": null
+}

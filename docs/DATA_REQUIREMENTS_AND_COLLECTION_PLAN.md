@@ -548,6 +548,11 @@ The focused review, per-episode hashes, action counts, and classification are
 recorded in
 [`puzzle_bc_assignment_b_recovery_review_20261202.json`](reviews/puzzle_bc_assignment_b_recovery_review_20261202.json).
 
+A separate exact-hash train-only request proposes these four episodes as
+ordinary manipulation candidates:
+[`puzzle_bc_assignment_b_ordinary_manipulation_addendum_20261206.json`](proposals/puzzle_bc_assignment_b_ordinary_manipulation_addendum_20261206.json).
+It is awaiting approval; no cache role or split membership has changed.
+
 Collect a distinct recovery batch with one benign missed pickup or missed
 seating followed by visible correction on each layout; do not deliberately
 drop a cube into an unsafe location. Candidate event frames are timestamp
