@@ -1,13 +1,35 @@
 # Current state
 
-Evidence reviewed through 2026-12-04. The historical capability table below
+Evidence reviewed through 2026-12-06. The historical capability table below
 summarizes verified evidence through 2026-11-29; active planning and worktree
 changes are updated here separately. SHIONN's objective is to learn reusable
 visual puzzle-solving capabilities across simple cube-button environments.
 The fixed chamber `shionn_cube_button_v1` is the current teacher testbed, not
 the complete March submission objective. See the [revised delivery objective](MARCH_2027_DELIVERY.md).
 
-## Active development state — 2026-12-04
+## Active development state — 2026-12-06
+
+- Two additional dev01 human clips from physical session
+  `human-curriculum-devtrain-s03` were recorded, visually reviewed, and approved
+  for behavior-cloning training only. The stable carry/place clip shows button
+  activation, a brief release, reseating, and reactivation; it is ordinary
+  manipulation coverage, not recovery. The second shows a missed seat, a later
+  re-grasp, then activation, and is a genuine corrective-recovery example.
+  Both have aligned 1920×1080/24 FPS video and action rows (293 and 459),
+  contiguous frame indices and source IDs, increasing receive times, no reused
+  frames or input discards, and verified release/device-detach/menu cleanup.
+  Exact approval and hashes are in
+  `docs/proposals/puzzle_bc_human_carry_recovery_session03_train_proposal_20261206.json`.
+  The cache has hash-bound review decisions under
+  `/mnt/extra/Project-SHIONN/puzzle_bc_dev_20261206_cycle/human_carry_recovery_session03`.
+  Immutable v7 at `data/splits/puzzle-bc-dev-2026-12-v7.json` preserves all v6
+  records and the same five validation episodes, adding these two as train-only
+  in one session group. The matched v6/v7 fit completed from the same frozen
+  initialization, seed, architecture, and fixed decoder. Its action-level
+  result is recorded in
+  `docs/reviews/puzzle_bc_v6_v7_training_cycle_20261206.json`. The four earlier Assignment B recovery-intent clips remain
+  excluded from recovery labels; the four separately reviewed Assignment B.2
+  clips remain the genuine recovery group in v6.
 
 Repository stabilization branched from `df9bceff3f173f5343c1830d5dd0e96209091cad` without reset or stash. The 47-commit `codex/shionn-data-first-20261130` branch was merged into `KlunnyS/Project-SHIONN` `main` through PR #1 (`0f411d46`); the same topic branch is pushed to the organization repository. A follow-up cleanup branch now separates generated datasets and review images, which remain local, from source and documentation awaiting review. Existing user changes remain preserved. Generated checkpoints and gameplay recordings under `model_attempts/` remain outside Git.
 
@@ -298,6 +320,23 @@ Repository stabilization branched from `df9bceff3f173f5343c1830d5dd0e96209091cad
   is modest offline evidence only; it does not validate camera steering in
   gameplay. The expanded result is hash-pinned in the cycle review and its
   frame-level artifact remains outside Git.
+- The matched v6/v7 cycle used 41 versus 43 approved train episodes, the same
+  five development-validation episodes, seed 20261206, and fixed `use` threshold
+  0.5. V7 best validation loss was 2.6783 versus 2.6860 for the reproduced v6
+  arm. On replay, v6/v7 detected 4/21 positive action ticks each; false-positive
+  ticks rose from one to two, so precision fell 0.80→0.67 and recall stayed
+  0.190. Both predicted two spans and matched 2/10 labeled `use` spans. Ranking
+  improved slightly (ROC-AUC 0.978→0.980, AP 0.444→0.501); Brier improved
+  0.01097→0.01082 and ten-bin ECE changed 0.02825→0.02837. Matched span onset
+  offsets were [0, 1] and [-1, 1] frames respectively. These spans are action
+  labels, not semantic interaction events; the two added clips improved
+  ranking but did not improve action recall at the existing decoder.
+- A fresh lightweight readiness check after training found the Portal 2 process
+  absent and no listener on TCP 8020. The bounded v7 diagnostic has not run.
+  The exact user action required is to launch Portal 2 with `-netconport 8020`
+  and leave it at the main menu; the single-chamber diagnostic can then use the
+  existing guarded preflight and cleanup. No chamber was started in this
+  readiness check.
 - The first two bounded v6 live attempts failed the guarded mouse preflight:
   three left pulses yielded +92.71° and 0.00° despite focus being reported.
   Inspection showed that the runner did not refresh Gamescope's relative mouse

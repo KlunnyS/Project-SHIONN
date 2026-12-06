@@ -1,0 +1,140 @@
+{
+  "schema": "shionn_puzzle_bc_carry_recovery_train_proposal_v1",
+  "proposal_id": "puzzle-bc-human-carry-recovery-session03-train-2026-12-06-v1",
+  "created_at": "2026-12-06",
+  "status": "approved_train_only",
+  "not_a_training_manifest": true,
+  "purpose": "Propose two exact hash-pinned dev01 human episodes for train-only behavior cloning: one successful carry/place episode and one visibly corrective missed-seat episode.",
+  "authorization_basis": "Collection and review were authorized. Membership in model training requires approval of these exact recordings; collection_focus alone does not grant training membership.",
+  "scope": {
+    "role": "train",
+    "training": "behavior_cloning_only",
+    "annotation_tuning": false,
+    "validation": false,
+    "independent_evaluation": false,
+    "promotion": false,
+    "live_deployment": false,
+    "eval01": false,
+    "sealed_data": false,
+    "collection_session_id": "human-curriculum-devtrain-s03",
+    "cache_group": "human_carry_recovery_session03",
+    "base_training_proposals": [
+      "docs/proposals/puzzle_bc_human_skill_batch_session01_train_proposal_20261201.json",
+      "docs/proposals/puzzle_bc_human_recovery_session02_train_proposal_20261202.json"
+    ]
+  },
+  "review": {
+    "episodes_reviewed": 2,
+    "capture_valid": 2,
+    "goal_reached": 2,
+    "action_rows": 752,
+    "video_frames": 752,
+    "resolution": [1920, 1080],
+    "fps": "24/1",
+    "frame_action_pairs_match": true,
+    "frame_indices_contiguous": true,
+    "ordered_frame_ids_contiguous": true,
+    "ordered_frame_times_strictly_increasing": true,
+    "reused_frames": 0,
+    "input_discards": 0,
+    "cleanup": {
+      "input_release": "verified for both episodes",
+      "virtual_input_detach": "verified for both episodes",
+      "main_menu_return": "verified for both episodes"
+    },
+    "visual_review": "Reviewed sparse whole-clip contact sheets and frames around puzzle events. The stable carry/place clip shows carrying, button activation, a brief button release, reseating, reactivation, and goal completion; classify as ordinary successful manipulation with a reseat, not recovery. The missed-seat clip shows the cube placed without button activation, subsequently picked up again, then button activation and goal completion; classify as genuine corrective recovery.",
+    "event_timing": "Event receipts are bracketed by adjacent sampled frames and are not exact action-to-render causality.",
+    "limitations": [
+      "Both episodes are from one physical recording session, one known development chamber, and the same ordinary start; they add behavioral coverage but no independent spatial or session diversity.",
+      "Capture metadata does not include a BSP hash or named-start identifier.",
+      "The episode-level focus tag is not used as a frame-level behavior label.",
+      "These episodes are proposed for training only and cannot support validation, independent evaluation, checkpoint promotion, or deployment."
+    ]
+  },
+  "proposed_train_episodes": [
+    {
+      "episode_id": "episode_20261206_123312_416561",
+      "map": "shionn_cube_layout_dev01",
+      "collection_session_id": "human-curriculum-devtrain-s03",
+      "collection_focus": "carry_place",
+      "behavior_assessment": "ordinary carry/place coverage; button activates, briefly releases, then reactivates after reseating; not a genuine recovery demonstration",
+      "role": "train",
+      "cache_group": "human_carry_recovery_session03",
+      "capture_valid": true,
+      "outcome": "goal_reached",
+      "action_rows": 293,
+      "video_frames": 293,
+      "resolution": [1920, 1080],
+      "fps": "24/1",
+      "puzzle_events": [
+        {"milestone": "cube_picked_up", "received_monotonic": 1953.630639113},
+        {"milestone": "button_activated", "received_monotonic": 1956.264332117},
+        {"milestone": "button_released", "received_monotonic": 1956.314936085},
+        {"milestone": "button_activated", "received_monotonic": 1956.818805568}
+      ],
+      "source": "model_attempts/human_curriculum/session03/carry_place/dev01_stable/goal_reached/episode_20261206_123312_416561",
+      "sha256": {
+        "video.mp4": "67c622d305b6d0b68611845bed33eb86a34e166693810ce43e292ddb1f01b053",
+        "actions.csv": "d9a4737cb650bddfac86805e902d98101a39abf3a3fc218b4c58148873f760ba",
+        "metadata.json": "b497f83ab21f6757b007e86ef96cbe20ca3569db5247a4e6b14d251c8402b707"
+      },
+      "training_approved": false
+    },
+    {
+      "episode_id": "episode_20261206_123351_266149",
+      "map": "shionn_cube_layout_dev01",
+      "collection_session_id": "human-curriculum-devtrain-s03",
+      "collection_focus": "carry_place",
+      "behavior_assessment": "genuine missed-seat correction: first placement attempt does not activate the button; demonstrator re-grasps the cube, then obtains button activation",
+      "role": "train",
+      "cache_group": "human_carry_recovery_session03",
+      "capture_valid": true,
+      "outcome": "goal_reached",
+      "action_rows": 459,
+      "video_frames": 459,
+      "resolution": [1920, 1080],
+      "fps": "24/1",
+      "puzzle_events": [
+        {"milestone": "cube_picked_up", "received_monotonic": 1992.432187879},
+        {"milestone": "cube_picked_up", "received_monotonic": 1999.687383006},
+        {"milestone": "button_activated", "received_monotonic": 2001.50725217}
+      ],
+      "candidate_event_frames": [
+        {"milestone": "first_cube_picked_up", "last_frame_before_receipt": 139, "first_frame_at_or_after_receipt": 140},
+        {"milestone": "corrective_cube_picked_up", "last_frame_before_receipt": 313, "first_frame_at_or_after_receipt": 314},
+        {"milestone": "button_activated", "last_frame_before_receipt": 357, "first_frame_at_or_after_receipt": 358}
+      ],
+      "source": "model_attempts/human_curriculum/session03/carry_place/dev01_missed_seat_correction/goal_reached/episode_20261206_123351_266149",
+      "sha256": {
+        "video.mp4": "95ca3555651cb37b62615a235da18cfddbd491f4c6c9dfd7ea015244736182c2",
+        "actions.csv": "b25892310e502c85bc6fcda0ee2ac3cb9bdc4763f3a22cc31681e77830b1cc02",
+        "metadata.json": "fb62d7e872ff64b06e28f7f7872f556769ce69491aae7046b7e782c5745ba74a"
+      },
+      "training_approved": false
+    }
+  ],
+  "approval_request": "Approve these two exact episodes for development behavior-cloning training only as one session-grouped cache group. The first is ordinary carry/place with a brief release and reseat; only the second is counted as genuine corrective recovery. Keep both out of validation, independent evaluation, promotion, deployment, eval01, sealed data, and annotation-driven tuning.",
+  "approval": {
+    "reviewer": "user",
+    "approved_at": "2026-12-06",
+    "decision": "User explicitly approved the exact two hash-pinned recordings by replying \"i approve.\"",
+    "scope": {
+      "role": "train",
+      "training": "behavior_cloning_only",
+      "annotation_tuning": false,
+      "validation": false,
+      "independent_evaluation": false,
+      "promotion": false,
+      "live_deployment": false,
+      "eval01": false,
+      "sealed_data": false,
+      "collection_session_id": "human-curriculum-devtrain-s03",
+      "cache_group": "human_carry_recovery_session03"
+    },
+    "training_episodes": [
+      "episode_20261206_123312_416561",
+      "episode_20261206_123351_266149"
+    ],
+    "source_hashes_verified_at_approval": true
+  }
+}

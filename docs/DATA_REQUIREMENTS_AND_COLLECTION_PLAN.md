@@ -94,16 +94,15 @@ curves, behavior coverage, and human effort.
 
 ### Actionable next human recording batch
 
-The paired v4/v6 result identifies the next coverage gap. On the same five
-development-validation episodes, v6 predicted two of four pickup-aligned
-`use` spans and none of four placement-aligned spans; it emitted no placement
-span on any map. The two correct pickup spans were on dev01 and dev03, and
-pickup spans on dev02 and dev04 were missed. These are action labels near
-candidate receipts, not proof of causal event recognition. Current train
-episode counts are dev01=6, dev02=6, dev03=5, dev04=5. Each map has two full
-solutions and one each of approach/pickup, carry/place, and recovery; dev01 and
-dev02 also have one earlier reacquisition clip, while dev03 and dev04 have
-none.
+The paired v6/v7 result identifies the next data gaps. Two dev01 recordings
+from session03 have been reviewed and approved train-only: a carry/place clip
+with a brief button release and reseat, and a genuine missed-seat correction.
+The earlier four Assignment B clips with recovery intent remain ordinary
+manipulation only; the four Assignment B.2 clips are the established
+corrective-recovery examples. Current train episode counts are dev01=8,
+dev02=6, dev03=5, dev04=5. The remaining near-ten batch is therefore 2 clips
+for dev01, 4 for dev02, and 5 each for dev03 and dev04. Existing placement and
+pickup action labels remain sparse and are not semantic event labels.
 
 A fixed-decoder follow-up scored the other policy outputs on those same five
 clips. V6 movement F1 rose against v4 for forward (0.884→0.918), left
@@ -118,7 +117,7 @@ and fixed mouse-bin argmax; no thresholds or checkpoints were selected from
 sealed data. See the follow-up metrics and artifact hash in the paired cycle
 review.
 
-A bounded live v6 diagnostic now gives a more specific data target. With the
+A bounded live v6 diagnostic gives a more specific data target. With the
 v6 checkpoint and unchanged decoder, the policy approached the visible cube
 and the engine-side evaluation stream recorded one `cube_picked_up` milestone
 after four consecutive learned `use` ticks (tick 135). The recurrent phase
@@ -136,13 +135,22 @@ movement toward the cube but ended before interaction. Both runs passed the
 mouse preflight and returned to menu. Full logs, videos, and hashes are in the
 paired v4/v6 cycle review; generated media remains outside Git.
 
+The Dec. 6 matched v6/v7 training cycle added the two approved dev01 clips and
+kept the same five development-validation episodes and fixed 0.5 decoder. V7
+raised `use` AP 0.444→0.501, but did not change action recall (4/21 ticks) or
+matched spans (2/10); one extra false-positive tick reduced precision
+0.80→0.67. Ranking improved, but useful action selection did not improve at
+the deployed threshold. Do not tune a threshold on this reused validation
+set. Full training and calibration evidence is in
+[`puzzle_bc_v6_v7_training_cycle_20261206.json`](reviews/puzzle_bc_v6_v7_training_cycle_20261206.json).
+
 Prepare this grouped batch now; it does not depend on the automated uinput
 preflight. It brings each map to about ten training episodes and directs extra
 effort to the missing placement behavior:
 
 | Map | Add | New total | Purpose |
 |---|---:|---:|---|
-| `dev01` | 1 complete, 2 carry/place, 1 recovery | 10 | Preserve full-solve coordination; include one stable placement and one missed-seat correction. |
+| `dev01` | 1 complete, 1 recovery | 10 | The two session03 carry/place clips are done; add a complete-solution clip and a distinct missed-pickup or reacquisition correction. |
 | `dev02` | 1 approach/pickup, 2 carry/place, 1 recovery | 10 | Add the missed pickup pattern, stable placement, and distinct corrective behavior. |
 | `dev03` | 1 complete, 2 carry/place, 1 recovery, 1 search/reacquisition | 10 | Add placement coverage and the first search example on this map. |
 | `dev04` | 1 approach/pickup, 2 carry/place, 1 recovery, 1 search/reacquisition | 10 | Add the missed pickup pattern, placement coverage, and the first search example on this map. |
@@ -177,8 +185,8 @@ offline with `parse_args()` and `validate_args()`; it does not start Portal 2:
   --no-launch --map shionn_cube_layout_dev01 --episodes 1 --max-attempts 3 \
   --duration 180 --ordered-camera-frames --log-puzzle-progress \
   --output DP-1 \
-  --collection-session-id human-curriculum-devtrain-s03 \
-  --episodes-root model_attempts/human_curriculum/session03/complete
+  --collection-session-id human-curriculum-devtrain-s04 \
+  --episodes-root model_attempts/human_curriculum/session04/complete
 ```
 
 Repeat with `dev02`–`dev04`, changing `--map` and using the same output
@@ -190,8 +198,8 @@ category and session ID. For one focused skill episode on one map, use:
   --duration 120 --ordered-camera-frames --log-puzzle-progress \
   --output DP-1 \
   --skill-focus interaction_recovery \
-  --collection-session-id human-curriculum-devtrain-s03 \
-  --episodes-root model_attempts/human_curriculum/session03/interaction_recovery
+  --collection-session-id human-curriculum-devtrain-s04 \
+  --episodes-root model_attempts/human_curriculum/session04/interaction_recovery
 ```
 
 Repeat with the map and skill category from the table. Run the carry/place
