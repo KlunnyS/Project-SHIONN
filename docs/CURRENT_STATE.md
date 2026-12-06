@@ -29,7 +29,14 @@ the complete March submission objective. See the [revised delivery objective](MA
   Assignment B clips as ordinary behavior-cloning data only, raising the
   roster to 47 train and the same five validation episodes; the exact-hash
   cache is `/mnt/extra/Project-SHIONN/puzzle_bc_dev_20261206_cycle/v8/human_skill_batch_session01_ordinary_manipulation_addendum`.
-  Their approval excludes recovery labels and annotation-tuning use. The matched v6/v7 fit completed from the same frozen
+  Their approval excludes recovery labels and annotation-tuning use. The four
+  clips contain 965 aligned action rows, with 564 forward, 152 left, 63 right,
+  and 20 `use` positive ticks across eight recorded `use` spans; backward,
+  jump, and portal-fire labels are absent. They increase the prior v7 cohort's
+  191 generic `use` ticks to 211 (+10.5%), but the spans are action labels, not
+  verified semantic releases. Visual review supports ordinary cube
+  manipulation through button interaction and exit, with no clear failed
+  interaction followed by correction. The matched v6/v7 fit completed from the same frozen
   initialization, seed, architecture, and fixed decoder. Its action-level
   result is recorded in
   `docs/reviews/puzzle_bc_v6_v7_training_cycle_20261206.json`. The four earlier
