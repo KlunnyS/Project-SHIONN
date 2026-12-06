@@ -170,6 +170,15 @@ deliberate release and sustained placement. Full counts and method limitations
 are recorded in the training-data coverage section of the v7 live diagnostic
 review; do not infer semantic action coverage from `use` counts alone.
 
+A focused frame review also confirms one distinct recovery example in the
+approved Dec. 2 dev04 clip (`episode_20261202_204718_180698`): the first button
+activation is followed by a button-release event and the cube visibly shifts
+off the pad; the demonstrator re-grasps it at frame 303 and a later activation
+is recorded at frame 410. This supports a failed-seat/re-approach sequence as
+recovery supervision. It does not identify the exact release action: the beam
+is still visible around the initial `use` span at frames 259–260. Preserve that
+distinction in frame-level labels.
+
 Prepare this grouped batch now; it does not depend on the automated uinput
 preflight. It brings each map to about ten training episodes and directs extra
 effort to the missing placement behavior:
