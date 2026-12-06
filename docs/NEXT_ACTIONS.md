@@ -18,6 +18,36 @@ netconsole enabled at port 8020.
 | 5 | Chamber and start diversity | Four development layouts have one Nov. 28 full human solve each. `eval01` remains reserved. A targeted search of the checkout and `/mnt/extra/Project-SHIONN/local_storage/model_attempts` found no `human_named_start_validation_v1` episode; only the automated v17 approach artifact is present. | Obtain the location of the user-reported human recording and review its hashes, frame/action integrity, start provenance, and cleanup before assigning any membership role. Do not request a replacement recording. | Requires the supplied artifact path if it is outside the searched roots. The named-start pose is BSP-pinned and repeatedly restored, but interaction clearance is not established by the automated approach. |
 | 6 | Reference teacher | Frozen reference remains independently preserved. Historical 4/6 overall and 3/5 latest five-run batch; no current evidence makes teacher reliability a prerequisite. | Limit teacher work to a specific failure with a justified short comparison. | Existing bounded gameplay authorization only. |
 
+## First bounded learned diagnostic
+
+The v7 checkpoint loads successfully through the live inference class and emits
+the ten expected action heads. Its SHA-256 is
+`ff7b260587800f45b922ee6baf3a3f2861102ab0d29c52c77452b4b98ca4dc4b`.
+This verifies checkpoint compatibility, not gameplay behavior. Once Portal 2 is
+running at the main menu with netconsole on TCP 8020, run this single 20-second
+exploratory diagnostic from the repository root in Fish. `--no-launch` prevents
+the runner from starting another game instance. The neural checkpoint selects
+actions; no teacher controller or learned-action substitution is enabled.
+
+```fish
+set -l run (mktemp -d model_attempts/learned_puzzle_bc_v7.XXXXXX)
+echo "$run"
+.venv/bin/python run_imitation.py --no-launch --map shionn_cube_button_v1 \
+    --checkpoint /mnt/extra/Project-SHIONN/puzzle_bc_dev_20261206_cycle/v7/checkpoints/best.pt \
+    --virtual-policy-input --keep-focused --mouse-preflight \
+    --hyprland-focus-guard --hyprland-confine-pointer --output DP-1 \
+    --max-seconds 20 --record-video --recording-dir "$run" \
+    --log-file "$run/attempt.jsonl"
+.venv/bin/python score_puzzle_attempt.py "$run/attempt.jsonl"
+```
+
+The run remains on `shionn_cube_button_v1`; the runner must release held
+inputs, detach its virtual device, finalize artifacts, and return the game to
+the main menu on exit. Review the log, video, score, and cleanup record together.
+Treat the outcome as exploratory capability evidence, not an acceptance result
+or a basis for threshold/checkpoint selection. Preserve the checkpoint and
+evaluation boundaries regardless of outcome.
+
 ## Collection batch and next human session
 
 The per-chamber curriculum, assignments, and tested recorder semantics are in
