@@ -2,9 +2,9 @@
   "schema": "shionn_puzzle_bc_human_train_membership_addendum_v1",
   "proposal_id": "puzzle-bc-assignment-b-ordinary-manipulation-2026-12-06-v1",
   "created_at": "2026-12-06",
-  "status": "awaiting_user_approval",
+  "status": "approved_train_only",
   "purpose": "Request development train-only behavior-cloning membership for four Assignment B clips as ordinary successful manipulation demonstrations. These are not recovery demonstrations.",
-  "authorization_basis": "The prior user approval covered eight exact-hash Assignment B recordings only. This addendum requests separate approval for four additional exact-hash recordings.",
+  "authorization_basis": "The prior user approval covered eight exact-hash Assignment B recordings only. The user separately approved these four exact-hash recordings for train-only ordinary manipulation on 2026-12-06.",
   "scope": {
     "role": "train",
     "training": "behavior_cloning_only",
@@ -105,5 +105,20 @@
       }
     }
   ],
-  "approval": null
+  "approval": {
+    "reviewer": "user",
+    "approved_at": "2026-12-06",
+    "scope": "the four exact-hash episodes in proposed_train_episodes; development behavior-cloning training only as ordinary manipulation examples",
+    "recovery_labels": false,
+    "excluded_uses": [
+      "validation",
+      "independent_evaluation",
+      "annotation_tuning",
+      "promotion",
+      "live_deployment",
+      "eval01",
+      "sealed_data"
+    ],
+    "future_split_requirement": "Add only to a new immutable development split after checking current source/cache hashes. Preserve v5, v6, v7, all validation roles, and all independent/sealed roles."
+  }
 }

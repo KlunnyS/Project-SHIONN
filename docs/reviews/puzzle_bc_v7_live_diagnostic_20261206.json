@@ -148,6 +148,131 @@
     "v7_observation": "Across two separate default-start attempts, pickup occurred both times. The policy issued 20 and 19 forward ticks after pickup. One run contacted the pad strongly enough to trigger button activation, but released it 20 ticks later.",
     "interpretation": "V7 provides repeated evidence of learned forward movement while carrying and one transient button-contact event, beyond the earlier v6 run's pickup-only, no-carry-movement behavior. This is promising evidence of more meaningful live action selection, but not a controlled causal estimate: the runs were on different dates, not paired from identical observations, and represent only one v6 plus two v7 trials."
   },
+  "placement_failure_analysis": {
+    "checkpoint_sha256": "ff7b260587800f45b922ee6baf3a3f2861102ab0d29c52c77452b4b98ca4dc4b",
+    "source_runs": [
+      "learned_puzzle_bc_v7.yEVw9M",
+      "learned_puzzle_bc_v7_carry_followup.yV19DS"
+    ],
+    "interaction_score_by_live_stage": {
+      "method": "Read raw sigmoid `policy.binary_probabilities.use` and emitted actions from each original attempt.jsonl. In the follow-up, stage boundaries use independent engine-event ticks: cube_picked_up 145, button_activated 320, button_released 340. Button events describe pressure state, not cube detachment. No threshold was changed.",
+      "followup_run": {
+        "approach_ticks_1_143": {
+          "mean": 0.02381,
+          "median": 0.01969,
+          "max": 0.47663,
+          "max_tick": 143,
+          "scores_at_or_above_0_5": 0,
+          "emitted_use_ticks": 0
+        },
+        "pickup_interaction_burst_ticks_144_147": {
+          "mean": 0.58746,
+          "median": 0.58958,
+          "max": 0.61255,
+          "scores_at_or_above_0_5": 4,
+          "emitted_use_ticks": 4,
+          "engine_pickup_tick": 145
+        },
+        "carry_before_contact_ticks_148_319": {
+          "mean": 0.02226,
+          "median": 0.02062,
+          "p95": 0.02909,
+          "max": 0.14097,
+          "max_tick": 148,
+          "scores_at_or_above_0_5": 0,
+          "emitted_use_ticks": 0
+        },
+        "transient_button_active_ticks_320_339": {
+          "mean": 0.0221,
+          "median": 0.02118,
+          "p95": 0.03453,
+          "max": 0.03482,
+          "max_tick": 334,
+          "scores_at_or_above_0_5": 0,
+          "emitted_use_ticks": 0
+        },
+        "after_button_release_ticks_340_359": {
+          "mean": 0.01845,
+          "median": 0.01578,
+          "p95": 0.02751,
+          "max": 0.02819,
+          "scores_at_or_above_0_5": 0,
+          "emitted_use_ticks": 0
+        },
+        "after_pickup_burst_ticks_148_677": {
+          "emitted_use_ticks": 0,
+          "interpretation": "The four emitted use ticks at 144–147 form the pickup burst; no further use action was emitted after tick 147, including during carry, transient button contact, or after pressure release."
+        }
+      },
+      "interpretation": "The fixed 0.5 decoder is not merely missing a strong placement score by a small margin: during the visible transient-contact interval, the maximum raw use score was 0.03482. The score rises strongly for pickup but remains near its carry baseline at the button. Lowering the threshold alone is unsupported and could create false interactions elsewhere. This points to missing action evidence, state discrimination, or target perception upstream of decoding."
+    },
+    "phase_head_evidence": {
+      "classes": ["approach_pickup", "carry_place", "reach_exit"],
+      "followup_probability_at_pickup_tick_145": {
+        "approach_pickup": 0.9922,
+        "carry_place": 0.00722,
+        "reach_exit": 0.00058
+      },
+      "followup_probability_at_contact_tick_320": {
+        "approach_pickup": 0.000625,
+        "carry_place": 0.99791,
+        "reach_exit": 0.00146
+      },
+      "followup_probability_at_button_release_tick_340": {
+        "approach_pickup": 0.00475,
+        "carry_place": 0.99493,
+        "reach_exit": 0.00032
+      },
+      "first_carry_place_argmax_tick_after_pickup": {
+        "short_run": 156,
+        "followup_run": 150
+      },
+      "interpretation": "The trained phase output distinguishes approach from cube manipulation after a 5–8 tick transition delay. Its supervision deliberately merges carrying and placement into `carry_place`; therefore this head cannot report whether the cube is still carried, has been released, or is seated. The 256-unit recurrent state may still encode those differences, but the live phase/action outputs do not establish that."
+    },
+    "semantic_event_screen": {
+      "finding": "The event-window contact sheets and native-resolution checks around five interaction spans show the tractor beam still visible at sampled frames around button activation in the reviewed examples. `button_activated` and `button_released` are pressure-state events, not cube-release labels. The two session03 clips separately provide a reviewed missed-seat/re-grasp correction and an ordinary reseat sequence; their action spans do not by themselves identify a cube-release frame.",
+      "examples": [
+        {"episode_id": "episode_20261128_122854_606432", "action_frames": [204, 205], "button_activation_bracket": [208, 209], "visual_note": "tractor beam remains visible through the sampled active transition; not a verified cube-release label"},
+        {"episode_id": "episode_20261128_122912_334924", "action_frames": [223, 224], "button_activation_bracket": [226, 227], "visual_note": "cube remains beam-linked at sampled frames around activation; release status is ambiguous"},
+        {"episode_id": "episode_20261202_204651_520286", "action_frames": [313, 314], "button_activation_bracket": [314, 315], "visual_note": "beam is visible in frames 313–317 while the button activates; event proximity alone does not prove detachment"},
+        {"episode_id": "episode_20261202_204718_180698", "action_frames": [259, 260], "button_activation_bracket": [264, 265], "visual_note": "beam is visible at sampled frames around the activation transition"}
+      ],
+      "decision": "Keep the existing human-reviewed missed-pickup/missed-seat recovery clips as recovery supervision. Do not relabel timestamp-window use spans as releases. Add explicit visual cube-detached and stable-on-pad event annotations only when those states are visible; keep uncertain intervals unknown."
+    },
+    "cause_assessment": {
+      "insufficient_release_supervision": "Supported: the 43-episode train roster has 191 generic use-positive ticks in 98 spans, but most are not verified release decisions; candidate timing windows frequently include re-grasp or beam-linked contact.",
+      "perception_limitation": "Plausible but unproven: the visual policy has no explicit cube/button state input, and the live run contacted the pad while the cube remained tethered. This single geometry does not show whether localization or the action decision failed first.",
+      "temporal_context": "Plausible and testable: the v7 trainer uses sequence_length=8 and burn_in=4; hidden state resets at each chunk, with 8 supervised ticks (0.33 s) and 4 burn-in ticks (0.17 s) at 24 Hz. Inference carries state continuously, so this is not proof of inadequate memory, but it limits supervised temporal credit across multi-second carry-to-place intervals.",
+      "interaction_decoding": "Threshold-only explanation is weak: raw `use` scores at pad contact are about 0.02 and peak below 0.035, while pickup scores exceed 0.5. Keep the 0.5 baseline fixed; do not tune it from this run.",
+      "phase_representation": "Confirmed limitation of the explicit phase target: `carry_place` conflates carrying and placement. Whether the GRU's latent state can separate them remains unknown without verified state labels and a held-out probe."
+    },
+    "controlled_next_experiments": [
+      {
+        "id": "placement-event-annotation",
+        "question": "Do approved human clips contain visually confirmed release, failed placement, and correction events, and where do their actions fall relative to those states?",
+        "method": "For training-role clips only, annotate pickup/tether onset, cube release (beam absent and cube persists in the world), pad contact/activation, failed seat, re-grasp/correction, and stable activation. Record frame intervals and confidence; use engine event receipts as external brackets only. Preserve existing labels and leave uncertain spans unlabeled.",
+        "acceptance": "Every positive release/recovery annotation has visual evidence plus its action interval; no timestamp-only relabels. Keep session02 and sealed evaluation data out of fitting and annotation-driven tuning."
+      },
+      {
+        "id": "frozen-v7-stage-score-audit",
+        "question": "Does the frozen v7 checkpoint score verified release actions differently from pickup, carry-only, and failed-contact states?",
+        "method": "Sequentially replay the frozen checkpoint on visually annotated training clips with the same preprocessing, checkpoint hash, and 0.5 decoder. Compare raw use-score distributions and event-level detections by semantic state; do not tune thresholds or select a checkpoint on this audit.",
+        "acceptance": "Report per-state sample counts, median/p95/raw-score overlap, event precision/recall, and false-positive rates on carry-only frames. Mark conclusions exploratory if labels remain few."
+      },
+      {
+        "id": "frozen-representation-probe",
+        "question": "Does the existing GRU state separate approach, carry, and actual placement before adding a new policy head?",
+        "method": "After high-confidence state labels exist, extract hidden states from the frozen v7 model. Fit a small linear diagnostic probe on train-session states and score a session-held-out development group. The probe is analysis-only and cannot control gameplay.",
+        "acceptance": "Require at least ten high-confidence examples per class across two training sessions and five per class in the held-out group; report balanced accuracy and per-class recall against chance. If the required placement labels are unavailable, defer rather than fabricate labels."
+      },
+      {
+        "id": "matched-data-cycle",
+        "question": "Do the newly approved ordinary clips plus approved stable-placement/recovery recordings improve learned release decisions?",
+        "method": "Keep the v7 checkpoint and split immutable. Once the stable-placement and recovery batches are integrity/behavior reviewed and approved, make a new exact-hash train split. Compare v7 baseline with a same-architecture, same-initialization/seed, same-budget fit using the expanded training split and unchanged 0.5 decoder. Keep existing validation roles fixed and do not touch sealed data.",
+        "acceptance": "Require higher recall on visually verified placement/recovery events without a material increase in false interactions on carry-only frames; then run a bounded neural-only live diagnostic and report visible cube detachment, sustained activation, all failures, and cleanup. No architecture change or checkpoint promotion from offline metrics alone."
+      }
+    ]
+  },
   "training_data_coverage_audit": {
     "split": "data/splits/puzzle-bc-dev-2026-12-v7.json",
     "split_sha256": "40294b119057bf0953a34728c440c38ed7dc10976e5f3d7df03279f2e3c32299",
