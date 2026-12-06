@@ -24,12 +24,18 @@ the complete March submission objective. See the [revised delivery objective](MA
   `/mnt/extra/Project-SHIONN/puzzle_bc_dev_20261206_cycle/human_carry_recovery_session03`.
   Immutable v7 at `data/splits/puzzle-bc-dev-2026-12-v7.json` preserves all v6
   records and the same five validation episodes, adding these two as train-only
-  in one session group. The matched v6/v7 fit completed from the same frozen
+  in one session group. New immutable v8 at
+  `data/splits/puzzle-bc-dev-2026-12-v8.json` adds the four separately approved
+  Assignment B clips as ordinary behavior-cloning data only, raising the
+  roster to 47 train and the same five validation episodes; the exact-hash
+  cache is `/mnt/extra/Project-SHIONN/puzzle_bc_dev_20261206_cycle/v8/human_skill_batch_session01_ordinary_manipulation_addendum`.
+  Their approval excludes recovery labels and annotation-tuning use. The matched v6/v7 fit completed from the same frozen
   initialization, seed, architecture, and fixed decoder. Its action-level
   result is recorded in
-  `docs/reviews/puzzle_bc_v6_v7_training_cycle_20261206.json`. The four earlier Assignment B recovery-intent clips remain
-  excluded from recovery labels; the four separately reviewed Assignment B.2
-  clips remain the genuine recovery group in v6.
+  `docs/reviews/puzzle_bc_v6_v7_training_cycle_20261206.json`. The four earlier
+  Assignment B recovery-intent clips remain excluded from recovery labels. The
+  separately reviewed Assignment B.2 clips remain the approved recovery group
+  in v6.
 
 - On 2026-12-06, two bounded v7 learned-policy diagnostics ran on
   `shionn_cube_button_v1` with the unchanged decoder and no teacher control.
@@ -51,6 +57,30 @@ the complete March submission objective. See the [revised delivery objective](MA
   reliability result. Detailed action counts, media hashes, and limitations
   are in `docs/reviews/puzzle_bc_v7_live_diagnostic_20261206.json`. Raw video,
   logs, and cleanup records remain in ignored `model_attempts/` artifacts.
+
+- A frozen v7 hidden-state probe compared visually bracketed approach, carry,
+  and pad-contact intervals in three train-role clips. The linear readout was
+  fit on the Nov. 28 and Dec. 2 session groups and tested on the Dec. 6 session
+  group. It reached 0.667 balanced accuracy: approach recall 1.00, carry
+  recall 0.67, and pad-contact recall 0.33 (6/9 pad-contact frames were read
+  as carrying). This is exploratory only: v7 itself had trained on all three
+  clips, samples within clips are correlated, and pad contact is not verified
+  cube detachment. It suggests partial latent stage information but weak carry
+  versus contact separation; it is not evidence that the GRU can recognize a
+  successful release. A separate frame review verified one Dec. 2 dev04 failed
+  seat, re-grasp, re-approach, and later activation sequence; the exact release
+  action remains visually uncertain. See the v7 diagnostic review for frames,
+  source episodes, probe split, and limitations.
+
+- The next comparison is scoped but not yet fitted: keep frozen v7/coarse phases
+  as baseline, compare a same-data/same-initialization v9 coarse-phase arm with
+  a fine-phase auxiliary arm after stable-placement and recovery recordings
+  are reviewed and approved. The semantic event contract is
+  `data/annotations/puzzle_manipulation_events_v1.schema.json`. The four clips
+  just added to v8 are authorized for action behavior cloning only; their
+  membership does not authorize annotation-derived phase loss. See the v7
+  diagnostic review and next-actions queue for the comparison and approval
+  gate.
 
 Repository stabilization branched from `df9bceff3f173f5343c1830d5dd0e96209091cad` without reset or stash. The 47-commit `codex/shionn-data-first-20261130` branch was merged into `KlunnyS/Project-SHIONN` `main` through PR #1 (`0f411d46`); the same topic branch is pushed to the organization repository. A follow-up cleanup branch now separates generated datasets and review images, which remain local, from source and documentation awaiting review. Existing user changes remain preserved. Generated checkpoints and gameplay recordings under `model_attempts/` remain outside Git.
 

@@ -170,6 +170,19 @@ deliberate release and sustained placement. Full counts and method limitations
 are recorded in the training-data coverage section of the v7 live diagnostic
 review; do not infer semantic action coverage from `use` counts alone.
 
+Fine-grained phase work uses the visual event contract in
+[`puzzle_manipulation_events_v1.schema.json`](../data/annotations/puzzle_manipulation_events_v1.schema.json).
+Reviewers must distinguish pickup, release, failed interaction, pad contact,
+stable detached placement, and recovery. Pad contact may still have the beam
+attached. A release requires beam absence with the cube remaining in the
+world; stable placement additionally requires the cube settled on the pad and
+sustained activation. Recovery requires visible failure, a changed corrective
+action, and a visible result. Treat engine receipts as outside brackets only;
+leave uncertain frame ranges unlabelled. Existing ordinary behavior-cloning
+approval does not authorize phase-label fitting when its addendum excludes
+annotation tuning. The next comparison plan is linked from
+[`NEXT_ACTIONS.md`](NEXT_ACTIONS.md#fine-grained-phase-supervision-experiment--prepared).
+
 A focused frame review also confirms one distinct recovery example in the
 approved Dec. 2 dev04 clip (`episode_20261202_204718_180698`): the first button
 activation is followed by a button-release event and the cube visibly shifts
@@ -561,10 +574,15 @@ A separate exact-hash train-only addendum proposes these four episodes as
 ordinary manipulation candidates:
 [`puzzle_bc_assignment_b_ordinary_manipulation_addendum_20261206.json`](proposals/puzzle_bc_assignment_b_ordinary_manipulation_addendum_20261206.json).
 The user approved that exact membership on 2026-12-06. It remains separate from
-recovery labels; no cache role or split membership has changed yet. Add these
-episodes only to a new immutable development split after checking source/cache
-hashes, together with the next approved data batch; preserve v5/v6/v7 and all
-validation and sealed roles.
+recovery labels and is approved for ordinary behavior-cloning actions only;
+annotation-tuning use is excluded. Its four source files were re-hash-verified,
+preprocessed into the dedicated external cache
+`/mnt/extra/Project-SHIONN/puzzle_bc_dev_20261206_cycle/v8/human_skill_batch_session01_ordinary_manipulation_addendum`,
+and registered train-only in immutable v8 at
+`data/splits/puzzle-bc-dev-2026-12-v8.json`. V8 preserves v7 and its five
+validation episodes unchanged; it contains 47 train, five validation, and no
+evaluation episodes. The cache's review approval is tied to the exact source
+metadata/video/action hashes.
 
 Collect a distinct recovery batch with one benign missed pickup or missed
 seating followed by visible correction on each layout; do not deliberately
@@ -687,9 +705,9 @@ quotas.
 
 The four Assignment B.2 clips described above were approved train-only and
 added as one session group in immutable v6. The four earlier Assignment B
-clips remain unapproved for training despite their ordinary manipulation
-coverage; do not relabel them as recovery. Any future recovery clips need
-their own behavior review and hash-pinned membership approval before caching.
+clips are approved for ordinary manipulation in v8, not as recovery; their
+approval excludes annotation-tuning use. Any future recovery clips need their
+own behavior review and hash-pinned membership approval before caching.
 
 #### Targeted-clip path into training
 
@@ -699,7 +717,7 @@ action rows, the intended event, and the preceding context; media integrity and
 reviewed candidates into a dedicated skill cache. Preserve one stable session
 ID across that sitting's map-specific invocations. To fit any candidate, obtain
 hash-pinned training-membership approval, then create a new version of the
-puzzle split that retains all prior versions (currently v1–v7) and registers
+puzzle split that retains all prior versions (currently v1–v8) and registers
 the skill cache under its own non-`base` `cache_group`, with each capture
 assigned `train` and its actual session ID. Keep all existing split versions
 immutable and keep development-validation or independent-evaluation sessions

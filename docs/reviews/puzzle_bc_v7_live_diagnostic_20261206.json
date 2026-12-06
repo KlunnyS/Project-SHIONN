@@ -229,6 +229,29 @@
       },
       "interpretation": "The trained phase output distinguishes approach from cube manipulation after a 5–8 tick transition delay. Its supervision deliberately merges carrying and placement into `carry_place`; therefore this head cannot report whether the cube is still carried, has been released, or is seated. The 256-unit recurrent state may still encode those differences, but the live phase/action outputs do not establish that."
     },
+    "frozen_representation_probe": {
+      "checkpoint_sha256": "ff7b260587800f45b922ee6baf3a3f2861102ab0d29c52c77452b4b98ca4dc4b",
+      "question": "Do frozen v7 GRU features linearly distinguish approach, carry transit, and pad-contact observations?",
+      "method": "Replayed the frozen checkpoint sequentially over the cached four-frame stacks for three visually screened train-role episodes, preserving recurrent state. Sampled 15 frames per approach/carry interval and 9–11 frames around pad contact. Fit a regularized linear readout using Nov. 28 and Dec. 2 episode groups; scored the readout on the Dec. 6 session03 clip. Pad-contact means visible cube contact/pressure at the button, not verified detached placement.",
+      "readout_train_groups": ["human_layout_validation_v1_user_confirmed_session_2026-11-28", "interaction-recovery-20261202-s02"],
+      "readout_heldout_group": "human-curriculum-devtrain-s03",
+      "episodes": [
+        {"episode_id": "episode_20261128_122854_606432", "role": "readout_train", "frames": {"approach": [30, 120], "carry": [155, 195], "pad_contact": [198, 207]}},
+        {"episode_id": "episode_20261202_204718_180698", "role": "readout_train", "frames": {"approach": [30, 120], "carry": [150, 245], "pad_contact": [260, 270]}},
+        {"episode_id": "episode_20261206_123351_266149", "role": "readout_heldout", "frames": {"approach": [30, 120], "carry": [150, 220], "pad_contact": [348, 356]}}
+      ],
+      "sample_counts": {"readout_train": {"approach": 30, "carry": 30, "pad_contact": 21}, "readout_heldout": {"approach": 15, "carry": 15, "pad_contact": 9}},
+      "confusion_matrix_rows_true_columns_predicted": [[15, 0, 0], [0, 10, 5], [0, 6, 3]],
+      "heldout_balanced_accuracy": 0.6667,
+      "heldout_per_class_recall": {"approach": 1.0, "carry": 0.6667, "pad_contact": 0.3333},
+      "interpretation": "The hidden representation contains linearly accessible approach information and some carry/contact information. It does not robustly separate pad-contact observations from carrying in this small probe: 6/9 contact samples were read as carry. This supports improving stage/event supervision before an architecture change, but does not prove that the policy cannot learn placement.",
+      "limitations": [
+        "The frozen v7 checkpoint was trained on all three episodes; only the diagnostic readout held out Dec. 6, so this is not independent evaluation of the checkpoint.",
+        "The episodes are one per session group and sampled frames are temporally correlated; frame counts are not independent sample counts.",
+        "Pad contact is not a cube-release label. The probe cannot assess detached placement or stable seating.",
+        "No model weights, action threshold, checkpoint selection, or training/evaluation split were changed."
+      ]
+    },
     "semantic_event_screen": {
       "finding": "The event-window contact sheets and native-resolution checks show the tractor beam still visible at sampled frames around several `use` spans and button activations. `button_activated` and `button_released` are pressure-state events, not cube-release labels. A focused review of the approved Dec. 2 dev04 clip verifies a failed seat followed by corrective re-grasp/re-approach and a later activation; the exact release action remains unknown. The two session03 clips also provide one reviewed missed-seat/re-grasp correction and one ordinary reseat sequence; their action spans do not by themselves identify a cube-release frame.",
       "examples": [
@@ -284,7 +307,42 @@
         "method": "Keep the v7 checkpoint and split immutable. Once the stable-placement and recovery batches are integrity/behavior reviewed and approved, make a new exact-hash train split. Compare v7 baseline with a same-architecture, same-initialization/seed, same-budget fit using the expanded training split and unchanged 0.5 decoder. Keep existing validation roles fixed and do not touch sealed data.",
         "acceptance": "Require higher recall on visually verified placement/recovery events without a material increase in false interactions on carry-only frames; then run a bounded neural-only live diagnostic and report visible cube detachment, sustained activation, all failures, and cleanup. No architecture change or checkpoint promotion from offline metrics alone."
       }
-    ]
+    ],
+    "fine_grained_phase_supervision_experiment": {
+      "status": "prepared_not_fitted",
+      "current_data_split": "data/splits/puzzle-bc-dev-2026-12-v8.json",
+      "current_data_split_sha256": "ed60b15d6f7e05842cc97e9c5633829ae433996085a865a37caf2132f89f4ed0",
+      "semantic_annotation_schema": "data/annotations/puzzle_manipulation_events_v1.schema.json",
+      "event_types": ["pickup", "release", "failed_interaction", "pad_contact", "stable_detached_placement", "recovery"],
+      "phase_classes": ["approach_unheld", "pickup_interaction", "carry_transit", "button_alignment", "deliberate_release", "placement_verification", "failed_interaction", "recovery", "reach_exit"],
+      "visual_label_rules": {
+        "pickup": "Label only a visible transition from free/unheld cube to beam-attached cube.",
+        "release": "Require visible beam absence while the cube remains in the world; `use` and pressure activation alone are insufficient.",
+        "pad_contact": "May be labeled while the cube is still tethered; keep distinct from release and stable placement.",
+        "stable_detached_placement": "Require detached beam state, settled cube on the pad, and sustained activation for five seconds or until exit transition.",
+        "failed_interaction": "Require visible evidence that the first attempt did not achieve stable placement, such as a transient activation followed by the cube leaving the pad.",
+        "recovery": "Require a visible failure, a changed corrective action or alignment, and a visible result.",
+        "unknown": "Leave phase loss masked when state or boundary evidence is insufficient; engine events remain external brackets only."
+      },
+      "membership_constraints": [
+        "The four ordinary Assignment B clips in v8 remain action-BC-only; their current approval excludes annotation-tuning and recovery use.",
+        "Existing clips whose approval excludes annotation-tuning may be analyzed, but their new phase labels cannot enter the fine-phase loss without specific membership approval.",
+        "Review and approve both new stable-placement and recovery batches for train-only behavior cloning before constructing v9.",
+        "Keep v7 immutable, preserve the five development-validation episodes, and never fit or tune on sealed/eval01 data."
+      ],
+      "comparison_arms": [
+        {"id": "frozen-v7", "role": "coarse baseline", "checkpoint_sha256": "ff7b260587800f45b922ee6baf3a3f2861102ab0d29c52c77452b4b98ca4dc4b"},
+        {"id": "v9-coarse-data", "role": "data-only comparison", "method": "Same v9 cohort, existing three coarse phases, v7 initialization, seed, optimizer, action weights, training budget, and fixed 0.5 decoder."},
+        {"id": "v9-fine-phase", "role": "phase-supervision comparison", "method": "Same v9 episodes and action targets as v9-coarse-data; same CNN/GRU/action path and initialization. Expand only the auxiliary phase target; preserve coarse action behavior at initialization by distributing each coarse logit across its child phases and copying the corresponding coarse phase-action row. No phase-driven action controller."}
+      ],
+      "evaluation": {
+        "metrics": ["event-level pickup/release precision and recall where action alignment is visually supportable", "interaction-event recall and precision at the fixed 0.5 decoder", "carry-only false-use rate", "phase balanced accuracy and per-phase recall on session-separated development labels", "raw use-score distributions at pickup, release, failed interaction, pad contact, stable placement, and recovery"],
+        "label_support_gate": "A class-level conclusion requires at least ten visually high-confidence sampled states across two training sessions and at least five in a session-held-out development group; also report independent episode/session counts because adjacent frames are correlated.",
+        "decision_rule": "Treat fine supervision as supported only if held-out phase balanced accuracy and verified release-event recall improve, event precision does not fall, and carry-only false-use rate rises by no more than five percentage points. Otherwise retain coarse supervision or report the result inconclusive.",
+        "live_followup": "After offline scoring, run a bounded neural-only diagnostic with unchanged 0.5 decoding and no teacher substitution. Report cube detachment, sustained activation, failure stage, and cleanup separately.",
+        "validation_status": "The existing five-episode set is reused development validation, not independent evaluation. New session-separated event labels are needed for broader claims; sealed data remain untouched."
+      }
+    }
   },
   "training_data_coverage_audit": {
     "split": "data/splits/puzzle-bc-dev-2026-12-v7.json",

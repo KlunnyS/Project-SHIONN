@@ -14,12 +14,58 @@ qualification are in
 
 | Priority | Workstream | State | Next deliverable | Dependency / gate |
 |---:|---|---|---|---|
-| 1 | Human data campaign | Assignment A session01 remains train-only; session02 remains development validation. Assignment B has 12 valid clips. Eight approach/pickup and carry/place clips are train-only in v5; its other four show ordinary manipulation, not recovery. The user approved those four exact hashes train-only as ordinary manipulation on 2026-12-06; they are not yet in v7. Assignment B.2 yielded four corrective-recovery clips, approved train-only in immutable v6. Two Dec. 6 dev01 clips—one ordinary carry/place and one genuine missed-seat correction—are approved train-only in immutable v7. | Record one stable carry/place demonstration on each of `dev02`–`dev04`: stop movement before release, drop the cube onto the visible pad, and keep activation visible for at least five seconds. Use the same physical session ID across the three commands below. | The approved four-clip addendum is `docs/proposals/puzzle_bc_assignment_b_ordinary_manipulation_addendum_20261206.json`. Stable placement is estimated at 45–60 minutes. Keep video/action alignment and cleanup; retain failed attempts. New recovery clips also require behavior review and exact-hash train-only approval before the next controlled fit. The full 30-per-chamber targets remain provisional and do not gate training. |
-| 2 | Learned manipulation | The matched Dec. 6 v6/v7 fit used the same initialization, seed, architecture, five development-validation episodes, and fixed 0.5 decoder. V7 improved `use` ranking (AP 0.444→0.501) but not fixed-threshold recall (4/21 ticks) or matched spans (2/10). Two v7 live diagnostics both picked up the cube and issued 19–20 forward ticks while carrying. In the 45-second-cap run, button activation at tick 320 was followed by release at tick 340; all emitted `use` actions were confined to the pickup burst, and the cube remained tethered in reviewed contact frames. No stable placement or goal completion. | Finish semantic event review of existing approved training clips. Then review and approve both the stable-placement batch and the new recovery batch; add the already approved four ordinary-manipulation clips only to a new immutable train split. Run one matched same-architecture fit with unchanged decoder; do not wait for full quotas. Afterward, run a bounded neural-only placement diagnostic under existing authorization. | The score-by-stage evidence and controlled experiment gates are recorded in [`puzzle_bc_v7_live_diagnostic_20261206.json`](reviews/puzzle_bc_v7_live_diagnostic_20261206.json). At the only observed live pad-contact interval, `use` scores stayed near 0.02 and peaked at 0.03482, so lowering 0.5 is unsupported. Event-level placement precision/recall is not estimable yet: no visually verified cube-release event occurred in either run. The explicit `carry_place` phase label merges carrying and placement; latent GRU separation remains untested without visually verified state labels. The v6-to-v7 gameplay comparison is suggestive only (separate sessions, not paired). |
+| 1 | Human data campaign | Assignment A session01 remains train-only; session02 remains development validation. Assignment B has 12 valid clips. The four ordinary-manipulation clips are now cached and train-only in v8 under a separate exact-hash group; they are not recovery labels and their approval excludes annotation tuning. Assignment B.2 recovery clips remain train-only in v6; two Dec. 6 dev01 clips (ordinary carry/place and one genuine missed-seat correction) remain train-only in v7. | Record one stable carry/place demonstration on each of `dev02`–`dev04`, then one corrective-recovery clip on each development map as assigned below. Keep the same physical session ID across each sitting's map commands. | Stable-placement and recovery batches are estimated at 45–60 and 30–45 minutes. Keep video/action alignment and cleanup; retain failed attempts. Both new batches need behavior review and exact-hash train-only approval before the next fit. Full 30-per-chamber targets remain provisional and do not gate training. |
+| 2 | Learned manipulation | V7's matched v6/v7 fit improved `use` ranking (AP 0.444→0.501) but not fixed-threshold recall (4/21 ticks) or matched spans (2/10). Two v7 live diagnostics both picked up the cube and issued 19–20 forward ticks while carrying; one had transient button activation, but the cube remained tethered. A frozen representation probe reached 0.667 balanced accuracy across approach/carry/pad-contact, but misread 6/9 pad-contact frames as carry; it is exploratory because v7 trained on all clips. | After the stable-placement and recovery batches are reviewed and approved, make v9 from v8 plus those clips. Run a matched coarse-phase data arm and fine-grained auxiliary-phase arm from the same v7 initialization, then an event-level analysis and bounded neural-only placement diagnostic. | The four ordinary clips are already in v8 (47 train, five validation, no evaluation). Keep v7 immutable. The new annotation contract is [`puzzle_manipulation_events_v1.schema.json`](../data/annotations/puzzle_manipulation_events_v1.schema.json). The fine-phase arm needs explicit annotation-supervision approval for every source set whose current membership approval excludes annotation tuning. Keep the 0.5 action decoder fixed; do not add a scripted phase controller. The live v7 stage-score evidence and comparison gates are in [`puzzle_bc_v7_live_diagnostic_20261206.json`](reviews/puzzle_bc_v7_live_diagnostic_20261206.json). |
 | 3 | Button detector feasibility | The approved 150-frame roles remain 11 train / 4 evaluation clips across 5 / 2 session groups. Visibility triage retains visible, partial, absent-from-view, and uncertain cases; 39 visible centers now have source-pixel coordinates reviewed at native video resolution. The v2 180-step feasibility fit is complete. | Retain the checkpoint as research-only. Do not repeat or tune on these same two evaluation groups. Any new detector comparison needs more diverse sessions and annotation independent of red-component localization. | v2 heatmap: 7/7 visible detected, 3/7 within 16 px at 640×360 input scale, 1/15 absent false positives, median 2D center error 24.91 px. The v1 checkpoint got 3/7 within 16 px and 0/15 false positives on the same labels (median 23.51 px). Color baseline: 4/7 detected, all four within 16 px, 0/15 false positives, median 2D error 1.205 px. The annotation aid used red appearance, so comparison is partly biased; neither result supports integration or generalization. |
 | 4 | Environmental awareness | Memory-aware button reacquisition has one replicated fixed-start success; cube reacquisition and placement remain unverified. The heatmap feasibility result is available. | Prioritize diverse search/reacquisition clips and test cube reacquisition on a fresh start when the environment is available; avoid repeating button threshold or heatmap fits on the same small holdout. | Requires new session/configuration coverage; fixed-start evidence does not establish reusable exploration. |
 | 5 | Chamber and start diversity | Four development layouts have one Nov. 28 full human solve each. `eval01` remains reserved. A targeted search of the checkout and `/mnt/extra/Project-SHIONN/local_storage/model_attempts` found no `human_named_start_validation_v1` episode; only the automated v17 approach artifact is present. | Obtain the location of the user-reported human recording and review its hashes, frame/action integrity, start provenance, and cleanup before assigning any membership role. Do not request a replacement recording. | Requires the supplied artifact path if it is outside the searched roots. The named-start pose is BSP-pinned and repeatedly restored, but interaction clearance is not established by the automated approach. |
 | 6 | Reference teacher | Frozen reference remains independently preserved. Historical 4/6 overall and 3/5 latest five-run batch; no current evidence makes teacher reliability a prerequisite. | Limit teacher work to a specific failure with a justified short comparison. | Existing bounded gameplay authorization only. |
+
+## Fine-grained phase-supervision experiment — prepared
+
+The event contract is [`puzzle_manipulation_events_v1.schema.json`](../data/annotations/puzzle_manipulation_events_v1.schema.json). Its semantic event labels are pickup, release, failed interaction, pad contact, stable detached placement, and recovery. A release needs visible beam absence with the cube remaining in the world; button activation alone is only pad contact. Stable placement needs detached, settled cube plus sustained activation. Recovery needs an observable failure, changed corrective behavior, and outcome. Engine milestones are external brackets, never policy inputs. Unknown intervals stay masked rather than receiving guessed labels.
+
+The fine phase targets are `approach_unheld`, `pickup_interaction`,
+`carry_transit`, `button_alignment`, `deliberate_release`,
+`placement_verification`, `failed_interaction`, `recovery`, and `reach_exit`.
+Keep the current three-class head (`approach_pickup`, `carry_place`,
+`reach_exit`) as a baseline. No rule-based phase controller is added.
+
+After the assigned stable-placement and recovery batches are reviewed and
+approved, create v9 from v8 plus the new exact-hash train groups, preserving the
+same five development-validation episodes and all sealed roles. Compare:
+
+1. Frozen v7, the existing coarse-phase reference.
+2. A coarse-phase v9 data arm.
+3. A fine-phase v9 arm using the same episodes, action targets, initialization,
+   seed, optimizer budget, action weights, and fixed 0.5 decoder as arm 2.
+
+The fine head should start with a coarse-preserving transfer: split each
+coarse logit across its child phases so the aggregated coarse probabilities
+and initial action-conditioning effect match the baseline. This is a training
+initialization, not a phase-based action rule. Preserve the v7 checkpoint and
+the frozen coarse architecture.
+
+Score phase-balanced accuracy and per-phase recall on session-separated
+development labels; score event-level action precision/recall only where the
+action-to-event interval is visually supportable, plus false `use` on carry-only
+intervals. Keep the 0.5 decoder fixed. Compare frozen-v7, coarse-v9, and
+fine-v9 raw interaction scores around pickup, release, failed interaction,
+pad contact, and recovery. A phase with fewer than two distinct annotated
+episodes across two training sessions remains exploratory. Treat the five
+existing validation episodes as reused development validation, never as
+independent evaluation or sealed data. If labels are sparse or ambiguous,
+report counts and defer a class-level conclusion rather than inferring a win.
+
+Evidence for the fine-phase arm requires improved held-out phase balanced
+accuracy and better verified release-event recall, without lower event
+precision or more than a five percentage-point rise in carry-only false-use
+rate. Only then run the bounded neural-only live diagnostic, reporting visible
+detachment, sustained activation, failure stage, and cleanup. No threshold
+tuning or checkpoint promotion uses sealed evaluation data. Annotation-derived
+phase targets require explicit membership approval when a source set's current
+approval excludes annotation tuning; the four ordinary clips added to v8 are
+approved for action behavior cloning only.
 
 ## Bounded v7 learned diagnostics — completed 2026-12-06
 

@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shionn.local/schemas/puzzle_manipulation_events_v1.schema.json",
+  "title": "SHIONN cube manipulation event and phase annotations",
+  "description": "Visual-only annotation contract for analysis and optional auxiliary phase supervision. Pickup means the cube visibly changes from free/unheld to beam-attached. Release requires the carry beam to be visibly absent while the cube remains in the world; a use press or button activation alone is insufficient. Pad contact may occur while the cube remains tethered. Stable detached placement requires visible beam absence, a settled cube on the pad, and sustained activation for five seconds or until the exit transition. Failed interaction requires visible evidence that the first attempt did not produce stable placement. Recovery requires that failure, a changed corrective action, and a visible result. Engine events are external brackets, never policy inputs. Only explicitly approved episodes may contribute annotation-derived training targets; unknown or weakly localized intervals are masked, not guessed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "annotation_set_id", "episodes"],
+  "properties": {
+    "schema": {"const": "shionn_puzzle_manipulation_events_v1"},
+    "annotation_set_id": {"type": "string", "minLength": 1},
+    "episodes": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/episode"}
+    }
+  },
+  "$defs": {
+    "frameInterval": {
+      "type": "array",
+      "prefixItems": [{"type": "integer", "minimum": 0}, {"type": "integer", "minimum": 0}],
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "Inclusive video-frame interval. Null or omission means the state/event is recognized but cannot be localized precisely; do not infer missing boundaries."
+    },
+    "phase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["class", "frames", "visual_evidence"],
+      "properties": {
+        "class": {
+          "description": "Exclusive state labels for the auxiliary phase target. Leave intervals unlabeled where the state or its boundaries are not visually supported.",
+          "enum": [
+            "approach_unheld",
+            "pickup_interaction",
+            "carry_transit",
+            "button_alignment",
+            "deliberate_release",
+            "placement_verification",
+            "failed_interaction",
+            "recovery",
+            "reach_exit"
+          ]
+        },
+        "frames": {"$ref": "#/$defs/frameInterval"},
+        "visual_evidence": {"type": "array", "minItems": 1, "items": {"type": "integer", "minimum": 0}},
+        "confidence": {"enum": ["high", "medium"]},
+        "fit_approval_id": {"type": ["string", "null"], "description": "Must identify a specific annotation-supervision approval before this interval is used in a loss. Null means analysis-only."}
+      }
+    },
+    "actionInterval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["column", "rows", "relation"],
+      "properties": {
+        "column": {"type": "string", "enum": ["use", "fire_left", "fire_right", "move_w", "move_a", "move_s", "move_d", "jump", "mouse_dx", "mouse_dy"]},
+        "rows": {"$ref": "#/$defs/frameInterval"},
+        "relation": {"enum": ["visually_confirmed_cause", "temporally_associated", "unknown"]}
+      }
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "status", "visual_evidence", "action_intervals"],
+      "properties": {
+        "type": {
+          "description": "Semantic event. Release and stable placement have the stricter visual requirements in the schema description above. A recovery spans a visible failure, a materially changed corrective action, and its visible outcome.",
+          "enum": ["pickup", "release", "failed_interaction", "pad_contact", "stable_detached_placement", "recovery"]
+        },
+        "status": {"enum": ["visually_verified", "visually_bracketed", "ambiguous", "not_observed"]},
+        "frames": {"oneOf": [{"$ref": "#/$defs/frameInterval"}, {"type": "null"}]},
+        "visual_evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["frame", "note"],
+            "properties": {"frame": {"type": "integer", "minimum": 0}, "note": {"type": "string", "minLength": 1}}
+          }
+        },
+        "action_intervals": {"type": "array", "items": {"$ref": "#/$defs/actionInterval"}},
+        "engine_event_brackets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["milestone", "frame", "policy_input"],
+            "properties": {
+              "milestone": {"type": "string"},
+              "frame": {"type": ["integer", "null"], "minimum": 0},
+              "policy_input": {"const": false}
+            }
+          }
+        },
+        "uncertainty_note": {"type": "string"}
+      }
+    },
+    "episode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["episode_id", "split_id", "role", "session_id", "source_hashes", "phase_intervals", "events"],
+      "properties": {
+        "episode_id": {"type": "string", "minLength": 1},
+        "split_id": {"type": "string", "minLength": 1},
+        "role": {"enum": ["train", "validation", "independent_evaluation", "sealed", "excluded"]},
+        "session_id": {"type": "string", "minLength": 1},
+        "source_hashes": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["video_sha256", "actions_sha256", "metadata_sha256"],
+          "properties": {
+            "video_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+            "actions_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+            "metadata_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+          }
+        },
+        "phase_intervals": {"type": "array", "items": {"$ref": "#/$defs/phase"}},
+        "events": {"type": "array", "items": {"$ref": "#/$defs/event"}}
+      }
+    }
+  }
+}
