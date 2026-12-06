@@ -155,6 +155,21 @@ release is not established. The scorer outcome, action counts, visual review,
 and cleanup evidence are in
 [`puzzle_bc_v7_live_diagnostic_20261206.json`](reviews/puzzle_bc_v7_live_diagnostic_20261206.json).
 
+A roster audit of the frozen v7 training split found all 43 episode IDs in
+their registered cache groups, with 18,836 cached action rows before the
+loader's leading-idle trim. The cohort has 191 positive `use` ticks in 98
+contiguous spans. Of 20 human training clips with event logs and action sample
+times, timestamp screening found 11 candidate `use` spans in seven episodes
+between a pickup receipt and a later activation receipt. These are not verified
+release labels: they may represent a failed seat, re-grasp, or correction, and
+event receipt times do not establish action/render causality. Two reviewed
+session03 clips contain one reseat sequence and one genuine missed-seat
+correction, but both are from dev01 in one physical session. Therefore the
+cohort has generic interaction supervision but limited verified diversity for
+deliberate release and sustained placement. Full counts and method limitations
+are recorded in the training-data coverage section of the v7 live diagnostic
+review; do not infer semantic action coverage from `use` counts alone.
+
 Prepare this grouped batch now; it does not depend on the automated uinput
 preflight. It brings each map to about ten training episodes and directs extra
 effort to the missing placement behavior:
@@ -597,6 +612,60 @@ correction, and outcome; a successful puzzle outcome or `--skill-focus` tag
 alone is insufficient. Allow about 20–30 minutes. The completed command used
 one process per map, `--episodes 0 --max-attempts 1`, a shared collection
 session ID, and a distinct per-map `--episodes-root`.
+
+#### Next recovery recording batch
+
+After the assigned stable-placement clips, collect one recovery-focused clip
+on each development map in a separate physical sitting. Use a single shared
+session ID across these four invocations. Each is capped at one finalized
+attempt; a failed/ambiguous attempt remains preserved for review rather than
+being silently retried or treated as a positive recovery label. Prefer a
+benign missed pickup on dev01/dev02 and a safe missed-seat realignment on
+dev03/dev04, while recording the naturally occurring failure if staging a miss
+would be unsafe or unclear. The clip must show the initial failure, a changed
+aim/position or carry alignment, and the observable result. These are proposed
+training candidates only; inspect the video and action timeline and request
+exact-hash train-only membership approval before fitting.
+
+```fish
+set session human-curriculum-devtrain-s05-recovery
+
+.venv/bin/python record_dataset.py --no-launch --map shionn_cube_layout_dev01 \
+    --episodes 0 --max-attempts 1 --duration 120 --ordered-camera-frames \
+    --log-puzzle-progress --output DP-1 --skill-focus interaction_recovery \
+    --collection-session-id $session \
+    --episodes-root model_attempts/human_curriculum/session05/recovery/dev01
+
+.venv/bin/python record_dataset.py --no-launch --map shionn_cube_layout_dev02 \
+    --episodes 0 --max-attempts 1 --duration 120 --ordered-camera-frames \
+    --log-puzzle-progress --output DP-1 --skill-focus interaction_recovery \
+    --collection-session-id $session \
+    --episodes-root model_attempts/human_curriculum/session05/recovery/dev02
+
+.venv/bin/python record_dataset.py --no-launch --map shionn_cube_layout_dev03 \
+    --episodes 0 --max-attempts 1 --duration 120 --ordered-camera-frames \
+    --log-puzzle-progress --output DP-1 --skill-focus interaction_recovery \
+    --collection-session-id $session \
+    --episodes-root model_attempts/human_curriculum/session05/recovery/dev03
+
+.venv/bin/python record_dataset.py --no-launch --map shionn_cube_layout_dev04 \
+    --episodes 0 --max-attempts 1 --duration 120 --ordered-camera-frames \
+    --log-puzzle-progress --output DP-1 --skill-focus interaction_recovery \
+    --collection-session-id $session \
+    --episodes-root model_attempts/human_curriculum/session05/recovery/dev04
+```
+
+Budget about 30–45 minutes including setup and review markers. Keep the player,
+cube, and pad visible during the failed attempt and correction where possible;
+avoid cutting away immediately after the corrective action. Acceptance requires
+aligned, ordered video/action records; 5–10 seconds of preceding context; a
+visibly failed first attempt; a materially changed corrective action; and an
+observable result (cube attached after a corrected pickup, or sustained button
+activation after a corrected placement). Mark unclear clips as ordinary
+manipulation or excluded, not recovery. This batch can enter the next
+progressive training cycle after integrity/behavior review and separate
+train-only membership approval; it does not wait for the full per-chamber
+quotas.
 
 The four Assignment B.2 clips described above were approved train-only and
 added as one session group in immutable v6. The four earlier Assignment B

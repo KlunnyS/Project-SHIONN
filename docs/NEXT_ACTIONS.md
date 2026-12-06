@@ -5,7 +5,9 @@ single active queue; older investigation notes remain evidence, not competing
 priorities. The v4/v6 and matched v6/v7 training cycles are complete. Two
 bounded v7 learned-policy diagnostics have now run on the pilot with verified
 cleanup; the next learning target is stable release and sustained button
-activation. The full evidence is in
+activation. A cohort audit found abundant generic `use` labels but few
+individually reviewed release/correction sequences; the full evidence and
+qualification are in
 [`puzzle_bc_v7_live_diagnostic_20261206.json`](reviews/puzzle_bc_v7_live_diagnostic_20261206.json).
 
 ## Current workstreams
@@ -72,6 +74,20 @@ proposed training candidates only. I will review them and prepare a hash-pinned
 train-only membership proposal before fitting; do not place them in validation
 or evaluation. Fish syntax and `record_dataset.py` argument validation passed
 offline for all three commands on 2026-12-06; no recording was started.
+
+## Following human recording task — corrective recovery
+
+After the stable-placement sitting, record one recovery-focused clip on each
+development map using the four commands in the [data plan](DATA_REQUIREMENTS_AND_COLLECTION_PLAN.md#next-recovery-recording-batch).
+Budget 30–45 minutes. Prefer benign missed-pickup corrections on dev01/dev02
+and safe missed-seat realignments on dev03/dev04. Each example must show a
+failed first attempt, a changed corrective action, and a visible result, with
+context before and after; focus metadata alone does not count. Keep failed or
+unclear clips for review but do not label them as recovery unless the behavior
+is visible. Review and exact-hash train-only approval are required before the
+next fit. Once the planned clips are collected and approved, use them with the
+already approved training cohort for the next progressive cycle; do not wait
+for the 30-per-map target.
 
 ## Collection batch and next human session
 

@@ -148,6 +148,32 @@
     "v7_observation": "Across two separate default-start attempts, pickup occurred both times. The policy issued 20 and 19 forward ticks after pickup. One run contacted the pad strongly enough to trigger button activation, but released it 20 ticks later.",
     "interpretation": "V7 provides repeated evidence of learned forward movement while carrying and one transient button-contact event, beyond the earlier v6 run's pickup-only, no-carry-movement behavior. This is promising evidence of more meaningful live action selection, but not a controlled causal estimate: the runs were on different dates, not paired from identical observations, and represent only one v6 plus two v7 trials."
   },
+  "training_data_coverage_audit": {
+    "split": "data/splits/puzzle-bc-dev-2026-12-v7.json",
+    "split_sha256": "40294b119057bf0953a34728c440c38ed7dc10976e5f3d7df03279f2e3c32299",
+    "roster_match": "All 43 training episode IDs in the frozen split were found in their registered cache groups.",
+    "raw_training_actions": {
+      "episodes": 43,
+      "aligned_cached_action_rows_before_loader_idle_trimming": 18836,
+      "use_positive_ticks": 191,
+      "contiguous_use_spans": 98
+    },
+    "human_event_window_screen": {
+      "human_training_episodes_with_event_logs_and_action_sample_times": 20,
+      "episodes_with_candidate_use_spans_after_pickup_and_before_first_later_activation": 7,
+      "candidate_spans": 11,
+      "method": "Compared monotonic frame-sample times in the action CSV with puzzle-event receive times. A candidate span began more than two action rows after the first pickup event bracket and ended more than two rows before the first later button-activation bracket.",
+      "interpretation_limit": "These are temporal candidates, not verified release labels. A use span in this interval can be a missed placement, re-grasp, or corrective pickup. Event-receive times do not establish exact action/render causality."
+    },
+    "session03_reviewed_examples": {
+      "episodes": 2,
+      "use_positive_ticks": 13,
+      "use_spans": 6,
+      "behavior": "One reviewed ordinary carry/place clip shows brief button release, reseating, and reactivation. One reviewed corrective clip shows missed seating, re-grasp, and later activation.",
+      "scope": "These two clips provide reviewed examples of the relevant sequence, but both come from the same dev01 map and physical session."
+    },
+    "decision": "The cohort contains many generic use labels, but the count alone does not establish semantic release or stable-placement coverage. Existing timestamp screening finds candidate post-pickup interactions, yet most are not individually reviewed as release decisions. Keep stable release and sustained activation as the next human-data priority; use video/action evidence to distinguish release from re-grasp and correction."
+  },
   "next_step": "Use the transient activation and subsequent release to prioritize diverse carrying, stable placement, and correction demonstrations. Inspect whether the policy can learn an explicit release decision and then hold the button active. Preserve current thresholds and checkpoint; do not promote this checkpoint based on these exploratory runs.",
   "limitations": [
     "No stable cube placement or goal completion was demonstrated.",
