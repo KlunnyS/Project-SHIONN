@@ -322,7 +322,7 @@ def evaluate(args: argparse.Namespace) -> dict:
     validation = [item for item in base if split.role(item, "base") == "validation"]
     if not validation:
         raise ValueError("Frozen split has no validation episodes")
-    candidates = [Path(args.v4_checkpoint), Path(args.v6_checkpoint)]
+    candidates = [Path(args.checkpoint_a), Path(args.checkpoint_b)]
     contracts = [checkpoint_contract(path) for path in candidates]
     a, b = contracts
     for key in ("architecture", "memory", "preprocessing", "action_columns", "mouse_bins",
@@ -331,27 +331,27 @@ def evaluate(args: argparse.Namespace) -> dict:
             raise ValueError(f"Paired checkpoint invariant differs: {key}")
     if a["validation_episodes"] != b["validation_episodes"]:
         raise ValueError("Paired checkpoints used different validation episodes")
-    if a["split_id"] != "puzzle-bc-dev-2026-12-v4" or b["split_id"] != "puzzle-bc-dev-2026-12-v6":
-        raise ValueError("Expected v4 and v6 checkpoints")
     split_episode_ids = {name for (group, name) in split.episodes if group == "base"}
     validation_ids = {item.name for item in validation}
-    if set(a["validation_episodes"]) != validation_ids or set(a["validation_episodes"]) - split_episode_ids:
-        raise ValueError("Checkpoint validation episodes do not match frozen v4 validation")
+    if (set(a["validation_episodes"]) != validation_ids
+            or set(b["validation_episodes"]) != validation_ids
+            or validation_ids - split_episode_ids):
+        raise ValueError("Checkpoint validation episodes do not match the frozen split")
     dataset = BehaviorCloningDataset(validation, trim_leading_idle=True)
     torch.backends.cudnn.benchmark = False
     torch.backends.cudnn.deterministic = True
     return {
-        "schema": "shionn_puzzle_bc_paired_action_comparison_v2",
-        "experiment_id": "puzzle-bc-v4-v6-fixed-all-action-decoder-2026-12-04",
-        "evaluation_scope": "Frozen v4 development-validation episodes only; no evaluation or sealed data loaded.",
+        "schema": "shionn_puzzle_bc_paired_action_comparison_v3",
+        "experiment_id": args.experiment_id,
+        "evaluation_scope": "Frozen development-validation episodes from the supplied split only; no evaluation or sealed data loaded.",
         "interpretation_limit": "Labels and contiguous use spans are recorded button-action ticks, not semantic interaction events or proof of pickup/stable placement. Onset offsets are action-span timing only.",
         "split": str(args.split_manifest),
         "split_sha256": sha256(args.split_manifest),
         "cache_dir": str(args.cache_dir),
         "validation_episodes": [item.name for item in validation],
         "arms": {
-            "v4": evaluate_checkpoint(candidates[0], validation, dataset, args.device),
-            "v6": evaluate_checkpoint(candidates[1], validation, dataset, args.device),
+            args.arm_a_name: evaluate_checkpoint(candidates[0], validation, dataset, args.device),
+            args.arm_b_name: evaluate_checkpoint(candidates[1], validation, dataset, args.device),
         },
         "paired_invariants": {
             "initial_checkpoint_sha256": a["initial_policy_checkpoint_sha256"],
@@ -368,19 +368,24 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache-dir", type=Path, required=True)
     parser.add_argument("--split-manifest", type=Path, required=True)
-    parser.add_argument("--v4-checkpoint", type=Path, required=True)
-    parser.add_argument("--v6-checkpoint", type=Path, required=True)
+    parser.add_argument("--checkpoint-a", "--v4-checkpoint", dest="checkpoint_a", type=Path, required=True)
+    parser.add_argument("--checkpoint-b", "--v6-checkpoint", dest="checkpoint_b", type=Path, required=True)
+    parser.add_argument("--arm-a-name", default="v4")
+    parser.add_argument("--arm-b-name", default="v6")
+    parser.add_argument("--experiment-id", default="paired-fixed-decoder-interaction-comparison")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--device", choices=("auto", "cuda", "cpu"), default="auto")
     args = parser.parse_args()
+    if args.arm_a_name == args.arm_b_name:
+        parser.error("--arm-a-name and --arm-b-name must differ")
     report = evaluate(args)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps({
         "output": str(args.output),
         "validation_episodes": report["validation_episodes"],
-        "v4": report["arms"]["v4"]["aggregate"],
-        "v6": report["arms"]["v6"]["aggregate"],
+        args.arm_a_name: report["arms"][args.arm_a_name]["aggregate"],
+        args.arm_b_name: report["arms"][args.arm_b_name]["aggregate"],
     }, indent=2))
 
 
