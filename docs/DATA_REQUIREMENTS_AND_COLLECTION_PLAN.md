@@ -144,6 +144,17 @@ the deployed threshold. Do not tune a threshold on this reused validation
 set. Full training and calibration evidence is in
 [`puzzle_bc_v6_v7_training_cycle_20261206.json`](reviews/puzzle_bc_v6_v7_training_cycle_20261206.json).
 
+Two bounded v7 live diagnostics on Dec. 6 now show repeated pickup and
+forward movement while carrying (19–20 forward ticks after pickup per run).
+In the 45-second-cap follow-up, the engine recorded button activation at tick
+320 and release at tick 340. All four `use` ticks were part of pickup; sampled
+video shows the cube still tethered while the button briefly activated. No
+stable placement or goal completion occurred. This is direct evidence for a
+missing release/stable-weight decision, though the exact physical cause of the
+release is not established. The scorer outcome, action counts, visual review,
+and cleanup evidence are in
+[`puzzle_bc_v7_live_diagnostic_20261206.json`](reviews/puzzle_bc_v7_live_diagnostic_20261206.json).
+
 Prepare this grouped batch now; it does not depend on the automated uinput
 preflight. It brings each map to about ten training episodes and directs extra
 effort to the missing placement behavior:
@@ -155,14 +166,19 @@ effort to the missing placement behavior:
 | `dev03` | 1 complete, 2 carry/place, 1 recovery, 1 search/reacquisition | 10 | Add placement coverage and the first search example on this map. |
 | `dev04` | 1 approach/pickup, 2 carry/place, 1 recovery, 1 search/reacquisition | 10 | Add the missed pickup pattern, placement coverage, and the first search example on this map. |
 
-For each map, make the two carry/place clips behaviorally different: one should
-show carrying through stable placement and activation; the other should show a
-missed seat followed by visible realignment and a corrected attempt. Do not
-force an unsafe failure. Recovery clips should show a separate failed pickup
-or reacquisition followed by a changed corrective action, with the original
-attempt and context retained. Search clips should show last-seen context,
-turning or scanning, loss of view, and either reacquisition or a clear failed
-search. Vary routes, camera headings after spawn, object visibility and
+For each map with carry/place slots, make the two clips behaviorally different.
+In the stable-placement clip, carry toward the visible pad, stop forward/strafe
+movement before release, use the normal release action, then remain still long
+enough to show the cube settled and button activation sustained for at least
+five seconds. This directly covers the failure seen in the v7 pilot, where a
+still-carried cube caused only transient button activation. In the correction
+clip, place the cube on safe floor beside the pad, verify the button remains
+inactive, then pick it up, realign, release, and show sustained activation. Do
+not force an unsafe failure. Recovery clips should show a separate failed
+pickup or reacquisition followed by a changed corrective action, with the
+original attempt and context retained. Search clips should show last-seen
+context, turning or scanning, loss of view, and either reacquisition or a clear
+failed search. Vary routes, camera headings after spawn, object visibility and
 interaction timing across at least two physical recording sessions. Starting
 pose variation remains unavailable until cube-layout named starts are
 validated.
@@ -661,14 +677,16 @@ validation. The eight Assignment B approach/pickup and carry/place clips are
 approved train-only in v5; the four separately reviewed Assignment B.2
 corrections are approved train-only in v6; two session03 clips are approved
 train-only in v7. The v6/v7 controlled training and fixed-decoder comparison
-are complete. The next immediate evidence is one bounded v7 learned-policy
-diagnostic on `shionn_cube_button_v1`; its exact command and the current
-Portal 2/netconsole dependency are in [`NEXT_ACTIONS.md`](NEXT_ACTIONS.md).
-Independently, prepare the next varied human batch from the per-map gaps above
-and review it before requesting membership approval. Assignment C remains
+and two bounded v7 gameplay diagnostics are complete; the second showed brief
+button activation followed by release without a deliberate `use` action after
+pickup. The next human sitting is already assigned from the per-map gaps above;
+its carry/place examples must include a normal release and sustained button
+activation, plus a separate missed-seat correction. Review those clips before
+requesting exact-hash train-only membership approval, then proceed with the
+next progressive fit. Assignment C remains
 sealed until the model, decoder, and scoring procedure are frozen; its two
-session-independent sittings do not gate the exploratory diagnostic. The
-missing named-start recording remains worth locating for configuration-level
+session-independent sittings do not gate training or exploratory diagnostics.
+The missing named-start recording remains worth locating for configuration-level
 coverage but does not gate either task.
 
 ## Capability coverage plan

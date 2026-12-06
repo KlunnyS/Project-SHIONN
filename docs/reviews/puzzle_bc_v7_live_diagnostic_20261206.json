@@ -1,0 +1,159 @@
+{
+  "schema": "shionn_puzzle_bc_live_diagnostic_v1",
+  "experiment_id": "puzzle-bc-v7-bounded-live-diagnostics-2026-12-06",
+  "date": "2026-12-06",
+  "purpose": "Early bounded, neural-only gameplay evaluation after the matched v6/v7 training cycle.",
+  "policy": {
+    "checkpoint": "/mnt/extra/Project-SHIONN/puzzle_bc_dev_20261206_cycle/v7/checkpoints/best.pt",
+    "checkpoint_sha256": "ff7b260587800f45b922ee6baf3a3f2861102ab0d29c52c77452b4b98ca4dc4b",
+    "architecture": "shionn_imitation_v5_gru_puzzle_progress_binned",
+    "input_boundary": "Screenshot observations, prior policy actions, and recurrent internal state only. Engine milestones were read by the independent scorer and were not policy inputs.",
+    "action_decisions": "Neural policy; no teacher actions or teacher-action substitution.",
+    "decoder": "Unchanged 0.5 binary threshold; mouse argmax; no threshold override or checkpoint selection.",
+    "training_or_validation_data_loaded": false
+  },
+  "scope": {
+    "map": "shionn_cube_button_v1",
+    "attempts": 2,
+    "other_chambers_loaded": false,
+    "formal_acceptance_evaluation": false,
+    "sealed_data_used": false
+  },
+  "runner_source_commit": "8a18e460ece7b75e44999b875478f152bee51ce1",
+  "runs": [
+    {
+      "run_id": "learned_puzzle_bc_v7.yEVw9M",
+      "local_start_time": "2026-12-06 19:56:47 Europe/Bratislava",
+      "attempt_log": "model_attempts/learned_puzzle_bc_v7.yEVw9M/attempt.jsonl",
+      "video": "model_attempts/learned_puzzle_bc_v7.yEVw9M/attempt_20261206_195647_221711.mp4",
+      "cleanup": "model_attempts/learned_puzzle_bc_v7.yEVw9M/cleanup.json",
+      "capture": {
+        "codec": "h264",
+        "width": 1920,
+        "height": 1080,
+        "fps": "24/1",
+        "video_frames": 472,
+        "video_duration_seconds": 19.666667,
+        "policy_ticks": 472,
+        "stop_reason": "time_limit"
+      },
+      "integrity": {
+        "mouse_preflight": "passed",
+        "focus_losses": 0,
+        "input_injection_failures": 0,
+        "cleanup_status": "verified",
+        "input_release": "policy and explicit release submitted",
+        "virtual_devices": "keyboard and mouse detached",
+        "main_menu_return": "verified in cleanup record and post-run screenshot"
+      },
+      "score": {
+        "scorer_output": {
+          "milestones": ["cube_picked_up"],
+          "terminal": null,
+          "mechanic_completed": false
+        },
+        "engine_milestones": [
+          {"milestone": "cube_picked_up", "tick": 148, "elapsed_seconds": 6.5141}
+        ],
+        "button_activated": false,
+        "goal_reached": false
+      },
+      "action_summary": {
+        "move_w_ticks": 71,
+        "move_w_ticks_after_pickup": 20,
+        "move_a_ticks": 0,
+        "move_s_ticks": 0,
+        "move_d_ticks": 0,
+        "use_ticks": [147, 148, 149],
+        "mouse_dx_nonzero_ticks": 239,
+        "mouse_dy_nonzero_ticks": 67,
+        "mean_move_w_probability": 0.1531,
+        "max_move_w_probability": 0.9656,
+        "mean_use_probability": 0.0321,
+        "max_use_probability": 0.6557
+      },
+      "artifact_sha256": {
+        "attempt.jsonl": "5a0870262c8b935310d3bf3dbb8092f8423967e02c5e92782c7f71b3e4a3cb70",
+        "attempt_20261206_195647_221711.mp4": "a4ee03d124a4fbb85cf36ccffff1295e636d2936a3289a6e04958dc57b04c5b4",
+        "cleanup.json": "74edb240b65997e500f35f25996bb9e80edbbc5e4c289800738dadd23d2a5f9f"
+      },
+      "visual_review": "Selected frames show the cube approaching, then visibly carried after the pickup. At the final sampled frame it remained in front of the player; there was no placement or persistent button activation."
+    },
+    {
+      "run_id": "learned_puzzle_bc_v7_carry_followup.yV19DS",
+      "local_start_time": "2026-12-06 20:02:04 Europe/Bratislava",
+      "attempt_log": "model_attempts/learned_puzzle_bc_v7_carry_followup.yV19DS/attempt.jsonl",
+      "video": "model_attempts/learned_puzzle_bc_v7_carry_followup.yV19DS/attempt_20261206_200204_444109.mp4",
+      "cleanup": "model_attempts/learned_puzzle_bc_v7_carry_followup.yV19DS/cleanup.json",
+      "capture": {
+        "codec": "h264",
+        "width": 1920,
+        "height": 1080,
+        "fps": "24/1",
+        "video_frames": 677,
+        "video_duration_seconds": 28.208333,
+        "policy_ticks": 677,
+        "requested_limit_seconds": 45,
+        "stop_reason": "policy_freeze",
+        "freeze_guard": "runner stopped after 10 seconds of policy inactivity"
+      },
+      "integrity": {
+        "mouse_preflight": "passed",
+        "focus_losses": 0,
+        "input_injection_failures": 0,
+        "cleanup_status": "verified",
+        "input_release": "policy and explicit release submitted",
+        "virtual_devices": "keyboard and mouse detached",
+        "main_menu_return": "verified in cleanup record"
+      },
+      "score": {
+        "scorer_output": {
+          "milestones": ["cube_picked_up"],
+          "terminal": null,
+          "mechanic_completed": false
+        },
+        "engine_milestones": [
+          {"milestone": "cube_picked_up", "tick": 145, "elapsed_seconds": 6.3863},
+          {"milestone": "button_activated", "tick": 320, "elapsed_seconds": 13.6679},
+          {"milestone": "button_released", "tick": 340, "elapsed_seconds": 14.5194}
+        ],
+        "goal_reached": false,
+        "interpretation": "The button was activated transiently and then released. The scorer removes activation after a subsequent release, so this is not a completed placement."
+      },
+      "action_summary": {
+        "move_w_ticks": 68,
+        "move_w_ticks_after_pickup": 19,
+        "move_w_ticks_after_button_activation": 6,
+        "move_a_ticks": 0,
+        "move_s_ticks": 0,
+        "move_d_ticks": 0,
+        "use_ticks": [144, 145, 146, 147],
+        "use_ticks_after_pickup_burst": 0,
+        "mouse_dx_nonzero_ticks": 215,
+        "mouse_dy_nonzero_ticks": 48
+      },
+      "artifact_sha256": {
+        "attempt.jsonl": "8aadfa72017ed8870dc3310e6f6526f515d613310535932a679f1aad195f7b87",
+        "attempt_20261206_200204_444109.mp4": "e659d128ae4f9dc22cf603d9097eed1e5ebd9a8afc404bde0d7b8ba5a5de4963",
+        "cleanup.json": "d6953822794365f859baf49e87e00bfcab0fec3cbb27b94b07c503a040667261"
+      },
+      "visual_review": "In sampled frames around the activation, the cube remains visibly tethered to the carry beam while the button face changes to its active color and later returns to its inactive color. This supports transient carried-cube contact; it does not establish a deliberate release or prove that forward movement alone caused the release."
+    }
+  ],
+  "comparison": {
+    "reference_run": "model_attempts/learned_puzzle_bc_v6_live_diag_20261204_capture_refresh_20s/attempt.jsonl",
+    "v6_checkpoint_sha256": "33e61dcee62ff66c5c52e65091b554d801feae862b20a68c835f798c44a8f2f2",
+    "shared_profile": "Same pilot map, 20-second cap, 1920x1080 capture at 24 FPS, mouse preflight, argmax mouse decoder, and no movement/use threshold overrides.",
+    "v6_observation": "473 ticks; pickup at tick 135; 47 forward ticks total and zero forward/strafe ticks after pickup during the subsequent carry/place phase.",
+    "v7_observation": "Across two separate default-start attempts, pickup occurred both times. The policy issued 20 and 19 forward ticks after pickup. One run contacted the pad strongly enough to trigger button activation, but released it 20 ticks later.",
+    "interpretation": "V7 provides repeated evidence of learned forward movement while carrying and one transient button-contact event, beyond the earlier v6 run's pickup-only, no-carry-movement behavior. This is promising evidence of more meaningful live action selection, but not a controlled causal estimate: the runs were on different dates, not paired from identical observations, and represent only one v6 plus two v7 trials."
+  },
+  "next_step": "Use the transient activation and subsequent release to prioritize diverse carrying, stable placement, and correction demonstrations. Inspect whether the policy can learn an explicit release decision and then hold the button active. Preserve current thresholds and checkpoint; do not promote this checkpoint based on these exploratory runs.",
+  "limitations": [
+    "No stable cube placement or goal completion was demonstrated.",
+    "Both v7 attempts used one fixed chamber and its default start; generalization is untested.",
+    "The engine event stream is external evaluation supervision and is not a policy input.",
+    "The v6-to-v7 live comparison is exploratory and not a matched causal experiment.",
+    "The two runs do not establish reliability or satisfy a formal acceptance gate."
+  ]
+}

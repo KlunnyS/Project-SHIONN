@@ -31,6 +31,27 @@ the complete March submission objective. See the [revised delivery objective](MA
   excluded from recovery labels; the four separately reviewed Assignment B.2
   clips remain the genuine recovery group in v6.
 
+- On 2026-12-06, two bounded v7 learned-policy diagnostics ran on
+  `shionn_cube_button_v1` with the unchanged decoder and no teacher control.
+  Both passed mouse preflight, completed all policy ticks without focus loss or
+  injection failure, released inputs, detached virtual devices, and verified
+  return to the main menu. The 20-second run picked up the cube at tick 148 and
+  issued 20 forward ticks after pickup, but did not activate the button. The
+  follow-up picked up at tick 145, issued 19 forward ticks while carrying, and
+  generated engine events for button activation at tick 320 followed by release
+  at tick 340. Its four `use` ticks were all part of pickup; no later use/drop
+  decision occurred. Video review shows the cube still tethered to the carry
+  beam during transient button activation. The scorer therefore correctly
+  reports pickup only and no completed placement. This points to a concrete
+  next learning gap: the policy can carry the cube into brief pad contact but
+  has not learned stable release and sustained activation. Compared with the
+  prior single v6 pilot (pickup, then no movement key during 334 carry/place
+  ticks), the two v7 trials show repeatable forward decisions during carrying;
+  this cross-session comparison is suggestive, not a causal estimate or a
+  reliability result. Detailed action counts, media hashes, and limitations
+  are in `docs/reviews/puzzle_bc_v7_live_diagnostic_20261206.json`. Raw video,
+  logs, and cleanup records remain in ignored `model_attempts/` artifacts.
+
 Repository stabilization branched from `df9bceff3f173f5343c1830d5dd0e96209091cad` without reset or stash. The 47-commit `codex/shionn-data-first-20261130` branch was merged into `KlunnyS/Project-SHIONN` `main` through PR #1 (`0f411d46`); the same topic branch is pushed to the organization repository. A follow-up cleanup branch now separates generated datasets and review images, which remain local, from source and documentation awaiting review. Existing user changes remain preserved. Generated checkpoints and gameplay recordings under `model_attempts/` remain outside Git.
 
 - The user revised the data campaign on 2026-12-04: initially target 30
