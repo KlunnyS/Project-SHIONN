@@ -310,6 +310,9 @@
     ],
     "fine_grained_phase_supervision_experiment": {
       "status": "prepared_not_fitted",
+      "implementation_status": "not_implemented",
+      "phase_head_design_revision": "Keep the existing three-class phase head and action-conditioning path in both v9 arms. The fine arm adds a separate nine-class auxiliary readout from the same GRU state; its supervised loss backpropagates into the shared representation, but the fine output never conditions actions. Failed interaction and recovery are not children of one coarse class because they may occur during either approach/pickup or placement.",
+      "matching_note": "Use a fixed optimizer-step endpoint in both arms, disabling validation-loss early stopping and scheduling, or use one common action-only validation objective. The current trainer validates total loss, which would otherwise give the fine arm a different model-selection objective. Compare nine-way phase metrics only between matched fine-head outputs using identical held-out labels.",
       "current_data_split": "data/splits/puzzle-bc-dev-2026-12-v8.json",
       "current_data_split_sha256": "ed60b15d6f7e05842cc97e9c5633829ae433996085a865a37caf2132f89f4ed0",
       "semantic_annotation_schema": "data/annotations/puzzle_manipulation_events_v1.schema.json",
@@ -333,12 +336,12 @@
       "comparison_arms": [
         {"id": "frozen-v7", "role": "coarse baseline", "checkpoint_sha256": "ff7b260587800f45b922ee6baf3a3f2861102ab0d29c52c77452b4b98ca4dc4b"},
         {"id": "v9-coarse-data", "role": "data-only comparison", "method": "Same v9 cohort, existing three coarse phases, v7 initialization, seed, optimizer, action weights, training budget, and fixed 0.5 decoder."},
-        {"id": "v9-fine-phase", "role": "phase-supervision comparison", "method": "Same v9 episodes and action targets as v9-coarse-data; same CNN/GRU/action path and initialization. Expand only the auxiliary phase target; preserve coarse action behavior at initialization by distributing each coarse logit across its child phases and copying the corresponding coarse phase-action row. No phase-driven action controller."}
+        {"id": "v9-fine-phase", "role": "phase-supervision comparison", "method": "Same v9 episodes and action targets as v9-coarse-data; retain the same coarse head/action-conditioning path and add a separate nine-class auxiliary readout from the shared GRU state. Fine phase loss updates the GRU representation; the fine head does not condition or select actions. Its addition leaves initial action outputs exactly unchanged. No arbitrary coarse-parent mapping and no phase-driven action controller."}
       ],
       "evaluation": {
         "metrics": ["event-level pickup/release precision and recall where action alignment is visually supportable", "interaction-event recall and precision at the fixed 0.5 decoder", "carry-only false-use rate", "phase balanced accuracy and per-phase recall on session-separated development labels", "raw use-score distributions at pickup, release, failed interaction, pad contact, stable placement, and recovery"],
         "label_support_gate": "A class-level conclusion requires at least ten visually high-confidence sampled states across two training sessions and at least five in a session-held-out development group; also report independent episode/session counts because adjacent frames are correlated.",
-        "decision_rule": "Treat fine supervision as supported only if held-out phase balanced accuracy and verified release-event recall improve, event precision does not fall, and carry-only false-use rate rises by no more than five percentage points. Otherwise retain coarse supervision or report the result inconclusive.",
+        "decision_rule": "Treat fine supervision as supported only if held-out nine-class balanced accuracy and verified release-event recall improve, event precision does not fall, and carry-only false-use rate rises by no more than five percentage points. Otherwise retain coarse supervision or report the result inconclusive.",
         "live_followup": "After offline scoring, run a bounded neural-only diagnostic with unchanged 0.5 decoding and no teacher substitution. Report cube detachment, sustained activation, failure stage, and cleanup separately.",
         "validation_status": "The existing five-episode set is reused development validation, not independent evaluation. New session-separated event labels are needed for broader claims; sealed data remain untouched."
       }

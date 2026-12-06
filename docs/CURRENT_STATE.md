@@ -82,7 +82,11 @@ the complete March submission objective. See the [revised delivery objective](MA
 - The next comparison is scoped but not yet fitted: keep frozen v7/coarse phases
   as baseline, compare a same-data/same-initialization v9 coarse-phase arm with
   a fine-phase auxiliary arm after stable-placement and recovery recordings
-  are reviewed and approved. The semantic event contract is
+  are reviewed and approved. The fine arm is now specified to retain the
+  coarse action-conditioning path and add a separate nine-class readout from
+  the shared GRU state; that readout will train the representation but cannot
+  control actions. The fine-head training path is not implemented yet. The
+  semantic event contract is
   `data/annotations/puzzle_manipulation_events_v1.schema.json`. The four clips
   just added to v8 are authorized for action behavior cloning only; their
   membership does not authorize annotation-derived phase loss. See the v7

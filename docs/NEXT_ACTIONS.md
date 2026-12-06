@@ -40,11 +40,13 @@ same five development-validation episodes and all sealed roles. Compare:
 3. A fine-phase v9 arm using the same episodes, action targets, initialization,
    seed, optimizer budget, action weights, and fixed 0.5 decoder as arm 2.
 
-The fine head should start with a coarse-preserving transfer: split each
-coarse logit across its child phases so the aggregated coarse probabilities
-and initial action-conditioning effect match the baseline. This is a training
-initialization, not a phase-based action rule. Preserve the v7 checkpoint and
-the frozen coarse architecture.
+Keep the existing three-class phase head and its action-conditioning path in
+both v9 arms. The fine arm adds a separate nine-class auxiliary readout from
+the same GRU state; its loss trains the shared representation, but its output
+never selects or conditions actions. This preserves identical action logits at
+initialization and avoids assigning `failed_interaction` or `recovery` to one
+coarse parent: either can occur during approach/pickup or placement. Preserve
+the v7 checkpoint and coarse architecture as the action baseline.
 
 Score phase-balanced accuracy and per-phase recall on session-separated
 development labels; score event-level action precision/recall only where the
@@ -57,10 +59,16 @@ existing validation episodes as reused development validation, never as
 independent evaluation or sealed data. If labels are sparse or ambiguous,
 report counts and defer a class-level conclusion rather than inferring a win.
 
-Evidence for the fine-phase arm requires improved held-out phase balanced
-accuracy and better verified release-event recall, without lower event
-precision or more than a five percentage-point rise in carry-only false-use
-rate. Only then run the bounded neural-only live diagnostic, reporting visible
+Use the same fixed optimizer-step endpoint in the coarse and fine arms; disable
+validation-loss early stopping and scheduling for this matched comparison, or
+select with a common action-only validation objective. Do not select one arm
+with an objective that includes an extra phase loss. Compare fine-phase
+balanced accuracy only between fine-head predictions using identical
+session-held-out labels, and separately compare action/event outcomes. Evidence
+for the fine-phase arm requires improved held-out phase balanced accuracy and
+better verified release-event recall, without lower event precision or more
+than a five percentage-point rise in carry-only false-use rate. Only then run
+the bounded neural-only live diagnostic, reporting visible
 detachment, sustained activation, failure stage, and cleanup. No threshold
 tuning or checkpoint promotion uses sealed evaluation data. Annotation-derived
 phase targets require explicit membership approval when a source set's current
