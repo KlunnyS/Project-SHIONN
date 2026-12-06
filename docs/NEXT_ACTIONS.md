@@ -48,10 +48,13 @@ initialization and avoids assigning `failed_interaction` or `recovery` to one
 coarse parent: either can occur during approach/pickup or placement. Preserve
 the v7 checkpoint and coarse architecture as the action baseline.
 
-Score phase-balanced accuracy and per-phase recall on session-separated
-development labels; score event-level action precision/recall only where the
-action-to-event interval is visually supportable, plus false `use` on carry-only
-intervals. Keep the 0.5 decoder fixed. Compare frozen-v7, coarse-v9, and
+Fit the same analysis-only nine-class linear probe on frozen GRU states from
+each v9 arm, with identical approved training labels and a session-held-out
+development group; compare probe balanced accuracy and per-phase recall to test
+whether the representation improved. Also report the fine head's own phase
+metrics. Score event-level action precision/recall only where the action-to-event
+interval is visually supportable, plus false `use` on carry-only intervals.
+Keep the 0.5 decoder fixed. Compare frozen-v7, coarse-v9, and
 fine-v9 raw interaction scores around pickup, release, failed interaction,
 pad contact, and recovery. A phase with fewer than two distinct annotated
 episodes across two training sessions remains exploratory. Treat the five
@@ -62,11 +65,11 @@ report counts and defer a class-level conclusion rather than inferring a win.
 Use the same fixed optimizer-step endpoint in the coarse and fine arms; disable
 validation-loss early stopping and scheduling for this matched comparison, or
 select with a common action-only validation objective. Do not select one arm
-with an objective that includes an extra phase loss. Compare fine-phase
-balanced accuracy only between fine-head predictions using identical
-session-held-out labels, and separately compare action/event outcomes. Evidence
-for the fine-phase arm requires improved held-out phase balanced accuracy and
-better verified release-event recall, without lower event precision or more
+with an objective that includes an extra phase loss. Compare representation
+probe scores between coarse-v9 and fine-v9 using the same session-held-out
+labels, and separately compare action/event outcomes. Evidence for the
+fine-phase arm requires improved held-out probe balanced accuracy and better
+verified release-event recall, without lower event precision or more
 than a five percentage-point rise in carry-only false-use rate. Only then run
 the bounded neural-only live diagnostic, reporting visible
 detachment, sustained activation, failure stage, and cleanup. No threshold
