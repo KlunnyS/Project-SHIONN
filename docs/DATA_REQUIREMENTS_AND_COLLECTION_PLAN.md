@@ -582,10 +582,11 @@ alone is insufficient. Allow about 20–30 minutes. The completed command used
 one process per map, `--episodes 0 --max-attempts 1`, a shared collection
 session ID, and a distinct per-map `--episodes-root`.
 
-The proposal is a candidate train cohort, not training authorization. If
-approved, cache these four episodes as one session group and include them in
-the next immutable puzzle data version. Do not assign them to validation or
-evaluation.
+The four Assignment B.2 clips described above were approved train-only and
+added as one session group in immutable v6. The four earlier Assignment B
+clips remain unapproved for training despite their ordinary manipulation
+coverage; do not relabel them as recovery. Any future recovery clips need
+their own behavior review and hash-pinned membership approval before caching.
 
 #### Targeted-clip path into training
 
@@ -595,12 +596,13 @@ action rows, the intended event, and the preceding context; media integrity and
 reviewed candidates into a dedicated skill cache. Preserve one stable session
 ID across that sitting's map-specific invocations. To fit any candidate, obtain
 hash-pinned training-membership approval, then create a new version of the
-puzzle split that retains v1–v5 entries and registers the skill cache under
-its own non-`base` `cache_group`, with each capture assigned `train` and its
-actual session ID. Keep all existing split versions immutable and keep development-validation or
-independent-evaluation sessions out of this extra training group. The training
-CLI accepts an extra cache only when its episode IDs and group are registered
-in the selected frozen split; pass that cache through
+puzzle split that retains all prior versions (currently v1–v7) and registers
+the skill cache under its own non-`base` `cache_group`, with each capture
+assigned `train` and its actual session ID. Keep all existing split versions
+immutable and keep development-validation or independent-evaluation sessions
+out of this extra training group. The training CLI accepts an extra cache only
+when its episode IDs and group are registered in the selected frozen split;
+pass that cache through
 `--train-extra-cache-dir`. This preserves provenance and prevents a focused
 clip from entering the learned cohort merely because it has clean media.
 
@@ -654,18 +656,20 @@ session, including failures and missing success targets. The later autonomous
 gameplay evaluation still requires its own live authorization and must use the
 frozen learned policy to make meaningful actions.
 
-**Human recording order:** Assignment A session02 and Assignment B are complete.
-First resolve train-only membership for the eight reviewed Assignment B
-approach/pickup and carry/place clips, and collect the four prepared
-interaction-recovery corrections in one new sitting. These targeted clips add
-the missing error-correction decisions without waiting for the full provisional
-quotas. A fixed v2 checkpoint action-only replay on v4 session02 is complete and saved
-as the baseline. After the recovery batch and any approved training cohort are
-prepared, make one bounded trained-candidate comparison against that baseline.
-After selecting and freezing a checkpoint, action decoding, scoring code, and
-thresholds, collect Assignment C across two separate physical sessions. The
+**Current human recording order:** Assignment A session02 remains development
+validation. The eight Assignment B approach/pickup and carry/place clips are
+approved train-only in v5; the four separately reviewed Assignment B.2
+corrections are approved train-only in v6; two session03 clips are approved
+train-only in v7. The v6/v7 controlled training and fixed-decoder comparison
+are complete. The next immediate evidence is one bounded v7 learned-policy
+diagnostic on `shionn_cube_button_v1`; its exact command and the current
+Portal 2/netconsole dependency are in [`NEXT_ACTIONS.md`](NEXT_ACTIONS.md).
+Independently, prepare the next varied human batch from the per-map gaps above
+and review it before requesting membership approval. Assignment C remains
+sealed until the model, decoder, and scoring procedure are frozen; its two
+session-independent sittings do not gate the exploratory diagnostic. The
 missing named-start recording remains worth locating for configuration-level
-coverage but does not gate this known-layout, session-independent evaluation.
+coverage but does not gate either task.
 
 ## Capability coverage plan
 
