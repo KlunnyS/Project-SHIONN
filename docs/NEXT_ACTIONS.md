@@ -25,6 +25,19 @@ qualification are in
 
 The event contract is [`puzzle_manipulation_events_v1.schema.json`](../data/annotations/puzzle_manipulation_events_v1.schema.json). Its semantic event labels are pickup, release, failed interaction, pad contact, stable detached placement, and recovery. A release needs visible beam absence with the cube remaining in the world; button activation alone is only pad contact. Stable placement needs detached, settled cube plus sustained activation. Recovery needs an observable failure, changed corrective behavior, and outcome. Engine milestones are external brackets, never policy inputs. Unknown intervals stay masked rather than receiving guessed labels.
 
+An opt-in fine auxiliary head and approved frame-target loader are implemented
+in the recurrent training path. It accepts `--puzzle-manipulation-annotations`
+and `--puzzle-phase-fit-approval` together with the existing coarse phase
+labels and a frozen split. Only high-confidence intervals whose
+`fit_approval_id` matches the approval can contribute loss. The separate
+approval is bound to the annotation file hash, split ID/digest, session, role,
+and video/action/metadata hashes; its schema is
+[`puzzle_phase_fit_approval_v1.schema.json`](../data/annotations/puzzle_phase_fit_approval_v1.schema.json).
+The fine readout never conditions actions. For a matched arm comparison, set
+`--validation-selection-objective action_only` on both v9 arms so an extra
+phase loss cannot change checkpoint selection. No fine annotation set has
+approval yet, and the path has not been fitted or runtime-verified.
+
 The fine phase targets are `approach_unheld`, `pickup_interaction`,
 `carry_transit`, `button_alignment`, `deliberate_release`,
 `placement_verification`, `failed_interaction`, `recovery`, and `reach_exit`.
@@ -49,11 +62,13 @@ coarse parent: either can occur during approach/pickup or placement. Preserve
 the v7 checkpoint and coarse architecture as the action baseline.
 
 Fit the same analysis-only nine-class linear probe on frozen GRU states from
-each v9 arm, with identical approved training labels and a session-held-out
-development group; compare probe balanced accuracy and per-phase recall to test
-whether the representation improved. Also report the fine head's own phase
-metrics. Score event-level action precision/recall only where the action-to-event
-interval is visually supportable, plus false `use` on carry-only intervals.
+each v9 arm, using identical train labels and a session-held-out development
+group. The held-out group needs separate exact-hash annotation approval for
+development-only scoring; it must not enter the auxiliary loss. Compare probe
+balanced accuracy and per-phase recall to test whether the representation
+improved. Report the fine head's training metrics as descriptive only. Score
+event-level action precision/recall only where the action-to-event interval is
+visually supportable, plus false `use` on carry-only intervals.
 Keep the 0.5 decoder fixed. Compare frozen-v7, coarse-v9, and
 fine-v9 raw interaction scores around pickup, release, failed interaction,
 pad contact, and recovery. A phase with fewer than two distinct annotated

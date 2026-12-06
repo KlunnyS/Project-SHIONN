@@ -17,6 +17,14 @@ These are option fragments, not a request to start training. Supply the normal f
 
 The first recurrent implementation deliberately rejects Gaussian output, chamber-balanced sampling, opening boosts other than1 and correction draw fractions. These frame-level sampling promises require separate chunk exposure semantics. Extra registered TRAIN episodes can still be included with uniform chunk sampling. Class weights and mouse bins are calculated from the original TRAIN frames before sequence wrapping.
 
+## Experimental fine phase auxiliary head
+
+The opt-in architecture `shionn_imitation_v5_gru_puzzle_progress_fine_aux_binned` preserves the existing three-class `PuzzleProgressPolicy` head and its action-conditioning path, then adds a separate nine-class readout from the same GRU state. The fine output is diagnostic/training supervision only; it never conditions or selects actions. The added layer leaves the coarse policy's action outputs unchanged when initialized from a compatible coarse checkpoint.
+
+Training uses `--puzzle-manipulation-annotations` with `--puzzle-phase-fit-approval`, plus the existing coarse phase labels and a frozen split. Fine targets are per-frame and masked by default. Only high-confidence intervals with a matching `fit_approval_id` contribute loss. The separate approval binds the annotation file hash, split ID/digest, train role, session, and source video/action/metadata hashes; see [`puzzle_phase_fit_approval_v1.schema.json`](../../data/annotations/puzzle_phase_fit_approval_v1.schema.json). The approval and annotation formats do not authorize validation, independent evaluation, sealed data, or deployment.
+
+For paired coarse/fine experiments, use `--validation-selection-objective action_only` on both arms so the extra fine loss cannot change checkpoint selection. The new path is implemented but has not been exercised on an approved annotation set, trained, or validated in live inference. It is an experiment, not the current deployed baseline.
+
 Start with batch1 for both training and validation on8GB hardware. Existing global batch defaults are preserved and are not recommended recurrent defaults. No throughput or gameplay improvement follows from this integration.
 
 ## Sequence and state contracts

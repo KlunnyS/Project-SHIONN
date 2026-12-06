@@ -7,6 +7,7 @@ from .recurrent import RecurrentBinnedPolicy
 
 PUZZLE_PROGRESS_ARCHITECTURE = "shionn_imitation_v5_gru_puzzle_progress_binned"
 PUZZLE_PHASES = ("approach_pickup", "carry_place", "reach_exit")
+PUZZLE_PROGRESS_FINE_AUX_ARCHITECTURE = "shionn_imitation_v5_gru_puzzle_progress_fine_aux_binned"
 
 
 class PuzzleProgressPolicy(RecurrentBinnedPolicy):
@@ -36,6 +37,31 @@ class PuzzleProgressPolicy(RecurrentBinnedPolicy):
         for name, head in self.progress_action_heads.items():
             actions[name] = actions[name] + head(progress)
         actions["progress_logits"] = progress_logits
+        if return_features:
+            return actions, hidden, features
+        return actions, hidden
+
+
+class FineAuxiliaryPuzzleProgressPolicy(PuzzleProgressPolicy):
+    """Coarse action policy plus a fine auxiliary readout from the same GRU.
+
+    The fine head never conditions action logits. Its supervised loss can shape
+    the shared recurrent representation while preserving the coarse policy's
+    action outputs exactly at initialization.
+    """
+
+    def __init__(self, dx_classes, dy_classes, hidden_size=256, feature_gate=False,
+                 fine_phase_count=9):
+        super().__init__(dx_classes, dy_classes, hidden_size, feature_gate)
+        if fine_phase_count < 2:
+            raise ValueError("Fine auxiliary phase head needs at least two classes")
+        self.fine_progress_head = nn.Linear(hidden_size, fine_phase_count)
+
+    def forward(self, frames, hidden=None, valid=None, return_features=False):
+        actions, hidden, features = super().forward(
+            frames, hidden=hidden, valid=valid, return_features=True,
+        )
+        actions["fine_progress_logits"] = self.fine_progress_head(features)
         if return_features:
             return actions, hidden, features
         return actions, hidden

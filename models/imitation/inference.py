@@ -30,7 +30,12 @@ from .network import (
     V4BinnedImitationPolicy,
 )
 from .preprocess import PREPROCESSING_CONFIG, preprocess_bgr_frame
-from .puzzle_progress import PUZZLE_PHASES, PUZZLE_PROGRESS_ARCHITECTURE, PuzzleProgressPolicy
+from .puzzle_progress import (
+    FineAuxiliaryPuzzleProgressPolicy, PUZZLE_PHASES,
+    PUZZLE_PROGRESS_ARCHITECTURE, PUZZLE_PROGRESS_FINE_AUX_ARCHITECTURE,
+    PuzzleProgressPolicy,
+)
+from .puzzle_semantic_phase import PUZZLE_FINE_PHASES
 from .recurrent import (
     GOAL_CONDITIONED_ARCHITECTURE_VERSION,
     RECURRENT_ARCHITECTURE_VERSION,
@@ -141,6 +146,7 @@ class PolicyInference:
         architecture = config.get("architecture")
         if architecture not in (
             PUZZLE_PROGRESS_ARCHITECTURE,
+            PUZZLE_PROGRESS_FINE_AUX_ARCHITECTURE,
             RECURRENT_ARCHITECTURE_VERSION,
             VISUAL_GOAL_ARCHITECTURE_VERSION,
             GOAL_CONDITIONED_ARCHITECTURE_VERSION,
@@ -159,6 +165,10 @@ class PolicyInference:
             raise ValueError(
                 "Checkpoint preprocessing differs from this inference implementation"
             )
+        if architecture == PUZZLE_PROGRESS_FINE_AUX_ARCHITECTURE and config.get(
+            "fine_phase_classes"
+        ) != list(PUZZLE_FINE_PHASES):
+            raise ValueError("Fine phase class order differs from this inference implementation")
         self.config = config
         target_processing = config.get("target_processing", {})
         self.mouse_bins = (
@@ -166,6 +176,7 @@ class PolicyInference:
             if architecture
             in (
                 PUZZLE_PROGRESS_ARCHITECTURE,
+                PUZZLE_PROGRESS_FINE_AUX_ARCHITECTURE,
                 RECURRENT_ARCHITECTURE_VERSION,
                 GOAL_CONDITIONED_ARCHITECTURE_VERSION,
                 VISUAL_GOAL_ARCHITECTURE_VERSION,
@@ -188,14 +199,20 @@ class PolicyInference:
                 if architecture == BINNED_ARCHITECTURE_VERSION
                 else V4BinnedImitationPolicy
             )
-            if architecture in (RECURRENT_ARCHITECTURE_VERSION, PUZZLE_PROGRESS_ARCHITECTURE):
+            if architecture in (
+                RECURRENT_ARCHITECTURE_VERSION,
+                PUZZLE_PROGRESS_ARCHITECTURE,
+                PUZZLE_PROGRESS_FINE_AUX_ARCHITECTURE,
+            ):
                 memory = config["memory"]
                 if memory.get("type") != "gru" or not isinstance(
                     memory.get("feature_gate"), bool
                 ):
                     raise ValueError("Invalid recurrent checkpoint configuration")
                 recurrent_class = (
-                    PuzzleProgressPolicy
+                    FineAuxiliaryPuzzleProgressPolicy
+                    if architecture == PUZZLE_PROGRESS_FINE_AUX_ARCHITECTURE
+                    else PuzzleProgressPolicy
                     if architecture == PUZZLE_PROGRESS_ARCHITECTURE
                     else RecurrentBinnedPolicy
                 )
@@ -203,6 +220,8 @@ class PolicyInference:
                     *self.mouse_bins.class_counts(),
                     memory["hidden_size"],
                     memory["feature_gate"],
+                    **({"fine_phase_count": len(PUZZLE_FINE_PHASES)}
+                       if architecture == PUZZLE_PROGRESS_FINE_AUX_ARCHITECTURE else {}),
                 ).to(self.device)
             elif architecture == VISUAL_GOAL_ARCHITECTURE_VERSION:
                 memory = config.get("memory", {})
@@ -403,6 +422,11 @@ class PolicyInference:
         if isinstance(self.policy, PuzzleProgressPolicy):
             diagnostics["puzzle_phase_probabilities"] = dict(zip(
                 PUZZLE_PHASES, output["progress_logits"][0].softmax(dim=-1).tolist()
+            ))
+        if isinstance(self.policy, FineAuxiliaryPuzzleProgressPolicy):
+            diagnostics["puzzle_fine_phase_probabilities"] = dict(zip(
+                PUZZLE_FINE_PHASES,
+                output["fine_progress_logits"][0].softmax(dim=-1).tolist(),
             ))
         if isinstance(self.policy, VisualGoalRecurrentPolicy):
             diagnostics["visual_goal"] = {

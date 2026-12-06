@@ -25,7 +25,12 @@ from .network import (ARCHITECTURE_VERSION, BINNED_ARCHITECTURE_VERSION,
                       GATED_BINNED_ARCHITECTURE_VERSION, BinnedImitationPolicy,
                       GatedBinnedImitationPolicy, ImitationPolicy)
 from .puzzle_progress import (
-    PUZZLE_PROGRESS_ARCHITECTURE, PuzzleProgressPolicy, reviewed_phase_boundaries,
+    FineAuxiliaryPuzzleProgressPolicy, PUZZLE_PROGRESS_ARCHITECTURE,
+    PUZZLE_PROGRESS_FINE_AUX_ARCHITECTURE, PuzzleProgressPolicy,
+    reviewed_phase_boundaries,
+)
+from .puzzle_semantic_phase import (
+    PUZZLE_FINE_PHASES, load_approved_training_phase_targets,
 )
 from .recurrent import (RECURRENT_ARCHITECTURE_VERSION, RecurrentBinnedPolicy, SequenceDataset, run_recurrent_epoch)
 from .preprocess import PREPROCESSING_CONFIG
@@ -402,6 +407,9 @@ def checkpoint_config(
                 "patience": args.lr_reduction_patience,
                 "min_learning_rate": args.min_learning_rate,
             },
+            "validation_selection_objective": getattr(
+                args, "validation_selection_objective", "total",
+            ),
         },
     }
 
@@ -688,6 +696,8 @@ def main() -> None:
     parser.add_argument("--checkpoint-every", type=int, default=10_000, help="Save a resumable checkpoint every N optimizer steps; 0 disables periodic saves")
     parser.add_argument("--log-every", type=int, default=100, help="Print running training loss every N batches; 0 disables batch logs")
     parser.add_argument("--early-stop-patience", type=int, default=2, help="Stop after N epochs without improved validation loss; 0 disables early stopping")
+    parser.add_argument("--validation-selection-objective", choices=("total", "action_only"), default="total",
+                        help="Select checkpoints by the total validation objective or the common action-only loss")
     parser.add_argument("--resume", type=Path,
                         help="Checkpoint to resume, including optimizer and stopping state")
     parser.add_argument("--feature-gate", choices=("none", "observation"), default="none",
@@ -695,6 +705,10 @@ def main() -> None:
     parser.add_argument("--temporal-memory", choices=("none", "gru"), default="none")
     parser.add_argument("--puzzle-phase-labels", type=Path,
                         help="JSON mapping active episode names to reviewed [pickup, placement] frames or null for action-only supervision")
+    parser.add_argument("--puzzle-manipulation-annotations", type=Path,
+                        help="Hash-pinned semantic phase annotations for the opt-in fine auxiliary head")
+    parser.add_argument("--puzzle-phase-fit-approval", type=Path,
+                        help="Separate exact-hash, train-only user approval for fine phase loss")
     parser.add_argument("--initialize-puzzle-trunk", type=Path,
                         help="Initialize the recurrent CNN from a compatible imitation checkpoint")
     parser.add_argument("--initialize-policy-checkpoint", type=Path,
@@ -711,6 +725,18 @@ def main() -> None:
         parser.error(str(error))
     if args.puzzle_phase_labels and args.temporal_memory != "gru":
         parser.error("--puzzle-phase-labels requires --temporal-memory gru")
+    if args.validation_selection_objective == "action_only" and args.temporal_memory != "gru":
+        parser.error("--validation-selection-objective action_only requires --temporal-memory gru")
+    if bool(args.puzzle_manipulation_annotations) != bool(args.puzzle_phase_fit_approval):
+        parser.error("Fine phase annotations and their separate fit approval must be supplied together")
+    if args.puzzle_manipulation_annotations and (
+        args.temporal_memory != "gru" or not args.puzzle_phase_labels
+        or not args.initialize_policy_checkpoint or args.resume
+        or args.unfrozen_split or args.validation_selection_objective != "action_only"
+    ):
+        parser.error(
+            "Fine phase training requires GRU mode, coarse phase labels, a fresh v7-style policy initialization, a frozen split, and --validation-selection-objective action_only"
+        )
     if args.initialize_puzzle_trunk and (args.temporal_memory != "gru" or args.resume):
         parser.error("--initialize-puzzle-trunk requires a fresh GRU run")
     if args.initialize_policy_checkpoint and (args.temporal_memory != "gru" or args.resume or args.initialize_puzzle_trunk):
@@ -929,6 +955,8 @@ def main() -> None:
     mouse_scale = torch.as_tensor(mouse_scale_values, device=device)
     labels = None
     train_phases = validation_phases = None
+    train_fine_phases = None
+    fine_phase_approval = None
     if args.puzzle_phase_labels:
         labels = json.loads(args.puzzle_phase_labels.read_text(encoding="utf-8"))
         expected = {episode.name for episode in (*train_manifests, *validation_manifests)}
@@ -938,17 +966,42 @@ def main() -> None:
         validation_phases = reviewed_phase_boundaries(validation_manifests, labels)
         if not any(value is not None for value in train_phases):
             raise ValueError("At least one training episode needs reviewed phase boundaries")
+    if args.puzzle_manipulation_annotations:
+        train_fine_by_name, fine_phase_approval = load_approved_training_phase_targets(
+            args.puzzle_manipulation_annotations,
+            args.puzzle_phase_fit_approval,
+            train_manifests,
+            frozen_split,
+            {
+                item.name: first
+                for item, first in zip(train_manifests, train_dataset.first_action_frames)
+            },
+        )
+        train_fine_phases = [train_fine_by_name[item.name] for item in train_manifests]
     if args.temporal_memory == "gru":
-        train_dataset = SequenceDataset(train_dataset, args.sequence_length, args.burn_in, train_phases)
+        train_dataset = SequenceDataset(
+            train_dataset, args.sequence_length, args.burn_in, train_phases,
+            train_fine_phases,
+        )
         validation_dataset = SequenceDataset(validation_dataset, args.sequence_length, args.burn_in, validation_phases)
     validation_loader = DataLoader(
         validation_dataset, batch_size=args.validation_batch_size, shuffle=False,
         num_workers=args.workers, pin_memory=pin_memory,
         **({"persistent_workers": True, "prefetch_factor": 2} if args.workers else {}),
     )
-    recurrent_class = PuzzleProgressPolicy if labels is not None else RecurrentBinnedPolicy
+    recurrent_class = (
+        FineAuxiliaryPuzzleProgressPolicy
+        if args.puzzle_manipulation_annotations
+        else PuzzleProgressPolicy if labels is not None
+        else RecurrentBinnedPolicy
+    )
     model = (
-        recurrent_class(*mouse_bins.class_counts(), args.gru_hidden_size, args.feature_gate == "observation")
+        recurrent_class(
+            *mouse_bins.class_counts(), args.gru_hidden_size,
+            args.feature_gate == "observation",
+            **({"fine_phase_count": len(PUZZLE_FINE_PHASES)}
+               if args.puzzle_manipulation_annotations else {}),
+        )
         if args.temporal_memory == "gru" else
         (GatedBinnedImitationPolicy if args.feature_gate == "observation" else BinnedImitationPolicy)(*mouse_bins.class_counts()) if mouse_bins is not None
         else ImitationPolicy()
@@ -973,7 +1026,16 @@ def main() -> None:
             raise ValueError("Initial policy mouse bins differ from the fixed run decoder")
         if source_config.get("action_columns") != list(BINARY_ACTION_COLUMNS) + ["mouse_dx", "mouse_dy"]:
             raise ValueError("Initial policy action contract differs from this run")
-        model.load_state_dict(source["model_state_dict"], strict=True)
+        if args.puzzle_manipulation_annotations:
+            missing, unexpected = model.load_state_dict(
+                source["model_state_dict"], strict=False,
+            )
+            if unexpected or set(missing) != {"fine_progress_head.weight", "fine_progress_head.bias"}:
+                raise ValueError(
+                    "Fine auxiliary initialization must match the complete coarse policy exactly"
+                )
+        else:
+            model.load_state_dict(source["model_state_dict"], strict=True)
         # Both paired arms start from identical weights and the same augmentation RNG.
         torch.manual_seed(args.seed)
     if args.initialize_puzzle_trunk:
@@ -1018,8 +1080,17 @@ def main() -> None:
             args.fixed_mouse_bin_config.read_bytes()
         ).hexdigest()
     if labels is not None:
-        config["architecture"] = PUZZLE_PROGRESS_ARCHITECTURE
+        config["architecture"] = (
+            PUZZLE_PROGRESS_FINE_AUX_ARCHITECTURE
+            if args.puzzle_manipulation_annotations
+            else PUZZLE_PROGRESS_ARCHITECTURE
+        )
         config["puzzle_phase_labels"] = labels
+    if fine_phase_approval is not None:
+        config["fine_phase_classes"] = list(PUZZLE_FINE_PHASES)
+        config["fine_phase_approval"] = fine_phase_approval
+        config["training"]["fine_phase_annotations"] = str(args.puzzle_manipulation_annotations)
+        config["training"]["fine_phase_approval"] = str(args.puzzle_phase_fit_approval)
     config["training"]["training_episodes"] = [item.name for item in train_manifests]
     config["training"]["validation_episodes"] = [item.name for item in validation_manifests]
     if frozen_split is not None:
@@ -1075,9 +1146,12 @@ def main() -> None:
                 "patience": args.lr_reduction_patience,
                 "min_learning_rate": args.min_learning_rate,
             },
+            "validation_selection_objective": args.validation_selection_objective,
         }
         for key, current_value in resume_settings.items():
             previous_value = restored_training.get(key)
+            if key == "validation_selection_objective" and previous_value is None:
+                previous_value = "total"
             if key == "lr_scheduler" and previous_value is None:
                 previous_value = {
                     "name": "none", "factor": args.lr_reduction_factor,
@@ -1183,10 +1257,13 @@ def main() -> None:
                 global_step=global_step, mouse_bins=mouse_bins,
             )
         print(f"epoch {epoch:03d} train={train_metrics['total']:.4f} validation={validation_metrics['total']:.4f} " + " ".join(f"{key}={validation_metrics[key]:.3f}" for key in (*BINARY_ACTION_COLUMNS, "mouse")))
-        improved, should_stop = early_stopping.update(validation_metrics["total"])
+        validation_selection_loss = validation_metrics[
+            "action_total" if args.validation_selection_objective == "action_only" else "total"
+        ]
+        improved, should_stop = early_stopping.update(validation_selection_loss)
         best_validation = early_stopping.best_loss
         if scheduler is not None:
-            scheduler.step(validation_metrics["total"])
+            scheduler.step(validation_selection_loss)
         next_learning_rate = optimizer.param_groups[0]["lr"]
         if improved:
             best_epoch = epoch
@@ -1202,6 +1279,8 @@ def main() -> None:
                 "global_step": global_step,
                 "train": train_metrics,
                 "validation": validation_metrics,
+                "validation_selection_objective": args.validation_selection_objective,
+                "validation_selection_loss": validation_selection_loss,
                 "best_validation_loss": best_validation,
                 "learning_rate": epoch_learning_rate,
                 "next_learning_rate": next_learning_rate,

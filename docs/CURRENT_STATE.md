@@ -85,8 +85,12 @@ the complete March submission objective. See the [revised delivery objective](MA
   are reviewed and approved. The fine arm is now specified to retain the
   coarse action-conditioning path and add a separate nine-class readout from
   the shared GRU state; that readout will train the representation but cannot
-  control actions. The fine-head training path is not implemented yet. The
-  semantic event contract is
+  control actions. An opt-in fine-head/target-loading path is implemented but
+  has not been fitted or exercised on approved annotations. It requires the
+  frozen split digest, exact source hashes, and a separate train-only
+  annotation-use approval. The approval format is
+  `data/annotations/puzzle_phase_fit_approval_v1.schema.json`; the semantic
+  event contract is
   `data/annotations/puzzle_manipulation_events_v1.schema.json`. The four clips
   just added to v8 are authorized for action behavior cloning only; their
   membership does not authorize annotation-derived phase loss. See the v7

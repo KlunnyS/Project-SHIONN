@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shionn.local/schemas/puzzle_phase_fit_approval_v1.schema.json",
+  "title": "Train-only approval for fine puzzle phase annotations",
+  "description": "A user-approved, hash-bound authorization to use high-confidence phase intervals as an auxiliary training loss for one immutable split. It does not authorize validation, independent evaluation, sealed data, deployment, or checkpoint promotion.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "approval_id", "decision", "reviewer", "approved_at", "annotation_sha256", "scope", "episodes"],
+  "properties": {
+    "schema": {"const": "shionn_puzzle_phase_fit_approval_v1"},
+    "approval_id": {"type": "string", "minLength": 1},
+    "decision": {"const": "approved"},
+    "reviewer": {"type": "string", "minLength": 1},
+    "approved_at": {"type": "string", "format": "date"},
+    "annotation_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["purpose", "role", "split_id", "split_sha256", "validation", "independent_evaluation", "sealed", "eval01"],
+      "properties": {
+        "purpose": {"const": "auxiliary_phase_training"},
+        "role": {"const": "train"},
+        "split_id": {"type": "string", "minLength": 1},
+        "split_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "validation": {"const": false},
+        "independent_evaluation": {"const": false},
+        "sealed": {"const": false},
+        "eval01": {"const": false}
+      }
+    },
+    "episodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["episode_id", "role", "session_id", "source_hashes"],
+        "properties": {
+          "episode_id": {"type": "string", "minLength": 1},
+          "role": {"const": "train"},
+          "session_id": {"type": "string", "minLength": 1},
+          "source_hashes": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["video_sha256", "actions_sha256", "metadata_sha256"],
+            "properties": {
+              "video_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+              "actions_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+              "metadata_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+            }
+          }
+        }
+      }
+    }
+  }
+}
