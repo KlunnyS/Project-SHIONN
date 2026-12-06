@@ -12,7 +12,7 @@ activation. The full evidence is in
 
 | Priority | Workstream | State | Next deliverable | Dependency / gate |
 |---:|---|---|---|---|
-| 1 | Human data campaign | Assignment A session01 remains train-only; session02 remains development validation. Assignment B has 12 valid clips. Eight approach/pickup and carry/place clips are train-only in v5; its other four are ordinary manipulation, not recovery. Assignment B.2 yielded four corrective-recovery clips, approved train-only in immutable v6. Two Dec. 6 dev01 clips—one ordinary carry/place and one genuine missed-seat correction—are approved train-only in immutable v7. | Use the v6/v7 learning curves and fixed-decoder replay to prioritize the next varied batch, focusing on dev02–dev04 gaps, carrying movement, pickup correction and search/reacquisition. Avoid another nearly identical dev01 recording unless a measured weakness calls for it. | Initial target remains 30 per chamber: 10 complete and 5 in each of approach/pickup, carry/place, recovery, exploration/reacquisition. Expand toward 60 only if evidence supports it. Vary routes, visibility and sessions; do not claim initial-pose diversity until named starts are validated. Commands, effort, acceptance criteria, and dependent experiments are prepared in the data plan. |
+| 1 | Human data campaign | Assignment A session01 remains train-only; session02 remains development validation. Assignment B has 12 valid clips. Eight approach/pickup and carry/place clips are train-only in v5; its other four are ordinary manipulation, not recovery. Assignment B.2 yielded four corrective-recovery clips, approved train-only in immutable v6. Two Dec. 6 dev01 clips—one ordinary carry/place and one genuine missed-seat correction—are approved train-only in immutable v7. | Record one stable carry/place demonstration on each of `dev02`–`dev04`: stop movement before release, drop the cube onto the visible pad, and keep activation visible for at least five seconds. Use the same physical session ID across the three commands below. | Expected effort 45–60 minutes. Keep video/action alignment and cleanup; retain any failed attempt separately. Review and exact-hash train-only approval are required before the next progressive fit. The full 30-per-chamber targets remain provisional and do not gate training. |
 | 2 | Learned manipulation | The matched Dec. 6 v6/v7 fit used the same initialization, seed, architecture, five development-validation episodes, and fixed 0.5 decoder. V7 improved `use` ranking (AP 0.444→0.501) but not fixed-threshold recall (4/21 ticks) or matched spans (2/10). Two v7 live diagnostics both picked up the cube and issued 19–20 forward ticks while carrying. In the 45-second-cap run, button activation at tick 320 was followed by release at tick 340; all `use` actions occurred during pickup, and the cube remained tethered in reviewed frames. No stable placement or goal completion. | Use the diagnosed transient-contact failure to prioritize diverse stable-place/release and corrective demonstrations in the already prepared session04 batch. After those clips are reviewed and train-only membership approved, run the next progressive fit; then perform a bounded carry/place follow-up on the same pilot. Preserve thresholds and validation/evaluation boundaries. | Two live runs, action metrics, scorer outcomes, frame review, and verified cleanup are recorded in [`puzzle_bc_v7_live_diagnostic_20261206.json`](reviews/puzzle_bc_v7_live_diagnostic_20261206.json). The v6-to-v7 gameplay comparison is suggestive only (separate sessions, not paired). The scorer removes a transient activation after a subsequent release; it does not count that as completed placement. |
 | 3 | Button detector feasibility | The approved 150-frame roles remain 11 train / 4 evaluation clips across 5 / 2 session groups. Visibility triage retains visible, partial, absent-from-view, and uncertain cases; 39 visible centers now have source-pixel coordinates reviewed at native video resolution. The v2 180-step feasibility fit is complete. | Retain the checkpoint as research-only. Do not repeat or tune on these same two evaluation groups. Any new detector comparison needs more diverse sessions and annotation independent of red-component localization. | v2 heatmap: 7/7 visible detected, 3/7 within 16 px at 640×360 input scale, 1/15 absent false positives, median 2D center error 24.91 px. The v1 checkpoint got 3/7 within 16 px and 0/15 false positives on the same labels (median 23.51 px). Color baseline: 4/7 detected, all four within 16 px, 0/15 false positives, median 2D error 1.205 px. The annotation aid used red appearance, so comparison is partly biased; neither result supports integration or generalization. |
 | 4 | Environmental awareness | Memory-aware button reacquisition has one replicated fixed-start success; cube reacquisition and placement remain unverified. The heatmap feasibility result is available. | Prioritize diverse search/reacquisition clips and test cube reacquisition on a fresh start when the environment is available; avoid repeating button threshold or heatmap fits on the same small holdout. | Requires new session/configuration coverage; fixed-start evidence does not establish reusable exploration. |
@@ -31,6 +31,47 @@ pickup followed by transient button activation and deactivation, not a stable
 placement. See the linked review above for event timing, action counts, visual
 review, baseline comparison, and artifact paths. Use it as exploratory failure
 evidence; do not promote the checkpoint or claim reliable placement.
+
+## Next human recording task — stable placement
+
+Run these three commands from the repository root in Fish while Portal 2 is at
+the main menu with netconsole on port 8020. They capture one focused
+carry/place segment per map in the same physical sitting. Change the session ID
+for a later sitting; keep each output directory separate. Press `K` after the
+cube is released and the button has remained visibly active for at least five
+seconds. The skill-focus tag only records intent; the video and action history
+must prove the release and sustained activation.
+
+```fish
+set session human-curriculum-devtrain-s04-stable-place
+
+.venv/bin/python record_dataset.py --no-launch --map shionn_cube_layout_dev02 \
+    --episodes 0 --max-attempts 1 --duration 90 --ordered-camera-frames \
+    --log-puzzle-progress --output DP-1 --skill-focus carry_place \
+    --collection-session-id $session \
+    --episodes-root model_attempts/human_curriculum/session04/stable_place/dev02
+
+.venv/bin/python record_dataset.py --no-launch --map shionn_cube_layout_dev03 \
+    --episodes 0 --max-attempts 1 --duration 90 --ordered-camera-frames \
+    --log-puzzle-progress --output DP-1 --skill-focus carry_place \
+    --collection-session-id $session \
+    --episodes-root model_attempts/human_curriculum/session04/stable_place/dev03
+
+.venv/bin/python record_dataset.py --no-launch --map shionn_cube_layout_dev04 \
+    --episodes 0 --max-attempts 1 --duration 90 --ordered-camera-frames \
+    --log-puzzle-progress --output DP-1 --skill-focus carry_place \
+    --collection-session-id $session \
+    --episodes-root model_attempts/human_curriculum/session04/stable_place/dev04
+```
+
+Acceptance: capture-valid video and action rows align; the cube visibly leaves
+the carry beam and settles on the pad; activation persists for at least five
+seconds; failed placement attempts are not discarded; and cleanup releases
+input, detaches devices, and verifies return to the menu. These three clips are
+proposed training candidates only. I will review them and prepare a hash-pinned
+train-only membership proposal before fitting; do not place them in validation
+or evaluation. Fish syntax and `record_dataset.py` argument validation passed
+offline for all three commands on 2026-12-06; no recording was started.
 
 ## Collection batch and next human session
 

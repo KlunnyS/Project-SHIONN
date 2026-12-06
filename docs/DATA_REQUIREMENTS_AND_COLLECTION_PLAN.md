@@ -680,11 +680,14 @@ train-only in v7. The v6/v7 controlled training and fixed-decoder comparison
 and two bounded v7 gameplay diagnostics are complete; the second showed brief
 button activation followed by release without a deliberate `use` action after
 pickup. The next human sitting is already assigned from the per-map gaps above;
-its carry/place examples must include a normal release and sustained button
-activation, plus a separate missed-seat correction. Review those clips before
-requesting exact-hash train-only membership approval, then proceed with the
-next progressive fit. Assignment C remains
-sealed until the model, decoder, and scoring procedure are frozen; its two
+the immediate first batch is one stable carry/place recording on each of dev02,
+dev03, and dev04. Stop before release, drop onto the visible pad, and show at
+least five seconds of sustained activation. The exact Fish commands are in
+[`NEXT_ACTIONS.md`](NEXT_ACTIONS.md) and passed offline syntax and argument
+validation only. Later carry/place clips must include a separate missed-seat
+correction. Review those clips before requesting exact-hash train-only
+membership approval, then proceed with the next progressive fit. Assignment C
+remains sealed until the model, decoder, and scoring procedure are frozen; its two
 session-independent sittings do not gate training or exploratory diagnostics.
 The missing named-start recording remains worth locating for configuration-level
 coverage but does not gate either task.
