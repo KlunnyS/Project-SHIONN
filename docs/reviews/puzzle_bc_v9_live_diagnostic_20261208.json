@@ -1,0 +1,848 @@
+{
+  "schema": "shionn_puzzle_bc_live_diagnostic_v1",
+  "date": "2026-12-08",
+  "purpose": "Bounded exploratory neural-only live diagnostic of the paused v9 fine-phase checkpoint; assess input preflight, learned pickup/carry actions, and interaction output without changing the decoder.",
+  "policy": {
+    "checkpoint": "${SHIONN_ARTIFACT_ROOT}/puzzle_bc_dev_20261207_cycle/v9/fine/checkpoints/best.pt",
+    "checkpoint_sha256": "49faff3abdd96cfe8407a147988b9e53c6120c677fe3913b48a5932ed9897128",
+    "split": "puzzle-bc-dev-2026-12-v9",
+    "threshold_changes": false,
+    "teacher_actions": false,
+    "inference_inputs": "visual observations and recurrent policy state only; engine events were used only for external scoring",
+    "training_status": "paused by user"
+  },
+  "environment": {
+    "map": "shionn_cube_button_v1",
+    "start": "ordinary map spawn",
+    "capture": "DP-1, 1920x1080, 24 FPS",
+    "input": "uinput keyboard and mouse",
+    "focus_guard": true,
+    "pointer_confinement": false,
+    "policy_time_limit_seconds": 20,
+    "camera_preflight_yaw_degrees": [
+      4.054779,
+      -4.054779
+    ]
+  },
+  "same_day_preflight_comparison": [
+    {
+      "artifact_dir": "${SHIONN_ARTIFACT_ROOT}/puzzle_bc_dev_20261207_cycle/v9/fine_live_diag",
+      "pointer_confinement": true,
+      "outcome": "stopped_before_policy",
+      "reason": "getpos returned no camera angle",
+      "policy_ticks": 0,
+      "cleanup": "inputs released and virtual devices detached; direct Source menu-return acknowledgement timed out"
+    },
+    {
+      "artifact_dir": "${SHIONN_ARTIFACT_ROOT}/puzzle_bc_dev_20261207_cycle/v9/fine_live_diag_retry1",
+      "pointer_confinement": true,
+      "outcome": "stopped_before_policy",
+      "reason": "three leftward mouse pulses were submitted, but measured yaw response was 0.00 degrees",
+      "policy_ticks": 0,
+      "cleanup": "verified input release, device detach, focus restoration, and Source-confirmed menu state"
+    },
+    {
+      "artifact_dir": "${SHIONN_ARTIFACT_ROOT}/puzzle_bc_dev_20261207_cycle/v9/fine_live_diag_retry2_no_pointer_confine",
+      "pointer_confinement": false,
+      "outcome": "preflight_passed",
+      "interpretation": "suggests the temporary pointer-confinement rule may interfere with Gamescope relative capture in this session; sequential runs do not establish causality"
+    }
+  ],
+  "attempt": {
+    "artifact_dir": "${SHIONN_ARTIFACT_ROOT}/puzzle_bc_dev_20261207_cycle/v9/fine_live_diag_retry2_no_pointer_confine",
+    "attempt_log": "attempt.jsonl",
+    "video": "attempt_20261208_172307_029998.mp4",
+    "cleanup_file": "cleanup.json",
+    "sha256": {
+      "attempt.jsonl": "174683bd43815d99217ac2f4b179d27ff9a0487b3cc22a1f6c534b0faadf6c3d",
+      "attempt_20261208_172307_029998.mp4": "92ec54271919dcca2418f7313f94d46893350728c49d8ed6a730b51ac56404c8",
+      "cleanup.json": "034e64d63c89ca8473ef31b3f59198dc737fdf9f27e1358f514d8f83da2c99d2"
+    },
+    "duration_seconds": 20.02,
+    "ticks": 444,
+    "stop_reason": "time_limit",
+    "focus_losses": 0,
+    "input_injection_failures": 0,
+    "mean_visual_delta": 5.8113,
+    "diagnostics": {
+      "policy_freeze_started": 1,
+      "wall_stuck": 0,
+      "turn_loop": 0
+    },
+    "actions": {
+      "forward_total_ticks": 68,
+      "forward_before_pickup_ticks": 52,
+      "forward_after_pickup_ticks": 16,
+      "use_total_ticks": 3,
+      "use_after_pickup_ticks": 2,
+      "lateral_or_backward_ticks": 0
+    },
+    "interaction": {
+      "max_raw_use_score": 0.6631,
+      "emitted_use_ticks_at_fixed_0_5_decoder": 3,
+      "engine_pickup_event_tick": 210,
+      "pickup_timing": "use emitted at ticks 209 and 210; engine pickup receipt at tick 210",
+      "additional_unverified_use_tick": 214,
+      "event_scoring": {
+        "verified_pickup_events": 1,
+        "emitted_use_spans": [
+          [
+            209,
+            210
+          ],
+          [
+            214,
+            214
+          ]
+        ],
+        "pickup_span_match": "the 209–210 use span coincides with the single pickup receipt at tick 210",
+        "second_span": "one use tick after pickup without a new recorded event; semantic intent and action-to-event causality are uncertain",
+        "verified_release_events": 0,
+        "event_precision_recall": "not estimated from this single run: the second use span is semantically unresolved and no exact release label is supportable"
+      },
+      "engine_button_activation_event": false,
+      "visually_verified_detached_release": false,
+      "visually_verified_stable_placement": false,
+      "final_reviewed_frame": "cube remains tethered to the carry beam over or immediately beside the visible red pressure pad",
+      "plausible_release_opportunity": {
+        "approx_video_seconds": [
+          15,
+          18.5
+        ],
+        "approx_policy_ticks": [
+          360,
+          443
+        ],
+        "visual_evidence": "Across selectively reviewed frames, the cube is held over or immediately adjacent to the visible red pad for several seconds; the beam remains visibly attached and the pad remains inactive.",
+        "exact_contact_or_alignment": "uncertain; not labeled as verified pad contact or a completed failed placement",
+        "use_actions": 0,
+        "raw_use_score_max": 0.0854,
+        "raw_use_score_mean": 0.0258,
+        "raw_use_scores_at_or_above_0_5": 0,
+        "fine_phase_top_classes": {
+          "carry_transit": 57,
+          "placement_verification": 27
+        },
+        "deliberate_release_top_class_count": 0,
+        "interpretation": "The policy did not select a release action during a visually plausible release opportunity. The low raw scores, not merely the fixed 0.5 decoder, explain the absence of an action in this interval; do not lower the threshold from this single run."
+      }
+    },
+    "fine_phase_auxiliary_output": {
+      "pre_pickup_top_class_counts": {
+        "placement_verification": 165,
+        "button_alignment": 31,
+        "pickup_interaction": 8,
+        "deliberate_release": 3,
+        "carry_transit": 1,
+        "failed_interaction": 1
+      },
+      "post_pickup_top_class_counts": {
+        "carry_transit": 133,
+        "placement_verification": 100,
+        "pickup_interaction": 2
+      },
+      "interpretation": "descriptive outputs from one run, not validated phase accuracy; the auxiliary head is not used to select or gate actions"
+    },
+    "cleanup_verification": {
+      "held_inputs_released": true,
+      "virtual_keyboard_and_mouse_detached": true,
+      "focus_guard_restored": true,
+      "main_menu_return_verified": true,
+      "cleanup_failures": []
+    }
+  },
+  "conclusion": "The v9 fine policy made learned visual decisions and reproduced pickup plus some forward movement while carrying. In a later visually plausible release opportunity over the visible pad, the cube remained tethered, the button stayed inactive, no use action was emitted, and raw use scores stayed below 0.086. This is stronger evidence of a learned release-selection failure than the earlier v7/v8 pilots, though exact pad contact and detachment are not verified. The run does not show stable placement or puzzle completion and does not establish generalization. Removing pointer confinement restored mouse preflight while retaining the focus guard; repeatability and causal attribution remain unverified.",
+  "limitations": [
+    "One exploratory run on one fixed chamber and ordinary start is not a reliability or generalization evaluation.",
+    "The extra post-pickup use action was not accompanied by visible detachment; the later apparent pad alignment has uncertain exact contact, so this is not a verified failed-seat event.",
+    "Raw score and auxiliary-phase outputs are descriptive for this run and do not justify threshold, checkpoint, or architecture changes.",
+    "No independent or sealed data were used for training or selection."
+  ],
+  "same_observation_replay": {
+    "purpose": "Compare frozen v8, v9 coarse, and v9 fine outputs on the identical 444 screenshots from the v9 fine live run; offline scoring only, no actions applied.",
+    "source_video": "${SHIONN_ARTIFACT_ROOT}/puzzle_bc_dev_20261207_cycle/v9/fine_live_diag_retry2_no_pointer_confine/attempt_20261208_172307_029998.mp4",
+    "source_video_sha256": "92ec54271919dcca2418f7313f94d46893350728c49d8ed6a730b51ac56404c8",
+    "replay_artifact": "${SHIONN_ARTIFACT_ROOT}/puzzle_bc_dev_20261207_cycle/v9/live_observation_replay_v8_coarse_fine_20261208.json",
+    "replay_artifact_sha256": "0d5ee5a00181134ce5a0494e3cc3f60f55e65523aa2aa34d3c9ffafa42d6f287",
+    "method": "Sequential stateful PolicyInference replay, one model per pass, same decoded frame sequence and segment boundaries; unchanged argmax camera decoder and fixed use threshold 0.5; no threshold fitting and no policy outputs sent to the game.",
+    "models": {
+      "v8": {
+        "checkpoint": "${SHIONN_ARTIFACT_ROOT}/puzzle_bc_dev_20261206_cycle/paired_v7_v8_action_only/v8/checkpoints/best.pt",
+        "checkpoint_sha256": "ac07b9f0677b8e9f4ef7241e23d4e04db493376d480a2b7dddfe24634468b02f",
+        "segments": {
+          "pickup_window": {
+            "n": 11,
+            "use_mean": 0.4013027785853906,
+            "use_median": 0.4000726342201233,
+            "use_p95": 0.6015685796737671,
+            "use_max": 0.6369656324386597,
+            "use_at_or_above_0_5": 4,
+            "decoded_use_ticks": 4,
+            "forward_ticks": 0,
+            "coarse_phase_top_counts": {
+              "approach_pickup": 11
+            }
+          },
+          "post_pickup_carry": {
+            "n": 131,
+            "use_mean": 0.01925629711503746,
+            "use_median": 0.01990322396159172,
+            "use_p95": 0.026165714487433434,
+            "use_max": 0.031139511615037918,
+            "use_at_or_above_0_5": 0,
+            "decoded_use_ticks": 0,
+            "forward_ticks": 9,
+            "coarse_phase_top_counts": {
+              "carry_place": 131
+            }
+          },
+          "plausible_pad_window": {
+            "n": 84,
+            "use_mean": 0.03122320490157498,
+            "use_median": 0.028117215260863304,
+            "use_p95": 0.059165991842746735,
+            "use_max": 0.070205457508564,
+            "use_at_or_above_0_5": 0,
+            "decoded_use_ticks": 0,
+            "forward_ticks": 3,
+            "coarse_phase_top_counts": {
+              "carry_place": 84
+            }
+          }
+        }
+      },
+      "v9_coarse": {
+        "checkpoint": "${SHIONN_ARTIFACT_ROOT}/puzzle_bc_dev_20261207_cycle/v9/coarse/checkpoints/best.pt",
+        "checkpoint_sha256": "99d823a4777663b73260fdea330c43a785d9941b3c7826885ed43ec04ffbb737",
+        "segments": {
+          "pickup_window": {
+            "n": 11,
+            "use_mean": 0.3467793593352491,
+            "use_median": 0.3366677761077881,
+            "use_p95": 0.5441477298736572,
+            "use_max": 0.6231140494346619,
+            "use_at_or_above_0_5": 2,
+            "decoded_use_ticks": 2,
+            "forward_ticks": 0,
+            "coarse_phase_top_counts": {
+              "approach_pickup": 11
+            }
+          },
+          "post_pickup_carry": {
+            "n": 131,
+            "use_mean": 0.01815687326131431,
+            "use_median": 0.017117178067564964,
+            "use_p95": 0.028404708951711655,
+            "use_max": 0.03771249204874039,
+            "use_at_or_above_0_5": 0,
+            "decoded_use_ticks": 0,
+            "forward_ticks": 12,
+            "coarse_phase_top_counts": {
+              "carry_place": 131
+            }
+          },
+          "plausible_pad_window": {
+            "n": 84,
+            "use_mean": 0.017657356081707848,
+            "use_median": 0.016615278087556362,
+            "use_p95": 0.03172413259744644,
+            "use_max": 0.035756915807724,
+            "use_at_or_above_0_5": 0,
+            "decoded_use_ticks": 0,
+            "forward_ticks": 3,
+            "coarse_phase_top_counts": {
+              "carry_place": 84
+            }
+          }
+        }
+      },
+      "v9_fine_epoch8": {
+        "checkpoint": "${SHIONN_ARTIFACT_ROOT}/puzzle_bc_dev_20261207_cycle/v9/fine/checkpoints/best.pt",
+        "checkpoint_sha256": "49faff3abdd96cfe8407a147988b9e53c6120c677fe3913b48a5932ed9897128",
+        "segments": {
+          "pickup_window": {
+            "n": 11,
+            "use_mean": 0.32197558507323265,
+            "use_median": 0.3143346309661865,
+            "use_p95": 0.5869171023368835,
+            "use_max": 0.6440178155899048,
+            "use_at_or_above_0_5": 3,
+            "decoded_use_ticks": 3,
+            "forward_ticks": 0,
+            "coarse_phase_top_counts": {
+              "approach_pickup": 11
+            },
+            "fine_phase_top_counts": {
+              "button_alignment": 1,
+              "pickup_interaction": 5,
+              "failed_interaction": 1,
+              "placement_verification": 4
+            },
+            "deliberate_release_score_max": 0.08349665254354477
+          },
+          "post_pickup_carry": {
+            "n": 131,
+            "use_mean": 0.020325600411316366,
+            "use_median": 0.01965176872909069,
+            "use_p95": 0.030645912513136864,
+            "use_max": 0.03731338307261467,
+            "use_at_or_above_0_5": 0,
+            "decoded_use_ticks": 0,
+            "forward_ticks": 8,
+            "coarse_phase_top_counts": {
+              "carry_place": 131
+            },
+            "fine_phase_top_counts": {
+              "carry_transit": 70,
+              "placement_verification": 61
+            },
+            "deliberate_release_score_max": 0.0922919511795044
+          },
+          "plausible_pad_window": {
+            "n": 84,
+            "use_mean": 0.02556244843816828,
+            "use_median": 0.02306823804974556,
+            "use_p95": 0.05002125725150108,
+            "use_max": 0.08490568399429321,
+            "use_at_or_above_0_5": 0,
+            "decoded_use_ticks": 0,
+            "forward_ticks": 3,
+            "coarse_phase_top_counts": {
+              "carry_place": 84
+            },
+            "fine_phase_top_counts": {
+              "placement_verification": 27,
+              "carry_transit": 57
+            },
+            "deliberate_release_score_max": 0.097327820956707
+          }
+        }
+      }
+    },
+    "interpretation": [
+      "In the plausible pad window (approx ticks 360–443), all three checkpoints kept every use score below 0.5 and decoded zero use actions. Mean scores were 0.0312 (v8), 0.0177 (v9 coarse), and 0.0256 (v9 fine); maxima were 0.0702, 0.0358, and 0.0849 respectively.",
+      "Fine v9 produced a modestly higher interaction score distribution than coarse v9 in that window, but no deliberate-release top class: fine phase argmax was carry_transit on 57/84 frames and placement_verification on 27/84. Mean fine probabilities were 0.5391 carry_transit, 0.0473 button_alignment, 0.0358 deliberate_release, and 0.3075 placement_verification.",
+      "On the pickup window (ticks 205–215), the unchanged 0.5 decoder yielded 4 v8, 2 coarse v9, and 3 fine v9 use-positive frames. These are replay scores on frames generated by fine v9 behavior, not independent pickup trials or event precision/recall.",
+      "This matched visual replay does not show expanded data improving release selection at the fixed decoder. Fine v9 raises scores somewhat relative to coarse v9 near the apparent pad opportunity, but they remain far below action emission. It cannot separate supervision, temporal representation, or visual alignment as the cause."
+    ],
+    "limitations": [
+      "Only one 444-frame sequence from one fixed map/start, generated by the fine v9 closed-loop controller.",
+      "Approximate pad-window labels indicate a plausible release opportunity; exact cube-pad contact is not established.",
+      "The replay applies no actions, so v8/coarse outputs are not closed-loop gameplay comparisons.",
+      "Score differences do not establish calibration or statistical significance; no threshold or checkpoint selection was performed.",
+      "This is neither independent evaluation nor sealed data."
+    ]
+  },
+  "repeat_attempt": {
+    "artifact_dir": "${SHIONN_ARTIFACT_ROOT}/puzzle_bc_dev_20261207_cycle/v9/fine_live_diag_repeat_after_restart",
+    "video": "attempt_20261208_175331_049057.mp4",
+    "sha256": {
+      "attempt.jsonl": "a59335f47ed015b6277ab1e931a94b3076a70b899a0f23f2d0e7ee3e67a76b29",
+      "attempt_20261208_175331_049057.mp4": "a786d0e816a9d315cfb3aab846dd8e201cdc5fc5f46462e92b1a0d057f2cab6a",
+      "cleanup.json": "fb80f6b0db8cb6c8f916509ee39f8487b8661389e1488dce8614794eecfd691e"
+    },
+    "policy": {
+      "checkpoint": "${SHIONN_ARTIFACT_ROOT}/puzzle_bc_dev_20261207_cycle/v9/fine/checkpoints/best.pt",
+      "checkpoint_sha256": "49faff3abdd96cfe8407a147988b9e53c6120c677fe3913b48a5932ed9897128",
+      "same_map": "shionn_cube_button_v1",
+      "decoder": "unchanged argmax camera decoder; use threshold 0.5",
+      "teacher_actions": false,
+      "pointer_confinement": false,
+      "max_seconds": 20
+    },
+    "preflight": {
+      "mouse_preflight": "passed",
+      "focus_losses": 0,
+      "input_injection_failures": 0,
+      "ticks": 457
+    },
+    "outcome": {
+      "stop_reason": "time_limit",
+      "mean_visual_delta": 6.206,
+      "movement_forward_ticks": 86,
+      "lateral_or_backward_ticks": 0,
+      "use_ticks": 12,
+      "use_spans": [
+        [
+          156,
+          158
+        ],
+        [
+          377,
+          378
+        ],
+        [
+          381,
+          382
+        ],
+        [
+          401,
+          405
+        ]
+      ],
+      "use_score_mean_all_ticks": 0.06279,
+      "use_score_max_all_ticks": 0.78934,
+      "use_score_mean_ticks_370_410": 0.2939,
+      "use_score_max_ticks_370_410": 0.556,
+      "pickup_receipt_ticks": [
+        157,
+        382
+      ],
+      "button_activation_receipts": 0,
+      "stable_placement_verified": false,
+      "phase_argmax_counts": {
+        "approach_unheld": 0,
+        "pickup_interaction": 10,
+        "carry_transit": 144,
+        "button_alignment": 42,
+        "deliberate_release": 3,
+        "placement_verification": 258,
+        "failed_interaction": 0,
+        "recovery": 0,
+        "reach_exit": 0
+      },
+      "phase_at_use_spans": "Argmax phases around the four use spans were placement_verification for ticks 156–158, carry_transit/button_alignment for 377–382, and carry_transit for 401–405; no use span coincided with deliberate_release argmax.",
+      "visual_review": "Sampled frames show the cube acquired, carried into the low foreground near the apparent pad, and later manipulated again. The final sampled frame shows the cube near the player; exact pad contact and a stable detached seat are not established."
+    },
+    "cleanup": {
+      "status": "verified",
+      "inputs_released": true,
+      "virtual_mouse_detached": true,
+      "virtual_keyboard_detached": true,
+      "focus_guard_restored": true,
+      "main_menu_return": "Source-confirmed disconnect/menu state",
+      "cleanup_failures": []
+    },
+    "interpretation": "This second same-map trial shows the frozen fine v9 policy can select more interaction actions and reacquire the cube, but it still did not produce verified stable placement or button activation. It is a second attempt, not evidence of model improvement or generalization.",
+    "limitations": [
+      "Same fixed map and checkpoint; only two v9 fine live attempts total.",
+      "The event stream records pickup receipts but no release or button-activation receipt.",
+      "Approximate visual pad contact remains uncertain.",
+      "No decoder, threshold, checkpoint, or training change was made."
+    ],
+    "event_level_scoring": {
+      "fixed_use_threshold": 0.5,
+      "pickup_receipts": 2,
+      "pickup_receipt_ticks": [
+        157,
+        382
+      ],
+      "pickup_receipts_overlapped_by_use_spans": 2,
+      "pickup_event_recall_within_this_attempt": "2/2 observed pickup receipts overlapped a use span; exploratory only.",
+      "predicted_use_spans": [
+        {
+          "ticks": [
+            156,
+            158
+          ],
+          "score_mean": 0.70829,
+          "score_max": 0.789339,
+          "matched_receipt": "cube_picked_up at tick 157",
+          "fine_phase_argmax": "placement_verification"
+        },
+        {
+          "ticks": [
+            377,
+            378
+          ],
+          "score_mean": 0.525513,
+          "score_max": 0.549295,
+          "matched_receipt": null,
+          "fine_phase_argmax_counts": {
+            "carry_transit": 1,
+            "button_alignment": 1
+          }
+        },
+        {
+          "ticks": [
+            381,
+            382
+          ],
+          "score_mean": 0.541958,
+          "score_max": 0.55599,
+          "matched_receipt": "cube_picked_up at tick 382",
+          "fine_phase_argmax_counts": {
+            "button_alignment": 1,
+            "carry_transit": 1
+          }
+        },
+        {
+          "ticks": [
+            401,
+            405
+          ],
+          "score_mean": 0.527887,
+          "score_max": 0.545012,
+          "matched_receipt": null,
+          "fine_phase_argmax": "carry_transit"
+        }
+      ],
+      "button_activation_receipts": 0,
+      "semantic_interaction_precision": "not estimable: two spans have no matching engine receipt, and release action receipts are not available; do not score them as false actions.",
+      "output_calibration": "not estimable from this live run because there is no frame-level human action target for the policy outputs.",
+      "interpretation": "Both observed pickup receipts coincide with fixed-threshold use spans. The two other use spans cannot be semantically assigned. The phase head did not choose deliberate_release during any use span."
+    }
+  },
+  "same_observation_repeat_replay": {
+    "artifact": "${SHIONN_ARTIFACT_ROOT}/puzzle_bc_dev_20261207_cycle/v9/live_observation_replay_repeat_v8_coarse_fine_20261208.json",
+    "artifact_sha256": "617102eb950b6c4b89e54e7d005c44a98bb33aacb3bd0b0814bdc1c7738e4d3a",
+    "source_video_sha256": "a786d0e816a9d315cfb3aab846dd8e201cdc5fc5f46462e92b1a0d057f2cab6a",
+    "source_log_sha256": "a59335f47ed015b6277ab1e931a94b3076a70b899a0f23f2d0e7ee3e67a76b29",
+    "frame_count": 457,
+    "policy_tick_count": 457,
+    "method": "Stateful PolicyInference replay of every BGR frame, one pass per checkpoint; fixed use threshold 0.5 and argmax mouse decoder. No actions were applied. Fine checkpoint replay score fidelity to logged live output: mean absolute difference 0.00119, maximum 0.01924 over 457 ticks.",
+    "models": {
+      "v8": {
+        "checkpoint": "${SHIONN_ARTIFACT_ROOT}/puzzle_bc_dev_20261206_cycle/paired_v7_v8_action_only/v8/checkpoints/best.pt",
+        "checkpoint_sha256": "ac07b9f0677b8e9f4ef7241e23d4e04db493376d480a2b7dddfe24634468b02f",
+        "pickup_1": {
+          "n": 16,
+          "use_mean": 0.19421295210486278,
+          "use_median": 0.06660405546426773,
+          "use_p95": 0.6701788902282715,
+          "use_max": 0.6701788902282715,
+          "use_ge_0_5": 3,
+          "decoded_use_ticks": 3,
+          "forward_ticks": 2,
+          "coarse_phase_top_counts": {
+            "approach_pickup": 13,
+            "carry_place": 3
+          },
+          "fine_phase_top_counts": {}
+        },
+        "ambiguous_interaction_1": {
+          "n": 2,
+          "use_mean": 0.5158959925174713,
+          "use_median": 0.5158959925174713,
+          "use_p95": 0.5550536513328552,
+          "use_max": 0.5550536513328552,
+          "use_ge_0_5": 1,
+          "decoded_use_ticks": 1,
+          "forward_ticks": 0,
+          "coarse_phase_top_counts": {
+            "carry_place": 2
+          },
+          "fine_phase_top_counts": {}
+        },
+        "pickup_2": {
+          "n": 2,
+          "use_mean": 0.40483783185482025,
+          "use_median": 0.40483783185482025,
+          "use_p95": 0.41702038049697876,
+          "use_max": 0.41702038049697876,
+          "use_ge_0_5": 0,
+          "decoded_use_ticks": 0,
+          "forward_ticks": 0,
+          "coarse_phase_top_counts": {
+            "carry_place": 2
+          },
+          "fine_phase_top_counts": {}
+        },
+        "unmatched_interaction_2": {
+          "n": 5,
+          "use_mean": 0.5185215771198273,
+          "use_median": 0.5374473333358765,
+          "use_p95": 0.5544634461402893,
+          "use_max": 0.5544634461402893,
+          "use_ge_0_5": 3,
+          "decoded_use_ticks": 3,
+          "forward_ticks": 0,
+          "coarse_phase_top_counts": {
+            "carry_place": 5
+          },
+          "fine_phase_top_counts": {}
+        },
+        "late_interaction_cluster": {
+          "n": 41,
+          "use_mean": 0.3012685524981196,
+          "use_median": 0.36970773339271545,
+          "use_p95": 0.5430245995521545,
+          "use_max": 0.5550536513328552,
+          "use_ge_0_5": 5,
+          "decoded_use_ticks": 5,
+          "forward_ticks": 0,
+          "coarse_phase_top_counts": {
+            "carry_place": 41
+          },
+          "fine_phase_top_counts": {}
+        }
+      },
+      "v9_coarse": {
+        "checkpoint": "${SHIONN_ARTIFACT_ROOT}/puzzle_bc_dev_20261207_cycle/v9/coarse/checkpoints/best.pt",
+        "checkpoint_sha256": "99d823a4777663b73260fdea330c43a785d9941b3c7826885ed43ec04ffbb737",
+        "pickup_1": {
+          "n": 16,
+          "use_mean": 0.20886660064570606,
+          "use_median": 0.08923464640974998,
+          "use_p95": 0.6652900576591492,
+          "use_max": 0.6652900576591492,
+          "use_ge_0_5": 3,
+          "decoded_use_ticks": 3,
+          "forward_ticks": 2,
+          "coarse_phase_top_counts": {
+            "approach_pickup": 13,
+            "carry_place": 3
+          },
+          "fine_phase_top_counts": {}
+        },
+        "ambiguous_interaction_1": {
+          "n": 2,
+          "use_mean": 0.42329563200473785,
+          "use_median": 0.42329563200473785,
+          "use_p95": 0.4275928735733032,
+          "use_max": 0.4275928735733032,
+          "use_ge_0_5": 0,
+          "decoded_use_ticks": 0,
+          "forward_ticks": 0,
+          "coarse_phase_top_counts": {
+            "carry_place": 2
+          },
+          "fine_phase_top_counts": {}
+        },
+        "pickup_2": {
+          "n": 2,
+          "use_mean": 0.4011459946632385,
+          "use_median": 0.4011459946632385,
+          "use_p95": 0.41770294308662415,
+          "use_max": 0.41770294308662415,
+          "use_ge_0_5": 0,
+          "decoded_use_ticks": 0,
+          "forward_ticks": 0,
+          "coarse_phase_top_counts": {
+            "carry_place": 2
+          },
+          "fine_phase_top_counts": {}
+        },
+        "unmatched_interaction_2": {
+          "n": 5,
+          "use_mean": 0.4337175011634827,
+          "use_median": 0.44433847069740295,
+          "use_p95": 0.4502737522125244,
+          "use_max": 0.4502737522125244,
+          "use_ge_0_5": 0,
+          "decoded_use_ticks": 0,
+          "forward_ticks": 0,
+          "coarse_phase_top_counts": {
+            "carry_place": 5
+          },
+          "fine_phase_top_counts": {}
+        },
+        "late_interaction_cluster": {
+          "n": 41,
+          "use_mean": 0.2658046997583857,
+          "use_median": 0.3544544577598572,
+          "use_p95": 0.44433847069740295,
+          "use_max": 0.4502737522125244,
+          "use_ge_0_5": 0,
+          "decoded_use_ticks": 0,
+          "forward_ticks": 0,
+          "coarse_phase_top_counts": {
+            "carry_place": 41
+          },
+          "fine_phase_top_counts": {}
+        }
+      },
+      "v9_fine_best": {
+        "checkpoint": "${SHIONN_ARTIFACT_ROOT}/puzzle_bc_dev_20261207_cycle/v9/fine/checkpoints/best.pt",
+        "checkpoint_sha256": "49faff3abdd96cfe8407a147988b9e53c6120c677fe3913b48a5932ed9897128",
+        "pickup_1": {
+          "n": 16,
+          "use_mean": 0.21828263555653393,
+          "use_median": 0.03902143053710461,
+          "use_p95": 0.795267641544342,
+          "use_max": 0.795267641544342,
+          "use_ge_0_5": 3,
+          "decoded_use_ticks": 3,
+          "forward_ticks": 3,
+          "coarse_phase_top_counts": {
+            "approach_pickup": 13,
+            "carry_place": 3
+          },
+          "fine_phase_top_counts": {
+            "placement_verification": 11,
+            "pickup_interaction": 3,
+            "carry_transit": 2
+          }
+        },
+        "ambiguous_interaction_1": {
+          "n": 2,
+          "use_mean": 0.5360711812973022,
+          "use_median": 0.5360711812973022,
+          "use_p95": 0.5595285296440125,
+          "use_max": 0.5595285296440125,
+          "use_ge_0_5": 2,
+          "decoded_use_ticks": 2,
+          "forward_ticks": 0,
+          "coarse_phase_top_counts": {
+            "carry_place": 2
+          },
+          "fine_phase_top_counts": {
+            "carry_transit": 1,
+            "button_alignment": 1
+          }
+        },
+        "pickup_2": {
+          "n": 2,
+          "use_mean": 0.5553643107414246,
+          "use_median": 0.5553643107414246,
+          "use_p95": 0.5695059895515442,
+          "use_max": 0.5695059895515442,
+          "use_ge_0_5": 2,
+          "decoded_use_ticks": 2,
+          "forward_ticks": 0,
+          "coarse_phase_top_counts": {
+            "carry_place": 2
+          },
+          "fine_phase_top_counts": {
+            "button_alignment": 1,
+            "carry_transit": 1
+          }
+        },
+        "unmatched_interaction_2": {
+          "n": 5,
+          "use_mean": 0.5370990872383118,
+          "use_median": 0.5280686020851135,
+          "use_p95": 0.5554436445236206,
+          "use_max": 0.5554436445236206,
+          "use_ge_0_5": 5,
+          "decoded_use_ticks": 5,
+          "forward_ticks": 0,
+          "coarse_phase_top_counts": {
+            "carry_place": 5
+          },
+          "fine_phase_top_counts": {
+            "carry_transit": 5
+          }
+        },
+        "late_interaction_cluster": {
+          "n": 41,
+          "use_mean": 0.2978250453612063,
+          "use_median": 0.3278544545173645,
+          "use_p95": 0.5554436445236206,
+          "use_max": 0.5695059895515442,
+          "use_ge_0_5": 10,
+          "decoded_use_ticks": 10,
+          "forward_ticks": 0,
+          "coarse_phase_top_counts": {
+            "carry_place": 41
+          },
+          "fine_phase_top_counts": {
+            "carry_transit": 28,
+            "button_alignment": 4,
+            "placement_verification": 9
+          }
+        }
+      }
+    },
+    "event_comparison": {
+      "source_pickup_receipt_ticks": [
+        157,
+        382
+      ],
+      "v8_fixed_threshold_use_overlap_with_pickup_receipts": "1/2",
+      "v9_coarse_fixed_threshold_use_overlap_with_pickup_receipts": "1/2",
+      "v9_fine_fixed_threshold_use_overlap_with_pickup_receipts": "2/2",
+      "late_interaction_window_ticks": [
+        370,
+        410
+      ],
+      "decoded_use_ticks_in_late_interaction_window": {
+        "v8": 5,
+        "v9_coarse": 0,
+        "v9_fine_best": 10
+      },
+      "button_activation_receipts": 0,
+      "unmatched_use_spans": [
+        [
+          377,
+          378
+        ],
+        [
+          401,
+          405
+        ]
+      ],
+      "release_semantics": "unavailable; unmatched use spans may include release attempts, so semantic precision cannot be estimated."
+    },
+    "interpretation": "On this second fine-v9-generated trajectory, fine v9 retains both pickup receipts at the fixed decoder; v8 and coarse v9 retain only the first. Fine v9 also emits more use actions in the late interaction window than v8 or coarse v9. This shows a same-frame action-score/decoder difference between the v9 arms, but not verified release success. Fine-phase argmax on the late interaction window is mostly carry_transit, with no deliberate_release argmax at any emitted use tick.",
+    "limitations": [
+      "One map, one spawn, one live trajectory generated by fine v9; offline outputs from other checkpoints are not closed-loop trials.",
+      "Engine logs report pickup receipts but not release receipts; visual frames do not prove exact pad contact or stable placement.",
+      "Interaction precision/calibration cannot be computed without frame-level semantic targets for the unmatched use spans.",
+      "No threshold changes, checkpoint selection, training, or independent-evaluation claims were made."
+    ],
+    "models_decoded_use_spans": {
+      "v8": {
+        "ticks": 8,
+        "spans": [
+          [
+            157,
+            159
+          ],
+          [
+            378,
+            378
+          ],
+          [
+            400,
+            400
+          ],
+          [
+            403,
+            405
+          ]
+        ],
+        "pickup_receipt_overlap_ticks": {
+          "157": [
+            157
+          ],
+          "382": []
+        }
+      },
+      "v9_coarse": {
+        "ticks": 3,
+        "spans": [
+          [
+            157,
+            159
+          ]
+        ],
+        "pickup_receipt_overlap_ticks": {
+          "157": [
+            157
+          ],
+          "382": []
+        }
+      },
+      "v9_fine_best": {
+        "ticks": 13,
+        "spans": [
+          [
+            156,
+            158
+          ],
+          [
+            377,
+            378
+          ],
+          [
+            381,
+            383
+          ],
+          [
+            401,
+            405
+          ]
+        ],
+        "pickup_receipt_overlap_ticks": {
+          "157": [
+            157
+          ],
+          "382": [
+            382
+          ]
+        }
+      }
+    }
+  }
+}

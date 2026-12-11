@@ -1,0 +1,1495 @@
+{
+  "schema": "shionn_train_event_score_replay_v1",
+  "purpose": "in-sample diagnostic only; no threshold tuning, checkpoint selection, or independent-evaluation claim",
+  "annotation_path": "data/annotations/puzzle_manipulation_events_prepared_v4_20261207.json",
+  "annotation_sha256": "163f1112bbbeb47d6bc24cd4fdec70c7fb68105bf23be9e1dbe33373fbca8d61",
+  "split": "v8 train episodes; all four sources are training data for both compared checkpoints",
+  "threshold": 0.5,
+  "checkpoints": {
+    "v7": {
+      "path": "${SHIONN_ARTIFACT_ROOT}/puzzle_bc_dev_20261206_cycle/paired_v7_v8_action_only/v7/checkpoints/best.pt",
+      "sha256": "ffb0afc5169c793bc7b9c7425000f5d602e178af62a251692845068800a8b40e"
+    },
+    "v8": {
+      "path": "${SHIONN_ARTIFACT_ROOT}/puzzle_bc_dev_20261206_cycle/paired_v7_v8_action_only/v8/checkpoints/best.pt",
+      "sha256": "ac07b9f0677b8e9f4ef7241e23d4e04db493376d480a2b7dddfe24634468b02f"
+    }
+  },
+  "models": {
+    "v7": {
+      "frame_action_metrics_in_sample": {
+        "n_frames": 2053,
+        "positive_ticks": 17,
+        "predicted_ticks": 16,
+        "precision": 0.4375,
+        "recall": 0.4117647058823529,
+        "brier": 0.008704766336130864,
+        "ece_10bin": 0.03868010695488407,
+        "positive_score_quantiles_min_q25_median_q75_max": [
+          0.09000631421804428,
+          0.413952112197876,
+          0.4461780786514282,
+          0.6622817516326904,
+          0.8654975891113281
+        ],
+        "negative_score_quantiles_median_p90_p99_max": [
+          0.02349754609167576,
+          0.07386872544884682,
+          0.3928017899394036,
+          0.7912665605545044
+        ],
+        "calibration_bins": [
+          {
+            "bin": [
+              0.0,
+              0.1
+            ],
+            "n": 1908,
+            "mean_score": 0.028597136387363296,
+            "positive_rate": 0.0010482180293501049
+          },
+          {
+            "bin": [
+              0.1,
+              0.2
+            ],
+            "n": 83,
+            "mean_score": 0.13427858503468065,
+            "positive_rate": 0.024096385542168676
+          },
+          {
+            "bin": [
+              0.2,
+              0.3
+            ],
+            "n": 17,
+            "mean_score": 0.2397629373213824,
+            "positive_rate": 0.0
+          },
+          {
+            "bin": [
+              0.3,
+              0.4
+            ],
+            "n": 12,
+            "mean_score": 0.3489675571521123,
+            "positive_rate": 0.0
+          },
+          {
+            "bin": [
+              0.4,
+              0.5
+            ],
+            "n": 17,
+            "mean_score": 0.44775691979071675,
+            "positive_rate": 0.35294117647058826
+          },
+          {
+            "bin": [
+              0.5,
+              0.6
+            ],
+            "n": 4,
+            "mean_score": 0.5466786473989487,
+            "positive_rate": 0.0
+          },
+          {
+            "bin": [
+              0.6,
+              0.7
+            ],
+            "n": 5,
+            "mean_score": 0.6679582118988037,
+            "positive_rate": 1.0
+          },
+          {
+            "bin": [
+              0.7,
+              0.8
+            ],
+            "n": 5,
+            "mean_score": 0.7338931322097778,
+            "positive_rate": 0.0
+          },
+          {
+            "bin": [
+              0.8,
+              0.9
+            ],
+            "n": 2,
+            "mean_score": 0.8450183272361755,
+            "positive_rate": 1.0
+          }
+        ]
+      },
+      "event_level_at_fixed_threshold": {
+        "definition": "Unique annotated use action intervals after deduplicating identical row intervals; all associated semantic event types are retained. Detection means at least one predicted use tick overlaps an interval. Predicted action-span precision counts spans overlapping any such interval. Precision is annotation-relative because not every use action in the full action CSV has a semantic event annotation.",
+        "annotated_intervals": 8,
+        "detected_intervals": 4,
+        "missed_intervals": 4,
+        "event_recall": 0.5,
+        "predicted_use_spans": 6,
+        "matched_predicted_spans": 4,
+        "annotation_relative_span_precision": 0.6666666666666666
+      },
+      "event_window_score_distribution": {
+        "pickup": {
+          "n": 11,
+          "mean": 0.5837780609726906,
+          "median": 0.6724226474761963,
+          "p90": 0.824539065361023,
+          "max": 0.8654975891113281,
+          "ticks_ge_0_5": 8
+        },
+        "pad_contact": {
+          "n": 50,
+          "mean": 0.13074201218783854,
+          "median": 0.04849620163440704,
+          "p90": 0.39394742250442505,
+          "max": 0.49857786297798157,
+          "ticks_ge_0_5": 0
+        },
+        "failed_interaction": {
+          "n": 49,
+          "mean": 0.06017108086724671,
+          "median": 0.05698434263467789,
+          "p90": 0.10052111893892289,
+          "max": 0.18751275539398193,
+          "ticks_ge_0_5": 0
+        },
+        "stable_detached_placement": {
+          "n": 226,
+          "mean": 0.04497038149398513,
+          "median": 0.024069325998425484,
+          "p90": 0.06903638690710068,
+          "max": 0.5105710029602051,
+          "ticks_ge_0_5": 1
+        },
+        "recovery": {
+          "n": 471,
+          "mean": 0.05505867023020983,
+          "median": 0.02674032747745514,
+          "p90": 0.09495660662651062,
+          "max": 0.49857786297798157,
+          "ticks_ge_0_5": 0
+        },
+        "release": {
+          "n": 38,
+          "mean": 0.07053171882503911,
+          "median": 0.025069926865398884,
+          "p90": 0.1880013123154648,
+          "max": 0.413952112197876,
+          "ticks_ge_0_5": 0
+        }
+      },
+      "episodes": [
+        {
+          "episode_id": "episode_20261206_123312_416561",
+          "session_id": "human-curriculum-devtrain-s03",
+          "frames": 293,
+          "positive_use_ticks": 5,
+          "predicted_use_ticks": 6,
+          "positive_action_spans": [
+            [
+              140,
+              142
+            ],
+            [
+              227,
+              228
+            ]
+          ],
+          "predicted_action_spans": [
+            [
+              138,
+              138
+            ],
+            [
+              140,
+              143
+            ],
+            [
+              230,
+              230
+            ]
+          ],
+          "annotated_event_use_intervals": [
+            {
+              "event_type": "pickup",
+              "rows": [
+                140,
+                142
+              ],
+              "max_score": 0.8654975891113281,
+              "mean_score": 0.7829557458559672,
+              "detected_at_0_5": true,
+              "first_crossing_offset": 0,
+              "associated_event_types": [
+                "pickup"
+              ]
+            }
+          ],
+          "event_window_scores": [
+            {
+              "type": "pickup",
+              "frames": [
+                140,
+                142
+              ],
+              "mean": 0.7829557458559672,
+              "median": 0.824539065361023,
+              "max": 0.8654975891113281,
+              "ticks_ge_0_5": 3,
+              "ticks": 3
+            },
+            {
+              "type": "pad_contact",
+              "frames": [
+                204,
+                206
+              ],
+              "mean": 0.11694912364085515,
+              "median": 0.09978333115577698,
+              "max": 0.18751275539398193,
+              "ticks_ge_0_5": 0,
+              "ticks": 3
+            },
+            {
+              "type": "pad_contact",
+              "frames": [
+                217,
+                220
+              ],
+              "mean": 0.07598402351140976,
+              "median": 0.07307938300073147,
+              "max": 0.110887810587883,
+              "ticks_ge_0_5": 0,
+              "ticks": 4
+            },
+            {
+              "type": "failed_interaction",
+              "frames": [
+                204,
+                218
+              ],
+              "mean": 0.09004856050014495,
+              "median": 0.09238573908805847,
+              "max": 0.18751275539398193,
+              "ticks_ge_0_5": 0,
+              "ticks": 15
+            },
+            {
+              "type": "stable_detached_placement",
+              "frames": [
+                220,
+                292
+              ],
+              "mean": 0.08095676801486375,
+              "median": 0.032670896500349045,
+              "max": 0.5105710029602051,
+              "ticks_ge_0_5": 1,
+              "ticks": 73
+            }
+          ],
+          "matched_predicted_spans_to_unique_event_intervals": 1,
+          "source_hashes": {
+            "video_sha256": "67c622d305b6d0b68611845bed33eb86a34e166693810ce43e292ddb1f01b053",
+            "actions_sha256": "d9a4737cb650bddfac86805e902d98101a39abf3a3fc218b4c58148873f760ba",
+            "metadata_sha256": "b497f83ab21f6757b007e86ef96cbe20ca3569db5247a4e6b14d251c8402b707"
+          }
+        },
+        {
+          "episode_id": "episode_20261206_123351_266149",
+          "session_id": "human-curriculum-devtrain-s03",
+          "frames": 459,
+          "positive_use_ticks": 8,
+          "predicted_use_ticks": 3,
+          "positive_action_spans": [
+            [
+              139,
+              141
+            ],
+            [
+              233,
+              233
+            ],
+            [
+              313,
+              314
+            ],
+            [
+              370,
+              371
+            ]
+          ],
+          "predicted_action_spans": [
+            [
+              140,
+              142
+            ]
+          ],
+          "annotated_event_use_intervals": [
+            {
+              "event_type": "pickup",
+              "rows": [
+                139,
+                141
+              ],
+              "max_score": 0.6724226474761963,
+              "mean_score": 0.5824806888898214,
+              "detected_at_0_5": true,
+              "first_crossing_offset": 1,
+              "associated_event_types": [
+                "pickup"
+              ]
+            },
+            {
+              "event_type": "pickup",
+              "rows": [
+                313,
+                314
+              ],
+              "max_score": 0.09156963229179382,
+              "mean_score": 0.09078797325491905,
+              "detected_at_0_5": false,
+              "first_crossing_offset": null,
+              "associated_event_types": [
+                "pickup",
+                "recovery"
+              ]
+            },
+            {
+              "event_type": "release",
+              "rows": [
+                370,
+                371
+              ],
+              "max_score": 0.4461780786514282,
+              "mean_score": 0.4453817903995514,
+              "detected_at_0_5": false,
+              "first_crossing_offset": null,
+              "associated_event_types": [
+                "recovery",
+                "release"
+              ]
+            }
+          ],
+          "event_window_scores": [
+            {
+              "type": "pickup",
+              "frames": [
+                139,
+                140
+              ],
+              "mean": 0.546608179807663,
+              "median": 0.546608179807663,
+              "max": 0.6724226474761963,
+              "ticks_ge_0_5": 1,
+              "ticks": 2
+            },
+            {
+              "type": "failed_interaction",
+              "frames": [
+                300,
+                313
+              ],
+              "mean": 0.07380525954067707,
+              "median": 0.0746476911008358,
+              "max": 0.09156963229179382,
+              "ticks_ge_0_5": 0,
+              "ticks": 14
+            },
+            {
+              "type": "pickup",
+              "frames": [
+                313,
+                314
+              ],
+              "mean": 0.09078797325491905,
+              "median": 0.09078797325491905,
+              "max": 0.09156963229179382,
+              "ticks_ge_0_5": 0,
+              "ticks": 2
+            },
+            {
+              "type": "recovery",
+              "frames": [
+                300,
+                410
+              ],
+              "mean": 0.09258799952966673,
+              "median": 0.05593755096197128,
+              "max": 0.49857786297798157,
+              "ticks_ge_0_5": 0,
+              "ticks": 111
+            },
+            {
+              "type": "pad_contact",
+              "frames": [
+                358,
+                380
+              ],
+              "mean": 0.23121461839131688,
+              "median": 0.19686253368854523,
+              "max": 0.49857786297798157,
+              "ticks_ge_0_5": 0,
+              "ticks": 23
+            },
+            {
+              "type": "stable_detached_placement",
+              "frames": [
+                380,
+                410
+              ],
+              "mean": 0.05198793065163397,
+              "median": 0.041641898453235626,
+              "max": 0.11465641111135483,
+              "ticks_ge_0_5": 0,
+              "ticks": 31
+            }
+          ],
+          "matched_predicted_spans_to_unique_event_intervals": 1,
+          "source_hashes": {
+            "video_sha256": "95ca3555651cb37b62615a235da18cfddbd491f4c6c9dfd7ea015244736182c2",
+            "actions_sha256": "b25892310e502c85bc6fcda0ee2ac3cb9bdc4763f3a22cc31681e77830b1cc02",
+            "metadata_sha256": "fb62d7e872ff64b06e28f7f7872f556769ce69491aae7046b7e782c5745ba74a"
+          }
+        },
+        {
+          "episode_id": "cube_repeat.1.e7NkiH",
+          "session_id": "legacy-november-development",
+          "frames": 708,
+          "positive_use_ticks": 2,
+          "predicted_use_ticks": 3,
+          "positive_action_spans": [
+            [
+              138,
+              138
+            ],
+            [
+              476,
+              476
+            ]
+          ],
+          "predicted_action_spans": [
+            [
+              138,
+              140
+            ]
+          ],
+          "annotated_event_use_intervals": [
+            {
+              "event_type": "pickup",
+              "rows": [
+                138,
+                138
+              ],
+              "max_score": 0.6622817516326904,
+              "mean_score": 0.6622817516326904,
+              "detected_at_0_5": true,
+              "first_crossing_offset": 0,
+              "associated_event_types": [
+                "pickup"
+              ]
+            },
+            {
+              "event_type": "release",
+              "rows": [
+                476,
+                476
+              ],
+              "max_score": 0.413952112197876,
+              "mean_score": 0.413952112197876,
+              "detected_at_0_5": false,
+              "first_crossing_offset": null,
+              "associated_event_types": [
+                "recovery",
+                "release"
+              ]
+            }
+          ],
+          "event_window_scores": [
+            {
+              "type": "pickup",
+              "frames": [
+                138,
+                139
+              ],
+              "mean": 0.6871987879276276,
+              "median": 0.6871987879276276,
+              "max": 0.7121158242225647,
+              "ticks_ge_0_5": 2,
+              "ticks": 2
+            },
+            {
+              "type": "pad_contact",
+              "frames": [
+                344,
+                350
+              ],
+              "mean": 0.02658028102346829,
+              "median": 0.02517841011285782,
+              "max": 0.03638321906328201,
+              "ticks_ge_0_5": 0,
+              "ticks": 7
+            },
+            {
+              "type": "failed_interaction",
+              "frames": [
+                344,
+                350
+              ],
+              "mean": 0.02658028102346829,
+              "median": 0.02517841011285782,
+              "max": 0.03638321906328201,
+              "ticks_ge_0_5": 0,
+              "ticks": 7
+            },
+            {
+              "type": "release",
+              "frames": [
+                476,
+                490
+              ],
+              "mean": 0.1202823215474685,
+              "median": 0.025318313390016556,
+              "max": 0.413952112197876,
+              "ticks_ge_0_5": 0,
+              "ticks": 15
+            },
+            {
+              "type": "stable_detached_placement",
+              "frames": [
+                490,
+                560
+              ],
+              "mean": 0.02207098199500584,
+              "median": 0.021727662533521652,
+              "max": 0.03058837354183197,
+              "ticks_ge_0_5": 0,
+              "ticks": 71
+            },
+            {
+              "type": "recovery",
+              "frames": [
+                344,
+                560
+              ],
+              "mean": 0.05423876028593784,
+              "median": 0.02496410720050335,
+              "max": 0.4634675681591034,
+              "ticks_ge_0_5": 0,
+              "ticks": 217
+            }
+          ],
+          "matched_predicted_spans_to_unique_event_intervals": 1,
+          "source_hashes": {
+            "video_sha256": "dbca486acbff886b8a81f12c18dfa79c1e8e25cff362f79cef0115b5f73a647c",
+            "actions_sha256": "c5dca6ee61072578d03e7191704a39b335cccbed7b633f7722f3103b263acfb8",
+            "metadata_sha256": "2ba376ab1f74432a1e3eb121d48685b352594036605bf3a71147bd8d4c27e389"
+          }
+        },
+        {
+          "episode_id": "cube_full.direct_floor.6yhhf7",
+          "session_id": "fingerprinted-date-config-group-2026-11-23-f2490761fd71",
+          "frames": 593,
+          "positive_use_ticks": 2,
+          "predicted_use_ticks": 4,
+          "positive_action_spans": [
+            [
+              140,
+              140
+            ],
+            [
+              408,
+              408
+            ]
+          ],
+          "predicted_action_spans": [
+            [
+              139,
+              142
+            ]
+          ],
+          "annotated_event_use_intervals": [
+            {
+              "event_type": "pickup",
+              "rows": [
+                140,
+                140
+              ],
+              "max_score": 0.6920303702354431,
+              "mean_score": 0.6920303702354431,
+              "detected_at_0_5": true,
+              "first_crossing_offset": 0,
+              "associated_event_types": [
+                "pickup"
+              ]
+            },
+            {
+              "event_type": "release",
+              "rows": [
+                408,
+                408
+              ],
+              "max_score": 0.13320223987102509,
+              "mean_score": 0.13320223987102509,
+              "detected_at_0_5": false,
+              "first_crossing_offset": null,
+              "associated_event_types": [
+                "recovery",
+                "release"
+              ]
+            }
+          ],
+          "event_window_scores": [
+            {
+              "type": "pickup",
+              "frames": [
+                140,
+                141
+              ],
+              "mean": 0.7117507755756378,
+              "median": 0.7117507755756378,
+              "max": 0.7314711809158325,
+              "ticks_ge_0_5": 2,
+              "ticks": 2
+            },
+            {
+              "type": "pad_contact",
+              "frames": [
+                338,
+                350
+              ],
+              "mean": 0.02910145801993517,
+              "median": 0.02955111861228943,
+              "max": 0.03644516319036484,
+              "ticks_ge_0_5": 0,
+              "ticks": 13
+            },
+            {
+              "type": "failed_interaction",
+              "frames": [
+                338,
+                350
+              ],
+              "mean": 0.02910145801993517,
+              "median": 0.02955111861228943,
+              "max": 0.03644516319036484,
+              "ticks_ge_0_5": 0,
+              "ticks": 13
+            },
+            {
+              "type": "release",
+              "frames": [
+                408,
+                430
+              ],
+              "mean": 0.03808567357128081,
+              "median": 0.024889236316084862,
+              "max": 0.13320223987102509,
+              "ticks_ge_0_5": 0,
+              "ticks": 23
+            },
+            {
+              "type": "stable_detached_placement",
+              "frames": [
+                430,
+                480
+              ],
+              "mean": 0.021074442759010138,
+              "median": 0.021335329860448837,
+              "max": 0.027809271588921547,
+              "ticks_ge_0_5": 0,
+              "ticks": 51
+            },
+            {
+              "type": "recovery",
+              "frames": [
+                338,
+                480
+              ],
+              "mean": 0.02717171152858259,
+              "median": 0.02272336371243,
+              "max": 0.13320223987102509,
+              "ticks_ge_0_5": 0,
+              "ticks": 143
+            }
+          ],
+          "matched_predicted_spans_to_unique_event_intervals": 1,
+          "source_hashes": {
+            "video_sha256": "8987b37c2fa4f513e3a77827394583e7fabf848c9048184173581e79484e50de",
+            "actions_sha256": "f4711f560305c5d035cd207f6d316dd8491b851f369d7da39ee9b67cc951044f",
+            "metadata_sha256": "4ac8fa0a8eb4c8c0968c766d7609972a78ee827763890df14a5c774e13343ab6"
+          }
+        }
+      ]
+    },
+    "v8": {
+      "frame_action_metrics_in_sample": {
+        "n_frames": 2053,
+        "positive_ticks": 17,
+        "predicted_ticks": 37,
+        "precision": 0.35135135135135137,
+        "recall": 0.7647058823529411,
+        "brier": 0.010928758310700013,
+        "ece_10bin": 0.04003587841018636,
+        "positive_score_quantiles_min_q25_median_q75_max": [
+          0.09414347261190414,
+          0.5220558643341064,
+          0.7379258871078491,
+          0.834522545337677,
+          0.9483363628387451
+        ],
+        "negative_score_quantiles_median_p90_p99_max": [
+          0.024025491438806057,
+          0.05167579650878906,
+          0.56852933764458,
+          0.8105688095092773
+        ],
+        "calibration_bins": [
+          {
+            "bin": [
+              0.0,
+              0.1
+            ],
+            "n": 1916,
+            "mean_score": 0.025583535608775246,
+            "positive_rate": 0.0010438413361169101
+          },
+          {
+            "bin": [
+              0.1,
+              0.2
+            ],
+            "n": 54,
+            "mean_score": 0.1456068566551915,
+            "positive_rate": 0.0
+          },
+          {
+            "bin": [
+              0.2,
+              0.3
+            ],
+            "n": 19,
+            "mean_score": 0.2501445812614341,
+            "positive_rate": 0.05263157894736842
+          },
+          {
+            "bin": [
+              0.3,
+              0.4
+            ],
+            "n": 16,
+            "mean_score": 0.351688738912344,
+            "positive_rate": 0.0625
+          },
+          {
+            "bin": [
+              0.4,
+              0.5
+            ],
+            "n": 11,
+            "mean_score": 0.43803719498894433,
+            "positive_rate": 0.0
+          },
+          {
+            "bin": [
+              0.5,
+              0.6
+            ],
+            "n": 6,
+            "mean_score": 0.5498323241869608,
+            "positive_rate": 0.16666666666666666
+          },
+          {
+            "bin": [
+              0.6,
+              0.7
+            ],
+            "n": 10,
+            "mean_score": 0.6562016189098359,
+            "positive_rate": 0.1
+          },
+          {
+            "bin": [
+              0.7,
+              0.8
+            ],
+            "n": 12,
+            "mean_score": 0.7499724874893824,
+            "positive_rate": 0.25
+          },
+          {
+            "bin": [
+              0.8,
+              0.9
+            ],
+            "n": 6,
+            "mean_score": 0.8228374620278677,
+            "positive_rate": 0.8333333333333334
+          },
+          {
+            "bin": [
+              0.9,
+              1.0
+            ],
+            "n": 3,
+            "mean_score": 0.9363324443499247,
+            "positive_rate": 1.0
+          }
+        ]
+      },
+      "event_level_at_fixed_threshold": {
+        "definition": "Unique annotated use action intervals after deduplicating identical row intervals; all associated semantic event types are retained. Detection means at least one predicted use tick overlaps an interval. Predicted action-span precision counts spans overlapping any such interval. Precision is annotation-relative because not every use action in the full action CSV has a semantic event annotation.",
+        "annotated_intervals": 8,
+        "detected_intervals": 6,
+        "missed_intervals": 2,
+        "event_recall": 0.75,
+        "predicted_use_spans": 9,
+        "matched_predicted_spans": 6,
+        "annotation_relative_span_precision": 0.6666666666666666
+      },
+      "event_window_score_distribution": {
+        "pickup": {
+          "n": 11,
+          "mean": 0.7042990679090674,
+          "median": 0.8329178690910339,
+          "p90": 0.9338029623031616,
+          "max": 0.9483363628387451,
+          "ticks_ge_0_5": 9
+        },
+        "pad_contact": {
+          "n": 50,
+          "mean": 0.14964758966118097,
+          "median": 0.026904238387942314,
+          "p90": 0.6593994855880737,
+          "max": 0.7687205672264099,
+          "ticks_ge_0_5": 8
+        },
+        "failed_interaction": {
+          "n": 49,
+          "mean": 0.05096389125196301,
+          "median": 0.04303925856947899,
+          "p90": 0.09145983606576921,
+          "max": 0.23017726838588715,
+          "ticks_ge_0_5": 0
+        },
+        "stable_detached_placement": {
+          "n": 226,
+          "mean": 0.04332468402778021,
+          "median": 0.023697998374700546,
+          "p90": 0.03451075963675976,
+          "max": 0.7918753623962402,
+          "ticks_ge_0_5": 4
+        },
+        "recovery": {
+          "n": 471,
+          "mean": 0.05877650661231859,
+          "median": 0.02716073952615261,
+          "p90": 0.09414347261190414,
+          "max": 0.7687205672264099,
+          "ticks_ge_0_5": 13
+        },
+        "release": {
+          "n": 38,
+          "mean": 0.08960445208082858,
+          "median": 0.02572496421635151,
+          "p90": 0.3054125845432288,
+          "max": 0.5471854209899902,
+          "ticks_ge_0_5": 2
+        }
+      },
+      "episodes": [
+        {
+          "episode_id": "episode_20261206_123312_416561",
+          "session_id": "human-curriculum-devtrain-s03",
+          "frames": 293,
+          "positive_use_ticks": 5,
+          "predicted_use_ticks": 12,
+          "positive_action_spans": [
+            [
+              140,
+              142
+            ],
+            [
+              227,
+              228
+            ]
+          ],
+          "predicted_action_spans": [
+            [
+              134,
+              135
+            ],
+            [
+              137,
+              138
+            ],
+            [
+              140,
+              143
+            ],
+            [
+              227,
+              230
+            ]
+          ],
+          "annotated_event_use_intervals": [
+            {
+              "event_type": "pickup",
+              "rows": [
+                140,
+                142
+              ],
+              "max_score": 0.9338029623031616,
+              "mean_score": 0.8978596131006876,
+              "detected_at_0_5": true,
+              "first_crossing_offset": 0,
+              "associated_event_types": [
+                "pickup"
+              ]
+            }
+          ],
+          "event_window_scores": [
+            {
+              "type": "pickup",
+              "frames": [
+                140,
+                142
+              ],
+              "mean": 0.8978596131006876,
+              "median": 0.9268580079078674,
+              "max": 0.9338029623031616,
+              "ticks_ge_0_5": 3,
+              "ticks": 3
+            },
+            {
+              "type": "pad_contact",
+              "frames": [
+                204,
+                206
+              ],
+              "mean": 0.0983865987509489,
+              "median": 0.04547160491347313,
+              "max": 0.23017726838588715,
+              "ticks_ge_0_5": 0,
+              "ticks": 3
+            },
+            {
+              "type": "pad_contact",
+              "frames": [
+                217,
+                220
+              ],
+              "mean": 0.019148365827277303,
+              "median": 0.019359303638339043,
+              "max": 0.025049470365047455,
+              "ticks_ge_0_5": 0,
+              "ticks": 4
+            },
+            {
+              "type": "failed_interaction",
+              "frames": [
+                204,
+                218
+              ],
+              "mean": 0.07363590579479933,
+              "median": 0.0680132806301117,
+              "max": 0.23017726838588715,
+              "ticks_ge_0_5": 0,
+              "ticks": 15
+            },
+            {
+              "type": "stable_detached_placement",
+              "frames": [
+                220,
+                292
+              ],
+              "mean": 0.08206463502464842,
+              "median": 0.01870924048125744,
+              "max": 0.7918753623962402,
+              "ticks_ge_0_5": 4,
+              "ticks": 73
+            }
+          ],
+          "matched_predicted_spans_to_unique_event_intervals": 1,
+          "source_hashes": {
+            "video_sha256": "67c622d305b6d0b68611845bed33eb86a34e166693810ce43e292ddb1f01b053",
+            "actions_sha256": "d9a4737cb650bddfac86805e902d98101a39abf3a3fc218b4c58148873f760ba",
+            "metadata_sha256": "b497f83ab21f6757b007e86ef96cbe20ca3569db5247a4e6b14d251c8402b707"
+          }
+        },
+        {
+          "episode_id": "episode_20261206_123351_266149",
+          "session_id": "human-curriculum-devtrain-s03",
+          "frames": 459,
+          "positive_use_ticks": 8,
+          "predicted_use_ticks": 12,
+          "positive_action_spans": [
+            [
+              139,
+              141
+            ],
+            [
+              233,
+              233
+            ],
+            [
+              313,
+              314
+            ],
+            [
+              370,
+              371
+            ]
+          ],
+          "predicted_action_spans": [
+            [
+              139,
+              142
+            ],
+            [
+              365,
+              372
+            ]
+          ],
+          "annotated_event_use_intervals": [
+            {
+              "event_type": "pickup",
+              "rows": [
+                139,
+                141
+              ],
+              "max_score": 0.9483363628387451,
+              "mean_score": 0.8642088174819946,
+              "detected_at_0_5": true,
+              "first_crossing_offset": 0,
+              "associated_event_types": [
+                "pickup"
+              ]
+            },
+            {
+              "event_type": "pickup",
+              "rows": [
+                313,
+                314
+              ],
+              "max_score": 0.09752512723207474,
+              "mean_score": 0.09583429992198944,
+              "detected_at_0_5": false,
+              "first_crossing_offset": null,
+              "associated_event_types": [
+                "pickup",
+                "recovery"
+              ]
+            },
+            {
+              "event_type": "release",
+              "rows": [
+                370,
+                371
+              ],
+              "max_score": 0.7379258871078491,
+              "mean_score": 0.7261345982551575,
+              "detected_at_0_5": true,
+              "first_crossing_offset": 0,
+              "associated_event_types": [
+                "recovery",
+                "release"
+              ]
+            }
+          ],
+          "event_window_scores": [
+            {
+              "type": "pickup",
+              "frames": [
+                139,
+                140
+              ],
+              "mean": 0.8914294540882111,
+              "median": 0.8914294540882111,
+              "max": 0.9483363628387451,
+              "ticks_ge_0_5": 2,
+              "ticks": 2
+            },
+            {
+              "type": "failed_interaction",
+              "frames": [
+                300,
+                313
+              ],
+              "mean": 0.05905293673276901,
+              "median": 0.05406953953206539,
+              "max": 0.09752512723207474,
+              "ticks_ge_0_5": 0,
+              "ticks": 14
+            },
+            {
+              "type": "pickup",
+              "frames": [
+                313,
+                314
+              ],
+              "mean": 0.09583429992198944,
+              "median": 0.09583429992198944,
+              "max": 0.09752512723207474,
+              "ticks_ge_0_5": 0,
+              "ticks": 2
+            },
+            {
+              "type": "recovery",
+              "frames": [
+                300,
+                410
+              ],
+              "mean": 0.09013033726227444,
+              "median": 0.025485215708613396,
+              "max": 0.7687205672264099,
+              "ticks_ge_0_5": 8,
+              "ticks": 111
+            },
+            {
+              "type": "pad_contact",
+              "frames": [
+                358,
+                380
+              ],
+              "mean": 0.2845510979709418,
+              "median": 0.05569848790764809,
+              "max": 0.7687205672264099,
+              "ticks_ge_0_5": 8,
+              "ticks": 23
+            },
+            {
+              "type": "stable_detached_placement",
+              "frames": [
+                380,
+                410
+              ],
+              "mean": 0.025128991718614293,
+              "median": 0.02258692868053913,
+              "max": 0.06663008779287338,
+              "ticks_ge_0_5": 0,
+              "ticks": 31
+            }
+          ],
+          "matched_predicted_spans_to_unique_event_intervals": 2,
+          "source_hashes": {
+            "video_sha256": "95ca3555651cb37b62615a235da18cfddbd491f4c6c9dfd7ea015244736182c2",
+            "actions_sha256": "b25892310e502c85bc6fcda0ee2ac3cb9bdc4763f3a22cc31681e77830b1cc02",
+            "metadata_sha256": "fb62d7e872ff64b06e28f7f7872f556769ce69491aae7046b7e782c5745ba74a"
+          }
+        },
+        {
+          "episode_id": "cube_repeat.1.e7NkiH",
+          "session_id": "legacy-november-development",
+          "frames": 708,
+          "positive_use_ticks": 2,
+          "predicted_use_ticks": 9,
+          "positive_action_spans": [
+            [
+              138,
+              138
+            ],
+            [
+              476,
+              476
+            ]
+          ],
+          "predicted_action_spans": [
+            [
+              137,
+              140
+            ],
+            [
+              473,
+              477
+            ]
+          ],
+          "annotated_event_use_intervals": [
+            {
+              "event_type": "pickup",
+              "rows": [
+                138,
+                138
+              ],
+              "max_score": 0.8418957591056824,
+              "mean_score": 0.8418957591056824,
+              "detected_at_0_5": true,
+              "first_crossing_offset": 0,
+              "associated_event_types": [
+                "pickup"
+              ]
+            },
+            {
+              "event_type": "release",
+              "rows": [
+                476,
+                476
+              ],
+              "max_score": 0.5220558643341064,
+              "mean_score": 0.5220558643341064,
+              "detected_at_0_5": true,
+              "first_crossing_offset": 0,
+              "associated_event_types": [
+                "recovery",
+                "release"
+              ]
+            }
+          ],
+          "event_window_scores": [
+            {
+              "type": "pickup",
+              "frames": [
+                138,
+                139
+              ],
+              "mean": 0.7989862263202667,
+              "median": 0.7989862263202667,
+              "max": 0.8418957591056824,
+              "ticks_ge_0_5": 2,
+              "ticks": 2
+            },
+            {
+              "type": "pad_contact",
+              "frames": [
+                344,
+                350
+              ],
+              "mean": 0.0262665023495044,
+              "median": 0.023732047528028488,
+              "max": 0.04146026447415352,
+              "ticks_ge_0_5": 0,
+              "ticks": 7
+            },
+            {
+              "type": "failed_interaction",
+              "frames": [
+                344,
+                350
+              ],
+              "mean": 0.0262665023495044,
+              "median": 0.023732047528028488,
+              "max": 0.04146026447415352,
+              "ticks_ge_0_5": 0,
+              "ticks": 7
+            },
+            {
+              "type": "release",
+              "frames": [
+                476,
+                490
+              ],
+              "mean": 0.14557572255531948,
+              "median": 0.020461170002818108,
+              "max": 0.5471854209899902,
+              "ticks_ge_0_5": 2,
+              "ticks": 15
+            },
+            {
+              "type": "stable_detached_placement",
+              "frames": [
+                490,
+                560
+              ],
+              "mean": 0.024888462898596912,
+              "median": 0.02580200880765915,
+              "max": 0.031172320246696472,
+              "ticks_ge_0_5": 0,
+              "ticks": 71
+            },
+            {
+              "type": "recovery",
+              "frames": [
+                344,
+                560
+              ],
+              "mean": 0.06005442701280117,
+              "median": 0.028027154505252838,
+              "max": 0.6759804487228394,
+              "ticks_ge_0_5": 5,
+              "ticks": 217
+            }
+          ],
+          "matched_predicted_spans_to_unique_event_intervals": 2,
+          "source_hashes": {
+            "video_sha256": "dbca486acbff886b8a81f12c18dfa79c1e8e25cff362f79cef0115b5f73a647c",
+            "actions_sha256": "c5dca6ee61072578d03e7191704a39b335cccbed7b633f7722f3103b263acfb8",
+            "metadata_sha256": "2ba376ab1f74432a1e3eb121d48685b352594036605bf3a71147bd8d4c27e389"
+          }
+        },
+        {
+          "episode_id": "cube_full.direct_floor.6yhhf7",
+          "session_id": "fingerprinted-date-config-group-2026-11-23-f2490761fd71",
+          "frames": 593,
+          "positive_use_ticks": 2,
+          "predicted_use_ticks": 4,
+          "positive_action_spans": [
+            [
+              140,
+              140
+            ],
+            [
+              408,
+              408
+            ]
+          ],
+          "predicted_action_spans": [
+            [
+              138,
+              141
+            ]
+          ],
+          "annotated_event_use_intervals": [
+            {
+              "event_type": "pickup",
+              "rows": [
+                140,
+                140
+              ],
+              "max_score": 0.8073522448539734,
+              "mean_score": 0.8073522448539734,
+              "detected_at_0_5": true,
+              "first_crossing_offset": 0,
+              "associated_event_types": [
+                "pickup"
+              ]
+            },
+            {
+              "event_type": "release",
+              "rows": [
+                408,
+                408
+              ],
+              "max_score": 0.2618486285209656,
+              "mean_score": 0.2618486285209656,
+              "detected_at_0_5": false,
+              "first_crossing_offset": null,
+              "associated_event_types": [
+                "recovery",
+                "release"
+              ]
+            }
+          ],
+          "event_window_scores": [
+            {
+              "type": "pickup",
+              "frames": [
+                140,
+                141
+              ],
+              "mean": 0.7406054735183716,
+              "median": 0.7406054735183716,
+              "max": 0.8073522448539734,
+              "ticks_ge_0_5": 2,
+              "ticks": 2
+            },
+            {
+              "type": "pad_contact",
+              "frames": [
+                338,
+                350
+              ],
+              "mean": 0.029391188747607745,
+              "median": 0.030057469382882118,
+              "max": 0.04438938573002815,
+              "ticks_ge_0_5": 0,
+              "ticks": 13
+            },
+            {
+              "type": "failed_interaction",
+              "frames": [
+                338,
+                350
+              ],
+              "mean": 0.029391188747607745,
+              "median": 0.030057469382882118,
+              "max": 0.04438938573002815,
+              "ticks_ge_0_5": 0,
+              "ticks": 13
+            },
+            {
+              "type": "release",
+              "frames": [
+                408,
+                430
+              ],
+              "mean": 0.053101449597464954,
+              "median": 0.02820354700088501,
+              "max": 0.2618486285209656,
+              "ticks_ge_0_5": 0,
+              "ticks": 23
+            },
+            {
+              "type": "stable_detached_placement",
+              "frames": [
+                430,
+                480
+              ],
+              "mean": 0.02459962008630528,
+              "median": 0.024053605273365974,
+              "max": 0.0370764397084713,
+              "ticks_ge_0_5": 0,
+              "ticks": 51
+            },
+            {
+              "type": "recovery",
+              "frames": [
+                338,
+                480
+              ],
+              "mean": 0.03249969591966251,
+              "median": 0.026724759489297867,
+              "max": 0.2618486285209656,
+              "ticks_ge_0_5": 0,
+              "ticks": 143
+            }
+          ],
+          "matched_predicted_spans_to_unique_event_intervals": 1,
+          "source_hashes": {
+            "video_sha256": "8987b37c2fa4f513e3a77827394583e7fabf848c9048184173581e79484e50de",
+            "actions_sha256": "f4711f560305c5d035cd207f6d316dd8491b851f369d7da39ee9b67cc951044f",
+            "metadata_sha256": "4ac8fa0a8eb4c8c0968c766d7609972a78ee827763890df14a5c774e13343ab6"
+          }
+        }
+      ]
+    }
+  },
+  "source_split_manifests": {
+    "v7": {
+      "path": "data/splits/puzzle-bc-dev-2026-12-v7.json",
+      "sha256": "40294b119057bf0953a34728c440c38ed7dc10976e5f3d7df03279f2e3c32299",
+      "annotated_source_roles": {
+        "episode_20261206_123312_416561": "train",
+        "episode_20261206_123351_266149": "train",
+        "cube_repeat.1.e7NkiH": "train",
+        "cube_full.direct_floor.6yhhf7": "train"
+      }
+    },
+    "v8": {
+      "path": "data/splits/puzzle-bc-dev-2026-12-v8.json",
+      "sha256": "ed60b15d6f7e05842cc97e9c5633829ae433996085a865a37caf2132f89f4ed0",
+      "annotated_source_roles": {
+        "episode_20261206_123312_416561": "train",
+        "episode_20261206_123351_266149": "train",
+        "cube_repeat.1.e7NkiH": "train",
+        "cube_full.direct_floor.6yhhf7": "train"
+      }
+    }
+  },
+  "interpretation": {
+    "verified": "All four hash-verified source clips are train-role episodes in both immutable v7 and v8 manifests. Frame/action lengths match exactly (2053 total frames, 17 recorded use ticks, 10 contiguous action spans). The compared checkpoint hashes are recorded above.",
+    "event_scoring": "Eight unique visually reviewed use-action intervals were counted after deduplicating intervals repeated under the recovery umbrella label. Detection means at least one decoded use tick overlaps an interval. Span precision is annotation-relative because not every use action in the full action CSV has a semantic event annotation.",
+    "result": "At the unchanged 0.5 decoder, v8 detected 6/8 annotated intervals versus v7 4/8. Both had 0.667 annotation-relative predicted-span precision (v8 6/9, v7 4/6). Frame action recall rose (0.765 vs 0.412) while precision fell (0.351 vs 0.438); Brier and 10-bin ECE were slightly worse for v8.",
+    "release_timing": "Of three intervals explicitly associated with release, v8 crossed 0.5 in two (the Dec. 6 missed-seat human clip and cube_repeat teacher clip) and missed one (cube_full.direct_floor); v7 crossed none. This is an in-sample observation, not evidence of generalized release timing.",
+    "limitations": [
+      "Both checkpoints were trained on all four source episodes; results are in-sample and cannot estimate generalization.",
+      "Only eight unique interaction intervals are available; event precision is annotation-relative and may count an unannotated action as unmatched.",
+      "Video event windows and engine timestamps do not identify exact visual state transitions; event windows are descriptive score summaries, not extra labels.",
+      "No threshold was changed, no checkpoint selected, and no independent or sealed data were accessed.",
+      "The data expansion comparison does not isolate a causal effect of the four added examples on these same training clips."
+    ],
+    "decision": "Keep the 0.5 decoder fixed. The replay supports that expanded v8 scores more annotated train-event intervals but also produces more positive use ticks/spans and slightly poorer calibration on these same clips. It does not resolve whether the policy has learned a general release decision. A fresh approved recovery/stable-placement batch is still needed for the planned matched training cycle and a later independent development evaluation."
+  }
+}

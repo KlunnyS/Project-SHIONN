@@ -1,0 +1,205 @@
+{
+  "schema": "shionn_puzzle_bc_live_diagnostic_v1",
+  "experiment_id": "puzzle-bc-v8-bounded-live-diagnostic-2026-12-07",
+  "date": "2026-12-07",
+  "purpose": "Early exploratory live diagnostic of the completed v8 behavior-cloning candidate after fixed-decoder development-validation comparison.",
+  "scope": {
+    "evaluation_type": "exploratory_live_diagnostic",
+    "attempts": 1,
+    "map": "shionn_cube_button_v1",
+    "duration_cap_seconds": 20,
+    "other_chambers_loaded": false,
+    "sealed_data_used": false,
+    "training_or_validation_data_loaded": false,
+    "formal_acceptance_evaluation": false
+  },
+  "policy": {
+    "checkpoint": "${SHIONN_ARTIFACT_ROOT}/puzzle_bc_dev_20261206_cycle/paired_v7_v8_action_only/v8/checkpoints/best.pt",
+    "checkpoint_sha256": "ac07b9f0677b8e9f4ef7241e23d4e04db493376d480a2b7dddfe24634468b02f",
+    "architecture": "shionn_imitation_v5_gru_puzzle_progress_binned",
+    "device": "cuda",
+    "action_decisions": "neural_policy_only",
+    "binary_threshold": 0.5,
+    "mouse_decoder": "argmax",
+    "threshold_overrides": false,
+    "teacher_intervention": false,
+    "input_boundary": "screenshots, four-frame history, and recurrent hidden state; no engine state passed to policy"
+  },
+  "runner": {
+    "source": "run_imitation.py",
+    "map": "shionn_cube_button_v1",
+    "capture": {
+      "output": "DP-1",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "fps": 24,
+      "model_fps": 24,
+      "duration_seconds": 19.541667,
+      "ticks": 469
+    },
+    "startup": {
+      "mouse_preflight": "passed",
+      "initial_countdown_seconds": 3,
+      "post_preflight_settle_seconds": 3,
+      "focus_guard": true,
+      "pointer_confinement": true
+    },
+    "stop_reason": "time_limit",
+    "diagnostics": {
+      "policy_freeze": 1,
+      "wall_stuck": 0,
+      "turn_loop": 0,
+      "inactivity_diagnostic_time_seconds": 13.3
+    }
+  },
+  "result": {
+    "puzzle_progress_events": [
+      {
+        "milestone": "cube_picked_up",
+        "tick": 137,
+        "elapsed_seconds": 6.1184
+      }
+    ],
+    "button_activated": false,
+    "button_released": false,
+    "goal_reached": false,
+    "action_counts": {
+      "move_w_total": 54,
+      "move_w_before_pickup": 49,
+      "move_w_after_pickup": 5,
+      "move_a": 0,
+      "move_s": 0,
+      "move_d": 0,
+      "use_total": 4,
+      "use_ticks": [
+        136,
+        137,
+        138,
+        139
+      ],
+      "use_after_pickup_burst": 0,
+      "mouse_nonzero_ticks_after_pickup": 118
+    },
+    "interaction_timing": "The four emitted use actions at ticks 136–139 bracket the cube_picked_up receipt at tick 137. No further use action or button-activation event occurred.",
+    "phase_timing": {
+      "first_carry_place_argmax_tick": 143,
+      "phase_probability_at_first_carry_place": 0.972746,
+      "interpretation": "The coarse phase head changed to carry_place six ticks after the pickup receipt, but that phase distinction did not produce sustained forward movement or later interaction in this attempt."
+    },
+    "raw_use_after_pickup_burst": {
+      "maximum_probability": 0.165974,
+      "tick": 140,
+      "fixed_threshold": 0.5,
+      "later_use_emitted": false
+    },
+    "visual_review": "Sampled video shows pickup followed by a visibly tethered cube. The policy changes camera orientation after pickup, but does not bring about stable detached placement or button activation.",
+    "interpretation": "This attempt demonstrates visual-policy cube pickup. Only five forward-action ticks followed pickup, versus 19 and 20 in the two separate v7 trials. Because this is a single unpaired trial, the difference does not establish a regression or reliability change. The run did not demonstrate carrying progression to the pressure button, release, stable placement, or puzzle completion."
+  },
+  "integrity": {
+    "focus_losses": 0,
+    "input_injection_failures": 0,
+    "policy_and_explicit_input_release": "verified",
+    "virtual_devices": "detached",
+    "focus_guard": "restored",
+    "cleanup_status": "verified",
+    "main_menu_return": "verified"
+  },
+  "artifacts": {
+    "attempt_log": "${SHIONN_ARTIFACT_ROOT}/puzzle_bc_dev_20261206_cycle/v8_live_diag/attempt.jsonl",
+    "attempt_log_sha256": "f5876be2948b444bb92176cf4dd406a3fa995875a5b155da84c00462d2dab4e1",
+    "video": "${SHIONN_ARTIFACT_ROOT}/puzzle_bc_dev_20261206_cycle/v8_live_diag/attempt_20261207_165021_829831.mp4",
+    "video_sha256": "86949ec6707bd4ac1dfe4da045657e9b88019bc0ef2b302f841091ae9529349d",
+    "cleanup_record": "${SHIONN_ARTIFACT_ROOT}/puzzle_bc_dev_20261206_cycle/v8_live_diag/cleanup.json",
+    "cleanup_record_sha256": "2aa9e96041d38c8a73f2188b098e42c91d1c40924584ccf9bbb558cd8e3b772c"
+  },
+  "limitations": [
+    "One fixed-start pilot attempt only; not a controlled comparison or formal acceptance evaluation.",
+    "No independent evaluation or sealed data were used.",
+    "The attempt ended before button contact; it cannot measure release or placement-event recall.",
+    "A single lower count of post-pickup forward actions than in v7 is not sufficient evidence of a model regression."
+  ],
+  "decision": "Retain v8 as an unpromoted research checkpoint. The offline validation tradeoff did not establish improved live manipulation, and this one diagnostic does not establish worse reliability. Proceed with the planned diverse stable-placement and corrective-recovery recordings before the next controlled training cycle.",
+  "phase_conditioning_counterfactual_analysis": {
+    "status": "post_hoc_offline_analysis",
+    "question": "Did the coarse phase-to-action residual materially suppress the use score during carrying or transient button contact?",
+    "method": {
+      "source": "For each logged tick, invert the logged two-class softmax use probability to its logit difference, subtract the exact phase residual difference from the matching checkpoint, then apply sigmoid. This reconstructs the same checkpoint action score with only the use phase residual set to zero; GRU state, image features, and all other weights are unchanged.",
+      "equation": "p_off = sigmoid(logit(p_logged) - (W_use[1] - W_use[0]) dot phase_probabilities)",
+      "decoder": "Fixed 0.5; this was counterfactual analysis only and did not alter emitted actions, tune a threshold, or select a checkpoint.",
+      "inputs": "Full-precision logged use probabilities; logged three-class phase probabilities (rounded in JSON); exact progress_action_heads.use.weight from the checkpoint.",
+      "limitations": "Phase probabilities are logged rounded to six decimal places. Only three fixed-start live attempts are represented. Logged phase and use outputs do not reveal whether the underlying visual representation recognized a valid release opportunity."
+    },
+    "sources": [
+      {
+        "checkpoint": "v7",
+        "path": "${SHIONN_ARTIFACT_ROOT}/puzzle_bc_dev_20261206_cycle/v7/checkpoints/best.pt",
+        "sha256": "ff7b260587800f45b922ee6baf3a3f2861102ab0d29c52c77452b4b98ca4dc4b"
+      },
+      {
+        "checkpoint": "v8",
+        "path": "${SHIONN_ARTIFACT_ROOT}/puzzle_bc_dev_20261206_cycle/paired_v7_v8_action_only/v8/checkpoints/best.pt",
+        "sha256": "ac07b9f0677b8e9f4ef7241e23d4e04db493376d480a2b7dddfe24634468b02f"
+      },
+      {
+        "run": "v7 carry follow-up",
+        "path": "model_attempts/learned_puzzle_bc_v7_carry_followup.yV19DS/attempt.jsonl",
+      "sha256": "8aadfa72017ed8870dc3310e6f6526f515d613310535932a679f1aad195f7b87"
+      },
+      {
+        "run": "v8 live diagnostic",
+        "path": "${SHIONN_ARTIFACT_ROOT}/puzzle_bc_dev_20261206_cycle/v8_live_diag/attempt.jsonl",
+        "sha256": "f5876be2948b444bb92176cf4dd406a3fa995875a5b155da84c00462d2dab4e1"
+      }
+    ],
+    "results": {
+      "v7_carry_ticks_148_319": {
+        "count": 172,
+        "conditioned_use_median": 0.02062,
+        "conditioned_use_max": 0.14097,
+        "phase_residual_disabled_median": 0.02187,
+        "phase_residual_disabled_max": 0.14131,
+        "mean_logit_residual": -0.05943,
+        "ticks_at_or_above_0_5_conditioned": 0,
+        "ticks_at_or_above_0_5_phase_off": 0
+      },
+      "v7_transient_button_active_ticks_320_339": {
+        "count": 20,
+        "conditioned_use_median": 0.02118,
+        "conditioned_use_max": 0.03482,
+        "phase_residual_disabled_median": 0.02246,
+        "phase_residual_disabled_max": 0.0369,
+        "mean_logit_residual": -0.06007,
+        "ticks_at_or_above_0_5_conditioned": 0,
+        "ticks_at_or_above_0_5_phase_off": 0
+      },
+      "v7_after_button_release_ticks_340_359": {
+        "count": 20,
+        "conditioned_use_median": 0.01578,
+        "conditioned_use_max": 0.02819,
+        "phase_residual_disabled_median": 0.01674,
+        "phase_residual_disabled_max": 0.02989,
+        "mean_logit_residual": -0.05996,
+        "ticks_at_or_above_0_5_conditioned": 0,
+        "ticks_at_or_above_0_5_phase_off": 0
+      },
+      "v8_carry_ticks_143_469": {
+        "count": 327,
+        "conditioned_use_median": 0.03443,
+        "conditioned_use_max": 0.04801,
+        "phase_residual_disabled_median": 0.03703,
+        "phase_residual_disabled_max": 0.05159,
+        "mean_logit_residual": -0.07544,
+        "ticks_at_or_above_0_5_conditioned": 0,
+        "ticks_at_or_above_0_5_phase_off": 0
+      },
+      "v8_post_pickup_max_before_carry_phase_tick_140": {
+        "conditioned_use_probability": 0.165974,
+        "phase_residual_disabled_probability": 0.163495,
+        "fixed_threshold": 0.5
+      }
+    },
+    "interpretation": "The learned coarse phase residual modestly lowers use odds during carry but only changes probabilities by a few thousandths in these observed regions. Disabling it does not create any decoded use action at the unchanged 0.5 threshold. During the v7 transient button-active interval, the maximum rises only from 0.03482 to 0.03690. In v8 carry, the maximum is 0.04801 versus 0.05159 with the residual disabled. Therefore coarse phase conditioning is not a sufficient explanation for the missing placement action in these attempts, and threshold lowering is not supported. The evidence is limited to fixed-start live attempts and does not distinguish missing release supervision from perception/state representation or interaction-timing errors."
+  }
+}
