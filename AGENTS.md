@@ -104,10 +104,20 @@ tracked modifications, deletions, untracked files, generated artifacts, and
 ownership before staging. Do not reset, delete, indiscriminately commit, merge,
 or push ambiguous work. Keep generated recordings, caches, and checkpoints
 outside Git unless explicitly required. Prefer a clean topic branch/worktree and
-small coherent commits with focused checks. This checkout's `origin` has two
-push URLs; push to an explicit destination URL and state which repository was
-updated. Update the existing GitHub project board rather than creating a
-competing board; avoid duplicate cards.
+small coherent commits with focused checks. The personal and school
+organization `Project-SHIONN` repositories configured as this checkout's
+`origin` push destinations must remain synchronized when publication is
+authorized. Publish the same reviewed commits to both destinations, preserving
+identical branch names and commit histories; then verify both remote branch
+heads equal the intended local commit. If either push fails, report the
+divergence and resolve it safely before declaring synchronization complete.
+Never force-push or overwrite divergent remote changes without explicit
+authorization. Apply the same privacy, artifact-exclusion, and publication
+rules to both repositories. Do not publish private recordings, cached frames,
+model weights, credentials, or other excluded artifacts to either destination.
+The separate `SHIONN-Training` repository is not one of these synchronized
+development repositories. Update the existing GitHub project board rather than
+creating a competing board; avoid duplicate cards.
 
 ## Model routing
 
