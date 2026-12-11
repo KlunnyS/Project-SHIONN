@@ -682,7 +682,7 @@
   },
   "human_stable_recovery_addendum": {
     "proposal_id": "puzzle-bc-human-session04-stable-session05-recovery-2026-12-07-v1",
-    "status": "proposed_pending_user_approval",
+    "status": "approved_train_only",
     "episode_ids": [
       "episode_20261207_182138_122869",
       "episode_20261207_182208_910322",
