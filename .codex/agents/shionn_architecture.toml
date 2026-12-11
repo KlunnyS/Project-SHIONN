@@ -1,6 +1,6 @@
 name = "shionn_architecture"
 description = "Independent review of a bounded neural architecture or difficult implementation decision."
-model = "gpt-6.2-astra"
+model = "gpt-6.2-sol"
 model_reasoning_effort = "high"
 developer_instructions = """
 Review the specific decision and evidence supplied by the parent. Return

@@ -126,3 +126,29 @@ value: `shionn_routine` for evidence/data tasks, `shionn_vision` for frame
 judgment, `shionn_architecture` for difficult architecture/ML questions. Keep
 desktop control and code changes with one owner; provide relevant paths,
 verified evidence, and a specific deliverable.
+
+## Global Codex harness integration
+
+- Use installed global skills when their triggers apply: `implement-feature`,
+  `diagnose-failure`, `recover-stagnation`, `verify-delivery`,
+  `session-handoff`, `project-report`, `repository-audit`, and
+  `usage-efficiency`. Project-specific authorization and research rules above
+  remain controlling.
+- For complex code navigation, query the current Graphify graph narrowly
+  (depth 1, about 1,000 tokens), check its indexed commit against local HEAD,
+  and verify stale or partial results against source. Do not build or load a
+  whole graph for a bounded lookup.
+- Route routine inspection and documentation to Luna. Use named researcher,
+  code-mapper, implementer, or verifier roles only for bounded independent
+  work with a concrete deliverable; use architecture/reviewer specialists for
+  consequential questions. Avoid delegation when coordination costs exceed
+  the expected value. Astra requires explicit authorization unless an
+  applicable user-approved project policy says otherwise.
+- Global SessionStart, PostCompact, Stop, SessionEnd, and SubagentStart hooks
+  provide harness lifecycle context. They do not authorize gameplay, data
+  membership changes, training, promotion, publishing, or external actions.
+  Keep Portal 2 attempt cleanup governed by the explicit lifecycle procedure
+  above, including after exceptions and interruption.
+- Keep routine work subscription-conscious: use local evidence and short
+  targeted queries first, avoid repeated broad reads and duplicate analysis,
+  and reserve long context or specialist calls for decisions that need them.
