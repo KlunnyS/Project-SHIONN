@@ -1,0 +1,542 @@
+{
+  "schema": "shionn_puzzle_manipulation_events_v1",
+  "annotation_set_id": "puzzle-manipulation-session03-analysis-v2-20261207",
+  "episodes": [
+    {
+      "episode_id": "episode_20261206_123312_416561",
+      "split_id": "puzzle-bc-dev-2026-12-v8",
+      "role": "train",
+      "session_id": "human-curriculum-devtrain-s03",
+      "source_hashes": {
+        "video_sha256": "67c622d305b6d0b68611845bed33eb86a34e166693810ce43e292ddb1f01b053",
+        "actions_sha256": "d9a4737cb650bddfac86805e902d98101a39abf3a3fc218b4c58148873f760ba",
+        "metadata_sha256": "b497f83ab21f6757b007e86ef96cbe20ca3569db5247a4e6b14d251c8402b707"
+      },
+      "phase_intervals": [],
+      "events": [
+        {
+          "type": "pickup",
+          "status": "visually_bracketed",
+          "frames": [
+            140,
+            142
+          ],
+          "visual_evidence": [
+            {
+              "frame": 130,
+              "note": "Cube is visible at a smaller apparent size before the pickup interaction."
+            },
+            {
+              "frame": 140,
+              "note": "Cube is close in front of the player during the recorded pickup use span."
+            },
+            {
+              "frame": 142,
+              "note": "Cube remains close after the pickup receipt bracket."
+            }
+          ],
+          "action_intervals": [
+            {
+              "column": "use",
+              "rows": [
+                140,
+                142
+              ],
+              "relation": "temporally_associated"
+            }
+          ],
+          "engine_event_brackets": [
+            {
+              "milestone": "cube_picked_up",
+              "frame": 142,
+              "policy_input": false
+            }
+          ],
+          "uncertainty_note": "The receipt brackets the transition; the exact rendered attachment frame is not localized."
+        },
+        {
+          "type": "pad_contact",
+          "status": "visually_bracketed",
+          "frames": [
+            204,
+            206
+          ],
+          "visual_evidence": [
+            {
+              "frame": 204,
+              "note": "Cube is at the pressure-button area as the first activation receipt is bracketed."
+            },
+            {
+              "frame": 206,
+              "note": "Button appearance indicates transient activation; this is pressure contact evidence, not proof of cube release."
+            }
+          ],
+          "action_intervals": [],
+          "engine_event_brackets": [
+            {
+              "milestone": "button_activated_first",
+              "frame": 205,
+              "policy_input": false
+            },
+            {
+              "milestone": "button_released",
+              "frame": 206,
+              "policy_input": false
+            }
+          ],
+          "uncertainty_note": "The button briefly loses activation. Receipt times do not identify the exact visual transition frames."
+        },
+        {
+          "type": "pad_contact",
+          "status": "visually_bracketed",
+          "frames": [
+            217,
+            220
+          ],
+          "visual_evidence": [
+            {
+              "frame": 217,
+              "note": "A later activation receipt is bracketed."
+            },
+            {
+              "frame": 220,
+              "note": "Button is visibly active with the cube on the pad."
+            }
+          ],
+          "action_intervals": [],
+          "engine_event_brackets": [
+            {
+              "milestone": "button_activated_second",
+              "frame": 218,
+              "policy_input": false
+            }
+          ],
+          "uncertainty_note": "The second contact becomes visibly active by frame 220; receipt timing is only a bracket."
+        },
+        {
+          "type": "failed_interaction",
+          "status": "visually_bracketed",
+          "frames": [
+            204,
+            218
+          ],
+          "visual_evidence": [
+            {
+              "frame": 204,
+              "note": "The initial button interaction is at its activation boundary."
+            },
+            {
+              "frame": 206,
+              "note": "Activation is transient and is followed by a button-released receipt."
+            },
+            {
+              "frame": 218,
+              "note": "A later activation follows the earlier loss of pressure."
+            }
+          ],
+          "action_intervals": [],
+          "engine_event_brackets": [
+            {
+              "milestone": "button_released",
+              "frame": 206,
+              "policy_input": false
+            },
+            {
+              "milestone": "button_activated_second",
+              "frame": 218,
+              "policy_input": false
+            }
+          ],
+          "uncertainty_note": "This labels a transient failure to maintain button pressure only. The clip does not establish a materially changed corrective action, so it is not labeled recovery."
+        },
+        {
+          "type": "release",
+          "status": "visually_bracketed",
+          "frames": null,
+          "visual_evidence": [
+            {
+              "frame": 220,
+              "note": "The cube appears seated on the active button without a clearly visible carry beam attached to it."
+            }
+          ],
+          "action_intervals": [],
+          "uncertainty_note": "Detachment appears established by frame 220, but the exact release frame is not visible. The button_released receipt describes pressure state and is not used as a cube-release label."
+        },
+        {
+          "type": "stable_detached_placement",
+          "status": "visually_bracketed",
+          "frames": [
+            220,
+            292
+          ],
+          "visual_evidence": [
+            {
+              "frame": 220,
+              "note": "Cube rests on the visibly active button; no carry beam is clearly attached to the cube."
+            },
+            {
+              "frame": 260,
+              "note": "The open exit is visible after the active button state."
+            },
+            {
+              "frame": 292,
+              "note": "The recording shows the player in the exit transition corridor."
+            }
+          ],
+          "action_intervals": [],
+          "engine_event_brackets": [],
+          "uncertainty_note": "Placement is supported through the visible exit transition, but the exact detachment and activation onset frames are not localized."
+        }
+      ]
+    },
+    {
+      "episode_id": "episode_20261206_123351_266149",
+      "split_id": "puzzle-bc-dev-2026-12-v8",
+      "role": "train",
+      "session_id": "human-curriculum-devtrain-s03",
+      "source_hashes": {
+        "video_sha256": "95ca3555651cb37b62615a235da18cfddbd491f4c6c9dfd7ea015244736182c2",
+        "actions_sha256": "b25892310e502c85bc6fcda0ee2ac3cb9bdc4763f3a22cc31681e77830b1cc02",
+        "metadata_sha256": "fb62d7e872ff64b06e28f7f7872f556769ce69491aae7046b7e782c5745ba74a"
+      },
+      "phase_intervals": [
+        {
+          "class": "failed_interaction",
+          "frames": [
+            300,
+            312
+          ],
+          "visual_evidence": [
+            300,
+            312
+          ],
+          "confidence": "high",
+          "fit_approval_id": null
+        },
+        {
+          "class": "recovery",
+          "frames": [
+            313,
+            379
+          ],
+          "visual_evidence": [
+            313,
+            317,
+            330,
+            354,
+            360,
+            371
+          ],
+          "confidence": "high",
+          "fit_approval_id": null
+        },
+        {
+          "class": "placement_verification",
+          "frames": [
+            380,
+            410
+          ],
+          "visual_evidence": [
+            380,
+            390,
+            400,
+            410
+          ],
+          "confidence": "medium",
+          "fit_approval_id": null
+        }
+      ],
+      "events": [
+        {
+          "type": "pickup",
+          "status": "visually_bracketed",
+          "frames": [
+            139,
+            140
+          ],
+          "visual_evidence": [
+            {
+              "frame": 139,
+              "note": "Cube is in front of the player before the initial pickup receipt."
+            },
+            {
+              "frame": 140,
+              "note": "Cube appears close and carried after the receipt bracket."
+            }
+          ],
+          "action_intervals": [
+            {
+              "column": "use",
+              "rows": [
+                139,
+                141
+              ],
+              "relation": "temporally_associated"
+            }
+          ],
+          "engine_event_brackets": [
+            {
+              "milestone": "cube_picked_up_initial",
+              "frame": 140,
+              "policy_input": false
+            }
+          ],
+          "uncertainty_note": "The first attachment is bracketed, not localized to one frame."
+        },
+        {
+          "type": "failed_interaction",
+          "status": "visually_verified",
+          "frames": [
+            300,
+            313
+          ],
+          "visual_evidence": [
+            {
+              "frame": 300,
+              "note": "Cube is positioned on or immediately over the pressure pad; its activation face remains inactive."
+            },
+            {
+              "frame": 312,
+              "note": "Cube remains on the inactive pad immediately before the corrective pickup receipt."
+            },
+            {
+              "frame": 313,
+              "note": "The recorded corrective use span begins as the demonstrator re-grasps the cube."
+            }
+          ],
+          "action_intervals": [],
+          "engine_event_brackets": [
+            {
+              "milestone": "corrective_cube_picked_up",
+              "frame": 314,
+              "policy_input": false
+            }
+          ],
+          "uncertainty_note": "The failed seat is visible, but the exact initial release frame is not established."
+        },
+        {
+          "type": "pickup",
+          "status": "visually_bracketed",
+          "frames": [
+            313,
+            314
+          ],
+          "visual_evidence": [
+            {
+              "frame": 312,
+              "note": "Cube is visibly resting on the inactive button before correction."
+            },
+            {
+              "frame": 314,
+              "note": "Cube is lifted for the corrective realignment after the second pickup receipt."
+            }
+          ],
+          "action_intervals": [
+            {
+              "column": "use",
+              "rows": [
+                313,
+                314
+              ],
+              "relation": "temporally_associated"
+            }
+          ],
+          "engine_event_brackets": [
+            {
+              "milestone": "cube_picked_up_corrective",
+              "frame": 314,
+              "policy_input": false
+            }
+          ],
+          "uncertainty_note": "The pickup is visually bracketed and temporally aligned with the two-row use span."
+        },
+        {
+          "type": "recovery",
+          "status": "visually_verified",
+          "frames": [
+            300,
+            410
+          ],
+          "visual_evidence": [
+            {
+              "frame": 300,
+              "note": "First seat attempt is on an inactive pad."
+            },
+            {
+              "frame": 313,
+              "note": "Demonstrator begins a changed correction by re-grasping the cube."
+            },
+            {
+              "frame": 330,
+              "note": "Camera realignment follows the corrective pickup."
+            },
+            {
+              "frame": 358,
+              "note": "Button activation is visible after realignment."
+            },
+            {
+              "frame": 380,
+              "note": "Cube is seated on the active pad without a clearly visible tether."
+            },
+            {
+              "frame": 410,
+              "note": "Exit is opening after the corrected placement."
+            }
+          ],
+          "action_intervals": [
+            {
+              "column": "use",
+              "rows": [
+                313,
+                314
+              ],
+              "relation": "temporally_associated"
+            },
+            {
+              "column": "mouse_dx",
+              "rows": [
+                317,
+                333
+              ],
+              "relation": "temporally_associated"
+            },
+            {
+              "column": "mouse_dy",
+              "rows": [
+                317,
+                333
+              ],
+              "relation": "temporally_associated"
+            },
+            {
+              "column": "move_w",
+              "rows": [
+                325,
+                325
+              ],
+              "relation": "temporally_associated"
+            },
+            {
+              "column": "move_w",
+              "rows": [
+                344,
+                345
+              ],
+              "relation": "temporally_associated"
+            },
+            {
+              "column": "move_s",
+              "rows": [
+                353,
+                354
+              ],
+              "relation": "temporally_associated"
+            },
+            {
+              "column": "use",
+              "rows": [
+                370,
+                371
+              ],
+              "relation": "temporally_associated"
+            }
+          ],
+          "engine_event_brackets": [
+            {
+              "milestone": "corrective_cube_picked_up",
+              "frame": 314,
+              "policy_input": false
+            },
+            {
+              "milestone": "button_activated",
+              "frame": 358,
+              "policy_input": false
+            }
+          ],
+          "uncertainty_note": "The sequence supports failure, a changed re-grasp/realignment, and a successful outcome. The exact action that detaches the cube remains uncertain."
+        },
+        {
+          "type": "release",
+          "status": "visually_bracketed",
+          "frames": null,
+          "visual_evidence": [
+            {
+              "frame": 370,
+              "note": "A two-frame use span occurs while the cube is at the active pad."
+            },
+            {
+              "frame": 380,
+              "note": "Cube appears seated on the active pad without a clearly visible tether."
+            }
+          ],
+          "action_intervals": [
+            {
+              "column": "use",
+              "rows": [
+                370,
+                371
+              ],
+              "relation": "temporally_associated"
+            }
+          ],
+          "engine_event_brackets": [],
+          "uncertainty_note": "Detachment is visible by frame 380, but the action and exact release frame cannot be causally identified from this recording."
+        },
+        {
+          "type": "pad_contact",
+          "status": "visually_verified",
+          "frames": [
+            358,
+            380
+          ],
+          "visual_evidence": [
+            {
+              "frame": 358,
+              "note": "Button activation is visible at the event receipt bracket."
+            },
+            {
+              "frame": 380,
+              "note": "Button remains active under the seated cube."
+            }
+          ],
+          "action_intervals": [],
+          "engine_event_brackets": [
+            {
+              "milestone": "button_activated",
+              "frame": 358,
+              "policy_input": false
+            }
+          ],
+          "uncertainty_note": "Activation establishes pressure contact, not by itself cube detachment."
+        },
+        {
+          "type": "stable_detached_placement",
+          "status": "visually_verified",
+          "frames": [
+            380,
+            410
+          ],
+          "visual_evidence": [
+            {
+              "frame": 380,
+              "note": "Cube appears settled on the yellow active button with no visible carry tether."
+            },
+            {
+              "frame": 410,
+              "note": "Exit opens while the successful puzzle sequence continues."
+            }
+          ],
+          "action_intervals": [],
+          "engine_event_brackets": [
+            {
+              "milestone": "button_activated",
+              "frame": 358,
+              "policy_input": false
+            }
+          ],
+          "uncertainty_note": "Sustained activation is bracketed by the active frame and subsequent exit transition; the exact release action remains unknown."
+        }
+      ]
+    }
+  ]
+}

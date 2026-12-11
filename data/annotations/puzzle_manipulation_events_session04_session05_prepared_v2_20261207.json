@@ -1,0 +1,1389 @@
+{
+  "schema": "shionn_puzzle_manipulation_events_v1",
+  "annotation_set_id": "puzzle-manipulation-session04-session05-proposed-v2-20261207",
+  "episodes": [
+    {
+      "episode_id": "episode_20261207_182138_122869",
+      "split_id": "puzzle-bc-dev-2026-12-v9",
+      "role": "train",
+      "session_id": "human-curriculum-devtrain-s04-stable-place",
+      "source_hashes": {
+        "video_sha256": "7ca8670e3e48e9a251caf2c0f5d0bc1fed3e8a557f6c39262da8f4b7c6605406",
+        "actions_sha256": "1e7620f82f5391ca2649ea7c5ce35fe4f2e9b4e7835b588aaf5887fe44d519ef",
+        "metadata_sha256": "e2e524e7df8dbcd94261b4ceec0dc119f200b4b7f5608a490b17d033b892d6b3"
+      },
+      "phase_intervals": [
+        {
+          "class": "pickup_interaction",
+          "frames": [
+            131,
+            133
+          ],
+          "visual_evidence": [
+            131,
+            133
+          ],
+          "confidence": "high",
+          "fit_approval_id": "puzzle-phase-session04-session05-v2"
+        },
+        {
+          "class": "carry_transit",
+          "frames": [
+            134,
+            167
+          ],
+          "visual_evidence": [
+            144,
+            168
+          ],
+          "confidence": "high",
+          "fit_approval_id": "puzzle-phase-session04-session05-v2"
+        },
+        {
+          "class": "button_alignment",
+          "frames": [
+            168,
+            223
+          ],
+          "visual_evidence": [
+            168,
+            192,
+            216
+          ],
+          "confidence": "high",
+          "fit_approval_id": "puzzle-phase-session04-session05-v2"
+        },
+        {
+          "class": "deliberate_release",
+          "frames": [
+            224,
+            226
+          ],
+          "visual_evidence": [
+            224,
+            226,
+            240
+          ],
+          "confidence": "high",
+          "fit_approval_id": "puzzle-phase-session04-session05-v2"
+        },
+        {
+          "class": "placement_verification",
+          "frames": [
+            227,
+            500
+          ],
+          "visual_evidence": [
+            240,
+            500
+          ],
+          "confidence": "high",
+          "fit_approval_id": "puzzle-phase-session04-session05-v2"
+        }
+      ],
+      "events": [
+        {
+          "type": "pickup",
+          "status": "visually_bracketed",
+          "frames": [
+            131,
+            134
+          ],
+          "visual_evidence": [
+            {
+              "frame": 131,
+              "note": "Use interaction begins with the cube visible in pickup range."
+            },
+            {
+              "frame": 134,
+              "note": "Cube is visibly held after the interaction."
+            }
+          ],
+          "action_intervals": [
+            {
+              "column": "use",
+              "rows": [
+                131,
+                133
+              ],
+              "relation": "temporally_associated"
+            }
+          ],
+          "uncertainty_note": "Exact attachment frame is not localized."
+        },
+        {
+          "type": "release",
+          "status": "visually_bracketed",
+          "frames": null,
+          "visual_evidence": [
+            {
+              "frame": 227,
+              "note": "At the end of the last use span, the cube is no longer visibly attached to the carry beam in the reviewed placement sequence."
+            }
+          ],
+          "action_intervals": [
+            {
+              "column": "use",
+              "rows": [
+                224,
+                226
+              ],
+              "relation": "temporally_associated"
+            }
+          ],
+          "uncertainty_note": "Exact detachment frame is not localized; use span does not alone prove release."
+        },
+        {
+          "type": "stable_detached_placement",
+          "status": "visually_verified",
+          "frames": [
+            227,
+            500
+          ],
+          "visual_evidence": [
+            {
+              "frame": 500,
+              "note": "Cube is visibly settled on the active pressure button with no visible carry beam; the state persists through the end of the recording."
+            }
+          ],
+          "action_intervals": []
+        }
+      ]
+    },
+    {
+      "episode_id": "episode_20261207_182208_910322",
+      "split_id": "puzzle-bc-dev-2026-12-v9",
+      "role": "train",
+      "session_id": "human-curriculum-devtrain-s04-stable-place",
+      "source_hashes": {
+        "video_sha256": "12a1336525144cef248cbe0bd04877e2c78b2ef2636247c707c4f1e706114df8",
+        "actions_sha256": "96afcb50a8b72829cde5d3830ec8921fd83cad55d1090675d5ff6e745c0e89c8",
+        "metadata_sha256": "539cf0d07f413d431ac5805153c8c53a48f9d63b9ae73a3ab94e58d945284da1"
+      },
+      "phase_intervals": [
+        {
+          "class": "pickup_interaction",
+          "frames": [
+            116,
+            117
+          ],
+          "visual_evidence": [
+            116,
+            117
+          ],
+          "confidence": "high",
+          "fit_approval_id": "puzzle-phase-session04-session05-v2"
+        },
+        {
+          "class": "carry_transit",
+          "frames": [
+            118,
+            191
+          ],
+          "visual_evidence": [
+            144,
+            168
+          ],
+          "confidence": "high",
+          "fit_approval_id": "puzzle-phase-session04-session05-v2"
+        },
+        {
+          "class": "button_alignment",
+          "frames": [
+            192,
+            210
+          ],
+          "visual_evidence": [
+            192,
+            199
+          ],
+          "confidence": "high",
+          "fit_approval_id": "puzzle-phase-session04-session05-v2"
+        },
+        {
+          "class": "deliberate_release",
+          "frames": [
+            211,
+            211
+          ],
+          "visual_evidence": [
+            211,
+            216
+          ],
+          "confidence": "high",
+          "fit_approval_id": "puzzle-phase-session04-session05-v2"
+        },
+        {
+          "class": "placement_verification",
+          "frames": [
+            212,
+            451
+          ],
+          "visual_evidence": [
+            216,
+            451
+          ],
+          "confidence": "high",
+          "fit_approval_id": "puzzle-phase-session04-session05-v2"
+        }
+      ],
+      "events": [
+        {
+          "type": "pickup",
+          "status": "visually_bracketed",
+          "frames": [
+            116,
+            118
+          ],
+          "visual_evidence": [
+            {
+              "frame": 116,
+              "note": "Use interaction begins with the cube visible in pickup range."
+            },
+            {
+              "frame": 118,
+              "note": "Cube is visibly held after the interaction."
+            }
+          ],
+          "action_intervals": [
+            {
+              "column": "use",
+              "rows": [
+                116,
+                117
+              ],
+              "relation": "temporally_associated"
+            }
+          ],
+          "uncertainty_note": "Exact attachment frame is not localized."
+        },
+        {
+          "type": "release",
+          "status": "visually_bracketed",
+          "frames": null,
+          "visual_evidence": [
+            {
+              "frame": 212,
+              "note": "At the end of the last use span, the cube is no longer visibly attached to the carry beam in the reviewed placement sequence."
+            }
+          ],
+          "action_intervals": [
+            {
+              "column": "use",
+              "rows": [
+                211,
+                211
+              ],
+              "relation": "temporally_associated"
+            }
+          ],
+          "uncertainty_note": "Exact detachment frame is not localized; use span does not alone prove release."
+        },
+        {
+          "type": "stable_detached_placement",
+          "status": "visually_verified",
+          "frames": [
+            212,
+            451
+          ],
+          "visual_evidence": [
+            {
+              "frame": 451,
+              "note": "Cube is visibly settled on the active pressure button with no visible carry beam; the state persists through the end of the recording."
+            }
+          ],
+          "action_intervals": []
+        }
+      ]
+    },
+    {
+      "episode_id": "episode_20261207_182237_552187",
+      "split_id": "puzzle-bc-dev-2026-12-v9",
+      "role": "train",
+      "session_id": "human-curriculum-devtrain-s04-stable-place",
+      "source_hashes": {
+        "video_sha256": "858f837dee829b367fb0f7e5e74b0d1daf0aadde274ed3ea412ca26062438ac2",
+        "actions_sha256": "edc65b0035827cb08849b66857d555834c65c9e892105edad81a558ec4b2b7b6",
+        "metadata_sha256": "117e015cf2983ad2465edbf9253c6cbb43157fef9e76b007a188f6ede39fd013"
+      },
+      "phase_intervals": [
+        {
+          "class": "pickup_interaction",
+          "frames": [
+            144,
+            146
+          ],
+          "visual_evidence": [
+            144,
+            146
+          ],
+          "confidence": "high",
+          "fit_approval_id": "puzzle-phase-session04-session05-v2"
+        },
+        {
+          "class": "carry_transit",
+          "frames": [
+            147,
+            191
+          ],
+          "visual_evidence": [
+            168,
+            191
+          ],
+          "confidence": "high",
+          "fit_approval_id": "puzzle-phase-session04-session05-v2"
+        },
+        {
+          "class": "button_alignment",
+          "frames": [
+            192,
+            248
+          ],
+          "visual_evidence": [
+            192,
+            216,
+            240
+          ],
+          "confidence": "high",
+          "fit_approval_id": "puzzle-phase-session04-session05-v2"
+        },
+        {
+          "class": "deliberate_release",
+          "frames": [
+            249,
+            250
+          ],
+          "visual_evidence": [
+            249,
+            250,
+            264
+          ],
+          "confidence": "high",
+          "fit_approval_id": "puzzle-phase-session04-session05-v2"
+        },
+        {
+          "class": "placement_verification",
+          "frames": [
+            251,
+            421
+          ],
+          "visual_evidence": [
+            264,
+            421
+          ],
+          "confidence": "high",
+          "fit_approval_id": "puzzle-phase-session04-session05-v2"
+        }
+      ],
+      "events": [
+        {
+          "type": "pickup",
+          "status": "visually_bracketed",
+          "frames": [
+            144,
+            147
+          ],
+          "visual_evidence": [
+            {
+              "frame": 144,
+              "note": "Use interaction begins with the cube visible in pickup range."
+            },
+            {
+              "frame": 147,
+              "note": "Cube is visibly held after the interaction."
+            }
+          ],
+          "action_intervals": [
+            {
+              "column": "use",
+              "rows": [
+                144,
+                146
+              ],
+              "relation": "temporally_associated"
+            }
+          ],
+          "uncertainty_note": "Exact attachment frame is not localized."
+        },
+        {
+          "type": "release",
+          "status": "visually_bracketed",
+          "frames": null,
+          "visual_evidence": [
+            {
+              "frame": 251,
+              "note": "At the end of the last use span, the cube is no longer visibly attached to the carry beam in the reviewed placement sequence."
+            }
+          ],
+          "action_intervals": [
+            {
+              "column": "use",
+              "rows": [
+                249,
+                250
+              ],
+              "relation": "temporally_associated"
+            }
+          ],
+          "uncertainty_note": "Exact detachment frame is not localized; use span does not alone prove release."
+        },
+        {
+          "type": "stable_detached_placement",
+          "status": "visually_verified",
+          "frames": [
+            251,
+            421
+          ],
+          "visual_evidence": [
+            {
+              "frame": 421,
+              "note": "Cube is visibly settled on the active pressure button with no visible carry beam; the state persists through the end of the recording."
+            }
+          ],
+          "action_intervals": []
+        }
+      ]
+    },
+    {
+      "episode_id": "episode_20261207_182346_599199",
+      "split_id": "puzzle-bc-dev-2026-12-v9",
+      "role": "train",
+      "session_id": "human-curriculum-devtrain-s05-recovery",
+      "source_hashes": {
+        "video_sha256": "37177ae8e296a2adf4070f682dc532697f78ddfe40a8e6c4c08e1a98b58ba2a8",
+        "actions_sha256": "cca47d96d8c2bade7cb8e504a4c50283ddf3ffcbac98493c58dca7a93c80e5e6",
+        "metadata_sha256": "74d95d9490656eec7b239c77780d6c3baa0c13e0e9254f28520c4d1f96989388"
+      },
+      "phase_intervals": [],
+      "events": [
+        {
+          "type": "pickup",
+          "status": "visually_bracketed",
+          "frames": [
+            132,
+            134
+          ],
+          "visual_evidence": [
+            {
+              "frame": 132,
+              "note": "The cube is approached and the recorded use interaction begins."
+            },
+            {
+              "frame": 135,
+              "note": "Cube is visibly held after the interaction."
+            }
+          ],
+          "action_intervals": [
+            {
+              "column": "use",
+              "rows": [
+                132,
+                134
+              ],
+              "relation": "temporally_associated"
+            }
+          ],
+          "uncertainty_note": "Exact attachment frame is not localized."
+        },
+        {
+          "type": "failed_interaction",
+          "status": "ambiguous",
+          "frames": null,
+          "visual_evidence": [
+            {
+              "frame": 250,
+              "note": "A first button approach/use occurred, but the reviewed frames do not establish an unambiguous failed placement and subsequent changed correction."
+            },
+            {
+              "frame": 500,
+              "note": "The cube/button state remains insufficiently clear to claim recovery."
+            }
+          ],
+          "action_intervals": [],
+          "uncertainty_note": "Do not label this clip as recovery. It remains eligible only as ordinary manipulation behavior-cloning data."
+        },
+        {
+          "type": "pickup",
+          "status": "visually_bracketed",
+          "frames": [
+            521,
+            524
+          ],
+          "visual_evidence": [
+            {
+              "frame": 521,
+              "note": "A later use interaction occurs near the cube during the second manipulation sequence."
+            },
+            {
+              "frame": 546,
+              "note": "Cube is visibly being carried toward the button."
+            }
+          ],
+          "action_intervals": [
+            {
+              "column": "use",
+              "rows": [
+                521,
+                521
+              ],
+              "relation": "temporally_associated"
+            }
+          ],
+          "uncertainty_note": "The frame/action relation is bracketed; no recovery event is asserted."
+        }
+      ]
+    },
+    {
+      "episode_id": "episode_20261207_182428_720405",
+      "split_id": "puzzle-bc-dev-2026-12-v9",
+      "role": "train",
+      "session_id": "human-curriculum-devtrain-s05-recovery",
+      "source_hashes": {
+        "video_sha256": "94f7b749d21b56b062ac046992adf9d9ad271895e228b8b22165a853cb1dd322",
+        "actions_sha256": "0ebddbad50370cdda70e06005aba862e8085c803107f133a6e9a375133103b55",
+        "metadata_sha256": "619a701ed9dc5e6bd0d772369ddbae40c43fb41ba81e88fb9a91009be622e6af"
+      },
+      "phase_intervals": [
+        {
+          "class": "failed_interaction",
+          "frames": [
+            207,
+            217
+          ],
+          "visual_evidence": [
+            207,
+            217,
+            541
+          ],
+          "confidence": "high",
+          "fit_approval_id": "puzzle-phase-session04-session05-v2"
+        },
+        {
+          "class": "pickup_interaction",
+          "frames": [
+            545,
+            546
+          ],
+          "visual_evidence": [
+            545,
+            546,
+            552
+          ],
+          "confidence": "high",
+          "fit_approval_id": "puzzle-phase-session04-session05-v2"
+        },
+        {
+          "class": "carry_transit",
+          "frames": [
+            547,
+            559
+          ],
+          "visual_evidence": [
+            552
+          ],
+          "confidence": "high",
+          "fit_approval_id": "puzzle-phase-session04-session05-v2"
+        },
+        {
+          "class": "button_alignment",
+          "frames": [
+            560,
+            581
+          ],
+          "visual_evidence": [
+            560,
+            576
+          ],
+          "confidence": "high",
+          "fit_approval_id": "puzzle-phase-session04-session05-v2"
+        },
+        {
+          "class": "deliberate_release",
+          "frames": [
+            582,
+            583
+          ],
+          "visual_evidence": [
+            582,
+            583,
+            600
+          ],
+          "confidence": "high",
+          "fit_approval_id": "puzzle-phase-session04-session05-v2"
+        },
+        {
+          "class": "placement_verification",
+          "frames": [
+            584,
+            856
+          ],
+          "visual_evidence": [
+            600,
+            648,
+            856
+          ],
+          "confidence": "high",
+          "fit_approval_id": "puzzle-phase-session04-session05-v2"
+        }
+      ],
+      "events": [
+        {
+          "type": "pickup",
+          "status": "visually_bracketed",
+          "frames": [
+            128,
+            130
+          ],
+          "visual_evidence": [
+            {
+              "frame": 128,
+              "note": "The cube is approached and the recorded use interaction begins."
+            },
+            {
+              "frame": 131,
+              "note": "Cube is visibly held after the interaction."
+            }
+          ],
+          "action_intervals": [
+            {
+              "column": "use",
+              "rows": [
+                128,
+                130
+              ],
+              "relation": "temporally_associated"
+            }
+          ],
+          "uncertainty_note": "Exact attachment frame is not localized."
+        },
+        {
+          "type": "pad_contact",
+          "status": "visually_bracketed",
+          "frames": [
+            207,
+            217
+          ],
+          "visual_evidence": [
+            {
+              "frame": 207,
+              "note": "First placement attempt reaches the pressure-button area."
+            },
+            {
+              "frame": 217,
+              "note": "Button is not sustained in the first attempt."
+            }
+          ],
+          "action_intervals": [],
+          "engine_event_brackets": [
+            {
+              "milestone": "button_activated_first",
+              "frame": 207,
+              "policy_input": false
+            },
+            {
+              "milestone": "button_released_first",
+              "frame": 217,
+              "policy_input": false
+            }
+          ]
+        },
+        {
+          "type": "failed_interaction",
+          "status": "visually_bracketed",
+          "frames": [
+            197,
+            544
+          ],
+          "visual_evidence": [
+            {
+              "frame": 207,
+              "note": "Visual evidence brackets the unsuccessful first interaction and loss of sustained button activation."
+            },
+            {
+              "frame": 217,
+              "note": "Visual evidence brackets the unsuccessful first interaction and loss of sustained button activation."
+            },
+            {
+              "frame": 541,
+              "note": "Visual evidence brackets the unsuccessful first interaction and loss of sustained button activation."
+            }
+          ],
+          "action_intervals": [],
+          "uncertainty_note": "Long interval brackets are coarse; exact failure onset is not localized."
+        },
+        {
+          "type": "pickup",
+          "status": "visually_bracketed",
+          "frames": [
+            545,
+            546
+          ],
+          "visual_evidence": [
+            {
+              "frame": 545,
+              "note": "A later use interaction accompanies recovery of the cube."
+            },
+            {
+              "frame": 546,
+              "note": "Cube is visibly held after re-grasp."
+            }
+          ],
+          "action_intervals": [
+            {
+              "column": "use",
+              "rows": [
+                545,
+                546
+              ],
+              "relation": "temporally_associated"
+            }
+          ],
+          "uncertainty_note": "Re-grasp timing is bracketed by the action and adjacent frames."
+        },
+        {
+          "type": "recovery",
+          "status": "visually_verified",
+          "frames": [
+            197,
+            856
+          ],
+          "visual_evidence": [
+            {
+              "frame": 541,
+              "note": "Sequence shows failed initial placement, changed corrective behavior including re-grasp/re-alignment, and later successful button activation."
+            },
+            {
+              "frame": 545,
+              "note": "Sequence shows failed initial placement, changed corrective behavior including re-grasp/re-alignment, and later successful button activation."
+            },
+            {
+              "frame": 582,
+              "note": "Sequence shows failed initial placement, changed corrective behavior including re-grasp/re-alignment, and later successful button activation."
+            },
+            {
+              "frame": 587,
+              "note": "Sequence shows failed initial placement, changed corrective behavior including re-grasp/re-alignment, and later successful button activation."
+            },
+            {
+              "frame": 856,
+              "note": "Sequence shows failed initial placement, changed corrective behavior including re-grasp/re-alignment, and later successful button activation."
+            }
+          ],
+          "action_intervals": [],
+          "uncertainty_note": "Button activation is lost after the first seat; later footage shows the cube off the button, followed by a re-grasp and corrected placement."
+        },
+        {
+          "type": "release",
+          "status": "visually_bracketed",
+          "frames": null,
+          "visual_evidence": [
+            {
+              "frame": 856,
+              "note": "The cube is visibly seated on the active button at the final reviewed frame without an obvious carry beam connection."
+            }
+          ],
+          "action_intervals": [
+            {
+              "column": "use",
+              "rows": [
+                582,
+                583
+              ],
+              "relation": "temporally_associated"
+            }
+          ],
+          "uncertainty_note": "Exact detachment frame is not localized."
+        },
+        {
+          "type": "stable_detached_placement",
+          "status": "visually_verified",
+          "frames": [
+            584,
+            856
+          ],
+          "visual_evidence": [
+            {
+              "frame": 584,
+              "note": "Button activation follows the final release interaction."
+            },
+            {
+              "frame": 856,
+              "note": "Cube remains visibly settled on the active button at recording end."
+            }
+          ],
+          "action_intervals": []
+        }
+      ]
+    },
+    {
+      "episode_id": "episode_20261207_182514_442482",
+      "split_id": "puzzle-bc-dev-2026-12-v9",
+      "role": "train",
+      "session_id": "human-curriculum-devtrain-s05-recovery",
+      "source_hashes": {
+        "video_sha256": "919323f54f6767d6162d70cd7b00362303367d77325a6d80f6c3f8e568276b92",
+        "actions_sha256": "18a53e38c49ed58157b7acd90aa556bc7a99d21df54825b5bbe6007cc78007f2",
+        "metadata_sha256": "5de791c4ab5441875cfcaaf7a780a06993e104831b875b6c8e8e45d6ad26fb2b"
+      },
+      "phase_intervals": [
+        {
+          "class": "failed_interaction",
+          "frames": [
+            228,
+            230
+          ],
+          "visual_evidence": [
+            228,
+            230,
+            596
+          ],
+          "confidence": "high",
+          "fit_approval_id": "puzzle-phase-session04-session05-v2"
+        },
+        {
+          "class": "pickup_interaction",
+          "frames": [
+            600,
+            601
+          ],
+          "visual_evidence": [
+            600,
+            601,
+            602
+          ],
+          "confidence": "high",
+          "fit_approval_id": "puzzle-phase-session04-session05-v2"
+        },
+        {
+          "class": "carry_transit",
+          "frames": [
+            602,
+            623
+          ],
+          "visual_evidence": [
+            602,
+            624
+          ],
+          "confidence": "high",
+          "fit_approval_id": "puzzle-phase-session04-session05-v2"
+        },
+        {
+          "class": "button_alignment",
+          "frames": [
+            624,
+            659
+          ],
+          "visual_evidence": [
+            624,
+            648
+          ],
+          "confidence": "high",
+          "fit_approval_id": "puzzle-phase-session04-session05-v2"
+        },
+        {
+          "class": "deliberate_release",
+          "frames": [
+            660,
+            661
+          ],
+          "visual_evidence": [
+            660,
+            661,
+            664
+          ],
+          "confidence": "high",
+          "fit_approval_id": "puzzle-phase-session04-session05-v2"
+        },
+        {
+          "class": "placement_verification",
+          "frames": [
+            662,
+            939
+          ],
+          "visual_evidence": [
+            664,
+            939
+          ],
+          "confidence": "high",
+          "fit_approval_id": "puzzle-phase-session04-session05-v2"
+        }
+      ],
+      "events": [
+        {
+          "type": "pickup",
+          "status": "visually_bracketed",
+          "frames": [
+            130,
+            131
+          ],
+          "visual_evidence": [
+            {
+              "frame": 130,
+              "note": "The cube is approached and the recorded use interaction begins."
+            },
+            {
+              "frame": 132,
+              "note": "Cube is visibly held after the interaction."
+            }
+          ],
+          "action_intervals": [
+            {
+              "column": "use",
+              "rows": [
+                130,
+                131
+              ],
+              "relation": "temporally_associated"
+            }
+          ],
+          "uncertainty_note": "Exact attachment frame is not localized."
+        },
+        {
+          "type": "pad_contact",
+          "status": "visually_bracketed",
+          "frames": [
+            230,
+            596
+          ],
+          "visual_evidence": [
+            {
+              "frame": 230,
+              "note": "First placement attempt reaches the pressure-button area."
+            },
+            {
+              "frame": 596,
+              "note": "Button is not sustained in the first attempt."
+            }
+          ],
+          "action_intervals": [],
+          "engine_event_brackets": [
+            {
+              "milestone": "button_activated_first",
+              "frame": 230,
+              "policy_input": false
+            },
+            {
+              "milestone": "button_released_first",
+              "frame": 596,
+              "policy_input": false
+            }
+          ]
+        },
+        {
+          "type": "failed_interaction",
+          "status": "visually_bracketed",
+          "frames": [
+            228,
+            599
+          ],
+          "visual_evidence": [
+            {
+              "frame": 230,
+              "note": "Visual evidence brackets the unsuccessful first interaction and loss of sustained button activation."
+            },
+            {
+              "frame": 596,
+              "note": "Visual evidence brackets the unsuccessful first interaction and loss of sustained button activation."
+            }
+          ],
+          "action_intervals": [],
+          "uncertainty_note": "Long interval brackets are coarse; exact failure onset is not localized."
+        },
+        {
+          "type": "pickup",
+          "status": "visually_bracketed",
+          "frames": [
+            600,
+            601
+          ],
+          "visual_evidence": [
+            {
+              "frame": 600,
+              "note": "A later use interaction accompanies recovery of the cube."
+            },
+            {
+              "frame": 601,
+              "note": "Cube is visibly held after re-grasp."
+            }
+          ],
+          "action_intervals": [
+            {
+              "column": "use",
+              "rows": [
+                600,
+                601
+              ],
+              "relation": "temporally_associated"
+            }
+          ],
+          "uncertainty_note": "Re-grasp timing is bracketed by the action and adjacent frames."
+        },
+        {
+          "type": "recovery",
+          "status": "visually_verified",
+          "frames": [
+            228,
+            939
+          ],
+          "visual_evidence": [
+            {
+              "frame": 596,
+              "note": "Sequence shows failed initial placement, changed corrective behavior including re-grasp/re-alignment, and later successful button activation."
+            },
+            {
+              "frame": 600,
+              "note": "Sequence shows failed initial placement, changed corrective behavior including re-grasp/re-alignment, and later successful button activation."
+            },
+            {
+              "frame": 648,
+              "note": "Sequence shows failed initial placement, changed corrective behavior including re-grasp/re-alignment, and later successful button activation."
+            },
+            {
+              "frame": 660,
+              "note": "Sequence shows failed initial placement, changed corrective behavior including re-grasp/re-alignment, and later successful button activation."
+            },
+            {
+              "frame": 664,
+              "note": "Sequence shows failed initial placement, changed corrective behavior including re-grasp/re-alignment, and later successful button activation."
+            },
+            {
+              "frame": 939,
+              "note": "Sequence shows failed initial placement, changed corrective behavior including re-grasp/re-alignment, and later successful button activation."
+            }
+          ],
+          "action_intervals": [],
+          "uncertainty_note": "The first placement attempt does not maintain activation; later footage shows the cube off the pad, followed by re-grasp, alignment and successful activation."
+        },
+        {
+          "type": "release",
+          "status": "visually_bracketed",
+          "frames": null,
+          "visual_evidence": [
+            {
+              "frame": 939,
+              "note": "The cube is visibly seated on the active button at the final reviewed frame without an obvious carry beam connection."
+            }
+          ],
+          "action_intervals": [
+            {
+              "column": "use",
+              "rows": [
+                660,
+                661
+              ],
+              "relation": "temporally_associated"
+            }
+          ],
+          "uncertainty_note": "Exact detachment frame is not localized."
+        },
+        {
+          "type": "stable_detached_placement",
+          "status": "visually_verified",
+          "frames": [
+            662,
+            939
+          ],
+          "visual_evidence": [
+            {
+              "frame": 662,
+              "note": "Button activation follows the final release interaction."
+            },
+            {
+              "frame": 939,
+              "note": "Cube remains visibly settled on the active button at recording end."
+            }
+          ],
+          "action_intervals": []
+        }
+      ]
+    },
+    {
+      "episode_id": "episode_20261207_182603_600924",
+      "split_id": "puzzle-bc-dev-2026-12-v9",
+      "role": "train",
+      "session_id": "human-curriculum-devtrain-s05-recovery",
+      "source_hashes": {
+        "video_sha256": "da12a3d834aba7806fd4d11143c648e8d42fdffc56514d53a3765fe8c97d8d14",
+        "actions_sha256": "79d3a1872c275bfa65d339863eaf42e1d1ccaa94d6c69492aeb84c77d26a23b0",
+        "metadata_sha256": "c8105d31cdb564436050885839fcf3475a398f6e8679779adbf606244f913186"
+      },
+      "phase_intervals": [
+        {
+          "class": "failed_interaction",
+          "frames": [
+            203,
+            208
+          ],
+          "visual_evidence": [
+            203,
+            208,
+            522
+          ],
+          "confidence": "high",
+          "fit_approval_id": "puzzle-phase-session04-session05-v2"
+        },
+        {
+          "class": "pickup_interaction",
+          "frames": [
+            535,
+            536
+          ],
+          "visual_evidence": [
+            535,
+            536,
+            552
+          ],
+          "confidence": "high",
+          "fit_approval_id": "puzzle-phase-session04-session05-v2"
+        },
+        {
+          "class": "carry_transit",
+          "frames": [
+            537,
+            560
+          ],
+          "visual_evidence": [
+            552
+          ],
+          "confidence": "high",
+          "fit_approval_id": "puzzle-phase-session04-session05-v2"
+        },
+        {
+          "class": "button_alignment",
+          "frames": [
+            561,
+            581
+          ],
+          "visual_evidence": [
+            576
+          ],
+          "confidence": "high",
+          "fit_approval_id": "puzzle-phase-session04-session05-v2"
+        },
+        {
+          "class": "deliberate_release",
+          "frames": [
+            582,
+            583
+          ],
+          "visual_evidence": [
+            582,
+            583,
+            586
+          ],
+          "confidence": "high",
+          "fit_approval_id": "puzzle-phase-session04-session05-v2"
+        },
+        {
+          "class": "placement_verification",
+          "frames": [
+            584,
+            804
+          ],
+          "visual_evidence": [
+            586,
+            804
+          ],
+          "confidence": "high",
+          "fit_approval_id": "puzzle-phase-session04-session05-v2"
+        }
+      ],
+      "events": [
+        {
+          "type": "pickup",
+          "status": "visually_bracketed",
+          "frames": [
+            145,
+            147
+          ],
+          "visual_evidence": [
+            {
+              "frame": 145,
+              "note": "The cube is approached and the recorded use interaction begins."
+            },
+            {
+              "frame": 148,
+              "note": "Cube is visibly held after the interaction."
+            }
+          ],
+          "action_intervals": [
+            {
+              "column": "use",
+              "rows": [
+                145,
+                147
+              ],
+              "relation": "temporally_associated"
+            }
+          ],
+          "uncertainty_note": "Exact attachment frame is not localized."
+        },
+        {
+          "type": "pad_contact",
+          "status": "visually_bracketed",
+          "frames": [
+            203,
+            208
+          ],
+          "visual_evidence": [
+            {
+              "frame": 203,
+              "note": "First placement attempt reaches the pressure-button area."
+            },
+            {
+              "frame": 208,
+              "note": "Button is not sustained in the first attempt."
+            }
+          ],
+          "action_intervals": [],
+          "engine_event_brackets": [
+            {
+              "milestone": "button_activated_first",
+              "frame": 203,
+              "policy_input": false
+            },
+            {
+              "milestone": "button_released_first",
+              "frame": 208,
+              "policy_input": false
+            }
+          ]
+        },
+        {
+          "type": "failed_interaction",
+          "status": "visually_bracketed",
+          "frames": [
+            198,
+            521
+          ],
+          "visual_evidence": [
+            {
+              "frame": 203,
+              "note": "Visual evidence brackets the unsuccessful first interaction and loss of sustained button activation."
+            },
+            {
+              "frame": 208,
+              "note": "Visual evidence brackets the unsuccessful first interaction and loss of sustained button activation."
+            },
+            {
+              "frame": 522,
+              "note": "Visual evidence brackets the unsuccessful first interaction and loss of sustained button activation."
+            }
+          ],
+          "action_intervals": [],
+          "uncertainty_note": "Long interval brackets are coarse; exact failure onset is not localized."
+        },
+        {
+          "type": "pickup",
+          "status": "visually_bracketed",
+          "frames": [
+            522,
+            524
+          ],
+          "visual_evidence": [
+            {
+              "frame": 522,
+              "note": "A later use interaction accompanies recovery of the cube."
+            },
+            {
+              "frame": 524,
+              "note": "Cube is visibly held after re-grasp."
+            }
+          ],
+          "action_intervals": [
+            {
+              "column": "use",
+              "rows": [
+                522,
+                524
+              ],
+              "relation": "temporally_associated"
+            }
+          ],
+          "uncertainty_note": "Re-grasp timing is bracketed by the action and adjacent frames."
+        },
+        {
+          "type": "recovery",
+          "status": "visually_verified",
+          "frames": [
+            198,
+            804
+          ],
+          "visual_evidence": [
+            {
+              "frame": 203,
+              "note": "Sequence shows failed initial placement, changed corrective behavior including re-grasp/re-alignment, and later successful button activation."
+            },
+            {
+              "frame": 208,
+              "note": "Sequence shows failed initial placement, changed corrective behavior including re-grasp/re-alignment, and later successful button activation."
+            },
+            {
+              "frame": 522,
+              "note": "Sequence shows failed initial placement, changed corrective behavior including re-grasp/re-alignment, and later successful button activation."
+            },
+            {
+              "frame": 535,
+              "note": "Sequence shows failed initial placement, changed corrective behavior including re-grasp/re-alignment, and later successful button activation."
+            },
+            {
+              "frame": 582,
+              "note": "Sequence shows failed initial placement, changed corrective behavior including re-grasp/re-alignment, and later successful button activation."
+            },
+            {
+              "frame": 586,
+              "note": "Sequence shows failed initial placement, changed corrective behavior including re-grasp/re-alignment, and later successful button activation."
+            },
+            {
+              "frame": 804,
+              "note": "Sequence shows failed initial placement, changed corrective behavior including re-grasp/re-alignment, and later successful button activation."
+            }
+          ],
+          "action_intervals": [],
+          "uncertainty_note": "The first activation is transient and the cube is visibly off the button; later use/re-grasp and corrected placement activate the button."
+        },
+        {
+          "type": "release",
+          "status": "visually_bracketed",
+          "frames": null,
+          "visual_evidence": [
+            {
+              "frame": 804,
+              "note": "The cube is visibly seated on the active button at the final reviewed frame without an obvious carry beam connection."
+            }
+          ],
+          "action_intervals": [
+            {
+              "column": "use",
+              "rows": [
+                582,
+                583
+              ],
+              "relation": "temporally_associated"
+            }
+          ],
+          "uncertainty_note": "Exact detachment frame is not localized."
+        },
+        {
+          "type": "stable_detached_placement",
+          "status": "visually_verified",
+          "frames": [
+            584,
+            804
+          ],
+          "visual_evidence": [
+            {
+              "frame": 584,
+              "note": "Button activation follows the final release interaction."
+            },
+            {
+              "frame": 804,
+              "note": "Cube remains visibly settled on the active button at recording end."
+            }
+          ],
+          "action_intervals": []
+        }
+      ]
+    }
+  ]
+}

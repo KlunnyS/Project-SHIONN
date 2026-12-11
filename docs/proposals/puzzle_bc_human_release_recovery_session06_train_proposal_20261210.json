@@ -1,0 +1,182 @@
+{
+  "schema": "shionn_puzzle_bc_human_train_membership_addendum_v1",
+  "proposal_id": "puzzle-bc-human-release-recovery-session06-2026-12-10-v1",
+  "created_at": "2026-12-10",
+  "status": "pending_user_approval",
+  "not_a_training_manifest": true,
+  "purpose": "Request train-only behavior-cloning membership for three exact-hash human clips from one physical session: two visually supported failed-placement corrections and one successful first placement classified as ordinary manipulation.",
+  "authorization_basis": "The recordings are integrity-checked and visually reviewed. This proposal requests approval only for the exact hashes below. No episode is added to the active split until approval.",
+  "scope": {
+    "role": "train",
+    "training": "behavior_cloning_only",
+    "annotation_tuning": false,
+    "validation": false,
+    "independent_evaluation": false,
+    "promotion": false,
+    "live_deployment": false,
+    "eval01": false,
+    "sealed_data": false,
+    "collection_session_id": "human-curriculum-v9-release-recovery-s06",
+    "cache_group": "human_release_recovery_session06",
+    "base_split": "puzzle-bc-dev-2026-12-v9",
+    "base_split_sha256": "41177d653f24973be3c404d1cad9f3c6891b82fd22af6f6259b1bb68373beede",
+    "proposed_split_after_approval": "puzzle-bc-dev-2026-12-v10",
+    "split_policy": "Preserve v9 and all its role assignments. If approved, create immutable v10 with these three episodes train-only; keep all five existing development-validation episodes and all independent/sealed roles unchanged."
+  },
+  "review": {
+    "episodes_reviewed": 3,
+    "capture_valid": 3,
+    "action_rows": 1235,
+    "video_frames": 1235,
+    "frames_and_action_rows_aligned": true,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "fps": "24/1",
+    "contiguous_unique_frame_ids": true,
+    "strictly_increasing_capture_times": true,
+    "reused_frames": 0,
+    "input_discards": 0,
+    "cleanup": "Each recorder cleanup record verifies input release, virtual-device closure, recording finalization, and return to the Portal 2 main menu.",
+    "semantic_review": "dev02 and dev04 show an inactive first seat with the cube detached, followed by a re-grasp and changed movement/aim before later button activation. They are recovery examples. dev03 succeeds on its first placement and is ordinary manipulation only. Pickup and activation engine receipts corroborate the visual sequence but do not determine policy labels or exact release frames.",
+    "verification_dwell": "The corrected active-button state is visible through clip end, but the post-activation dwell is approximately 1.9 seconds in dev02 and 2.5 seconds in dev04, below the assignment target of five seconds. dev03 is an ordinary successful clip and is not used as recovery evidence.",
+    "limitations": [
+      "All three clips come from one physical sitting and known development chambers.",
+      "Exact release/detachment frames remain bracketed or uncertain; action use spans are not treated as exact event labels.",
+      "The two recovery clips show button activation but have shorter than target post-activation observation dwell.",
+      "These clips remain outside validation, independent evaluation, sealed data, promotion, and deployment."
+    ]
+  },
+  "proposed_train_episodes": [
+    {
+      "episode_id": "episode_20261210_184342_857242",
+      "map": "shionn_cube_layout_dev02",
+      "collection_session_id": "human-curriculum-v9-release-recovery-s06",
+      "collection_focus": "interaction_recovery",
+      "behavior_category": "recovery",
+      "behavior_assessment": "Visually reviewed failed first seat: the cube remains detached on the inactive button; after a visible wait the demonstrator re-grasps, changes aim/position, and the button activates after the corrected placement.",
+      "role": "train",
+      "cache_group": "human_release_recovery_session06",
+      "capture_valid": true,
+      "outcome": "skill_segment_complete",
+      "action_rows": 430,
+      "video_frames": 430,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "fps": "24/1",
+      "use_action_spans": [
+        [
+          138,
+          139
+        ],
+        [
+          226,
+          226
+        ],
+        [
+          357,
+          358
+        ],
+        [
+          385,
+          386
+        ]
+      ],
+      "source": "model_attempts/human_curriculum/v9_release_recovery/session06/dev02/skill_segment_complete/episode_20261210_184342_857242",
+      "sha256": {
+        "video.mp4": "2283b03cc410706649717ff0434c2da5de18bc2739b0211048c948dcaf2ac0c4",
+        "actions.csv": "2e4f63bca93a251dde37d47f20f48cba1cbd535af57d6cbc65dfd690e50a7fcf",
+        "metadata.json": "5f089caf2c9ec95c1fc2ed50678ef686850495cb3120208f59ba11813542cf0a"
+      },
+      "recovery_label_eligible": true,
+      "training_approved": false
+    },
+    {
+      "episode_id": "episode_20261210_184420_414391",
+      "map": "shionn_cube_layout_dev03",
+      "collection_session_id": "human-curriculum-v9-release-recovery-s06",
+      "collection_focus": "interaction_recovery",
+      "behavior_category": "ordinary_manipulation",
+      "behavior_assessment": "The first placement succeeds; one pickup and subsequent button activation are recorded. No failed interaction followed by correction is shown. Classify as ordinary manipulation only.",
+      "role": "train",
+      "cache_group": "human_release_recovery_session06",
+      "capture_valid": true,
+      "outcome": "skill_segment_complete",
+      "action_rows": 327,
+      "video_frames": 327,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "fps": "24/1",
+      "use_action_spans": [
+        [
+          122,
+          124
+        ],
+        [
+          235,
+          236
+        ]
+      ],
+      "source": "model_attempts/human_curriculum/v9_release_recovery/session06/dev03/skill_segment_complete/episode_20261210_184420_414391",
+      "sha256": {
+        "video.mp4": "0ee74c94f0fbe4165e946b1f981edab71a79847b6452a7e4cd6e09a8f064948e",
+        "actions.csv": "c91c70fc193f9189ff3320fe971c144347fd68d747de6d0150a3544fd118ba6a",
+        "metadata.json": "c3bf0fc8f3e3b52caa4a27fd8601ed1fe7af967fc914e7ba49ea853dd9cc043d"
+      },
+      "recovery_label_eligible": false,
+      "training_approved": false
+    },
+    {
+      "episode_id": "episode_20261210_184453_183872",
+      "map": "shionn_cube_layout_dev04",
+      "collection_session_id": "human-curriculum-v9-release-recovery-s06",
+      "collection_focus": "interaction_recovery",
+      "behavior_category": "recovery",
+      "behavior_assessment": "Visually reviewed failed first seat: the cube remains detached on the inactive button; after a visible wait the demonstrator re-grasps, changes position/aim, and the button activates after the corrected placement.",
+      "role": "train",
+      "cache_group": "human_release_recovery_session06",
+      "capture_valid": true,
+      "outcome": "skill_segment_complete",
+      "action_rows": 478,
+      "video_frames": 478,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "fps": "24/1",
+      "use_action_spans": [
+        [
+          153,
+          155
+        ],
+        [
+          242,
+          243
+        ],
+        [
+          381,
+          383
+        ],
+        [
+          414,
+          415
+        ]
+      ],
+      "source": "model_attempts/human_curriculum/v9_release_recovery/session06/dev04/skill_segment_complete/episode_20261210_184453_183872",
+      "sha256": {
+        "video.mp4": "5c5c9e019f4e189dfe2a08a70953ba0ecb9e45ad2bb73078686f0ebf65bdda18",
+        "actions.csv": "6debe4b2a38c9d474dfadd95f1428b80f1d4414985ea6d6de381eeee65417332",
+        "metadata.json": "79440ecb0d95e6f331b7ef0276a3d136b63a7148640945c063bddd06667da8af"
+      },
+      "recovery_label_eligible": true,
+      "training_approved": false
+    }
+  ],
+  "approval_request": "Approve these three exact-hash recordings for development behavior-cloning training only. Classify dev02 and dev04 as recovery; classify dev03 as ordinary manipulation only. Do not use any of them for validation, independent evaluation, sealed evaluation, annotation tuning, checkpoint promotion, or deployment. Preserve v9 unchanged and add the three episodes only to a new immutable v10 after approval.",
+  "approval": null
+}

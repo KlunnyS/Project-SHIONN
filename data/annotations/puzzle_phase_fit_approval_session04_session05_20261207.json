@@ -1,0 +1,80 @@
+{
+  "schema": "shionn_puzzle_phase_fit_approval_v1",
+  "approval_id": "puzzle-phase-session04-session05-v1",
+  "decision": "approved",
+  "reviewer": "user",
+  "approved_at": "2026-12-07",
+  "annotation_sha256": "44ca15b4e3d949dcc6e29bd3e3ee4e100c79687d708f397f78cb26d0ef7811a8",
+  "scope": {
+    "purpose": "auxiliary_phase_training",
+    "role": "train",
+    "split_id": "puzzle-bc-dev-2026-12-v9",
+    "split_sha256": "41177d653f24973be3c404d1cad9f3c6891b82fd22af6f6259b1bb68373beede",
+    "validation": false,
+    "independent_evaluation": false,
+    "sealed": false,
+    "eval01": false
+  },
+  "episodes": [
+    {
+      "episode_id": "episode_20261207_182138_122869",
+      "role": "train",
+      "session_id": "human-curriculum-devtrain-s04-stable-place",
+      "source_hashes": {
+        "video_sha256": "7ca8670e3e48e9a251caf2c0f5d0bc1fed3e8a557f6c39262da8f4b7c6605406",
+        "actions_sha256": "1e7620f82f5391ca2649ea7c5ce35fe4f2e9b4e7835b588aaf5887fe44d519ef",
+        "metadata_sha256": "e2e524e7df8dbcd94261b4ceec0dc119f200b4b7f5608a490b17d033b892d6b3"
+      }
+    },
+    {
+      "episode_id": "episode_20261207_182208_910322",
+      "role": "train",
+      "session_id": "human-curriculum-devtrain-s04-stable-place",
+      "source_hashes": {
+        "video_sha256": "12a1336525144cef248cbe0bd04877e2c78b2ef2636247c707c4f1e706114df8",
+        "actions_sha256": "96afcb50a8b72829cde5d3830ec8921fd83cad55d1090675d5ff6e745c0e89c8",
+        "metadata_sha256": "539cf0d07f413d431ac5805153c8c53a48f9d63b9ae73a3ab94e58d945284da1"
+      }
+    },
+    {
+      "episode_id": "episode_20261207_182237_552187",
+      "role": "train",
+      "session_id": "human-curriculum-devtrain-s04-stable-place",
+      "source_hashes": {
+        "video_sha256": "858f837dee829b367fb0f7e5e74b0d1daf0aadde274ed3ea412ca26062438ac2",
+        "actions_sha256": "edc65b0035827cb08849b66857d555834c65c9e892105edad81a558ec4b2b7b6",
+        "metadata_sha256": "117e015cf2983ad2465edbf9253c6cbb43157fef9e76b007a188f6ede39fd013"
+      }
+    },
+    {
+      "episode_id": "episode_20261207_182428_720405",
+      "role": "train",
+      "session_id": "human-curriculum-devtrain-s05-recovery",
+      "source_hashes": {
+        "video_sha256": "94f7b749d21b56b062ac046992adf9d9ad271895e228b8b22165a853cb1dd322",
+        "actions_sha256": "0ebddbad50370cdda70e06005aba862e8085c803107f133a6e9a375133103b55",
+        "metadata_sha256": "619a701ed9dc5e6bd0d772369ddbae40c43fb41ba81e88fb9a91009be622e6af"
+      }
+    },
+    {
+      "episode_id": "episode_20261207_182514_442482",
+      "role": "train",
+      "session_id": "human-curriculum-devtrain-s05-recovery",
+      "source_hashes": {
+        "video_sha256": "919323f54f6767d6162d70cd7b00362303367d77325a6d80f6c3f8e568276b92",
+        "actions_sha256": "18a53e38c49ed58157b7acd90aa556bc7a99d21df54825b5bbe6007cc78007f2",
+        "metadata_sha256": "5de791c4ab5441875cfcaaf7a780a06993e104831b875b6c8e8e45d6ad26fb2b"
+      }
+    },
+    {
+      "episode_id": "episode_20261207_182603_600924",
+      "role": "train",
+      "session_id": "human-curriculum-devtrain-s05-recovery",
+      "source_hashes": {
+        "video_sha256": "da12a3d834aba7806fd4d11143c648e8d42fdffc56514d53a3765fe8c97d8d14",
+        "actions_sha256": "79d3a1872c275bfa65d339863eaf42e1d1ccaa94d6c69492aeb84c77d26a23b0",
+        "metadata_sha256": "c8105d31cdb564436050885839fcf3475a398f6e8679779adbf606244f913186"
+      }
+    }
+  ]
+}

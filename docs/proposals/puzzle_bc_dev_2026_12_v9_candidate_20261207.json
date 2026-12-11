@@ -1,0 +1,701 @@
+{
+  "version": 2,
+  "split_id": "puzzle-bc-dev-2026-12-v9",
+  "created_at": "2026-12-07",
+  "map_roles": {},
+  "episodes": [
+    {
+      "id": "cube_carry.spawn.LwC9vF",
+      "map": "shionn_cube_button_v1",
+      "role": "train",
+      "recorded_at": "2026-11-21",
+      "cache_group": "base",
+      "session_id": "legacy-november-development"
+    },
+    {
+      "id": "cube_carry.spawn.k3mUjQ",
+      "map": "shionn_cube_button_v1",
+      "role": "train",
+      "recorded_at": "2026-11-21",
+      "cache_group": "base",
+      "session_id": "legacy-november-development"
+    },
+    {
+      "id": "cube_full.direct_floor.6yhhf7",
+      "map": "shionn_cube_button_v1",
+      "role": "train",
+      "recorded_at": "2026-11-23",
+      "cache_group": "base",
+      "session_id": "fingerprinted-date-config-group-2026-11-23-f2490761fd71"
+    },
+    {
+      "id": "cube_full.direct_floor.Lt8B2J",
+      "map": "shionn_cube_button_v1",
+      "role": "train",
+      "recorded_at": "2026-11-23",
+      "cache_group": "base",
+      "session_id": "fingerprinted-date-config-group-2026-11-23-f2490761fd71"
+    },
+    {
+      "id": "cube_full.direct_floor.XkX9HS",
+      "map": "shionn_cube_button_v1",
+      "role": "train",
+      "recorded_at": "2026-11-23",
+      "cache_group": "base",
+      "session_id": "fingerprinted-date-config-group-2026-11-23-f2490761fd71"
+    },
+    {
+      "id": "cube_full.early_floor.Js4HWF",
+      "map": "shionn_cube_button_v1",
+      "role": "validation",
+      "recorded_at": "2026-11-24",
+      "cache_group": "base",
+      "session_id": "fingerprinted-teacher-Nov24-Js4HWF"
+    },
+    {
+      "id": "cube_placement.coordinated_relative.mXo8rZ",
+      "map": "shionn_cube_button_v1",
+      "role": "train",
+      "recorded_at": "2026-11-22",
+      "cache_group": "base",
+      "session_id": "fingerprinted-date-config-group-2026-11-22-fac0ad58763a"
+    },
+    {
+      "id": "cube_placement.direct.tWCbir",
+      "map": "shionn_cube_button_v1",
+      "role": "train",
+      "recorded_at": "2026-11-22",
+      "cache_group": "base",
+      "session_id": "fingerprinted-date-config-group-2026-11-22-890d05705ee5"
+    },
+    {
+      "id": "cube_placement.direct_floor.Bo9mbU",
+      "map": "shionn_cube_button_v1",
+      "role": "train",
+      "recorded_at": "2026-11-23",
+      "cache_group": "base",
+      "session_id": "fingerprinted-date-config-group-2026-11-23-1b06f8498c3c"
+    },
+    {
+      "id": "cube_placement.direct_floor.gR4XVa",
+      "map": "shionn_cube_button_v1",
+      "role": "train",
+      "recorded_at": "2026-11-23",
+      "cache_group": "base",
+      "session_id": "fingerprinted-date-config-group-2026-11-23-1b06f8498c3c"
+    },
+    {
+      "id": "cube_placement.direct_floor.u3yRWN",
+      "map": "shionn_cube_button_v1",
+      "role": "train",
+      "recorded_at": "2026-11-23",
+      "cache_group": "base",
+      "session_id": "fingerprinted-date-config-group-2026-11-23-1b06f8498c3c"
+    },
+    {
+      "id": "cube_placement.spawn.8m6m93",
+      "map": "shionn_cube_button_v1",
+      "role": "train",
+      "recorded_at": "2026-11-21",
+      "cache_group": "base",
+      "session_id": "legacy-november-development"
+    },
+    {
+      "id": "cube_repeat.1.QKc2gI",
+      "map": "shionn_cube_button_v1",
+      "role": "train",
+      "recorded_at": "2026-11-21",
+      "cache_group": "base",
+      "session_id": "legacy-november-development"
+    },
+    {
+      "id": "cube_repeat.1.VPW0cC",
+      "map": "shionn_cube_button_v1",
+      "role": "train",
+      "recorded_at": "2026-11-21",
+      "cache_group": "base",
+      "session_id": "legacy-november-development"
+    },
+    {
+      "id": "cube_repeat.1.e7NkiH",
+      "map": "shionn_cube_button_v1",
+      "role": "train",
+      "recorded_at": "2026-11-21",
+      "cache_group": "base",
+      "session_id": "legacy-november-development"
+    },
+    {
+      "id": "cube_repeat.1.pqMFNj",
+      "map": "shionn_cube_button_v1",
+      "role": "train",
+      "recorded_at": "2026-11-21",
+      "cache_group": "base",
+      "session_id": "legacy-november-development"
+    },
+    {
+      "id": "cube_repeat.1.qOFzgs",
+      "map": "shionn_cube_button_v1",
+      "role": "train",
+      "recorded_at": "2026-11-21",
+      "cache_group": "base",
+      "session_id": "legacy-november-development"
+    },
+    {
+      "id": "cube_repeat.3.flvFUy",
+      "map": "shionn_cube_button_v1",
+      "role": "train",
+      "recorded_at": "2026-11-21",
+      "cache_group": "base",
+      "session_id": "legacy-november-development"
+    },
+    {
+      "id": "cube_repeat.3.lSDuT4",
+      "map": "shionn_cube_button_v1",
+      "role": "train",
+      "recorded_at": "2026-11-21",
+      "cache_group": "base",
+      "session_id": "legacy-november-development"
+    },
+    {
+      "id": "cube_repeat.4.LQUARR",
+      "map": "shionn_cube_button_v1",
+      "role": "train",
+      "recorded_at": "2026-11-21",
+      "cache_group": "base",
+      "session_id": "legacy-november-development"
+    },
+    {
+      "id": "episode_20261128_122854_606432",
+      "map": "shionn_cube_layout_dev01",
+      "role": "train",
+      "recorded_at": "2026-11-28",
+      "cache_group": "base",
+      "session_id": "human_layout_validation_v1_user_confirmed_session_2026-11-28"
+    },
+    {
+      "id": "episode_20261128_122912_334924",
+      "map": "shionn_cube_layout_dev02",
+      "role": "train",
+      "recorded_at": "2026-11-28",
+      "cache_group": "base",
+      "session_id": "human_layout_validation_v1_user_confirmed_session_2026-11-28"
+    },
+    {
+      "id": "episode_20261128_122930_668387",
+      "map": "shionn_cube_layout_dev03",
+      "role": "train",
+      "recorded_at": "2026-11-28",
+      "cache_group": "base",
+      "session_id": "human_layout_validation_v1_user_confirmed_session_2026-11-28"
+    },
+    {
+      "id": "episode_20261128_122949_081027",
+      "map": "shionn_cube_layout_dev04",
+      "role": "train",
+      "recorded_at": "2026-11-28",
+      "cache_group": "base",
+      "session_id": "human_layout_validation_v1_user_confirmed_session_2026-11-28"
+    },
+    {
+      "id": "episode_20261129_132700_449245",
+      "map": "shionn_cube_layout_dev01",
+      "role": "train",
+      "recorded_at": "2026-11-29",
+      "cache_group": "human_reacquisition",
+      "session_id": "6cbf4afc46db4785bf140f9f483a8a93"
+    },
+    {
+      "id": "episode_20261129_132748_541829",
+      "map": "shionn_cube_layout_dev02",
+      "role": "train",
+      "recorded_at": "2026-11-29",
+      "cache_group": "human_reacquisition",
+      "session_id": "4142756855bc4cadb959daf564833452"
+    },
+    {
+      "id": "episode_20261201_170116_393995",
+      "map": "shionn_cube_layout_dev01",
+      "role": "train",
+      "recorded_at": "2026-12-01",
+      "cache_group": "human_complete_session01",
+      "session_id": "human-complete-devtrain-s01",
+      "training_approved": true
+    },
+    {
+      "id": "episode_20261201_170134_777535",
+      "map": "shionn_cube_layout_dev02",
+      "role": "train",
+      "recorded_at": "2026-12-01",
+      "cache_group": "human_complete_session01",
+      "session_id": "human-complete-devtrain-s01",
+      "training_approved": true
+    },
+    {
+      "id": "episode_20261201_170151_030679",
+      "map": "shionn_cube_layout_dev03",
+      "role": "train",
+      "recorded_at": "2026-12-01",
+      "cache_group": "human_complete_session01",
+      "session_id": "human-complete-devtrain-s01",
+      "training_approved": true
+    },
+    {
+      "id": "episode_20261201_170208_226532",
+      "map": "shionn_cube_layout_dev04",
+      "role": "train",
+      "recorded_at": "2026-12-01",
+      "cache_group": "human_complete_session01",
+      "session_id": "human-complete-devtrain-s01",
+      "training_approved": true
+    },
+    {
+      "id": "episode_20261201_200952_034825",
+      "map": "shionn_cube_layout_dev01",
+      "role": "validation",
+      "recorded_at": "2026-12-01",
+      "cache_group": "base",
+      "session_id": "human-complete-devval-s02",
+      "validation_addendum": "docs/proposals/puzzle_bc_human_complete_session02_validation_addendum_20261201.json"
+    },
+    {
+      "id": "episode_20261201_201009_187074",
+      "map": "shionn_cube_layout_dev02",
+      "role": "validation",
+      "recorded_at": "2026-12-01",
+      "cache_group": "base",
+      "session_id": "human-complete-devval-s02",
+      "validation_addendum": "docs/proposals/puzzle_bc_human_complete_session02_validation_addendum_20261201.json"
+    },
+    {
+      "id": "episode_20261201_201024_368801",
+      "map": "shionn_cube_layout_dev03",
+      "role": "validation",
+      "recorded_at": "2026-12-01",
+      "cache_group": "base",
+      "session_id": "human-complete-devval-s02",
+      "validation_addendum": "docs/proposals/puzzle_bc_human_complete_session02_validation_addendum_20261201.json"
+    },
+    {
+      "id": "episode_20261201_201038_876663",
+      "map": "shionn_cube_layout_dev04",
+      "role": "validation",
+      "recorded_at": "2026-12-01",
+      "cache_group": "base",
+      "session_id": "human-complete-devval-s02",
+      "validation_addendum": "docs/proposals/puzzle_bc_human_complete_session02_validation_addendum_20261201.json"
+    },
+    {
+      "id": "episode_20261201_204314_045412",
+      "map": "shionn_cube_layout_dev01",
+      "role": "train",
+      "recorded_at": "2026-12-01",
+      "cache_group": "human_skill_batch_session01",
+      "session_id": "human-skills-2026-12-session01",
+      "training_approved": true,
+      "membership_proposal": "docs/proposals/puzzle_bc_human_skill_batch_session01_train_proposal_20261201.json"
+    },
+    {
+      "id": "episode_20261201_204336_352396",
+      "map": "shionn_cube_layout_dev02",
+      "role": "train",
+      "recorded_at": "2026-12-01",
+      "cache_group": "human_skill_batch_session01",
+      "session_id": "human-skills-2026-12-session01",
+      "training_approved": true,
+      "membership_proposal": "docs/proposals/puzzle_bc_human_skill_batch_session01_train_proposal_20261201.json"
+    },
+    {
+      "id": "episode_20261201_204358_307186",
+      "map": "shionn_cube_layout_dev03",
+      "role": "train",
+      "recorded_at": "2026-12-01",
+      "cache_group": "human_skill_batch_session01",
+      "session_id": "human-skills-2026-12-session01",
+      "training_approved": true,
+      "membership_proposal": "docs/proposals/puzzle_bc_human_skill_batch_session01_train_proposal_20261201.json"
+    },
+    {
+      "id": "episode_20261201_204420_147923",
+      "map": "shionn_cube_layout_dev04",
+      "role": "train",
+      "recorded_at": "2026-12-01",
+      "cache_group": "human_skill_batch_session01",
+      "session_id": "human-skills-2026-12-session01",
+      "training_approved": true,
+      "membership_proposal": "docs/proposals/puzzle_bc_human_skill_batch_session01_train_proposal_20261201.json"
+    },
+    {
+      "id": "episode_20261201_204442_458673",
+      "map": "shionn_cube_layout_dev01",
+      "role": "train",
+      "recorded_at": "2026-12-01",
+      "cache_group": "human_skill_batch_session01",
+      "session_id": "human-skills-2026-12-session01",
+      "training_approved": true,
+      "membership_proposal": "docs/proposals/puzzle_bc_human_skill_batch_session01_train_proposal_20261201.json"
+    },
+    {
+      "id": "episode_20261201_204504_479816",
+      "map": "shionn_cube_layout_dev02",
+      "role": "train",
+      "recorded_at": "2026-12-01",
+      "cache_group": "human_skill_batch_session01",
+      "session_id": "human-skills-2026-12-session01",
+      "training_approved": true,
+      "membership_proposal": "docs/proposals/puzzle_bc_human_skill_batch_session01_train_proposal_20261201.json"
+    },
+    {
+      "id": "episode_20261201_204525_180418",
+      "map": "shionn_cube_layout_dev03",
+      "role": "train",
+      "recorded_at": "2026-12-01",
+      "cache_group": "human_skill_batch_session01",
+      "session_id": "human-skills-2026-12-session01",
+      "training_approved": true,
+      "membership_proposal": "docs/proposals/puzzle_bc_human_skill_batch_session01_train_proposal_20261201.json"
+    },
+    {
+      "id": "episode_20261201_204545_487005",
+      "map": "shionn_cube_layout_dev04",
+      "role": "train",
+      "recorded_at": "2026-12-01",
+      "cache_group": "human_skill_batch_session01",
+      "session_id": "human-skills-2026-12-session01",
+      "training_approved": true,
+      "membership_proposal": "docs/proposals/puzzle_bc_human_skill_batch_session01_train_proposal_20261201.json"
+    },
+    {
+      "id": "episode_20261201_204608_451448",
+      "map": "shionn_cube_layout_dev01",
+      "role": "train",
+      "recorded_at": "2026-12-01",
+      "cache_group": "human_skill_batch_session01_ordinary_manipulation_addendum",
+      "session_id": "human-skills-2026-12-session01",
+      "training_approved": true,
+      "membership_proposal": "docs/proposals/puzzle_bc_assignment_b_ordinary_manipulation_addendum_20261206.json",
+      "source_sha256": {
+        "video": "31e947953029e8ceedbd7d627d2f4f1984773b6967c3fb1458865f617390033f",
+        "actions": "039ca015af2524985ba89706d5a2b120979c820df6ad0e7edf0583068171d9a9",
+        "metadata": "d5c87503e6f5afc9b07df16f13b390a285e159cafbcc362f814f9ef3a7a73984"
+      }
+    },
+    {
+      "id": "episode_20261201_204629_257125",
+      "map": "shionn_cube_layout_dev02",
+      "role": "train",
+      "recorded_at": "2026-12-01",
+      "cache_group": "human_skill_batch_session01_ordinary_manipulation_addendum",
+      "session_id": "human-skills-2026-12-session01",
+      "training_approved": true,
+      "membership_proposal": "docs/proposals/puzzle_bc_assignment_b_ordinary_manipulation_addendum_20261206.json",
+      "source_sha256": {
+        "video": "3933f8c5f3caebdd25dec9d9e190e8db5da6dd2625b6ddae064f76496e388919",
+        "actions": "b5b5260a1598510edee469800b6080150325af16c80d2dbfadede22423156e8c",
+        "metadata": "c581a6571001559b4448ca8dc60c108c2881aae47c0e824f3b196d53103157f6"
+      }
+    },
+    {
+      "id": "episode_20261201_204650_449051",
+      "map": "shionn_cube_layout_dev03",
+      "role": "train",
+      "recorded_at": "2026-12-01",
+      "cache_group": "human_skill_batch_session01_ordinary_manipulation_addendum",
+      "session_id": "human-skills-2026-12-session01",
+      "training_approved": true,
+      "membership_proposal": "docs/proposals/puzzle_bc_assignment_b_ordinary_manipulation_addendum_20261206.json",
+      "source_sha256": {
+        "video": "b0d776b3081919bbd4d18d40cf187a11a3b469c7749aac80b0a24b4450f0e24b",
+        "actions": "d710787d9ab42d11780f06909080457bb46e215f99d061a74e72e65bcb70e1e1",
+        "metadata": "bf18d89cfe0b40d66d665a2a377016a25c8e6ca5df172c616f169b4ae7185596"
+      }
+    },
+    {
+      "id": "episode_20261201_204709_590423",
+      "map": "shionn_cube_layout_dev04",
+      "role": "train",
+      "recorded_at": "2026-12-01",
+      "cache_group": "human_skill_batch_session01_ordinary_manipulation_addendum",
+      "session_id": "human-skills-2026-12-session01",
+      "training_approved": true,
+      "membership_proposal": "docs/proposals/puzzle_bc_assignment_b_ordinary_manipulation_addendum_20261206.json",
+      "source_sha256": {
+        "video": "ca98e6073b14a2eae62d46425bbce2d148fd94f0db210cf5af1ec5ca1c2157ab",
+        "actions": "4b35195b3327d19adb2e87d0a8d8ad2e2a079c7cb8799bd73ebdb77339a7de94",
+        "metadata": "174ae036c8f38aeb3c786e1ccd76fbf8b93421fea57c9f3da55b21ef347d9204"
+      }
+    },
+    {
+      "id": "episode_20261202_204555_310780",
+      "map": "shionn_cube_layout_dev01",
+      "role": "train",
+      "recorded_at": "2026-12-02",
+      "cache_group": "human_recovery_session02",
+      "session_id": "interaction-recovery-20261202-s02",
+      "training_approved": true
+    },
+    {
+      "id": "episode_20261202_204622_157145",
+      "map": "shionn_cube_layout_dev02",
+      "role": "train",
+      "recorded_at": "2026-12-02",
+      "cache_group": "human_recovery_session02",
+      "session_id": "interaction-recovery-20261202-s02",
+      "training_approved": true
+    },
+    {
+      "id": "episode_20261202_204651_520286",
+      "map": "shionn_cube_layout_dev03",
+      "role": "train",
+      "recorded_at": "2026-12-02",
+      "cache_group": "human_recovery_session02",
+      "session_id": "interaction-recovery-20261202-s02",
+      "training_approved": true
+    },
+    {
+      "id": "episode_20261202_204718_180698",
+      "map": "shionn_cube_layout_dev04",
+      "role": "train",
+      "recorded_at": "2026-12-02",
+      "cache_group": "human_recovery_session02",
+      "session_id": "interaction-recovery-20261202-s02",
+      "training_approved": true
+    },
+    {
+      "id": "episode_20261206_123312_416561",
+      "map": "shionn_cube_layout_dev01",
+      "role": "train",
+      "recorded_at": "2026-12-06",
+      "cache_group": "human_carry_recovery_session03",
+      "session_id": "human-curriculum-devtrain-s03",
+      "training_approved": true
+    },
+    {
+      "id": "episode_20261206_123351_266149",
+      "map": "shionn_cube_layout_dev01",
+      "role": "train",
+      "recorded_at": "2026-12-06",
+      "cache_group": "human_carry_recovery_session03",
+      "session_id": "human-curriculum-devtrain-s03",
+      "training_approved": true
+    },
+    {
+      "id": "episode_20261207_182138_122869",
+      "map": "shionn_cube_layout_dev02",
+      "role": "train",
+      "recorded_at": "2026-12-07",
+      "cache_group": "human_stable_recovery_session04_05",
+      "session_id": "human-curriculum-devtrain-s04-stable-place",
+      "training_approved": true,
+      "membership_proposal": "docs/proposals/puzzle_bc_human_stable_recovery_session04_05_train_proposal_20261207.json",
+      "source_sha256": {
+        "video": "7ca8670e3e48e9a251caf2c0f5d0bc1fed3e8a557f6c39262da8f4b7c6605406",
+        "actions": "1e7620f82f5391ca2649ea7c5ce35fe4f2e9b4e7835b588aaf5887fe44d519ef",
+        "metadata": "e2e524e7df8dbcd94261b4ceec0dc119f200b4b7f5608a490b17d033b892d6b3"
+      }
+    },
+    {
+      "id": "episode_20261207_182208_910322",
+      "map": "shionn_cube_layout_dev03",
+      "role": "train",
+      "recorded_at": "2026-12-07",
+      "cache_group": "human_stable_recovery_session04_05",
+      "session_id": "human-curriculum-devtrain-s04-stable-place",
+      "training_approved": true,
+      "membership_proposal": "docs/proposals/puzzle_bc_human_stable_recovery_session04_05_train_proposal_20261207.json",
+      "source_sha256": {
+        "video": "12a1336525144cef248cbe0bd04877e2c78b2ef2636247c707c4f1e706114df8",
+        "actions": "96afcb50a8b72829cde5d3830ec8921fd83cad55d1090675d5ff6e745c0e89c8",
+        "metadata": "539cf0d07f413d431ac5805153c8c53a48f9d63b9ae73a3ab94e58d945284da1"
+      }
+    },
+    {
+      "id": "episode_20261207_182237_552187",
+      "map": "shionn_cube_layout_dev04",
+      "role": "train",
+      "recorded_at": "2026-12-07",
+      "cache_group": "human_stable_recovery_session04_05",
+      "session_id": "human-curriculum-devtrain-s04-stable-place",
+      "training_approved": true,
+      "membership_proposal": "docs/proposals/puzzle_bc_human_stable_recovery_session04_05_train_proposal_20261207.json",
+      "source_sha256": {
+        "video": "858f837dee829b367fb0f7e5e74b0d1daf0aadde274ed3ea412ca26062438ac2",
+        "actions": "edc65b0035827cb08849b66857d555834c65c9e892105edad81a558ec4b2b7b6",
+        "metadata": "117e015cf2983ad2465edbf9253c6cbb43157fef9e76b007a188f6ede39fd013"
+      }
+    },
+    {
+      "id": "episode_20261207_182346_599199",
+      "map": "shionn_cube_layout_dev01",
+      "role": "train",
+      "recorded_at": "2026-12-07",
+      "cache_group": "human_stable_recovery_session04_05",
+      "session_id": "human-curriculum-devtrain-s05-recovery",
+      "training_approved": true,
+      "membership_proposal": "docs/proposals/puzzle_bc_human_stable_recovery_session04_05_train_proposal_20261207.json",
+      "source_sha256": {
+        "video": "37177ae8e296a2adf4070f682dc532697f78ddfe40a8e6c4c08e1a98b58ba2a8",
+        "actions": "cca47d96d8c2bade7cb8e504a4c50283ddf3ffcbac98493c58dca7a93c80e5e6",
+        "metadata": "74d95d9490656eec7b239c77780d6c3baa0c13e0e9254f28520c4d1f96989388"
+      }
+    },
+    {
+      "id": "episode_20261207_182428_720405",
+      "map": "shionn_cube_layout_dev02",
+      "role": "train",
+      "recorded_at": "2026-12-07",
+      "cache_group": "human_stable_recovery_session04_05",
+      "session_id": "human-curriculum-devtrain-s05-recovery",
+      "training_approved": true,
+      "membership_proposal": "docs/proposals/puzzle_bc_human_stable_recovery_session04_05_train_proposal_20261207.json",
+      "source_sha256": {
+        "video": "94f7b749d21b56b062ac046992adf9d9ad271895e228b8b22165a853cb1dd322",
+        "actions": "0ebddbad50370cdda70e06005aba862e8085c803107f133a6e9a375133103b55",
+        "metadata": "619a701ed9dc5e6bd0d772369ddbae40c43fb41ba81e88fb9a91009be622e6af"
+      }
+    },
+    {
+      "id": "episode_20261207_182514_442482",
+      "map": "shionn_cube_layout_dev03",
+      "role": "train",
+      "recorded_at": "2026-12-07",
+      "cache_group": "human_stable_recovery_session04_05",
+      "session_id": "human-curriculum-devtrain-s05-recovery",
+      "training_approved": true,
+      "membership_proposal": "docs/proposals/puzzle_bc_human_stable_recovery_session04_05_train_proposal_20261207.json",
+      "source_sha256": {
+        "video": "919323f54f6767d6162d70cd7b00362303367d77325a6d80f6c3f8e568276b92",
+        "actions": "18a53e38c49ed58157b7acd90aa556bc7a99d21df54825b5bbe6007cc78007f2",
+        "metadata": "5de791c4ab5441875cfcaaf7a780a06993e104831b875b6c8e8e45d6ad26fb2b"
+      }
+    },
+    {
+      "id": "episode_20261207_182603_600924",
+      "map": "shionn_cube_layout_dev04",
+      "role": "train",
+      "recorded_at": "2026-12-07",
+      "cache_group": "human_stable_recovery_session04_05",
+      "session_id": "human-curriculum-devtrain-s05-recovery",
+      "training_approved": true,
+      "membership_proposal": "docs/proposals/puzzle_bc_human_stable_recovery_session04_05_train_proposal_20261207.json",
+      "source_sha256": {
+        "video": "da12a3d834aba7806fd4d11143c648e8d42fdffc56514d53a3765fe8c97d8d14",
+        "actions": "79d3a1872c275bfa65d339863eaf42e1d1ccaa94d6c69492aeb84c77d26a23b0",
+        "metadata": "c8105d31cdb564436050885839fcf3475a398f6e8679779adbf606244f913186"
+      }
+    }
+  ],
+  "approval": {
+    "proposal_id": "puzzle-bc-dev-2026-11-29-v1",
+    "user_approved_at": "2026-11-29",
+    "scope": "development-only behavior-cloning experiment; no model promotion, sealed evaluation, or live deployment",
+    "supplemental_addenda": [
+      {
+        "proposal_id": "puzzle-bc-human-reacquisition-2026-11-29-addendum-v1",
+        "path": "docs/proposals/puzzle_bc_human_reacquisition_addendum_20261129.json",
+        "scope": "two exact hash-pinned episodes, development train only",
+        "episode_ids": [
+          "episode_20261129_132700_449245",
+          "episode_20261129_132748_541829"
+        ]
+      },
+      {
+        "proposal_id": "puzzle-bc-human-complete-session01-2026-12-01-addendum-v1",
+        "path": "docs/proposals/puzzle_bc_human_complete_session01_addendum_20261201.json",
+        "scope": "four exact hash-pinned human episodes, development train only; excluded from validation, independent evaluation, promotion, live deployment, eval01, and sealed data",
+        "episode_ids": [
+          "episode_20261201_170116_393995",
+          "episode_20261201_170134_777535",
+          "episode_20261201_170151_030679",
+          "episode_20261201_170208_226532"
+        ]
+      },
+      {
+        "proposal_id": "puzzle-bc-human-skill-batch-session01-train-2026-12-01-v1",
+        "path": "docs/proposals/puzzle_bc_human_skill_batch_session01_train_proposal_20261201.json",
+        "scope": "eight exact hash-pinned Assignment B episodes, train-only; no validation, evaluation, annotation tuning, promotion, or deployment",
+        "episode_ids": [
+          "episode_20261201_204314_045412",
+          "episode_20261201_204336_352396",
+          "episode_20261201_204358_307186",
+          "episode_20261201_204420_147923",
+          "episode_20261201_204442_458673",
+          "episode_20261201_204504_479816",
+          "episode_20261201_204525_180418",
+          "episode_20261201_204545_487005"
+        ]
+      },
+      {
+        "proposal_id": "puzzle-bc-human-recovery-session02-train-2026-12-02-v1",
+        "path": "docs/proposals/puzzle_bc_human_recovery_session02_train_proposal_20261202.json",
+        "scope": "four exact hash-pinned episodes, development behavior-cloning train only; no validation, independent evaluation, annotation tuning, promotion, live deployment, eval01, or sealed data",
+        "episode_ids": [
+          "episode_20261202_204555_310780",
+          "episode_20261202_204622_157145",
+          "episode_20261202_204651_520286",
+          "episode_20261202_204718_180698"
+        ]
+      },
+      {
+        "proposal_id": "puzzle-bc-assignment-b-ordinary-manipulation-2026-12-06-v1",
+        "path": "docs/proposals/puzzle_bc_assignment_b_ordinary_manipulation_addendum_20261206.json",
+        "sha256": "e50a93ccb7f82675252d54c017618cdc893583c55dbc4624406075335b1b25d4",
+        "scope": "four exact-hash episodes, development behavior-cloning train only as ordinary manipulation; not recovery; excluded from validation, evaluation, annotation tuning, promotion, live deployment, eval01 and sealed data",
+        "episode_ids": [
+          "episode_20261201_204608_451448",
+          "episode_20261201_204629_257125",
+          "episode_20261201_204650_449051",
+          "episode_20261201_204709_590423"
+        ]
+      },
+      {
+        "proposal_id": "puzzle-bc-human-session04-stable-session05-recovery-2026-12-07-v1",
+        "path": "docs/proposals/puzzle_bc_human_stable_recovery_session04_05_train_proposal_20261207.json",
+        "scope": "seven exact-hash human clips, development train only; three stable placements, three verified recovery examples, one ordinary manipulation clip with no recovery label; excluded from all evaluation and promotion roles",
+        "episode_ids": [
+          "episode_20261207_182138_122869",
+          "episode_20261207_182208_910322",
+          "episode_20261207_182237_552187",
+          "episode_20261207_182346_599199",
+          "episode_20261207_182428_720405",
+          "episode_20261207_182514_442482",
+          "episode_20261207_182603_600924"
+        ]
+      }
+    ]
+  },
+  "parent_split": "puzzle-bc-dev-2026-12-v8",
+  "development_validation_addendum": {
+    "path": "docs/proposals/puzzle_bc_human_complete_session02_validation_addendum_20261201.json",
+    "sha256": "3af25a8b254fb10461883e457c5ac7276a0fb502ba3dd1ce1d56a1eeeebeaf18",
+    "session_id": "human-complete-devval-s02",
+    "scope": "validation only; excluded from training, annotation tuning, independent evaluation, promotion, live deployment, eval01, and sealed data"
+  },
+  "ordinary_manipulation_addendum": {
+    "path": "docs/proposals/puzzle_bc_assignment_b_ordinary_manipulation_addendum_20261206.json",
+    "sha256": "e50a93ccb7f82675252d54c017618cdc893583c55dbc4624406075335b1b25d4",
+    "cache_group": "human_skill_batch_session01_ordinary_manipulation_addendum",
+    "session_id": "human-skills-2026-12-session01",
+    "episode_count": 4,
+    "role": "train_only",
+    "behavior_classification": "ordinary_manipulation; not recovery",
+    "cache_dir": "${SHIONN_ARTIFACT_ROOT}/puzzle_bc_dev_20261206_cycle/v8/human_skill_batch_session01_ordinary_manipulation_addendum"
+  },
+  "human_stable_recovery_addendum": {
+    "proposal_id": "puzzle-bc-human-session04-stable-session05-recovery-2026-12-07-v1",
+    "status": "proposed_pending_user_approval",
+    "episode_ids": [
+      "episode_20261207_182138_122869",
+      "episode_20261207_182208_910322",
+      "episode_20261207_182237_552187",
+      "episode_20261207_182346_599199",
+      "episode_20261207_182428_720405",
+      "episode_20261207_182514_442482",
+      "episode_20261207_182603_600924"
+    ],
+    "session_ids": [
+      "human-curriculum-devtrain-s04-stable-place",
+      "human-curriculum-devtrain-s05-recovery"
+    ],
+    "cache_group": "human_stable_recovery_session04_05"
+  }
+}

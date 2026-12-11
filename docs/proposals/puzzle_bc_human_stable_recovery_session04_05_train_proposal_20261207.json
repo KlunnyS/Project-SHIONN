@@ -1,0 +1,378 @@
+{
+  "schema": "shionn_puzzle_bc_human_train_membership_addendum_v1",
+  "proposal_id": "puzzle-bc-human-session04-stable-session05-recovery-2026-12-07-v1",
+  "created_at": "2026-12-07",
+  "status": "approved_train_only",
+  "not_a_training_manifest": true,
+  "purpose": "Request development train-only behavior-cloning membership for seven exact-hash human clips collected in two separate physical sessions: three verified stable detached placements, three visually supported corrective recoveries, and one ordinary manipulation clip whose recovery behavior remains ambiguous.",
+  "authorization_basis": "Capture integrity and semantic review are complete. Membership approval is requested for these exact source hashes. Existing v8 and all evaluation/sealed boundaries remain unchanged.",
+  "scope": {
+    "role": "train",
+    "training": "behavior_cloning_only",
+    "annotation_tuning": false,
+    "validation": false,
+    "independent_evaluation": false,
+    "promotion": false,
+    "live_deployment": false,
+    "eval01": false,
+    "sealed_data": false,
+    "collection_sessions": [
+      "human-curriculum-devtrain-s04-stable-place",
+      "human-curriculum-devtrain-s05-recovery"
+    ],
+    "cache_group": "human_stable_recovery_session04_05",
+    "base_split": "puzzle-bc-dev-2026-12-v8",
+    "proposed_split": "puzzle-bc-dev-2026-12-v9",
+    "candidate_split_path": "docs/proposals/puzzle_bc_dev_2026_12_v9_candidate_20261207.json",
+    "candidate_split_sha256": "41177d653f24973be3c404d1cad9f3c6891b82fd22af6f6259b1bb68373beede"
+  },
+  "review": {
+    "episodes_reviewed": 7,
+    "capture_valid": 7,
+    "frames_and_action_rows_aligned": true,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "fps": "24/1",
+    "contiguous_unique_frame_ids": true,
+    "strictly_increasing_capture_times": true,
+    "reused_frames": 0,
+    "input_discards": 0,
+    "cleanup": "Recorder metadata/log review reports input release, virtual device detach, and menu return for each finalized attempt; each capture is skill_segment_complete, which proves capture finalization only, not semantic focus success.",
+    "semantic_review": "Three session04 clips show cube detached on an active pad through at least five seconds. Session05 dev02–dev04 show failed initial placement followed by visibly changed re-grasp/alignment and later activation; classify as three genuine recovery examples. Session05 dev01 lacks sufficiently clear evidence for the failed-placement/correction sequence and is not assigned a recovery label, but is proposed as ordinary manipulation only.",
+    "limitations": [
+      "Each batch is one physical session; stable and recovery batches are separate groups.",
+      "All episodes use known dev01–dev04 layouts and standard starts; they do not establish within-map start diversity.",
+      "Frame brackets are visual estimates; engine receipts are external brackets, not policy inputs.",
+      "No independent evaluation evidence is provided by these train clips."
+    ]
+  },
+  "proposed_train_episodes": [
+    {
+      "episode_id": "episode_20261207_182138_122869",
+      "map": "shionn_cube_layout_dev02",
+      "collection_session_id": "human-curriculum-devtrain-s04-stable-place",
+      "collection_focus": "carry_place",
+      "behavior_assessment": "stable detached placement; cube visibly remains on active button through capture end",
+      "role": "train",
+      "cache_group": "human_stable_recovery_session04_05",
+      "capture_valid": true,
+      "outcome": "skill_segment_complete",
+      "action_rows": 501,
+      "video_frames": 501,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "fps": "24/1",
+      "use_action_spans": [
+        [
+          131,
+          133
+        ],
+        [
+          224,
+          226
+        ]
+      ],
+      "source": "model_attempts/human_curriculum/session04/stable_place/dev02/skill_segment_complete/episode_20261207_182138_122869",
+      "sha256": {
+        "video.mp4": "7ca8670e3e48e9a251caf2c0f5d0bc1fed3e8a557f6c39262da8f4b7c6605406",
+        "actions.csv": "1e7620f82f5391ca2649ea7c5ce35fe4f2e9b4e7835b588aaf5887fe44d519ef",
+        "metadata.json": "e2e524e7df8dbcd94261b4ceec0dc119f200b4b7f5608a490b17d033b892d6b3"
+      },
+      "recovery_label_eligible": false,
+      "training_approved": false
+    },
+    {
+      "episode_id": "episode_20261207_182208_910322",
+      "map": "shionn_cube_layout_dev03",
+      "collection_session_id": "human-curriculum-devtrain-s04-stable-place",
+      "collection_focus": "carry_place",
+      "behavior_assessment": "stable detached placement; cube visibly remains on active button through capture end",
+      "role": "train",
+      "cache_group": "human_stable_recovery_session04_05",
+      "capture_valid": true,
+      "outcome": "skill_segment_complete",
+      "action_rows": 452,
+      "video_frames": 452,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "fps": "24/1",
+      "use_action_spans": [
+        [
+          116,
+          117
+        ],
+        [
+          211,
+          211
+        ]
+      ],
+      "source": "model_attempts/human_curriculum/session04/stable_place/dev03/skill_segment_complete/episode_20261207_182208_910322",
+      "sha256": {
+        "video.mp4": "12a1336525144cef248cbe0bd04877e2c78b2ef2636247c707c4f1e706114df8",
+        "actions.csv": "96afcb50a8b72829cde5d3830ec8921fd83cad55d1090675d5ff6e745c0e89c8",
+        "metadata.json": "539cf0d07f413d431ac5805153c8c53a48f9d63b9ae73a3ab94e58d945284da1"
+      },
+      "recovery_label_eligible": false,
+      "training_approved": false
+    },
+    {
+      "episode_id": "episode_20261207_182237_552187",
+      "map": "shionn_cube_layout_dev04",
+      "collection_session_id": "human-curriculum-devtrain-s04-stable-place",
+      "collection_focus": "carry_place",
+      "behavior_assessment": "stable detached placement; cube visibly remains on active button through capture end",
+      "role": "train",
+      "cache_group": "human_stable_recovery_session04_05",
+      "capture_valid": true,
+      "outcome": "skill_segment_complete",
+      "action_rows": 422,
+      "video_frames": 422,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "fps": "24/1",
+      "use_action_spans": [
+        [
+          144,
+          146
+        ],
+        [
+          249,
+          250
+        ]
+      ],
+      "source": "model_attempts/human_curriculum/session04/stable_place/dev04/skill_segment_complete/episode_20261207_182237_552187",
+      "sha256": {
+        "video.mp4": "858f837dee829b367fb0f7e5e74b0d1daf0aadde274ed3ea412ca26062438ac2",
+        "actions.csv": "edc65b0035827cb08849b66857d555834c65c9e892105edad81a558ec4b2b7b6",
+        "metadata.json": "117e015cf2983ad2465edbf9253c6cbb43157fef9e76b007a188f6ede39fd013"
+      },
+      "recovery_label_eligible": false,
+      "training_approved": false
+    },
+    {
+      "episode_id": "episode_20261207_182346_599199",
+      "map": "shionn_cube_layout_dev01",
+      "collection_session_id": "human-curriculum-devtrain-s05-recovery",
+      "collection_focus": "interaction_recovery",
+      "behavior_assessment": "ordinary manipulation candidate; sequence is not sufficiently clear to claim failed placement followed by corrective recovery",
+      "role": "train",
+      "cache_group": "human_stable_recovery_session04_05",
+      "capture_valid": true,
+      "outcome": "skill_segment_complete",
+      "action_rows": 776,
+      "video_frames": 776,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "fps": "24/1",
+      "use_action_spans": [
+        [
+          132,
+          134
+        ],
+        [
+          223,
+          224
+        ],
+        [
+          521,
+          521
+        ],
+        [
+          552,
+          553
+        ]
+      ],
+      "source": "model_attempts/human_curriculum/session05/recovery/dev01/skill_segment_complete/episode_20261207_182346_599199",
+      "sha256": {
+        "video.mp4": "37177ae8e296a2adf4070f682dc532697f78ddfe40a8e6c4c08e1a98b58ba2a8",
+        "actions.csv": "cca47d96d8c2bade7cb8e504a4c50283ddf3ffcbac98493c58dca7a93c80e5e6",
+        "metadata.json": "74d95d9490656eec7b239c77780d6c3baa0c13e0e9254f28520c4d1f96989388"
+      },
+      "recovery_label_eligible": false,
+      "training_approved": false
+    },
+    {
+      "episode_id": "episode_20261207_182428_720405",
+      "map": "shionn_cube_layout_dev02",
+      "collection_session_id": "human-curriculum-devtrain-s05-recovery",
+      "collection_focus": "interaction_recovery",
+      "behavior_assessment": "genuine recovery; failed first placement loses button activation, later re-grasp and corrected placement activate the button",
+      "role": "train",
+      "cache_group": "human_stable_recovery_session04_05",
+      "capture_valid": true,
+      "outcome": "skill_segment_complete",
+      "action_rows": 857,
+      "video_frames": 857,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "fps": "24/1",
+      "use_action_spans": [
+        [
+          128,
+          130
+        ],
+        [
+          197,
+          198
+        ],
+        [
+          545,
+          546
+        ],
+        [
+          582,
+          583
+        ]
+      ],
+      "source": "model_attempts/human_curriculum/session05/recovery/dev02/skill_segment_complete/episode_20261207_182428_720405",
+      "sha256": {
+        "video.mp4": "94f7b749d21b56b062ac046992adf9d9ad271895e228b8b22165a853cb1dd322",
+        "actions.csv": "0ebddbad50370cdda70e06005aba862e8085c803107f133a6e9a375133103b55",
+        "metadata.json": "619a701ed9dc5e6bd0d772369ddbae40c43fb41ba81e88fb9a91009be622e6af"
+      },
+      "recovery_label_eligible": true,
+      "training_approved": false
+    },
+    {
+      "episode_id": "episode_20261207_182514_442482",
+      "map": "shionn_cube_layout_dev03",
+      "collection_session_id": "human-curriculum-devtrain-s05-recovery",
+      "collection_focus": "interaction_recovery",
+      "behavior_assessment": "genuine recovery; first placement attempt does not sustain activation, later re-grasp/correction leads to activation and exit opening",
+      "role": "train",
+      "cache_group": "human_stable_recovery_session04_05",
+      "capture_valid": true,
+      "outcome": "skill_segment_complete",
+      "action_rows": 940,
+      "video_frames": 940,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "fps": "24/1",
+      "use_action_spans": [
+        [
+          130,
+          131
+        ],
+        [
+          228,
+          230
+        ],
+        [
+          600,
+          601
+        ],
+        [
+          660,
+          661
+        ]
+      ],
+      "source": "model_attempts/human_curriculum/session05/recovery/dev03/skill_segment_complete/episode_20261207_182514_442482",
+      "sha256": {
+        "video.mp4": "919323f54f6767d6162d70cd7b00362303367d77325a6d80f6c3f8e568276b92",
+        "actions.csv": "18a53e38c49ed58157b7acd90aa556bc7a99d21df54825b5bbe6007cc78007f2",
+        "metadata.json": "5de791c4ab5441875cfcaaf7a780a06993e104831b875b6c8e8e45d6ad26fb2b"
+      },
+      "recovery_label_eligible": true,
+      "training_approved": false
+    },
+    {
+      "episode_id": "episode_20261207_182603_600924",
+      "map": "shionn_cube_layout_dev04",
+      "collection_session_id": "human-curriculum-devtrain-s05-recovery",
+      "collection_focus": "interaction_recovery",
+      "behavior_assessment": "genuine recovery; first placement loses activation and cube is visibly off the pad, later re-grasp and corrected placement activate the button",
+      "role": "train",
+      "cache_group": "human_stable_recovery_session04_05",
+      "capture_valid": true,
+      "outcome": "skill_segment_complete",
+      "action_rows": 805,
+      "video_frames": 805,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "fps": "24/1",
+      "use_action_spans": [
+        [
+          145,
+          147
+        ],
+        [
+          198,
+          199
+        ],
+        [
+          522,
+          524
+        ],
+        [
+          535,
+          536
+        ],
+        [
+          582,
+          583
+        ]
+      ],
+      "source": "model_attempts/human_curriculum/session05/recovery/dev04/skill_segment_complete/episode_20261207_182603_600924",
+      "sha256": {
+        "video.mp4": "da12a3d834aba7806fd4d11143c648e8d42fdffc56514d53a3765fe8c97d8d14",
+        "actions.csv": "79d3a1872c275bfa65d339863eaf42e1d1ccaa94d6c69492aeb84c77d26a23b0",
+        "metadata.json": "c8105d31cdb564436050885839fcf3475a398f6e8679779adbf606244f913186"
+      },
+      "recovery_label_eligible": true,
+      "training_approved": false
+    }
+  ],
+  "approval_request": "Approve these seven exact-hash episodes for development behavior-cloning training only. Three are stable-placement examples; three (dev02–dev04 in session05) are genuine recovery; dev01 in session05 is ordinary manipulation only and must not be counted as recovery. Keep all seven out of validation, independent evaluation, promotion, deployment, eval01, sealed data, and annotation-tuning use.",
+  "approval": {
+    "reviewer": "user",
+    "approved_at": "2026-12-07",
+    "decision": "User approved both pending proposals in conversation on 2026-12-07.",
+    "scope": {
+      "role": "train",
+      "training": "behavior_cloning_only",
+      "annotation_tuning": false,
+      "validation": false,
+      "independent_evaluation": false,
+      "promotion": false,
+      "live_deployment": false,
+      "eval01": false,
+      "sealed_data": false,
+      "cache_group": "human_stable_recovery_session04_05",
+      "proposed_split": "puzzle-bc-dev-2026-12-v9"
+    },
+    "training_episodes": [
+      "episode_20261207_182138_122869",
+      "episode_20261207_182208_910322",
+      "episode_20261207_182237_552187",
+      "episode_20261207_182346_599199",
+      "episode_20261207_182428_720405",
+      "episode_20261207_182514_442482",
+      "episode_20261207_182603_600924"
+    ],
+    "recovery_episodes": [
+      "episode_20261207_182428_720405",
+      "episode_20261207_182514_442482",
+      "episode_20261207_182603_600924"
+    ],
+    "ordinary_only_episodes": [
+      "episode_20261207_182346_599199"
+    ],
+    "source_hashes_verified_at_approval": true
+  }
+}
