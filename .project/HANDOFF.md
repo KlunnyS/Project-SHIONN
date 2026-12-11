@@ -34,6 +34,6 @@ was not staged, committed, pushed, reset, or stashed.
 
 ## Relevant environment records
 
-- V9 bundle: `../SHIONN-Training/SHIONN_Training_puzzle-bc-dev-2026-12-v9-alpha1.zip`
-- Run checkpoints/logs/media: `/mnt/extra/Project-SHIONN/puzzle_bc_dev_20261207_cycle/`
+- V9 bundle: local-only SHIONN-Training archive; excluded from this repository.
+- Run checkpoints/logs/media: `${SHIONN_ARTIFACT_ROOT}/puzzle_bc_dev_20261207_cycle/`
 - Detailed local experiment references are linked in [STATE](STATE.md).

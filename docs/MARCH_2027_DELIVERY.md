@@ -48,14 +48,18 @@ maintenance/infrastructure. Repository stabilization is a separate, short,
 bounded activity. These are priorities rather than quotas. Teacher reliability
 is not a prerequisite for learned experiments.
 
-- **Now:** the paired v4/v6 comparison is complete. V6 improves fixed-threshold
-  pickup-aligned action selection on the reused development-validation set,
-  but predicts none of the four placement-aligned spans and misses 8/10 total
-  recorded action spans. Two authorized live diagnostics
-  stopped before policy control because mouse preflight measured inconsistent
-  yaw. Stabilize and verify that input path, then run a bounded v6 diagnostic
-  and use its failure stage to select the next diverse recording batch;
-  preserve the frozen teacher.
+- **Now (Dec. 11):** v9 coarse training and the matched fine auxiliary arm are
+  complete/paused respectively; the fine arm remains under the explicit
+  training hold. Two bounded fine-v9 diagnostics demonstrated pickup or
+  reacquisition, but neither verified detached release, stable placement, or
+  button activation. Session06 contains two reviewed recovery clips and one
+  ordinary manipulation clip; its exact-hash train-only proposal is pending
+  owner approval, and recovery dwell was under five seconds. The immediate
+  learning gap is release and sustained placement. Resolve the approval,
+  collect clear stable-release examples, then prepare a matched training cycle
+  and fresh multi-arrangement evaluation. Preserve v8, coarse v9, fine v9, and
+  the frozen teacher as research baselines; do not infer generalization from
+  reused validation or the two same-map diagnostics.
 - **December:** measure reusable object discovery, approach, pickup, carry and
   placement across varied starts and object positions. Collect complete and
   targeted skill demonstrations with full provenance.

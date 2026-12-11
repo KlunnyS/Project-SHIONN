@@ -281,6 +281,105 @@ automated mouse-preflight issue. A validated cube-layout named start is needed
 only before claiming reproducible initial-position or initial-heading
 variation.
 
+### Focused v9 follow-up assignment: release and corrective placement
+
+The two bounded v9 fine live runs showed pickup/reacquisition and learned
+`use` decisions, but neither showed verified stable placement or button
+activation. The focused three-clip follow-up was recorded on 2026-12-10 and
+reviewed below. Its clips remain outside the active split pending the
+exact-hash membership decision; they do not authorize phase annotation fitting.
+
+**Purpose and priority:** capture visually clear release outcomes and, where a
+first seat fails, a changed corrective action. This directly tests whether
+additional temporal examples help the policy distinguish pickup, release, and
+placement verification. Keep the existing CNN/GRU baseline and independent
+evaluation boundaries.
+
+**Quantity and maps:** one focused clip each on `shionn_cube_layout_dev02`,
+`dev03`, and `dev04` (three clips total). Use the same physical session ID for
+all three commands below. Estimated effort is 15–25 minutes, including menu
+transitions and short visual checks. Use a new session ID if the recordings are
+split across sittings.
+
+**Required behavior:**
+
+1. Record the approach, pickup, carry, and first release attempt continuously.
+2. For a recovery example, make a safe first attempt near the edge of the
+   visible pad. If the cube remains detached but the pad stays inactive or the
+   cube visibly slides/falls off, leave the failure visible for about three
+   seconds. Then re-grasp it and make a changed correction, such as adjusting
+   camera aim or player position before releasing again.
+3. Keep the camera and cube visible through the correction. On a successful
+   second seat, show that the carry beam is gone, the cube has settled on the
+   pad, and activation remains visible for at least five seconds.
+4. If the first attempt succeeds, do not manufacture a failure afterward.
+   Finalize the clip as ordinary manipulation; it is not a recovery example.
+   If the correction fails, retain the attempt and let review classify it.
+
+A valid recovery must show one continuous sequence containing a failed
+interaction, visible inactive-button or off-pad evidence, a changed corrective
+action, and the result. A repeated `use` press without a visible correction,
+a skill-focus tag alone, brief pad activation while the carry beam remains, or
+a cut that removes the failed attempt is not sufficient. Leave uncertain
+detachment or contact intervals unlabelled. `--skill-focus` records intent only;
+it does not create semantic training labels.
+
+Run these fish-compatible commands one at a time from the repository root.
+Each records at most one focused attempt on one map, stays on that map, and
+uses `K` to finalize after the target sequence. No batch loop or map rotation
+is involved.
+
+```fish
+.venv/bin/python record_dataset.py \
+  --no-launch --map shionn_cube_layout_dev02 --episodes 0 --max-attempts 1 \
+  --duration 120 --ordered-camera-frames --log-puzzle-progress \
+  --output DP-1 --skill-focus interaction_recovery \
+  --collection-session-id human-curriculum-v9-release-recovery-s06 \
+  --episodes-root model_attempts/human_curriculum/v9_release_recovery/session06/dev02
+```
+
+```fish
+.venv/bin/python record_dataset.py \
+  --no-launch --map shionn_cube_layout_dev03 --episodes 0 --max-attempts 1 \
+  --duration 120 --ordered-camera-frames --log-puzzle-progress \
+  --output DP-1 --skill-focus interaction_recovery \
+  --collection-session-id human-curriculum-v9-release-recovery-s06 \
+  --episodes-root model_attempts/human_curriculum/v9_release_recovery/session06/dev03
+```
+
+```fish
+.venv/bin/python record_dataset.py \
+  --no-launch --map shionn_cube_layout_dev04 --episodes 0 --max-attempts 1 \
+  --duration 120 --ordered-camera-frames --log-puzzle-progress \
+  --output DP-1 --skill-focus interaction_recovery \
+  --collection-session-id human-curriculum-v9-release-recovery-s06 \
+  --episodes-root model_attempts/human_curriculum/v9_release_recovery/session06/dev04
+```
+
+**Acceptance and use:** require valid ordered video/action alignment, hashes,
+map/session provenance, continuous context, a visually supported failed
+interaction, and a visible corrective result. Confirm that all inputs are
+released and Portal 2 returns to the main menu after each recorder process.
+Review each clip before assigning ordinary or recovery semantics; propose
+exact-hash train-only membership separately before fitting. Keep the three
+clips out of validation, independent evaluation, sealed data, promotion, and
+deployment. The v9 live comparison and repeat are recorded in
+[`puzzle_bc_v9_live_diagnostic_20261208.json`](reviews/puzzle_bc_v9_live_diagnostic_20261208.json).
+
+**2026-12-10 recording review:** dev02 and dev04 show an inactive first seat,
+the cube visibly detached during the failed interval, and a later re-grasp with
+changed movement/aim followed by button activation. They are recovery examples.
+Dev03 succeeds on its first placement and is ordinary manipulation only. All
+three captures have matching 24-fps video/action row counts, contiguous unique
+frame IDs, strictly increasing timestamps, no reused frames or input discards,
+and verified cleanup/menu return. The two recovery clips show the corrected
+active-button state through capture end, but only for about 1.9 seconds in
+dev02 and 2.5 seconds in dev04, below the requested five-second observation
+target. Exact release frames remain uncertain. The exact-hash train-only
+proposal is
+[`puzzle_bc_human_release_recovery_session06_train_proposal_20261210.json`](proposals/puzzle_bc_human_release_recovery_session06_train_proposal_20261210.json);
+v9 remains unchanged while approval is pending.
+
 ### Recorder semantics
 
 `--episodes N` means N goal-reached episodes **per map**. Failures retry the
@@ -374,7 +473,7 @@ are train-only in the current split contract; do not pass these held-out clips a
 on known layouts, not independent configuration evaluation. The four-map command
 was revalidated offline on 2026-12-01; validation proves argument compatibility
 only, not live capture or cleanup. The four installed development BSPs and their `shionn_layout_events.nut`
-script match the hashes in `docs/local/learned-puzzle-development/layout-family-v1-install.json`.
+script match the hashes in the workstation-local layout install manifest (not published with this research context).
 Their manifests still say `compiled_installed_pending_live_validation`, so
 milestone emission has not been confirmed in a live human capture. When present,
 `--log-puzzle-progress` records pickup/button activation/release events with a
@@ -435,7 +534,7 @@ diversity but no configuration diversity. The recorder cleanup sidecar verifies
 input release and a Source-acknowledged menu return; Portal 2 was left running.
 The hash-pinned validation-role addendum is
 [`puzzle_bc_human_complete_session02_validation_addendum_20261201.json`](proposals/puzzle_bc_human_complete_session02_validation_addendum_20261201.json).
-The clips are cached in `/mnt/extra/Project-SHIONN/puzzle_bc_dev_20261201_v4/base`
+The clips are cached in `${SHIONN_ARTIFACT_ROOT}/puzzle_bc_dev_20261201_v4/base`
 and registered as `base`/`validation` in
 `data/splits/puzzle-bc-dev-2026-12-v4.json`. The v4 split preserves v3, keeps
 all four session02 clips out of training and annotation tuning, and has 29
@@ -577,7 +676,7 @@ The user approved that exact membership on 2026-12-06. It remains separate from
 recovery labels and is approved for ordinary behavior-cloning actions only;
 annotation-tuning use is excluded. Its four source files were re-hash-verified,
 preprocessed into the dedicated external cache
-`/mnt/extra/Project-SHIONN/puzzle_bc_dev_20261206_cycle/v8/human_skill_batch_session01_ordinary_manipulation_addendum`,
+`${SHIONN_ARTIFACT_ROOT}/puzzle_bc_dev_20261206_cycle/v8/human_skill_batch_session01_ordinary_manipulation_addendum`,
 and registered train-only in immutable v8 at
 `data/splits/puzzle-bc-dev-2026-12-v8.json`. V8 preserves v7 and its five
 validation episodes unchanged; it contains 47 train, five validation, and no
@@ -649,19 +748,26 @@ alone is insufficient. Allow about 20–30 minutes. The completed command used
 one process per map, `--episodes 0 --max-attempts 1`, a shared collection
 session ID, and a distinct per-map `--episodes-root`.
 
-#### Next recovery recording batch
+#### Recovery recording batch — completed 2026-12-07
 
-After the assigned stable-placement clips, collect one recovery-focused clip
-on each development map in a separate physical sitting. Use a single shared
-session ID across these four invocations. Each is capped at one finalized
-attempt; a failed/ambiguous attempt remains preserved for review rather than
-being silently retried or treated as a positive recovery label. Prefer a
-benign missed pickup on dev01/dev02 and a safe missed-seat realignment on
-dev03/dev04, while recording the naturally occurring failure if staging a miss
-would be unsafe or unclear. The clip must show the initial failure, a changed
-aim/position or carry alignment, and the observable result. These are proposed
-training candidates only; inspect the video and action timeline and request
-exact-hash train-only membership approval before fitting.
+The assigned four-map recovery sitting is complete. Session05 dev02–dev04 each
+show a failed initial seat, changed re-grasp/alignment, and later activation;
+these are supported recovery examples. Dev01 does not clearly show a failed
+interaction followed by a changed correction and remains ordinary manipulation
+only. The three stable-placement clips from session04 and the four session05
+clips are registered train-only in v9 under exact-hash approval. Their batch
+does not add validation, independent-evaluation, or sealed examples. Do not
+request a dev01 recovery replacement unless later evidence isolates a
+recovery-specific weakness; v9 currently identifies release action selection
+as the concrete gap. The next controlled model comparison uses the approved
+v9 action data and does not wait for more recordings.
+
+The commands below are retained as a record of the completed assignment. Each
+invocation was bounded to one finalized attempt; incomplete attempts were
+retained for review rather than silently retried or promoted to positive
+recovery labels. A recovery label still requires the initial failure, changed
+aim/position or carry alignment, and observable result. The terminal dev01
+sequence did not satisfy that visual acceptance criterion.
 
 ```fish
 set session human-curriculum-devtrain-s05-recovery
@@ -703,6 +809,36 @@ progressive training cycle after integrity/behavior review and separate
 train-only membership approval; it does not wait for the full per-chamber
 quotas.
 
+#### Deferred recovery replacement for dev01
+
+Do not replace session05 dev01 now. The v9 coarse result did not identify a
+recovery-specific failure; its concrete failure is missed release selection
+(0/6 release events). Finish the matched fine-phase comparison first. If later
+event evidence isolates recovery recognition, record only one dev01 example,
+not another four-map batch. A valid example must show either (a) a first
+pickup that misses with the cube remaining on the floor, followed by changed
+aim/position and successful pickup, or (b) a placement that loses button
+activation with the cube visibly off the pad, followed by re-grasp, changed
+alignment, and sustained activation. A second `use` press without a visible
+failure and changed behavior is not recovery. If no naturally safe miss
+occurs, record ordinary manipulation and do not stage a risky drop.
+
+```fish
+set session human-curriculum-devtrain-s06-recovery-dev01
+
+.venv/bin/python record_dataset.py --no-launch --map shionn_cube_layout_dev01 \
+    --episodes 0 --max-attempts 1 --duration 120 --ordered-camera-frames \
+    --log-puzzle-progress --output DP-1 --skill-focus interaction_recovery \
+    --collection-session-id $session \
+    --episodes-root model_attempts/human_curriculum/session06/recovery/dev01
+```
+
+If eventually authorized as useful, budget 10–15 minutes. Keep a failed attempt
+if the correction does not succeed; it can be reviewed as a negative example,
+but still needs exact-hash train-only approval. A positive recovery label
+requires aligned ordered frames/actions, visible failure, materially changed
+corrective behavior, and visible pickup or sustained placement outcome.
+
 The four Assignment B.2 clips described above were approved train-only and
 added as one session group in immutable v6. The four earlier Assignment B
 clips are approved for ordinary manipulation in v8, not as recovery; their
@@ -717,7 +853,7 @@ action rows, the intended event, and the preceding context; media integrity and
 reviewed candidates into a dedicated skill cache. Preserve one stable session
 ID across that sitting's map-specific invocations. To fit any candidate, obtain
 hash-pinned training-membership approval, then create a new version of the
-puzzle split that retains all prior versions (currently v1–v8) and registers
+puzzle split that retains all prior versions (currently v1–v9) and registers
 the skill cache under its own non-`base` `cache_group`, with each capture
 assigned `train` and its actual session ID. Keep all existing split versions
 immutable and keep development-validation or independent-evaluation sessions
@@ -777,25 +913,34 @@ session, including failures and missing success targets. The later autonomous
 gameplay evaluation still requires its own live authorization and must use the
 frozen learned policy to make meaningful actions.
 
-**Current human recording order:** Assignment A session02 remains development
-validation. The eight Assignment B approach/pickup and carry/place clips are
-approved train-only in v5; the four separately reviewed Assignment B.2
-corrections are approved train-only in v6; two session03 clips are approved
-train-only in v7. The v6/v7 controlled training and fixed-decoder comparison
-and two bounded v7 gameplay diagnostics are complete; the second showed brief
-button activation followed by release without a deliberate `use` action after
-pickup. The next human sitting is already assigned from the per-map gaps above;
-the immediate first batch is one stable carry/place recording on each of dev02,
-dev03, and dev04. Stop before release, drop onto the visible pad, and show at
-least five seconds of sustained activation. The exact Fish commands are in
-[`NEXT_ACTIONS.md`](NEXT_ACTIONS.md) and passed offline syntax and argument
-validation only. Later carry/place clips must include a separate missed-seat
-correction. Review those clips before requesting exact-hash train-only
-membership approval, then proceed with the next progressive fit. Assignment C
-remains sealed until the model, decoder, and scoring procedure are frozen; its two
-session-independent sittings do not gate training or exploratory diagnostics.
-The missing named-start recording remains worth locating for configuration-level
-coverage but does not gate either task.
+**Current human recording order (updated 2026-12-10):** the focused session06
+release/recovery batch is recorded and its exact-hash train-only membership is
+pending approval. The eight Assignment B clips and four Assignment B.2
+recovery clips remain train-only in v5/v6; the four earlier recovery-intent
+clips are ordinary manipulation only. The session03 examples and the seven
+session04/session05 clips are reviewed and approved train-only in later
+immutable splits. Session04 supplies three stable detached placements;
+session05 dev02–dev04 supply three visible failed-seat corrections. Session05
+dev01 remains ordinary manipulation because the recording does not establish a
+failed interaction followed by changed corrective behavior. Do not ask for a
+dev01 replacement now: neither the v9 training results nor the Dec. 8 live
+diagnostic isolate a recovery-recognition failure. In the Dec. 8 run, the
+learned policy picked up and carried the cube to a visually plausible pose over
+or beside the visible red pad. It kept the cube tethered, emitted no `use` in
+the late apparent placement interval, and its raw interaction score remained
+below 0.086; exact pad contact is uncertain. This identifies release action
+selection as the current failure while leaving data insufficiency unresolved.
+First compare the already approved data/model arms when training is explicitly
+resumed. If later evidence isolates recovery recognition, use the existing
+dev01 recovery assignment below: retain 5–10 seconds of context, show the cube
+remaining on the floor after a missed pickup or the button inactive with the
+cube off-pad after a failed seat, then show materially changed aim/position or
+re-grasp/alignment and a visible corrected outcome. A second `use` press alone
+does not qualify. Keep unclear clips as ordinary manipulation or exclude
+them. Assignment C remains sealed until the model, decoder, and scoring
+procedure are frozen; it does not gate training or exploratory diagnostics.
+The missing named-start recording remains worth locating for
+configuration-level coverage but does not gate the next model comparison.
 
 ## Capability coverage plan
 
@@ -900,7 +1045,7 @@ frozen teacher's installed `shionn_events.nut`. The candidate set is in
 `configs/cube_button_layouts_v1.json`; all five candidates compiled through
 VBSP/VVIS/VRAD and were installed under new map names. Their status is
 `compiled_installed_pending_live_validation` in
-`docs/local/learned-puzzle-development/layout-family-v1-install.json`. On
+the workstation-local layout install manifest (not published with this research context). On
 2026-11-24 each of the four development maps received one valid, fingerprinted
 teacher smoke attempt. All loaded, spawned, emitted `chamber_ready`, and passed
 capture/focus/input checks. `dev01` and `dev03` reached cube pickup; `dev02`
@@ -1226,7 +1371,7 @@ excluded from visual review.
 The user reports that this assignment has been recorded. The expected output
 root `model_attempts/human_named_start_validation_v1/` and recent episode metadata
 remain absent from the current worktree. A targeted search of the checkout and
-`/mnt/extra/Project-SHIONN/local_storage/model_attempts/` also found no matching
+`${SHIONN_ARTIFACT_ROOT}/local_storage/model_attempts/` also found no matching
 human episode; that external root contains only the automated v17 approach
 recording. Do not issue a duplicate assignment. A targeted worktree search
 found the earlier four-episode
@@ -1248,7 +1393,9 @@ visual review and a hash-pinned membership proposal. The task tests whether the
 objects are actually reachable from this start and supplies an interaction-rich
 held-out trajectory for offline model scoring. Do not inspect or use `eval01`.
 
-Run this command while Portal 2 is at its main menu:
+Set `SHIONN_LOCAL_MAP_ROOT` to the workstation map directory; that BSP is
+local-only and is not included in this repository. Run this command while
+Portal 2 is at its main menu:
 
 ```bash
 .venv/bin/python record_dataset.py \
@@ -1256,7 +1403,7 @@ Run this command while Portal 2 is at its main menu:
   --map shionn_cube_button_v1 \
   --registered-start cube_floor_y697_yaw270_v7 \
   --start-config configs/cube_approach_starts_v8.json \
-  --map-file docs/local/puzzle-first-completion-k3mUjQ/shionn_cube_button_v1.bsp \
+  --map-file ${SHIONN_LOCAL_MAP_ROOT}/shionn_cube_button_v1.bsp \
   --ordered-camera-frames --log-puzzle-progress \
   --episodes 1 --duration 180 --restart-delay 2 \
   --output DP-1 \
@@ -1410,20 +1557,15 @@ eligible frames): balanced recurrent steering agreement was 77.6%, versus
 74.4% on that screen; on exposed LH5QKH it got 2/6 left, 17/17 wait and 21/31
 right. These are development diagnostics, not held-out evidence.
 
-The later frozen early-floor batch summary is 3/5 in
-`docs/local/calibration-sessions/20261124T100613.097909Z/summary.json`; together
-with the preceding one-run session, that frozen configuration completed 4/6.
+The later frozen early-floor batch summary recorded 3/5; together with the
+preceding one-run session, that frozen configuration completed 4/6. Its
+owner-local run summary is excluded from publication.
 The isolated local-vertical launcher is a diagnostic variant and remains
 separately indexed. QYSGdj's 377 carry labels contain 187 waits and 190 right
 turns, no left turns. Probe-enabled runs QZS8Cy/xAHq7I and the later isolated
-probe did not yield trustworthy pad-visible left labels. The following files
-retain run-level provenance and previous scoring details:
-
-- `docs/local/learned-puzzle-development/teacher-index-provenance-groups-nov24.jsonl`
-- `docs/local/learned-puzzle-development/steering-provenance-group-screen-nov24.json`
-- `docs/local/learned-puzzle-development/steering-live-evaluation-nov24.json`
-- `docs/local/learned-puzzle-development/teacher-index-local-vertical-wrapper-QYSGdj.jsonl`
-- `docs/local/learned-puzzle-development/teacher-index-local-vertical-probe-control-NgRZyv.jsonl`
+probe did not yield trustworthy pad-visible left labels. Detailed run-level indexes and scoring files are owner-local artifacts excluded
+from publication; the preceding results are historical diagnostics, not a
+reproducible current baseline.
 - [cube-button operational history](guides/CUBE_BUTTON_PUZZLE.md)
 
 The left-action deficit blocks only that specific horizontal readout as

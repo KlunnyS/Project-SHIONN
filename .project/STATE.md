@@ -45,8 +45,8 @@ discard was performed.
 
 ## Portable provenance
 
-`SHIONN_Training/SHIONN_Training_puzzle-bc-dev-2026-12-v9-alpha1.zip` is a
-local 158 MB bundle (archive SHA-256
+The local SHIONN-Training v9 alpha1 portable bundle is a 158 MB archive
+(SHA-256
 `234f09bbefa8b6cc4f3f6c56c662c7f5db3d3cd90f85d35a101ca9ab90458c0b`). Its
 manifest identifies v9 alpha1, 54/5 membership, exact split hash above, and
 source revision; the bundled annotation and approval hashes match the local

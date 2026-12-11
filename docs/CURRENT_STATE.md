@@ -1,13 +1,133 @@
 # Current state
 
-Evidence reviewed through 2026-12-06. The historical capability table below
+Evidence reviewed through 2026-12-10. The historical capability table below
 summarizes verified evidence through 2026-11-29; active planning and worktree
 changes are updated here separately. SHIONN's objective is to learn reusable
 visual puzzle-solving capabilities across simple cube-button environments.
 The fixed chamber `shionn_cube_button_v1` is the current teacher testbed, not
 the complete March submission objective. See the [revised delivery objective](MARCH_2027_DELIVERY.md).
 
-## Active development state — 2026-12-06
+## Active development state — 2026-12-10
+
+- The Dec. 7 human recording batches are reviewed and integrity-valid. The
+  three session04 clips show detached stable placement on an active button
+  through capture end. Session05 dev02–dev04 each show a failed first seat,
+  changed re-grasp/alignment, and later activation, supporting recovery labels.
+  Session05 dev01 remains ordinary manipulation only; its recovery sequence is
+  ambiguous. User-approved train-only membership adds all seven clips to
+  `data/splits/puzzle-bc-dev-2026-12-v9.json` (54 train, the same five
+  development-validation clips, and no evaluation/sealed changes). The v9
+  coarse-phase action arm completed 20 epochs from v8 initialization. Its best
+  checkpoint is epoch 2 (validation action loss 2.7476); final loss rose to
+  3.1568 while training loss fell to 1.3122. On the seven new train clips,
+  pickup event detection improved from 5/11 with v8 to 8/11, but release
+  detection fell from 1/6 to 0/6 at the unchanged 0.5 decoder. These are
+  in-sample score diagnostics, not generalization. The user approved the
+  corrected fine-phase annotation hash for six train-only clips; JSON Schema
+  validation and production hash/split loading passed, with all uncertainty
+  masks preserved. The matched fine auxiliary-phase arm was paused by the user
+  at 19/20 epochs. Its best epoch-8 checkpoint detected 11/11 pickup and 6/6
+  release windows on those seven training clips (in-sample); its fine phase
+  head still classified 0/12 deliberate-release frames correctly, mostly as
+  placement verification. On reused validation, action exact accuracy was
+  83.41% vs 82.33% coarse, recall remained 10/21, precision fell from 0.556 to
+  0.435, AP rose from 0.471 to 0.555, and Brier worsened from 0.01153 to
+  0.01233. This is mixed development evidence, not generalization. The user
+  resumed the overall goal on 2026-12-08; fine-arm training remains paused
+  under the explicit hold. Offline same-frame comparison of v8, coarse v9, and
+  fine v9 plus two bounded fine-v9 gameplay runs are now complete. They show
+  repeatable pickup/reacquisition but no verified stable placement. Do not
+  restart training during the hold; any future data request should target the
+  measured release/placement gap rather than repeat general-purpose episodes.
+  Details:
+  `docs/reviews/puzzle_bc_v9_coarse_training_cycle_20261207.md` and
+  `docs/NEXT_ACTIONS.md`.
+
+- The targeted session06 release/recovery batch was recorded on 2026-12-10.
+  Integrity review covered three clips (dev02: 430 rows, dev03: 327, dev04:
+  478); each has a matching 1920×1080/24-fps video, contiguous frame IDs,
+  increasing timestamps, no frame reuse or input discards, and verified input
+  release/device cleanup/menu return. Visual review supports dev02 and dev04
+  as failed-seat corrections: each shows an inactive first seat, a visible
+  re-grasp with changed movement/aim, and later button activation. Dev03
+  succeeds on its first placement and is ordinary manipulation only. The
+  corrected active state remains visible for about 1.9 seconds (dev02) and 2.5
+  seconds (dev04), below the requested five-second dwell target; exact release
+  frames remain uncertain. A train-only behavior-cloning membership proposal
+  pins all three source hashes and proposes a new immutable v10 while
+  preserving v9. It is pending approval; none of these clips is in the active
+  training split yet. See
+  `docs/proposals/puzzle_bc_human_release_recovery_session06_train_proposal_20261210.json`.
+
+- Four bounded neural-only v9 diagnostics have been attempted on 2026-12-08
+  using the preserved fine epoch-8 checkpoint, unchanged decoder, and
+  `shionn_cube_button_v1`. The first stopped before policy control because
+  `getpos` returned no camera angle. After the user restarted Portal 2, the
+  second got stable angles but three submitted leftward uinput pulses produced
+  0.00 degrees of yaw, so preflight stopped it (`ticks=0`). The third kept the
+  Hyprland focus guard but omitted `--hyprland-confine-pointer`; bidirectional
+  preflight passed at +4.055/-4.055 degrees. This suggests the temporary
+  confinement rule may interfere with Gamescope relative mouse capture in the
+  current session, but one sequential comparison does not establish cause.
+  The resulting 20-second policy run completed 444 ticks with no focus losses
+  or injection failures. It picked up the cube at tick 210 and produced 16
+  forward ticks after pickup. Selectively reviewed frames from roughly
+  15–18.5 seconds show the cube held over or immediately beside the visible
+  red pad; it remains tethered and the pad stays inactive. Exact contact is
+  uncertain, so this is a plausible release opportunity rather than a verified
+  failed-seat event. During approximate ticks 360–443 the policy emitted no
+  `use`; raw interaction score peaked at 0.0854 (mean 0.0258), below the
+  unchanged 0.5 decoder. The two-tick `use` span at 209–210 coincided with the
+  pickup receipt; the separate tick 214 use has no associated event and remains
+  semantically uncertain. The fine auxiliary phase output's top class was
+  `carry_transit` on 57 frames and `placement_verification` on 27; it never
+  chose `deliberate_release`. A stateful offline replay then scored the same
+  444 screenshots with frozen v8, coarse v9, and fine v9 at the unchanged 0.5
+  decoder. In the approximate pad window all three produced zero decoded
+  `use` actions; mean raw scores were 0.0312, 0.0177, and 0.0256 respectively.
+  Fine v9 was modestly above coarse v9 but remained low; its phase argmax was
+  carry on 57/84 frames and placement verification on 27/84, with mean
+  deliberate-release probability 0.0358. This same-observation replay does not
+  establish closed-loop differences, score calibration, exact cube-pad contact,
+  or generalization. It gives no evidence that the added data improved release
+  action selection at the fixed decoder. In the same-map repeat, 12 `use`
+  ticks included two spans aligned with pickup receipts and two without a
+  logged event; the latter cannot be scored as false actions because release
+  receipts are unavailable. Together, the two runs demonstrate pickup and
+  reacquisition, but no confirmed release onto the button or stable placement.
+  The second run's interactions occurred while the fine phase argmax favored
+  carrying, alignment, or placement verification, not deliberate release.
+  These observations narrow the failure to event/action timing or semantic
+  selection under the late scene, but do not distinguish perception from
+  policy representation, prove contact, or establish generalization.
+  The attempt ended at the time limit. All inputs were released, both virtual
+  devices detached, the focus guard restored, and return to menu was confirmed.
+  Artifacts are under
+  `${SHIONN_ARTIFACT_ROOT}/puzzle_bc_dev_20261207_cycle/v9/fine_live_diag/`,
+  `.../fine_live_diag_retry1/`, and
+  `.../fine_live_diag_retry2_no_pointer_confine/`. For a future bounded run,
+  keep the focus guard and omit pointer confinement; do not infer successful
+  placement from this incomplete manipulation attempt. A fourth 20-second
+  same-map repeat also passed preflight, ran 457 ticks with zero focus or input
+  failures, and completed cleanup/menu return. It emitted 12 `use` ticks in
+  four spans; Source recorded pickups at ticks 157 and 382, but no button
+  activation. Frames show the cube carried into the low foreground and
+  manipulated again; they do not establish stable placement. The fine phase
+  argmax was `placement_verification` for 258/457 ticks and `deliberate_release`
+  for only 3; none of the use spans had deliberate-release argmax. This is
+  repeat behavior from the same checkpoint, not a model gain. Offline replay
+  of this second video gives a controlled same-frame checkpoint comparison:
+  the fixed decoder overlaps both pickup receipts with fine-v9 use spans, but
+  only the first with v8 or coarse v9. In ticks 370–410, fine v9 emits 10
+  threshold-crossing use ticks, v8 emits 5, and coarse v9 emits none. Fine
+  phase argmax remains mostly carry/alignment/verification, with no
+  deliberate-release argmax at emitted use ticks. The two spans without logged
+  receipts remain semantically unresolved, so the replay cannot establish
+  release precision or stable placement. The review records the replay artifact,
+  hashes, score windows, action counts, visual evidence, phase outputs, and
+  cleanup:
+  [`puzzle_bc_v9_live_diagnostic_20261208.json`](reviews/puzzle_bc_v9_live_diagnostic_20261208.json).
+  Fine-arm training remains paused by the user's explicit hold.
 
 - Two additional dev01 human clips from physical session
   `human-curriculum-devtrain-s03` were recorded, visually reviewed, and approved
@@ -21,14 +141,14 @@ the complete March submission objective. See the [revised delivery objective](MA
   Exact approval and hashes are in
   `docs/proposals/puzzle_bc_human_carry_recovery_session03_train_proposal_20261206.json`.
   The cache has hash-bound review decisions under
-  `/mnt/extra/Project-SHIONN/puzzle_bc_dev_20261206_cycle/human_carry_recovery_session03`.
+  `${SHIONN_ARTIFACT_ROOT}/puzzle_bc_dev_20261206_cycle/human_carry_recovery_session03`.
   Immutable v7 at `data/splits/puzzle-bc-dev-2026-12-v7.json` preserves all v6
   records and the same five validation episodes, adding these two as train-only
   in one session group. New immutable v8 at
   `data/splits/puzzle-bc-dev-2026-12-v8.json` adds the four separately approved
   Assignment B clips as ordinary behavior-cloning data only, raising the
   roster to 47 train and the same five validation episodes; the exact-hash
-  cache is `/mnt/extra/Project-SHIONN/puzzle_bc_dev_20261206_cycle/v8/human_skill_batch_session01_ordinary_manipulation_addendum`.
+  cache is `${SHIONN_ARTIFACT_ROOT}/puzzle_bc_dev_20261206_cycle/v8/human_skill_batch_session01_ordinary_manipulation_addendum`.
   Their approval excludes recovery labels and annotation-tuning use. The four
   clips contain 965 aligned action rows, with 564 forward, 152 left, 63 right,
   and 20 `use` positive ticks across eight recorded `use` spans; backward,
@@ -65,6 +185,96 @@ the complete March submission objective. See the [revised delivery objective](MA
   are in `docs/reviews/puzzle_bc_v7_live_diagnostic_20261206.json`. Raw video,
   logs, and cleanup records remain in ignored `model_attempts/` artifacts.
 
+- The completed v8 behavior-cloning cycle includes the eight approved session01
+  skill clips, the four approved Assignment B ordinary-manipulation addendum
+  clips, and the two approved session03 clips (one ordinary reseat and one
+  visually reviewed corrective recovery), in addition to the earlier training
+  cohort. The selected checkpoint records 47 train episodes and the same five
+  reused development-validation episodes; no independent or sealed evaluation
+  examples were used. Against v7 on those same 1,483 frames, fixed-threshold
+  `use` tick recall increased from 4/21 to 9/21 and action-span recall from
+  2/10 to 5/10, while precision fell from 0.667 to 0.391 per tick and 1.00 to
+  0.625 per span. Average precision and Brier/ECE calibration summaries were
+  slightly worse. This is a fixed-decoder validation tradeoff, not evidence of
+  semantic release improvement or generalization. Paired metrics are in
+  `${SHIONN_ARTIFACT_ROOT}/puzzle_bc_dev_20261206_cycle/paired_v7_v8_action_only/paired_interaction_comparison.json`.
+
+- One bounded v8 live diagnostic ran on `shionn_cube_button_v1` on
+  2026-12-07. The neural policy picked up the cube at tick 137; its four `use`
+  ticks (136–139) aligned with the pickup event. It issued five forward ticks
+  after pickup, no later `use`, and no button-activation event. The runner's
+  inactivity diagnostic fired at 13.3 seconds and the attempt stopped at its
+  20-second cap. Visual review shows the cube remained tethered. There was no
+  stable placement or puzzle completion. Preflight passed; no focus or input
+  injection failures occurred; input release, virtual-device detachment, and
+  main-menu return were verified. This is a pickup demonstration in one
+  exploratory attempt, but does not show improvement over v7's two runs (19
+  and 20 post-pickup forward ticks) or support a regression claim. See
+  `docs/reviews/puzzle_bc_v8_live_diagnostic_20261207.json`; raw media and logs
+  remain outside Git in the cycle directory.
+
+- A post-hoc counterfactual on the v7 carry follow-up and v8 live log isolates
+  the coarse phase-to-action residual for `use`. It lowers the carry-phase
+  logit by only 0.059 (v7) and 0.075 (v8) on average. Zeroing that residual
+  offline changes v7's transient-contact maximum from 0.03482 to 0.03690 and
+  v8's carry maximum from 0.04801 to 0.05159; no tick reaches the unchanged
+  0.5 decoder in either version. This makes phase conditioning an insufficient
+  explanation for the missing placement action and gives no support for
+  lowering the threshold. The small fixed-start sample cannot distinguish
+  inadequate release supervision from perception/state representation or
+  interaction timing. Method, equations, checkpoint/log hashes, and per-stage
+  results are recorded in the `phase_conditioning_counterfactual_analysis`
+  field of `docs/reviews/puzzle_bc_v8_live_diagnostic_20261207.json`.
+
+- An analysis-only event annotation draft now covers the two approved
+  session03 episodes in v8. Video review distinguishes one ordinary reseat
+  from one genuine missed-seat recovery, where an inactive-pad attempt is
+  followed by a corrective re-grasp, alignment, activation, and a seated cube
+  as the exit opens. The exact detachment frames remain uncertain and are
+  masked; no phase intervals are assigned and no auxiliary-loss approval
+  exists. The draft is
+  `data/annotations/puzzle_manipulation_events_session03_prepared_20261207.json`.
+  These same-session train clips cannot serve as independent validation.
+
+- A versioned analysis-only phase draft,
+  `data/annotations/puzzle_manipulation_events_session03_prepared_v2_20261207.json`,
+  adds non-overlapping visually reviewed intervals for the one session03
+  missed-seat clip: failed interaction (frames 300–312), corrective recovery
+  (313–379), and placement verification (380–410). The verification interval
+  is medium confidence because exact cube detachment is still unclear. The
+  ordinary reseat clip receives no recovery phase. Every `fit_approval_id` is
+  null, so the intervals cannot enter auxiliary loss. The one-session sample
+  is exploratory and does not establish a held-out phase result.
+
+- A frame-by-frame review of two approved teacher train episodes found
+  supplementary recovery sequences in separate November session groups.
+  `cube_repeat.1.e7NkiH` shows failed transient contact, camera realignment,
+  later release, and active pressure through the exit transition. The
+  `cube_full.direct_floor.6yhhf7` clip shows the same sequence with visible
+  camera adjustments before final release. Hash-pinned phase/event annotations
+  are in
+  `data/annotations/puzzle_manipulation_events_prepared_v4_20261207.json`.
+  Both are already in v8's approved behavior-cloning train roster; all phase
+  fit approvals remain null. Together with the human missed-seat example,
+  they give analysis labels from three session groups, but remain training
+  examples rather than held-out evidence. They supplement and do not replace
+  the assigned human recovery batch.
+
+- A frozen v7/v8 score replay on the four hash-verified, annotated training
+  episodes compared the unchanged `use` scores and 0.5 decoder across 2,053
+  aligned frames. At the action-interval level, v8 crossed the decoder during
+  6/8 unique reviewed pickup/release action intervals; v7 did so during 4/8.
+  Annotation-relative predicted-span precision was 6/9 for v8 and 4/6 for v7
+  (0.667 for both). Frame action recall rose from 0.412 to 0.765 while
+  precision fell from 0.438 to 0.351, and Brier/ECE were slightly worse for
+  v8. The two checkpoints were trained on these episodes, so these are
+  in-sample score diagnostics, not generalization or evidence that v8 learned
+  reliable release. In particular, v8 crossed 0.5 in two of three labeled
+  release intervals while v7 crossed none, but the third v8 release was
+  missed. No threshold or checkpoint was changed. Full score distributions,
+  event definitions, hashes, and per-episode results are in
+  `docs/reviews/puzzle_bc_v7_v8_train_event_score_replay_20261207.json`.
+
 - A frozen v7 hidden-state probe compared visually bracketed approach, carry,
   and pad-contact intervals in three train-role clips. The linear readout was
   fit on the Nov. 28 and Dec. 2 session groups and tested on the Dec. 6 session
@@ -79,23 +289,25 @@ the complete March submission objective. See the [revised delivery objective](MA
   action remains visually uncertain. See the v7 diagnostic review for frames,
   source episodes, probe split, and limitations.
 
-- The next comparison is scoped but not yet fitted: keep frozen v7/coarse phases
-  as baseline, compare a same-data/same-initialization v9 coarse-phase arm with
-  a fine-phase auxiliary arm after stable-placement and recovery recordings
-  are reviewed and approved. The fine arm is now specified to retain the
-  coarse action-conditioning path and add a separate nine-class readout from
-  the shared GRU state; that readout will train the representation but cannot
-  control actions. An opt-in fine-head/target-loading path is implemented but
-  has not been fitted or exercised on approved annotations. It requires the
-  frozen split digest, exact source hashes, and a separate train-only
-  annotation-use approval. The approval format is
-  `data/annotations/puzzle_phase_fit_approval_v1.schema.json`; the semantic
-  event contract is
-  `data/annotations/puzzle_manipulation_events_v1.schema.json`. The four clips
-  just added to v8 are authorized for action behavior cloning only; their
-  membership does not authorize annotation-derived phase loss. See the v7
-  diagnostic review and next-actions queue for the comparison and approval
-  gate.
+- The controlled v9 coarse-data arm has completed. Its selected checkpoint
+  improved in-sample pickup detection but missed all six annotated release
+  windows, and its fixed validation action loss is worse than frozen v8
+  (2.748 versus 2.627); this cross-version validation comparison is descriptive
+  because v8 and v9 used different seeds and schedulers. Coarse phase accuracy
+  remains near ceiling (99.72% versus 99.86% on the common validation targets),
+  so that head does not establish fine manipulation-state separation. The
+  matched fine-phase arm is the next experiment, but waits on exact-hash
+  approval of the corrected annotation file. It retains the coarse
+  action-conditioning path and adds a separate nine-class readout from the
+  shared GRU state; the readout cannot control actions. The original approved
+  annotation hash is rejected by the production loader due to overlapping
+  intervals. The corrected annotation and pending request are
+  `data/annotations/puzzle_manipulation_events_session04_session05_prepared_v2_20261207.json`
+  and
+  `docs/proposals/puzzle_phase_fit_session04_session05_v2_approval_request_20261207.json`.
+  Preserve the 0.5 decoder, v8 baseline, and all independent/sealed boundaries.
+  Full v9 evidence is in
+  `docs/reviews/puzzle_bc_v9_coarse_training_cycle_20261207.md`.
 
 Repository stabilization branched from `df9bceff3f173f5343c1830d5dd0e96209091cad` without reset or stash. The 47-commit `codex/shionn-data-first-20261130` branch was merged into `KlunnyS/Project-SHIONN` `main` through PR #1 (`0f411d46`); the same topic branch is pushed to the organization repository. A follow-up cleanup branch now separates generated datasets and review images, which remain local, from source and documentation awaiting review. Existing user changes remain preserved. Generated checkpoints and gameplay recordings under `model_attempts/` remain outside Git.
 
@@ -193,7 +405,7 @@ Repository stabilization branched from `df9bceff3f173f5343c1830d5dd0e96209091cad
   The exact-hash validation addendum is
   `docs/proposals/puzzle_bc_human_complete_session02_validation_addendum_20261201.json`.
   It is cached with the preserved 24-entry base in
-  `/mnt/extra/Project-SHIONN/puzzle_bc_dev_20261201_v4/base` and assigned
+  `${SHIONN_ARTIFACT_ROOT}/puzzle_bc_dev_20261201_v4/base` and assigned
   `base`/`validation` in immutable split
   `data/splits/puzzle-bc-dev-2026-12-v4.json`. The v4 role-aware loader check
   confirms 29 train, five validation, and zero evaluation episodes; its
@@ -346,7 +558,7 @@ Repository stabilization branched from `df9bceff3f173f5343c1830d5dd0e96209091cad
 - On 2026-12-04, the four Assignment B.2 recovery clips were approved for
   behavior-cloning train-only membership after exact source hashes were
   reverified. Their isolated cache group is
-  `/mnt/extra/Project-SHIONN/puzzle_bc_dev_20261204_cycle/human_recovery_session02`;
+  `${SHIONN_ARTIFACT_ROOT}/puzzle_bc_dev_20261204_cycle/human_recovery_session02`;
   invalid dev01 capture remains excluded. Immutable split v6 preserves v5 and
   contains 41 train, five validation, and zero evaluation episodes. It has
   16,732 usable training rows; the v4 comparison cohort has 13,572. The
@@ -376,7 +588,7 @@ Repository stabilization branched from `df9bceff3f173f5343c1830d5dd0e96209091cad
   competence. Full evidence is in
   `docs/reviews/puzzle_bc_v4_v6_training_cycle_20261204.json`; checkpoints and
   full per-frame replay remain outside Git under
-  `/mnt/extra/Project-SHIONN/puzzle_bc_dev_20261204_cycle/`.
+  `${SHIONN_ARTIFACT_ROOT}/puzzle_bc_dev_20261204_cycle/`.
   A subsequent fixed-decoder audit of all outputs on the same five episodes
   found movement F1 improved v4→v6 for forward (0.884→0.918), strafe-left
   (0.333→0.465), and strafe-right (0.539→0.611). Backward, jump, and portal
@@ -475,7 +687,7 @@ Repository stabilization branched from `df9bceff3f173f5343c1830d5dd0e96209091cad
 
 | Area | Current evidence |
 |---|---|
-| Hybrid teacher | The frozen early-floor reference manifest (`docs/local/full-puzzle-early-floor-nov23`, SHA-256 `5dd3ebf58d880b1c2d27e2038be164f9eea9bdb7aba2f525e4fd30a5f6d6ae9f`) scored 4/6 across the Nov. 24 sessions, including 3/5 in the latest five-run batch. On the same `shionn_cube_button_v1` pilot, the Nov. 28 run `rPln9X` completed in 28.11 seconds; the next run `O856yr` picked up, released at tick 433, but stopped at `placement_visual_uncertain` after 19.51 seconds without confirmed placement. Both used the same frozen configuration, checkpoint, and recorded controller source fingerprints; their execution manifests differ only in `calibrate_puzzle.py`, which contains the supervisor cleanup change. Thus they are same-controller outcomes (one success, one failure), but two trials do not estimate reliability. `O856yr` used execution fingerprint `32315da3ff39c17934cc27809b75758426a7edb8c57fbae22f2ba6f7e14564be`. The historical reference manifest remains unchanged. The current separately pinned 35-file execution manifest is `5533a836ad2486104e19259531b1c12cfeacc68d20fcd7eb239119fac8807dcf`; it verifies the runtime and registered-start adapter. The no-exit reveal-branch run `cube_placement_reveal_20261128` stopped at tick 450 / 19.02 s on `placement_reposition_budget` before release. Log review found four `mouse_dx=-24` turns (ticks 419, 422, 425, 428), seven `mouse_dy=16` corrections (ticks 413, 416, 431, 434, 439, 442, 445), then two opposite camera corrections at ticks 448–449. The candidate center varied across x=0.444–0.748 and y=0.811–0.985 during the probe; the final cue was x=0.685, y=0.908, area 191 px². Sampled video shows the cube occluding most of the pad and a red portion at lower right, but does not prove candidate identity or exact action/frame timing. It does not establish that the reposition budget alone caused failure. See the follow-up review in `docs/reviews/teacher_placement_uncertainty_20261128.json`. The active goal authorizes bounded runs on this pilot and approved named-start variants without per-attempt approval. Keep each run within that scope; multi-map batches are not authorized. |
+| Hybrid teacher | The frozen early-floor reference manifest is owner-local and excluded from this repository (SHA-256 `5dd3ebf58d880b1c2d27e2038be164f9eea9bdb7aba2f525e4fd30a5f6d6ae9f`) scored 4/6 across the Nov. 24 sessions, including 3/5 in the latest five-run batch. On the same `shionn_cube_button_v1` pilot, the Nov. 28 run `rPln9X` completed in 28.11 seconds; the next run `O856yr` picked up, released at tick 433, but stopped at `placement_visual_uncertain` after 19.51 seconds without confirmed placement. Both used the same frozen configuration, checkpoint, and recorded controller source fingerprints; their execution manifests differ only in `calibrate_puzzle.py`, which contains the supervisor cleanup change. Thus they are same-controller outcomes (one success, one failure), but two trials do not estimate reliability. `O856yr` used execution fingerprint `32315da3ff39c17934cc27809b75758426a7edb8c57fbae22f2ba6f7e14564be`. The historical reference manifest remains unchanged. The current separately pinned 35-file execution manifest is `5533a836ad2486104e19259531b1c12cfeacc68d20fcd7eb239119fac8807dcf`; it verifies the runtime and registered-start adapter. The no-exit reveal-branch run `cube_placement_reveal_20261128` stopped at tick 450 / 19.02 s on `placement_reposition_budget` before release. Log review found four `mouse_dx=-24` turns (ticks 419, 422, 425, 428), seven `mouse_dy=16` corrections (ticks 413, 416, 431, 434, 439, 442, 445), then two opposite camera corrections at ticks 448–449. The candidate center varied across x=0.444–0.748 and y=0.811–0.985 during the probe; the final cue was x=0.685, y=0.908, area 191 px². Sampled video shows the cube occluding most of the pad and a red portion at lower right, but does not prove candidate identity or exact action/frame timing. It does not establish that the reposition budget alone caused failure. See the follow-up review in `docs/reviews/teacher_placement_uncertainty_20261128.json`. The active goal authorizes bounded runs on this pilot and approved named-start variants without per-attempt approval. Keep each run within that scope; multi-map batches are not authorized. |
 | Teacher failure modes | Pickup alignment/aim timeout; pad and carry cue loss during placement; exit reacquisition/view loss. In the latest Nov. 24 3/5 batch, two clean-input pickup-aim failures separated into an image-area gate miss and repeated vertical correction reversals; see `docs/reviews/pickup_aim_failure_audit_20261124.json`. The Nov. 28 `O856yr` attempt showed button activation and release while the cube was still held (events at ticks 358 and 360), then issued `use` at tick 433 with a small pad candidate (center x=0.455, y=0.971, area 147 px²) and held-cube glow of 82 px. The candidate disappeared by tick 438 and glow fell below threshold; no post-release activation or visual placement confirmation followed. At the release decision, candidate area was 147 px², below the 220 px² full-view gate; the direct-placement branch nevertheless accepted the aligned occluded-strip cue. Offline review of the final video frames shows the cube in the foreground while the pad is hidden near the lower edge; whether the cube rests on or beside the pad is unresolved. The run used the opt-in `direct_placement` path. This supports a placement/contact or post-release visibility failure, but does not establish that direct placement caused it. The evidence and next controlled comparison are in `docs/reviews/teacher_placement_uncertainty_20261128.json`. A frame-aligned center overlay of the no-direct reveal clip shows an abrupt image-region jump from tick 434 (x=0.481) to tick 436 (x=0.745) with little visible scene change. This supports unstable candidate localization; the marker cannot establish distinct physical targets because the pad remains heavily occluded. The current cue selects the largest red connected component without temporal identity association, while carry logic only resets its stability counter after a large horizontal jump; this is a plausible mechanism, not a proven cause. See `docs/reviews/teacher_placement_candidate_overlay_20261129.jpg`. A targeted Nov. 29 comparison stopped the 900 px² run at 892 px², while an opt-in 800 px² pickup-only run reached screenshot-based pickup confirmation. A carry-enabled follow-up at 800 px² stopped at `pickup_aim_lost_target` before pickup. This is one positive probe, not evidence of improved reliability; keep 800 experimental and see `docs/reviews/pickup_area_gate_live_review_20261129.json`. The opt-in 0.045 vertical aim deadband (default 0.035) remains untested live. |
 | Perception | The original extent pilot found 18/18 visible cubes and localized 16/18 within 16 px at 640×360; it had 0/4 closed-door false positives but one open-exit false positive. A new offline frame-48 screen on four human-validated development layouts visually aligned the existing checkpoint with the cube in three views; `dev04` was below threshold and pointed about 150 px away. Selected `dev04` frames rose above threshold after the demonstration moved/turned, then fell below it when the cube was yellow on the button. Rough visual boxes show held-cube peak-to-center errors of 24–33 px despite scores above threshold. This is same-cohort replay, not autonomous reacquisition, independent generalization or a passed gate. Partial-occlusion coverage remains insufficient. Results are in `docs/experiments/cube_detection/README.md` and `docs/reviews/human_layout_validation_v1_audit.json`. |
 | Learned navigation | Feedforward and GRU policies completed navigation test12 in a one-attempt screen; both timed out on test1 and test11. Puzzle learned policies advanced toward a closed exit without turning or using. No learned puzzle policy has demonstrated successful manipulation. |
@@ -733,9 +945,9 @@ Evidence: [cube-button operating history](guides/CUBE_BUTTON_PUZZLE.md),
 [program architecture](architecture/PROGRAM_GUIDE.md),
 [recurrent policy contract](architecture/RECURRENT_IMITATION.md),
 [visual-goal implementation](architecture/VISUAL_GOAL_IMPLEMENTATION_2026_11_15.md),
-[teacher session summaries](local/calibration-sessions/20261124T100504.041300Z/summary.json),
-[latest five-run summary](local/calibration-sessions/20261124T100613.097909Z/summary.json),
-[fingerprinted steering comparison](local/learned-puzzle-development/steering-provenance-group-screen-nov24.json).
+The associated run-level teacher summaries and steering comparison remain
+owner-local artifacts and are excluded from this publication; these historical
+counts are not a reproducible current baseline.
 
 ### Memory-aware carry live comparison — 2026-11-28
 

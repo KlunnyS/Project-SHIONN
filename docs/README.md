@@ -27,6 +27,7 @@ guides. The [documentation policy](DOCUMENTATION_POLICY.md) governs updates.
   [decision-rate contract](architecture/MODEL_DECISION_RATE.md)
 - [Active cube perception pilot](experiments/cube_detection/README.md)
 - [Button heatmap feasibility result, source-pixel labels](reviews/button_heatmap_feasibility_20261130_v2.json)
+- [V9 coarse and fine behavior-cloning cycle](reviews/puzzle_bc_v9_coarse_training_cycle_20261207.md)
 - [Offline analysis utilities](../scripts/analysis/README.md)
 - [SHIONN Sandbox fallback](sandbox/README.md)
 
