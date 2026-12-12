@@ -1,72 +1,79 @@
 # Next actions
 
-Updated 2026-12-11 under the revised per-chamber data-first development plan. This is the
-single active queue; older investigation notes remain evidence, not competing
-priorities. The v4/v6, matched v6/v7, v8, and v9 coarse-data training cycles
-are complete. Two bounded v7 and one bounded v8 learned-policy diagnostics
-have run on the pilot with verified cleanup; stable release and sustained
-button activation remain undemonstrated. Four v9 fine live starts on
-2026-12-08 include two preflight stops (`getpos` timeout, then 0.00-degree yaw)
-and two bounded 20-second neural runs. With the focus guard retained but
-`--hyprland-confine-pointer` omitted, mouse preflight passed at +/-4.055
-degrees. This suggests, but does not prove, an interaction between the
-temporary confinement rule and Gamescope relative capture. The first run picked
-up the cube at tick 210, then held it over or immediately beside the visible red
-pad with the carry beam attached; no `use` was emitted in approximate ticks
-360–443, and exact cube-pad contact is uncertain. In the repeat, the policy
-emitted 12 `use` ticks and received two pickup events (ticks 157 and 382), but
-no button activation; the late `use` spans had no deliberate-release phase
-argmax. Neither run achieved verified stable placement. Cleanup and menu return
-were verified after both gameplay runs. The v9 fine auxiliary
-arm was paused
-by the user after 19/20 epochs. Its best checkpoint detected 11/11 pickups and
-6/6 releases on the seven training clips, but these results are in-sample; the
-fine phase head classified 0/12 release frames correctly. Reused validation is
-mixed. Detailed evidence and limits are in
-[`puzzle_bc_v9_coarse_training_cycle_20261207.md`](reviews/puzzle_bc_v9_coarse_training_cycle_20261207.md).
-The initial live attempt and same-map repeat evidence, action counts, visual
-review, artifact hashes, and limitations are in
-[`puzzle_bc_v9_live_diagnostic_20261208.json`](reviews/puzzle_bc_v9_live_diagnostic_20261208.json). Same-frame offline replay of v8, coarse v9, and fine v9 yielded zero decoded `use` actions in the first run's plausible pad window at the fixed 0.5 decoder; fine scores were modestly above coarse (mean 0.0256 vs 0.0177). The repeat emitted 12 `use` ticks in four spans and had two pickup receipts, but no button activation or stable placement. Same-frame replay found 2/2 pickup-receipt overlap for fine v9 versus 1/2 for v8/coarse v9; in ticks 370–410 the fixed decoder emitted 10 fine-v9, 5 v8, and 0 coarse-v9 use ticks. The unmatched spans are not semantically labeled releases, and fine phase argmax never selected deliberate release at emitted use ticks. This is an action-selection difference, not verified placement or release precision; it does not justify threshold tuning or checkpoint promotion. Keep training paused.
+Updated 2026-12-12. This is the single active queue; experiment records below
+are historical evidence, not additional priorities. The current capability gap
+is still visually grounded release followed by detached placement and sustained
+button activation. Two bounded v9 live attempts showed pickup/reacquisition but
+no verified placement. The fine arm remains paused. See the [v9 training
+review](reviews/puzzle_bc_v9_coarse_training_cycle_20261207.md) and [live
+diagnostic](reviews/puzzle_bc_v9_live_diagnostic_20261208.json). Recording,
+candidate, import, subset, and benchmark details are in the existing
+[`SHIONN-Training campaign guide`](https://github.com/KlunnyS/SHIONN-Training/blob/main/docs/BALANCED_CAMPAIGN.md).
 
-## Current workstreams
+## Unified balanced campaign queue
 
-| Priority | Workstream | State | Next deliverable | Dependency / gate |
-|---:|---|---|---|---|
-| 1 | Human data campaign | The seven session04/session05 clips and the Dec. 10 session06 batch are reviewed. Session06 dev02 and dev04 show failed-seat corrections; dev03 is ordinary manipulation only. The three session06 captures pass row/frame alignment, timestamp, frame-ID, and cleanup checks. Their exact-hash train-only proposal is pending. | Obtain approval for [`puzzle_bc_human_release_recovery_session06_train_proposal_20261210.json`](proposals/puzzle_bc_human_release_recovery_session06_train_proposal_20261210.json). If approved, create immutable v10 with three train-only clips (two recovery, one ordinary), preserve all five reused validation episodes, and prepare the matched controlled training cycle. | The two recovery clips show button activation for only about 1.9 and 2.5 seconds, below the five-second target; exact release frames remain uncertain. No session06 data enter training until the proposed hashes are approved. Preserve all independent/sealed roles. |
-| 2 | Learned manipulation | Coarse v9 completed; the user paused matched fine v9 during epoch 20 after 19 complete epochs. Fine epoch-8 best reduced action-only validation loss to 2.7367 vs 2.7476 coarse. On the seven train clips, fine detected all 11 pickup and 6 release events at the unchanged 0.5 decoder; coarse detected 8/11 pickup and 0/6 release. These are in-sample. On reused validation, fine action exact accuracy was 83.41% vs 82.33% coarse, recall was unchanged at 10/21, precision was lower (0.435 vs 0.556), AP higher (0.555 vs 0.471), and Brier slightly worse (0.01233 vs 0.01153). The fine auxiliary phase head still confused release: 0/12 labels correct, mostly predicted as placement verification. A second same-map 20-second live run emitted 12 `use` ticks in four spans and received two pickup events (ticks 157 and 382), but no button activation; stable placement remains unverified. These two live runs show pickup/reacquisition and some learned interaction selection, not successful placement or a model gain. | Overall goal resumed on 2026-12-08; fine-arm training remains paused under the explicit training hold. The v9 coarse/fine comparison and both bounded live traces are now reviewed. Do not restart training while the hold remains or tune the 0.5 decoder from these two trials. Any new data request should target the demonstrated gap: temporally clear deliberate release onto the pad, followed by detached stable placement and sustained button activation. | v8 and coarse v9 are preserved. Fine best checkpoint: `${SHIONN_ARTIFACT_ROOT}/puzzle_bc_dev_20261207_cycle/v9/fine/checkpoints/best.pt` (epoch 8); last: `.../last.pt` (epoch 19). Two earlier starts failed preflight; the no-confinement run passed at +/-4.055 degrees, ran 444 ticks, picked up at tick 210, and held the cube near the pad late without a verified release. Cleanup and menu return were verified. Preserve all independent/sealed boundaries and do not promote based on reused validation or train-only events. |
-| 3 | Button detector feasibility | The approved 150-frame roles remain 11 train / 4 evaluation clips across 5 / 2 session groups. Visibility triage retains visible, partial, absent-from-view, and uncertain cases; 39 visible centers now have source-pixel coordinates reviewed at native video resolution. The v2 180-step feasibility fit is complete. | Retain the checkpoint as research-only. Do not repeat or tune on these same two evaluation groups. Any new detector comparison needs more diverse sessions and annotation independent of red-component localization. | v2 heatmap: 7/7 visible detected, 3/7 within 16 px at 640×360 input scale, 1/15 absent false positives, median 2D center error 24.91 px. The v1 checkpoint got 3/7 within 16 px and 0/15 false positives on the same labels (median 23.51 px). Color baseline: 4/7 detected, all four within 16 px, 0/15 false positives, median 2D error 1.205 px. The annotation aid used red appearance, so comparison is partly biased; neither result supports integration or generalization. |
-| 4 | Environmental awareness | Memory-aware button reacquisition has one replicated fixed-start success; cube reacquisition and placement remain unverified. The heatmap feasibility result is available. | Prioritize diverse search/reacquisition clips and test cube reacquisition on a fresh start when the environment is available; avoid repeating button threshold or heatmap fits on the same small holdout. | Requires new session/configuration coverage; fixed-start evidence does not establish reusable exploration. |
-| 5 | Chamber and start diversity | Four development layouts have one Nov. 28 full human solve each. `eval01` remains reserved. A targeted search of the checkout and `${SHIONN_ARTIFACT_ROOT}/local_storage/model_attempts` found no `human_named_start_validation_v1` episode; only the automated v17 approach artifact is present. | Obtain the location of the user-reported human recording and review its hashes, frame/action integrity, start provenance, and cleanup before assigning any membership role. Do not request a replacement recording. | Requires the supplied artifact path if it is outside the searched roots. The named-start pose is BSP-pinned and repeatedly restored, but interaction clearance is not established by the automated approach. |
-| 6 | Reference teacher | Frozen reference remains independently preserved. Historical 4/6 overall and 3/5 latest five-run batch; no current evidence makes teacher reliability a prerequisite. | Limit teacher work to a specific failure with a justified short comparison. | Existing bounded gameplay authorization only. |
+The latest owner-authored dev05–dev08 VMFs are instrumented, compiled and
+installed. Geometry and visual edits were preserved; stock entrance/cube/button/
+exit instances now have fixed spawn and portal-gun startup, readiness and goal
+triggers, SHIONN pickup/button event outputs, and existing counter/indicator
+wiring. VBSP, VVIS, HDR VRAD, static BSP checks, and recorder BSP/VScript checks
+pass. Build logs and hashes are in
+[`owner_authored_dev05_dev08_20261212`](../chambers/owner_authored_dev05_dev08_20261212/README.md).
+Manual in-game acceptance remains the next physical action; compilation does
+not establish safe spawning, solvability or recording readiness. The earlier
+generator batch remains preserved under
+[`manipulation_foundation_20261212`](../chambers/manipulation_foundation_20261212/README.md).
+The earlier three-map D1 allocation is superseded. Current v9 evidence remains
+pickup/reacquisition without verified stable placement. Fine-arm training stays
+paused.
 
-The v8 behavior-cloning candidate was trained on the same 47-episode train
-roster as its selected checkpoint and the same five reused development
-validation episodes as v7. On the fixed 0.5 decoder, v8 increased recorded
-`use`-tick recall (9/21 vs 4/21) and action-span recall (5/10 vs 2/10), while
-lowering precision (0.391 vs 0.667 tick precision; 0.625 vs 1.00 span
-precision). Average precision and calibration summaries were slightly worse.
-This is a validation tradeoff, not evidence of generalization or semantic
-release improvement. See the paired comparison in the external cycle directory
-and the architecture note.
+The portable campaign package is prepared in the existing
+[`SHIONN-Training` repository](https://github.com/KlunnyS/SHIONN-Training): all eight owner
+maps, editable VMFs, required VScript, Linux recorder/runner sources, import and
+annotation transfer, deterministic subset and benchmark tools, and R0–R8
+recipes are checksum-registered. Its 135-file package manifest verifies, and
+the synthetic subset and benchmark smoke checks pass. No clips were added to
+approved membership. Gameplay acceptance and real recording import remain
+untested; the current host lacks PyTorch, and the friend's Windows capture path
+is unsupported. See the [campaign guide](https://github.com/KlunnyS/SHIONN-Training/blob/main/docs/BALANCED_CAMPAIGN.md).
 
-A checkpoint-weight counterfactual on the v7 carry follow-up and v8 live log
-found that the coarse phase residual modestly lowers `use` odds in carry, but
-does not explain the missing placement decision: zeroing that residual offline
-still leaves the maximum carry/contact scores below 0.052, with no 0.5-decoded
-action. Do not spend the next cycle retuning this residual or threshold. Use
-the assigned stable-placement and recovery examples to test whether the
-policy learns release timing and event distinctions. Full method and exact
-source fingerprints are in
-[`puzzle_bc_v8_live_diagnostic_20261207.json`](reviews/puzzle_bc_v8_live_diagnostic_20261207.json).
+| Priority | Workstream | Next deliverable | Dependency / owner |
+|---:|---|---|---|
+| 1 | Eight-chamber gameplay acceptance | Owner manually accepts dev01–dev08: safe entrance spawn, portal gun, door, movement, readiness, pickup, button activation/release/indicator, gated exit, goal receipt, reset and menu cleanup. | Physical owner action; compilation and BSP checks are not gameplay acceptance. |
+| 2 | Operator calibration | Calibrate owner and friend on all eight maps; independently inspect the friend's capture timing, mouse-to-camera semantics, alignment and event receipts. | Recorder currently supports Linux desktop only. Friend Windows capture/input remains unsupported; no large friend batch until their platform is accepted. |
+| 3 | Balanced training cohort | Complete exactly 30 approved train episodes on dev01–dev08 (240 total). Current approved dev01–04: 35 (10/9/8/8); dev05–08: zero. Missing 205. Keep the 19 pilot clips supplementary and session06/unapproved proposals excluded. | Recording authorization and exact membership approval; assignments are owner 103, friend 102 after calibration. |
+| 4 | Fresh validation | Capture three separate validation episodes per map (24 total) in session groups absent from training; approve validation-only. Existing five v9 validation clips remain historical. | Separate recording and validation-role approval. Sealed data and eval01 remain excluded. |
+| 5 | Controlled screens | R0 frozen v9 reference; R0-S v9 from scratch; R1 DS-FULL from scratch; R2 DS-FULL warm-start from coarse v9; R3 DS-BASE; R4 DS-MIX. Use matched 1,500-update screens, then decide whether conditional R5–R8 justify effort. | Frozen approved cohort, fresh validation, manual chamber acceptance, and explicit fit authorization. No training authorized by this queue. |
 
-An in-sample event-score replay of the four reviewed train clips found v8
-crossed the unchanged 0.5 interaction decoder in 6/8 unique annotated pickup
-or release action intervals, compared with 4/8 for v7. Two of three release
-intervals were detected by v8; none were detected by v7. Annotation-relative
-span precision stayed 0.667, while frame precision and calibration worsened.
-This is diagnostic only because both models trained on the same episodes; it
-does not support threshold tuning or checkpoint selection. See
-[`puzzle_bc_v7_v8_train_event_score_replay_20261207.json`](reviews/puzzle_bc_v7_v8_train_event_score_replay_20261207.json).
+Verified semantic coverage currently includes three stable detached placements, three genuine failure/correction examples, and one ordinary manipulation example. Other existing dev episodes remain behavior-unclassified pending review. Use the provisional per-map balance (10 complete, 5 approach/pickup, 7 carry/stable placement, 5 recovery, 3 exploration/reacquisition) only after reviewing those clips. Clip-level intent is not frame annotation. Stable placement requires a visibly detached, settled cube and at least five seconds of sustained button activation.
+
+## Owner actions and planning dates
+
+These are working targets, not authorization or fixed external deadlines.
+
+- **By Dec. 22 — chamber acceptance:** 60–90 minutes for all eight maps; manual
+  solvability and live event receipts remain the actual gate.
+- **By Dec. 27 — calibration:** roughly 30–45 minutes per operator plus review;
+  the friend's first eight short clips remain calibration until timing passes.
+- **By Dec. 31 — balanced training capture:** 205 additional episodes. At 2–3
+  minutes per attempt plus review, estimate 11–16 total person-hours including
+  setup/review, split about evenly across multiple sittings.
+- **By Jan. 5 — fresh validation:** 24 separate-session clips plus review and
+  explicit validation-only approval; estimate 2–3 hours total.
+- **By Dec. 31 — object-feature feasibility:** about 2–4 hours to prepare and
+  review source-pixel labels across three sessions; no label fitting before
+  exact purpose approval.
+- **January — controlled screen:** first measure throughput on one approved
+  1,500-update run. Five primary arms imply 7,500 updates total, batch 8, about
+  60,000 nominal sequence slots. No local throughput log exists, so wall time
+  and VRAM remain measured outputs, not estimates.
+- **By Jan. 20 — optional gameplay comparison:** 45–90 minutes after separate
+  gameplay authorization, with full cleanup and event scoring.
+
+Do not start training because recordings have arrived: review the data, freeze
+approved membership, and meet the feature and authorization gates first. No
+recording, gameplay, annotation-use approval, training, checkpoint promotion or
+sealed-data access is authorized by this queue.
 
 ## V9 data and phase-supervision experiment — coarse arm complete
 
@@ -244,7 +251,10 @@ and 20 forward ticks after pickup. One unpaired run is insufficient to call a
 regression. Review and artifact hashes:
 [`puzzle_bc_v8_live_diagnostic_20261207.json`](reviews/puzzle_bc_v8_live_diagnostic_20261207.json).
 
-## Next human recording task — stable placement
+## Historical recording assignment — superseded for the current D1 batch
+
+The following legacy dev01–dev04 assignments remain as prior research context.
+Use the four-map commands in the current D1 section above for new collection.
 
 Run these three commands from the repository root in Fish while Portal 2 is at
 the main menu with netconsole on port 8020. They capture one focused
@@ -285,7 +295,7 @@ train-only membership proposal before fitting; do not place them in validation
 or evaluation. Fish syntax and `record_dataset.py` argument validation passed
 offline for all three commands on 2026-12-06; no recording was started.
 
-## Following human recording task — corrective recovery
+## Historical corrective-recovery assignment
 
 After the stable-placement sitting, record one recovery-focused clip on each
 development map using the four commands in the [data plan](DATA_REQUIREMENTS_AND_COLLECTION_PLAN.md#next-recovery-recording-batch).
@@ -299,7 +309,7 @@ next fit. Once the planned clips are collected and approved, use them with the
 already approved training cohort for the next progressive cycle; do not wait
 for the 30-per-map target.
 
-## Collection batch and next human session
+## Historical collection batch
 
 The per-chamber curriculum, assignments, and tested recorder semantics are in
 [`DATA_REQUIREMENTS_AND_COLLECTION_PLAN.md`](DATA_REQUIREMENTS_AND_COLLECTION_PLAN.md).
